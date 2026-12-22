@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenArmX 2.7 五大控制脚本 · 真实双臂 URDF 三维运行效果预览</title>
+<style>
+  :root {
+    --bg-dark: #0b1120;
+    --panel-bg: #f8fafc;
+    --border: #dbe3ef;
+    --text: #0f172a;
+    --muted: #64748b;
+    --blue: #2563eb;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+    --emerald: #10b981;
+  }
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: var(--text);
+    overflow: auto;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .topbar-title {
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+  }
+  .tag-urdf {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(6, 182, 212, 0.18);
+    color: #67e8f9;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+  }
+  .mux-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* Docked Info Deck (Outside 3D Canvas — Zero Overlap with 3D Robot or Legend!) */
+  .info-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(275px, 0.92fr);
+    gap: 10px 14px;
+    align-items: stretch;
+    padding: 8px 14px;
+    background: #111b2e;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .stage-banner {
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-left: 3.5px solid #38bdf8;
+    border-radius: 8px;
+    padding: 7px 11px;
+    color: #f1f5f9;
+  }
+  .stage-kicker {
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+  }
+  .stage-desc {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
+  .stage-desc code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 11.2px;
+  }
+  .legend-box {
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #e2e8f0;
+    font-size: 11.1px;
+    line-height: 1.58;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .leg-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .swatch { flex: none; display: inline-block; width: 13px; height: 3.5px; border-radius: 2px; }
+
+  /* 3D Viewport */
+  .viewport {
+    position: relative;
+    flex: 1 0 380px;
+    min-height: 380px;
+    background: radial-gradient(circle at 50% 42%, #17253d 0%, #090f1d 100%);
+    overflow: hidden;
+    user-select: none;
+  }
+  #webgl-canvas {
+    touch-action: pan-y;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  #webgl-canvas:active { cursor: grabbing; }
+
+  /* Loading Mask */
+  .loading-mask {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(9, 15, 29, 0.92);
+    color: #e2e8f0;
+    font-size: 13.5px;
+    font-weight: 600;
+    z-index: 20;
+    transition: opacity 0.25s ease;
+  }
+  .loading-mask.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(56, 189, 248, 0.25);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Compact Camera Switcher Pill (Top-Right Corner Only) */
+  .cam-pills {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    z-index: 6;
+    display: flex;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .cam-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cam-btn:hover, .cam-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Floating 3D HTML Labels */
+  .label-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .lbl3d {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 2.5px 8px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.14s ease;
+  }
+  .lbl-active {
+    background: rgba(15, 23, 42, 0.88);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.88);
+  }
+  .lbl-tcp {
+    background: rgba(8, 47, 73, 0.88);
+    color: #67e8f9;
+    border: 1px solid rgba(34, 211, 238, 0.82);
+  }
+  .lbl-wp {
+    background: rgba(6, 78, 59, 0.88);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.82);
+  }
+
+  /* Docked Telemetry Bar Below 3D Canvas (Never overlaps 3D floating labels!) */
+  .telemetry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 6px 14px;
+    background: #0f172a;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .hint-text {
+    color: #cbd5e1;
+    font-size: 11.1px;
+  }
+  .math-readout {
+    background: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    border-radius: 6px;
+    padding: 3px 10px;
+    color: #e2e8f0;
+    font-size: 11.3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .math-readout strong { color: #fbbf24; }
+  .math-readout em { color: #22d3ee; font-style: normal; font-weight: 700; }
+
+  /* Controls Section */
+  .controls {
+    padding: 10px 14px 12px;
+    background: var(--panel-bg);
+    border-top: 1px solid var(--border);
+    user-select: none;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .demo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .demo-tab {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 11.8px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .demo-tab:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+  .demo-tab.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #38bdf8;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  }
+  .right-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .side-pill {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+  }
+  .side-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 11.6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .side-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .ctrl-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover { background: #f1f5f9; }
+  .ctrl-btn.active {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    color: #1d4ed8;
+  }
+
+  /* Command Preview Strip */
+  .cmd-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .cmd-text {
+    overflow-x: auto;
+    white-space: nowrap;
+    color: #e2e8f0;
+  }
+  .cmd-text .hl-demo { color: #38bdf8; font-weight: 700; }
+  .cmd-text .hl-side { color: #fbbf24; font-weight: 700; }
+  .copy-btn {
+    flex: none;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.9);
+    color: #f8fafc;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: #2563eb; border-color: #3b82f6; }
+
+  /* 8-Channel Joint & Gripper Live Telemetry Grid */
+  .joint-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+  @media (max-width: 820px) {
+    .joint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .j-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 4px 7px 5px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .j-card.moving {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+  }
+  .j-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .j-name { font-weight: 700; color: #334155; }
+  .j-card.moving .j-name { color: #0284c7; }
+  .j-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .j-bar-bg {
+    height: 4px;
+    border-radius: 2px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .j-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: #94a3b8;
+    width: 50%;
+  }
+  .j-card.moving .j-bar-fill {
+    background: #0284c7;
+  }
+
+  @media (max-width: 780px) {
+    .info-deck { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 670px) {
+    .legend-box, .tag-urdf, .hint-text { display: none; }
+    .viewport { flex-basis: 400px; }
+    .controls { padding: 8px 10px; }
+    .cmd-strip { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="topbar-title">
+      <span id="ui-title">🤖 2.7 五大控制脚本 · 真实双臂 URDF 三维运行效果预览</span>
+      <span class="tag-urdf" id="ui-tag">真实 16-DOF URDF + 实时逆解</span>
+    </div>
+    <span class="mux-badge" id="mux-badge">mux → right_forward_position_controller</span>
+  </div>
+
+  <div class="info-deck">
+    <div class="stage-banner">
+      <div class="stage-kicker" id="stage-kicker"></div>
+      <div class="stage-desc" id="stage-desc"></div>
+    </div>
+    <div class="legend-box" id="legend-box"></div>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <canvas id="webgl-canvas"></canvas>
+
+    <div class="loading-mask" id="loading-mask">
+      <div class="spinner"></div>
+      <div id="ui-loading">正在加载 OpenArmX 双臂真实 URDF 与 16 自由度三维 CAD 网格...</div>
+    </div>
+
+    <div class="cam-pills">
+      <button class="cam-btn active" data-cam="iso" id="cam-iso">全景斜视</button>
+      <button class="cam-btn" data-cam="side" id="cam-side">侧视看轨迹</button>
+      <button class="cam-btn" data-cam="wrist" id="cam-wrist">腕部夹爪特写</button>
+    </div>
+
+    <div class="label-layer">
+      <div class="lbl3d lbl-active" id="lbl-primary"></div>
+      <div class="lbl3d lbl-tcp" id="lbl-secondary"></div>
+      <div class="lbl3d lbl-wp" id="lbl-waypoint"></div>
+    </div>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="hint-text" id="ui-hint">🖱️ 左键拖拽 360° 旋转 · 滚轮缩放 · 右键平移 · 点击下方按钮切换 1~5 号脚本与左右臂</div>
+    <div class="math-readout" id="math-readout"></div>
+  </div>
+
+  <div class="controls">
+    <div class="toolbar-row">
+      <div class="demo-tabs" id="demo-tabs">
+        <button class="demo-tab active" data-demo="0" id="tab-0">① joint_wave_demo</button>
+        <button class="demo-tab" data-demo="1" id="tab-1">② jtc_demo</button>
+        <button class="demo-tab" data-demo="2" id="tab-2">③ cartesian_rt_demo</button>
+        <button class="demo-tab" data-demo="3" id="tab-3">④ ctc_demo</button>
+        <button class="demo-tab" data-demo="4" id="tab-4">⑤ gripper_demo</button>
+      </div>
+      <div class="right-actions">
+        <div class="side-pill">
+          <button class="side-btn active" data-side="right" id="btn-right">side:=right</button>
+          <button class="side-btn" data-side="left" id="btn-left">side:=left</button>
+        </div>
+        <button class="ctrl-btn" id="btn-play">⏸</button>
+        <button class="ctrl-btn" id="btn-cycle"></button>
+      </div>
+    </div>
+
+    <div class="cmd-strip">
+      <div class="cmd-text" id="cmd-text"></div>
+      <button class="copy-btn" id="btn-copy"></button>
+    </div>
+
+    <div class="joint-grid" id="joint-grid"></div>
+  </div>
+</div>
+
+<script type="module">
+const urlParams = new URLSearchParams(location.search);
+let parentLang = "";
+try { parentLang = window.parent?.document?.documentElement?.lang || ""; } catch {}
+const IS_EN = (urlParams.get("lang") || parentLang || "").toLowerCase().startsWith("en");
+document.documentElement.lang = IS_EN ? "en" : "zh-CN";
+
+const T = IS_EN ? {
+  docTitle: "OpenArmX 2.7 Five Controller Demos · Live 3D Dual-Arm URDF Preview",
+  title: "🤖 2.7 Five Controller Demos · Live 3D Dual-Arm URDF Motion Preview",
+  tag: "Real 16-DOF URDF + Live 7-DOF IK",
+  loading: "Loading real OpenArmX dual-arm URDF and 16-DOF CAD meshes...",
+  webglErr: "Unable to initialize WebGL 2. Please check browser hardware acceleration.",
+  loadErr: "Failed to load 3D robot model: ",
+  camIso: "3/4 View",
+  camSide: "Side Trajectory",
+  camWrist: "Gripper Close-Up",
+  legend: `
+    <div class="leg-row"><span class="swatch" style="background:#f59e0b;"></span><b>Amber Halo / Arrow</b>: Active joint ring or spatial ΔZ vector</div>
+    <div class="leg-row"><span class="swatch" style="background:#22d3ee;"></span><b>Cyan Trail & RGB Triad</b>: Live TCP path & constant-orientation frame</div>
+    <div class="leg-row"><span class="swatch" style="background:#10b981;"></span><b>Emerald Spheres P₀/P₁</b>: Action waypoints & pre-checked line</div>
+  `,
+  hint: "🖱️ Left-drag to orbit · Scroll to zoom · Right-drag to pan · Click tabs 1–5 or side:=right/left below",
+  tabs: [
+    "① joint_wave_demo",
+    "② jtc_demo",
+    "③ cartesian_rt_demo",
+    "④ ctc_demo",
+    "⑤ gripper_demo",
+  ],
+  pause: "⏸ Pause",
+  play: "▶ Play",
+  cycleAll: "↻ Auto-Cycle 1–5: ON",
+  cycleOne: "🔂 Loop Current Script",
+  copy: "Copy Command",
+  copied: "✓ Copied",
+  armName: (s) => s === "right" ? "Right Arm" : "Left Arm",
+  gripperName: "Gripper",
+  demos: [
+    {
+      exec: "joint_wave_demo",
+      mux: (s) => `mux → ${s}_forward_position_controller`,
+      kicker: "Demo ① · Joint Realtime Cosine Wave (joint_wave_demo / joint_reference_demo)",
+      desc: (s) => `Locks current <code>/joint_states</code> start posture <code>q₀</code>, then streams 50 Hz commands to <code>/${s}_forward_position_controller/commands</code> so elbow <b>J4</b> oscillates smoothly by <code>+0.15 rad (+8.6°)</code> via <code>0.5·(1 - cos(2πt/4))</code> with zero initial velocity jump.`,
+    },
+    {
+      exec: "jtc_demo",
+      mux: (s) => `mux → ${s}_joint_trajectory_controller`,
+      kicker: "Demo ② · Multi-Waypoint Joint Trajectory Action (jtc_demo)",
+      desc: (s) => `Sends a 2-waypoint <code>FollowJointTrajectory</code> Action goal: lifts <b>J4</b> by <code>+0.25 rad (+14.3°)</code> with zero endpoint velocity at <code>t = 2.5 s</code> (<b>P₁</b>), returns smoothly to <code>q_start</code> at <code>t = 5.0 s</code> (<b>P₂</b>), and verifies <code>error_code = 0</code>.`,
+    },
+    {
+      exec: "cartesian_rt_demo",
+      mux: (s) => `mux → ${s}_cartesian_controller`,
+      kicker: "Demo ③ · 250 Hz Cartesian Realtime Pose Tracking (cartesian_rt_demo)",
+      desc: (s) => `Locks <code>/${s}_cartesian_controller/current_pose</code> and streams <code>PoseStamped</code> along base <b>+Z</b> (<code>0 ↔ +30.0 mm</code> cosine wave). All 7 arm joints coordinate via real-time IK so the TCP moves in a strict vertical line while keeping orientation locked (<code>ΔR = 0.0°</code>).`,
+    },
+    {
+      exec: "ctc_demo",
+      mux: (s) => `mux → ${s}_joint_trajectory_controller (CTC)`,
+      kicker: "Demo ④ · Pre-Checked Cartesian Trajectory Action (ctc_demo)",
+      desc: (s) => `Looks up TF <code>openarmx_body_link0 → openarmx_${s}_link7_pico</code>, runs <code>strict</code> whole-path IK & limit pre-check, then executes 2 spatial straight-line waypoints: <b>P₁</b> (<code>+40.0 mm @ 2.0 s</code>) → <b>P₂</b> (<code>0.0 mm @ 4.0 s</code>) with live millimetric tracking feedback.`,
+    },
+    {
+      exec: "gripper_demo",
+      mux: (s) => `decoupled → ${s}_gripper_controller`,
+      kicker: "Demo ⑤ · Decoupled J8 Parallel Gripper Cycle (gripper_demo)",
+      desc: (s) => `Publishes width commands directly to decoupled J8 <code>/${s}_gripper_controller/commands</code> without interrupting 7-DOF arm control: opens parallel jaws to <code>32.0 mm (0.032 m)</code> for <code>2.0 s</code>, then closes cleanly to <code>0.0 mm</code>.`,
+    },
+  ],
+} : {
+  docTitle: "OpenArmX 2.7 五大控制脚本 · 真实双臂 URDF 三维运行效果预览",
+  title: "🤖 2.7 五大控制脚本 · 真实双臂 URDF 三维运行效果预览",
+  tag: "真实 16-DOF URDF + 实时逆解",
+  loading: "正在加载 OpenArmX 双臂真实 URDF 与 16 自由度三维 CAD 网格...",
+  webglErr: "无法初始化 WebGL 2，请检查浏览器硬件加速设置。",
+  loadErr: "模型加载失败: ",
+  camIso: "全景斜视",
+  camSide: "侧视看轨迹",
+  camWrist: "腕部夹爪特写",
+  legend: `
+    <div class="leg-row"><span class="swatch" style="background:#f59e0b;"></span><b>金色光环 / 向量</b>：当前驱动关节环或空间 ΔZ 位移向量</div>
+    <div class="leg-row"><span class="swatch" style="background:#22d3ee;"></span><b>青色轨迹与坐标轴</b>：末端实时空间轨迹与恒定姿态系</div>
+    <div class="leg-row"><span class="swatch" style="background:#10b981;"></span><b>绿色球标 P₀/P₁</b>：Action 关键航点与预检直线段</div>
+  `,
+  hint: "🖱️ 左键拖拽 360° 旋转 · 滚轮缩放 · 右键平移 · 点击下方按钮即时切换 1~5 号脚本与左右臂",
+  tabs: [
+    "① joint_wave_demo (关节实时)",
+    "② jtc_demo (关节轨迹)",
+    "③ cartesian_rt_demo (笛卡尔实时)",
+    "④ ctc_demo (笛卡尔轨迹)",
+    "⑤ gripper_demo (夹爪开合)",
+  ],
+  pause: "⏸ 暂停",
+  play: "▶ 播放",
+  cycleAll: "↻ 自动轮播 1~5：开",
+  cycleOne: "🔂 单脚本循环",
+  copy: "复制命令",
+  copied: "✓ 已复制",
+  armName: (s) => s === "right" ? "右臂" : "左臂",
+  gripperName: "夹爪",
+  demos: [
+    {
+      exec: "joint_wave_demo",
+      mux: (s) => `mux → ${s}_forward_position_controller`,
+      kicker: "脚本 ① · 基础关节实时正弦摆动 (joint_wave_demo / joint_reference_demo)",
+      desc: (s) => `先订阅 <code>/joint_states</code> 锁定当前真实关节角 <code>q₀</code>，再向 <code>/${s}_forward_position_controller/commands</code> 以 50 Hz 连续发送指令，驱动肘关节 <b>J4</b> 按 <code>0.5·(1 - cos(2πt/4))</code> 从零速度无跳变平滑往返摆动 <code>+0.15 rad (+8.6°)</code>。`,
+    },
+    {
+      exec: "jtc_demo",
+      mux: (s) => `mux → ${s}_joint_trajectory_controller`,
+      kicker: "脚本 ② · 多路点关节轨迹 Action (jtc_demo)",
+      desc: (s) => `调用 <code>FollowJointTrajectory</code> Action 提交两段精确时间约束航点：<code>t = 2.5 s</code> 零速平滑抬升 <b>J4</b> 至 <code>+0.25 rad (+14.3°)</code>（航点 <b>P₁</b>），<code>t = 5.0 s</code> 平滑回归起点 <code>q_start</code>（航点 <b>P₂</b>），完成后返回 <code>error_code = 0</code>。`,
+    },
+    {
+      exec: "cartesian_rt_demo",
+      mux: (s) => `mux → ${s}_cartesian_controller`,
+      kicker: "脚本 ③ · 250 Hz 笛卡尔实时空间轨迹 (cartesian_rt_demo)",
+      desc: (s) => `锁定 <code>/${s}_cartesian_controller/current_pose</code> 初始末端位姿后，沿基座 <b>+Z</b> 轴连续发布 <code>0 ↔ +30.0 mm</code> 平滑空间余弦轨迹。底层 7 轴实时逆解协同联动，末端严格走铅垂直线且三维姿态全程恒定不变（<code>ΔR = 0.0°</code>）。`,
+    },
+    {
+      exec: "ctc_demo",
+      mux: (s) => `mux → ${s}_joint_trajectory_controller (CTC)`,
+      kicker: "脚本 ④ · 带预检的笛卡尔轨迹 Action (ctc_demo)",
+      desc: (s) => `查询 <code>openarmx_body_link0 → openarmx_${s}_link7_pico</code> 真实 TF 作为起点，先执行整段空间直线的 <code>strict</code> 逆解与关节限位预检，通过后依次抵达空间航点 <b>P₁</b>（<code>+40.0 mm @ 2.0 s</code>）与 <b>P₂</b>（<code>0.0 mm @ 4.0 s</code>）并实时反馈毫米级误差。`,
+    },
+    {
+      exec: "gripper_demo",
+      mux: (s) => `独立通道 → ${s}_gripper_controller`,
+      kicker: "脚本 ⑤ · 解耦 J8 平行夹爪开合循环 (gripper_demo)",
+      desc: (s) => `向独立于 7 轴手臂互斥之外的 <code>/${s}_gripper_controller/commands</code> 发送开口宽度：双侧平行夹爪指尖先同步张开至 <code>32.0 mm (0.032 m)</code> 保持 <code>2.0 s</code>，随后平滑闭合回 <code>0.0 mm</code>。`,
+    },
+  ],
+};
+
+document.title = T.docTitle;
+document.getElementById("ui-title").textContent = T.title;
+document.getElementById("ui-tag").textContent = T.tag;
+document.getElementById("ui-loading").textContent = T.loading;
+document.getElementById("cam-iso").textContent = T.camIso;
+document.getElementById("cam-side").textContent = T.camSide;
+document.getElementById("cam-wrist").textContent = T.camWrist;
+document.getElementById("legend-box").innerHTML = T.legend;
+document.getElementById("ui-hint").textContent = T.hint;
+document.getElementById("btn-copy").textContent = T.copy;
+T.tabs.forEach((label, idx) => {
+  document.getElementById(`tab-${idx}`).textContent = label;
+});
+
+// Build 8-channel telemetry cards (J1..J7 + Gripper)
+const jointGrid = document.getElementById("joint-grid");
+const jCards = [];
+for (let i = 0; i < 8; i++) {
+  const card = document.createElement("div");
+  card.className = "j-card";
+  const name = i < 7 ? `J${i + 1}` : T.gripperName;
+  card.innerHTML = `
+    <div class="j-head"><span class="j-name">${name}</span><span class="j-val">--</span></div>
+    <div class="j-bar-bg"><div class="j-bar-fill"></div></div>
+  `;
+  jointGrid.appendChild(card);
+  jCards.push({
+    card,
+    valEl: card.querySelector(".j-val"),
+    fillEl: card.querySelector(".j-bar-fill"),
+  });
+}
+
+// Lazy load Three.js only when scrolled near viewport
+await new Promise((resolve) => {
+  const obs = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { obs.disconnect(); resolve(); }
+  }, { rootMargin: "300px 0px" });
+  obs.observe(document.getElementById("viewport"));
+});
+const THREE = await import("./vendor/three.module.min.js");
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+
+const canvas = document.getElementById("webgl-canvas");
+const viewport = document.getElementById("viewport");
+const compact = innerWidth < 580 || navigator.hardwareConcurrency <= 4;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !compact, alpha: true });
+} catch (err) {
+  document.getElementById("loading-mask").textContent = T.webglErr;
+  throw err;
+}
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+
+const scene = new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xe2e8f0, 0.58));
+
+const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.25);
+hemiLight.position.set(0, 0, 2.5);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+keyLight.position.set(1.8, -1.6, 2.4);
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.05);
+fillLight.position.set(-1.5, 1.8, 1.4);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+rimLight.position.set(-1.2, -1.5, 0.9);
+scene.add(rimLight);
+
+const grid = new THREE.GridHelper(1.8, 18, 0x334155, 0x1e293b);
+grid.rotation.x = Math.PI / 2;
+scene.add(grid);
+
+const camera = new THREE.PerspectiveCamera(40, 1.6, 0.05, 15.0);
+camera.up.set(0, 0, 1);
+
+const state = {
+  demoIdx: Math.max(0, Math.min(4, parseInt(urlParams.get("demo") || "0", 10) || 0)),
+  side: urlParams.get("side") === "left" ? "left" : "right",
+  camMode: "iso",
+  playing: true,
+  autoCycleAll: false,
+  t: 0,
+};
+
+const orbit = {
+  target: new THREE.Vector3(0.18, -0.09, 0.58),
+  theta: -0.72,
+  phi: 1.18,
+  radius: 1.56,
+  dragging: false,
+  button: 0,
+  lastX: 0,
+  lastY: 0,
+  goalTarget: new THREE.Vector3(0.18, -0.09, 0.58),
+  goalTheta: -0.72,
+  goalPhi: 1.18,
+  goalRadius: 1.56,
+};
+
+function applyCameraPreset(mode) {
+  state.camMode = mode;
+  document.querySelectorAll(".cam-btn").forEach((b) => b.classList.toggle("active", b.dataset.cam === mode));
+  const sgn = state.side === "right" ? -1 : 1;
+  if (mode === "side") {
+    orbit.goalTarget.set(0.24, sgn * 0.22, 0.56);
+    orbit.goalTheta = sgn * (Math.PI / 2);
+    orbit.goalPhi = 1.42;
+    orbit.goalRadius = 1.38;
+  } else if (mode === "wrist") {
+    orbit.goalTarget.set(0.36, sgn * 0.24, 0.49);
+    orbit.goalTheta = sgn * 0.58;
+    orbit.goalPhi = 1.16;
+    orbit.goalRadius = 0.74;
+  } else {
+    orbit.goalTarget.set(0.18, sgn * 0.09, 0.58);
+    orbit.goalTheta = sgn * 0.72;
+    orbit.goalPhi = 1.18;
+    orbit.goalRadius = 1.56;
+  }
+}
+
+document.querySelectorAll(".cam-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyCameraPreset(btn.dataset.cam));
+});
+
+canvas.addEventListener("pointerdown", (e) => {
+  orbit.dragging = true;
+  orbit.button = e.button;
+  orbit.lastX = e.clientX;
+  orbit.lastY = e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!orbit.dragging) return;
+  const dx = e.clientX - orbit.lastX;
+  const dy = e.clientY - orbit.lastY;
+  orbit.lastX = e.clientX;
+  orbit.lastY = e.clientY;
+  if (orbit.button === 2 || e.shiftKey) {
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+    const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+    const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+    orbit.goalTarget.addScaledVector(right, -dx * 0.0014 * orbit.goalRadius);
+    orbit.goalTarget.addScaledVector(up, dy * 0.0014 * orbit.goalRadius);
+  } else {
+    orbit.goalTheta -= dx * 0.0065;
+    orbit.goalPhi = Math.max(0.12, Math.min(Math.PI - 0.15, orbit.goalPhi - dy * 0.0065));
+  }
+});
+canvas.addEventListener("pointerup", (e) => {
+  orbit.dragging = false;
+  try { canvas.releasePointerCapture(e.pointerId); } catch {}
+});
+canvas.addEventListener("lostpointercapture", () => { orbit.dragging = false; });
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  orbit.goalRadius = Math.max(0.48, Math.min(2.6, orbit.goalRadius * (1 + e.deltaY * 0.0009)));
+}, { passive: false });
+
+function updateCamera() {
+  orbit.theta += (orbit.goalTheta - orbit.theta) * 0.13;
+  orbit.phi += (orbit.goalPhi - orbit.phi) * 0.13;
+  orbit.radius += (orbit.goalRadius - orbit.radius) * 0.13;
+  orbit.target.lerp(orbit.goalTarget, 0.13);
+
+  const sinPhi = Math.sin(orbit.phi);
+  camera.position.set(
+    orbit.target.x + orbit.radius * sinPhi * Math.cos(orbit.theta),
+    orbit.target.y + orbit.radius * sinPhi * Math.sin(orbit.theta),
+    orbit.target.z + orbit.radius * Math.cos(orbit.phi)
+  );
+  camera.lookAt(orbit.target);
+}
+
+// ---------------- 3D Teaching Gizmos ----------------
+function createThickArrow(colorHex, opacity = 1.0) {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color: colorHex,
+    emissive: colorHex,
+    emissiveIntensity: 0.4,
+    roughness: 0.25,
+    metalness: 0.1,
+    transparent: opacity < 1.0,
+    opacity,
+  });
+  const shaftGeo = new THREE.CylinderGeometry(1, 1, 1, 16);
+  shaftGeo.rotateX(Math.PI / 2);
+  shaftGeo.translate(0, 0, 0.5);
+  const shaft = new THREE.Mesh(shaftGeo, mat);
+
+  const headGeo = new THREE.ConeGeometry(1, 1, 20);
+  headGeo.rotateX(Math.PI / 2);
+  headGeo.translate(0, 0, 0.5);
+  const head = new THREE.Mesh(headGeo, mat);
+
+  group.add(shaft, head);
+  group.userData = { shaft, head, mat };
+  return group;
+}
+
+function setThickArrow(arrowGroup, startVec, endVec, shaftRadius = 0.0048, headRadius = 0.0125, headLen = 0.026) {
+  const dir = new THREE.Vector3().subVectors(endVec, startVec);
+  const len = dir.length();
+  if (len < 0.003) {
+    arrowGroup.visible = false;
+    return;
+  }
+  arrowGroup.visible = true;
+  arrowGroup.position.copy(startVec);
+  arrowGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
+  const actualHead = Math.min(headLen, len * 0.45);
+  const shaftLen = Math.max(0.001, len - actualHead);
+  arrowGroup.userData.shaft.scale.set(shaftRadius, shaftRadius, shaftLen);
+  arrowGroup.userData.head.position.set(0, 0, shaftLen);
+  arrowGroup.userData.head.scale.set(headRadius, headRadius, actualHead);
+}
+
+// Base coordinate triad at openarmx_body_link0 (0,0,0)
+const baseAxX = createThickArrow(0xef4444);
+setThickArrow(baseAxX, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0.16, 0, 0.002), 0.0028, 0.0075, 0.020);
+const baseAxY = createThickArrow(0x22c55e);
+setThickArrow(baseAxY, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0, 0.16, 0.002), 0.0028, 0.0075, 0.020);
+const baseAxZ = createThickArrow(0x3b82f6);
+setThickArrow(baseAxZ, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0, 0, 0.16), 0.0028, 0.0075, 0.020);
+scene.add(baseAxX, baseAxY, baseAxZ);
+
+// TCP RGB Orientation Triad
+const tcpTriad = new THREE.Group();
+{
+  const tx = createThickArrow(0xef4444);
+  const ty = createThickArrow(0x22c55e);
+  const tz = createThickArrow(0x38bdf8);
+  setThickArrow(tx, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.072, 0, 0), 0.0025, 0.0065, 0.016);
+  setThickArrow(ty, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.072, 0), 0.0025, 0.0065, 0.016);
+  setThickArrow(tz, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0.072), 0.0025, 0.0065, 0.016);
+  tcpTriad.add(tx, ty, tz);
+}
+scene.add(tcpTriad);
+
+// Glowing J4 Active Joint Ring Halo
+const jointHalo = new THREE.Group();
+{
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: 0xf59e0b,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.6,
+    roughness: 0.2,
+    transparent: true,
+    opacity: 0.9,
+  });
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.0042, 12, 40), ringMat);
+  torus.rotation.x = Math.PI / 2; // Ring around local Y axis (J4 axis = [0, 1, 0])
+  jointHalo.add(torus);
+}
+scene.add(jointHalo);
+
+// Spatial ΔZ Displacement Vector Arrow (Amber)
+const deltaZArrow = createThickArrow(0xf59e0b);
+scene.add(deltaZArrow);
+
+// Waypoint Spheres (P0 start, P1 peak) & Vertical Guide Line
+const wpMat0 = new THREE.MeshStandardMaterial({ color: 0x94a3b8, emissive: 0x475569, emissiveIntensity: 0.35 });
+const wpMat1 = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.6 });
+const wpSphere0 = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 18, 18), wpMat0);
+const wpSphere1 = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 18, 18), wpMat1);
+scene.add(wpSphere0, wpSphere1);
+
+const guideGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, 0.04)]);
+const guideLine = new THREE.Line(
+  guideGeo,
+  new THREE.LineDashedMaterial({ color: 0x34d399, dashSize: 0.008, gapSize: 0.006, transparent: true, opacity: 0.85 })
+);
+scene.add(guideLine);
+
+// Live Cyan TCP Trajectory Ribbon (ring buffer of 90 points)
+const TRAIL_MAX = 90;
+const trailPositions = new Float32Array(TRAIL_MAX * 3);
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
+trailGeo.setDrawRange(0, 0);
+const trailLine = new THREE.Line(
+  trailGeo,
+  new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.92 })
+);
+scene.add(trailLine);
+let trailPoints = [];
+
+function resetTrail() {
+  trailPoints = [];
+  trailGeo.setDrawRange(0, 0);
+}
+
+function pushTrailPoint(vec) {
+  if (trailPoints.length > 0 && trailPoints[trailPoints.length - 1].distanceToSquared(vec) < 1e-7) return;
+  trailPoints.push(vec.clone());
+  if (trailPoints.length > TRAIL_MAX) trailPoints.shift();
+  for (let i = 0; i < trailPoints.length; i++) {
+    trailPositions[i * 3] = trailPoints[i].x;
+    trailPositions[i * 3 + 1] = trailPoints[i].y;
+    trailPositions[i * 3 + 2] = trailPoints[i].z;
+  }
+  trailGeo.attributes.position.needsUpdate = true;
+  trailGeo.setDrawRange(0, trailPoints.length);
+}
+
+// Gripper Parallel Jaw Opening Bar (<— 32.0 mm —>)
+const gripperGauge = new THREE.Group();
+const jawArrowL = createThickArrow(0xf59e0b);
+const jawArrowR = createThickArrow(0xf59e0b);
+gripperGauge.add(jawArrowL, jawArrowR);
+scene.add(gripperGauge);
+
+// ---------------- Load Real OpenArmX URDF & Build Dual-Arm 7-DOF FK/IK ----------------
+let urdfReady = false;
+const linkObjects = {};
+const jointMap = {};
+
+// Symmetric comfortable ready postures q0 for right & left arms
+const ARM_Q0 = {
+  right: new Float64Array([0.05, 0.22, -0.05, 1.18, 0.0, 0.12, 0.0]),
+  left:  new Float64Array([-0.05, -0.22, 0.05, 1.18, 0.0, 0.12, 0.0]),
+};
+
+const arms = {
+  right: { chainTcp: [], chainPico: [], lowers: new Float64Array(7), uppers: new Float64Array(7), q: new Float64Array(ARM_Q0.right), gripperM: 0.018, startTcpPos: new THREE.Vector3(), startTcpQuat: new THREE.Quaternion(), startPicoPos: new THREE.Vector3(), startPicoQuat: new THREE.Quaternion() },
+  left:  { chainTcp: [], chainPico: [], lowers: new Float64Array(7), uppers: new Float64Array(7), q: new Float64Array(ARM_Q0.left),  gripperM: 0.018, startTcpPos: new THREE.Vector3(), startTcpQuat: new THREE.Quaternion(), startPicoPos: new THREE.Vector3(), startPicoQuat: new THREE.Quaternion() },
+};
+
+function buildChainSpecs(byChild, side, tipLink, recordLimits) {
+  const linkNames = [
+    `openarmx_${side}_link0`,
+    `openarmx_${side}_link1`,
+    `openarmx_${side}_link2`,
+    `openarmx_${side}_link3`,
+    `openarmx_${side}_link4`,
+    `openarmx_${side}_link5`,
+    `openarmx_${side}_link6`,
+    `openarmx_${side}_link7`,
+  ];
+  if (tipLink === "pico") {
+    linkNames.push(`openarmx_${side}_link7_pico`);
+  } else {
+    linkNames.push(`openarmx_${side}_hand`, `openarmx_${side}_hand_tcp`);
+  }
+  const specs = [];
+  let rIdx = 0;
+  for (const lnk of linkNames) {
+    const j = byChild[lnk];
+    const T_orig = new THREE.Matrix4().compose(
+      new THREE.Vector3(j.xyz[0], j.xyz[1], j.xyz[2]),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(j.rpy[0], j.rpy[1], j.rpy[2], "ZYX")),
+      new THREE.Vector3(1, 1, 1)
+    );
+    const axis = new THREE.Vector3(j.axis[0], j.axis[1], j.axis[2]);
+    if (axis.lengthSq() > 1e-9) axis.normalize();
+    const isRev = j.type === "revolute";
+    specs.push({ T_orig, isRev, axis, qIndex: isRev ? rIdx : -1 });
+    if (isRev) {
+      if (recordLimits) {
+        arms[side].lowers[rIdx] = j.lower ?? -3.14;
+        arms[side].uppers[rIdx] = j.upper ?? 3.14;
+      }
+      rIdx++;
+    }
+  }
+  return specs;
+}
+
+const _tmpM = new THREE.Matrix4();
+const _tmpRot = new THREE.Matrix4();
+const _origins = Array.from({ length: 7 }, () => new THREE.Vector3());
+const _axes = Array.from({ length: 7 }, () => new THREE.Vector3());
+
+function computeChainFKAndJacobian(chainSpecs, q7, outPos, outRotMat3, outQuat, J6x7) {
+  _tmpM.identity();
+  for (let s = 0; s < chainSpecs.length; s++) {
+    const sp = chainSpecs[s];
+    _tmpM.multiply(sp.T_orig);
+    if (sp.isRev) {
+      const qi = sp.qIndex;
+      const e = _tmpM.elements;
+      _origins[qi].set(e[12], e[13], e[14]);
+      const ax = sp.axis;
+      _axes[qi].set(
+        e[0] * ax.x + e[4] * ax.y + e[8] * ax.z,
+        e[1] * ax.x + e[5] * ax.y + e[9] * ax.z,
+        e[2] * ax.x + e[6] * ax.y + e[10] * ax.z
+      ).normalize();
+      _tmpRot.makeRotationAxis(ax, q7[qi]);
+      _tmpM.multiply(_tmpRot);
+    }
+  }
+  const me = _tmpM.elements;
+  if (outPos) outPos.set(me[12], me[13], me[14]);
+  if (outRotMat3) {
+    outRotMat3[0] = me[0]; outRotMat3[1] = me[4]; outRotMat3[2] = me[8];
+    outRotMat3[3] = me[1]; outRotMat3[4] = me[5]; outRotMat3[5] = me[9];
+    outRotMat3[6] = me[2]; outRotMat3[7] = me[6]; outRotMat3[8] = me[10];
+  }
+  if (outQuat) outQuat.setFromRotationMatrix(_tmpM);
+  if (J6x7 && outPos) {
+    for (let i = 0; i < 7; i++) {
+      const rx = outPos.x - _origins[i].x;
+      const ry = outPos.y - _origins[i].y;
+      const rz = outPos.z - _origins[i].z;
+      const wx = _axes[i].x, wy = _axes[i].y, wz = _axes[i].z;
+      J6x7[0 * 7 + i] = wy * rz - wz * ry;
+      J6x7[1 * 7 + i] = wz * rx - wx * rz;
+      J6x7[2 * 7 + i] = wx * ry - wy * rx;
+      J6x7[3 * 7 + i] = wx;
+      J6x7[4 * 7 + i] = wy;
+      J6x7[5 * 7 + i] = wz;
+    }
+  }
+}
+
+function solve6x6(A, b, xOut) {
+  const M = new Float64Array(42);
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) M[r * 7 + c] = A[r * 6 + c];
+    M[r * 7 + 6] = b[r];
+  }
+  for (let k = 0; k < 6; k++) {
+    let piv = k, maxVal = Math.abs(M[k * 7 + k]);
+    for (let r = k + 1; r < 6; r++) {
+      const v = Math.abs(M[r * 7 + k]);
+      if (v > maxVal) { maxVal = v; piv = r; }
+    }
+    if (piv !== k) {
+      for (let c = k; c < 7; c++) {
+        const tmp = M[k * 7 + c]; M[k * 7 + c] = M[piv * 7 + c]; M[piv * 7 + c] = tmp;
+      }
+    }
+    const diag = M[k * 7 + k] || 1e-9;
+    for (let r = k + 1; r < 6; r++) {
+      const f = M[r * 7 + k] / diag;
+      for (let c = k; c < 7; c++) M[r * 7 + c] -= f * M[k * 7 + c];
+    }
+  }
+  for (let r = 5; r >= 0; r--) {
+    let s = M[r * 7 + 6];
+    for (let c = r + 1; c < 6; c++) s -= M[r * 7 + c] * xOut[c];
+    xOut[r] = s / (M[r * 7 + r] || 1e-9);
+  }
+}
+
+const _fkPos = new THREE.Vector3();
+const _fkR = new Float64Array(9);
+const _goalR = new Float64Array(9);
+const _J = new Float64Array(42);
+const _JJT = new Float64Array(36);
+const _err6 = new Float64Array(6);
+const _y6 = new Float64Array(6);
+const _goalMat4 = new THREE.Matrix4();
+let latestIkErrMm = 0.01;
+let latestRotErrDeg = 0.0;
+
+function solveArmIK(side, chainSpecs, goalPos, goalQuat) {
+  const arm = arms[side];
+  const qNominal = ARM_Q0[side];
+  _goalMat4.makeRotationFromQuaternion(goalQuat);
+  const ge = _goalMat4.elements;
+  _goalR[0] = ge[0]; _goalR[1] = ge[4]; _goalR[2] = ge[8];
+  _goalR[3] = ge[1]; _goalR[4] = ge[5]; _goalR[5] = ge[9];
+  _goalR[6] = ge[2]; _goalR[7] = ge[6]; _goalR[8] = ge[10];
+
+  for (let it = 0; it < 28; it++) {
+    computeChainFKAndJacobian(chainSpecs, arm.q, _fkPos, _fkR, null, _J);
+    const dx = goalPos.x - _fkPos.x;
+    const dy = goalPos.y - _fkPos.y;
+    const dz = goalPos.z - _fkPos.z;
+
+    const r00 = _goalR[0]*_fkR[0] + _goalR[1]*_fkR[1] + _goalR[2]*_fkR[2];
+    const r01 = _goalR[0]*_fkR[3] + _goalR[1]*_fkR[4] + _goalR[2]*_fkR[5];
+    const r02 = _goalR[0]*_fkR[6] + _goalR[1]*_fkR[7] + _goalR[2]*_fkR[8];
+    const r10 = _goalR[3]*_fkR[0] + _goalR[4]*_fkR[1] + _goalR[5]*_fkR[2];
+    const r11 = _goalR[3]*_fkR[3] + _goalR[4]*_fkR[4] + _goalR[5]*_fkR[5];
+    const r12 = _goalR[3]*_fkR[6] + _goalR[4]*_fkR[7] + _goalR[5]*_fkR[8];
+    const r20 = _goalR[6]*_fkR[0] + _goalR[7]*_fkR[1] + _goalR[8]*_fkR[2];
+    const r21 = _goalR[6]*_fkR[3] + _goalR[7]*_fkR[4] + _goalR[8]*_fkR[5];
+    const r22 = _goalR[6]*_fkR[6] + _goalR[7]*_fkR[7] + _goalR[8]*_fkR[8];
+
+    const cosA = Math.max(-1.0, Math.min(1.0, (r00 + r11 + r22 - 1.0) * 0.5));
+    const ang = Math.acos(cosA);
+    let wx = 0, wy = 0, wz = 0;
+    if (ang > 1e-6) {
+      const k = ang / (2.0 * Math.sin(ang));
+      wx = (r21 - r12) * k;
+      wy = (r02 - r20) * k;
+      wz = (r10 - r01) * k;
+    }
+
+    const posNorm = Math.hypot(dx, dy, dz);
+    const rotNorm = Math.hypot(wx, wy, wz);
+    latestIkErrMm = posNorm * 1000.0;
+    latestRotErrDeg = THREE.MathUtils.radToDeg(rotNorm);
+    if (posNorm < 2e-5 && rotNorm < 2e-4) break;
+
+    _err6[0] = dx; _err6[1] = dy; _err6[2] = dz;
+    _err6[3] = wx; _err6[4] = wy; _err6[5] = wz;
+
+    const lam = Math.min(0.04, Math.max(posNorm + 0.2 * rotNorm, 1.2e-3));
+    const lam2 = lam * lam;
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        let s = (r === c) ? lam2 : 0.0;
+        for (let j = 0; j < 7; j++) s += _J[r * 7 + j] * _J[c * 7 + j];
+        _JJT[r * 6 + c] = s;
+      }
+    }
+    solve6x6(_JJT, _err6, _y6);
+
+    const vNull = new Float64Array(7);
+    for (let j = 0; j < 7; j++) vNull[j] = -0.08 * (arm.q[j] - qNominal[j]);
+    const jv6 = new Float64Array(6);
+    const w6 = new Float64Array(6);
+    for (let r = 0; r < 6; r++) {
+      let s = 0.0;
+      for (let j = 0; j < 7; j++) s += _J[r * 7 + j] * vNull[j];
+      jv6[r] = s;
+    }
+    solve6x6(_JJT, jv6, w6);
+
+    for (let j = 0; j < 7; j++) {
+      let dqTask = 0.0, dqNullSub = 0.0;
+      for (let r = 0; r < 6; r++) {
+        dqTask += _J[r * 7 + j] * _y6[r];
+        dqNullSub += _J[r * 7 + j] * w6[r];
+      }
+      let dq = 0.88 * dqTask + (vNull[j] - dqNullSub);
+      dq = Math.max(-0.16, Math.min(0.16, dq));
+      arm.q[j] = Math.max(arm.lowers[j] + 0.006, Math.min(arm.uppers[j] - 0.006, arm.q[j] + dq));
+    }
+  }
+}
+
+function setJointValue(jointName, val) {
+  const jn = jointMap[jointName];
+  if (!jn) return;
+  if (jn.spec.type === "revolute") {
+    jn.motionGrp.quaternion.setFromAxisAngle(jn.axisVec, val);
+  } else if (jn.spec.type === "prismatic") {
+    jn.motionGrp.position.copy(jn.axisVec).multiplyScalar(val);
+  }
+}
+
+function applyArmToScene(side) {
+  const arm = arms[side];
+  for (let i = 0; i < 7; i++) {
+    setJointValue(`openarmx_${side}_joint${i + 1}`, arm.q[i]);
+  }
+  const slide = Math.max(0.0, Math.min(0.042, arm.gripperM * 0.88));
+  setJointValue(`openarmx_${side}_finger_joint1`, slide);
+  setJointValue(`openarmx_${side}_finger_joint2`, slide);
+}
+
+async function loadRealOpenArmXRobot() {
+  const [urdfResp, binResp] = await Promise.all([
+    fetch("./meshes/openarmx_urdf.json"),
+    fetch("./meshes/openarmx_meshes.bin"),
+  ]);
+  const urdf = await urdfResp.json();
+  const binBuf = await binResp.arrayBuffer();
+
+  const partCache = {};
+  const materialCache = {};
+
+  function getMat(rgb) {
+    const key = rgb.join(",");
+    if (!materialCache[key]) {
+      const c = new THREE.Color(rgb[0], rgb[1], rgb[2]);
+      const isTeal = rgb[2] > 0.65 && rgb[0] < 0.35;
+      const isMetal = Math.abs(rgb[0] - 0.5) < 0.08 && Math.abs(rgb[1] - 0.5) < 0.08;
+      const isDark = rgb[0] < 0.36 && rgb[2] < 0.4;
+      materialCache[key] = new THREE.MeshStandardMaterial({
+        color: c,
+        roughness: isMetal ? 0.34 : isTeal ? 0.32 : isDark ? 0.48 : 0.38,
+        metalness: isMetal ? 0.45 : isDark ? 0.22 : 0.10,
+      });
+    }
+    return materialCache[key];
+  }
+
+  function getSubGeometries(meshName) {
+    if (partCache[meshName]) return partCache[meshName];
+    const subs = urdf.meshes[meshName] || [];
+    const built = subs.map((s) => {
+      const vCount = s.vertexCount;
+      const tCount = s.triCount;
+      const qPos = new Uint16Array(binBuf, s.posOffset, vCount * 3);
+      const qNrm = new Int8Array(binBuf, s.nrmOffset, vCount * 3);
+      const qIdx = new Uint16Array(binBuf, s.idxOffset, tCount * 3);
+
+      const pos = new Float32Array(vCount * 3);
+      const nrm = new Float32Array(vCount * 3);
+      const [bx, by, bz] = s.bmin;
+      const [sx, sy, sz] = s.span;
+      for (let i = 0; i < vCount; i++) {
+        const i3 = i * 3;
+        pos[i3]     = bx + (qPos[i3]     / 65535.0) * sx;
+        pos[i3 + 1] = by + (qPos[i3 + 1] / 65535.0) * sy;
+        pos[i3 + 2] = bz + (qPos[i3 + 2] / 65535.0) * sz;
+        let nx = qNrm[i3] / 127.0;
+        let ny = qNrm[i3 + 1] / 127.0;
+        let nz = qNrm[i3 + 2] / 127.0;
+        const nl = Math.hypot(nx, ny, nz) || 1.0;
+        nrm[i3] = nx / nl;
+        nrm[i3 + 1] = ny / nl;
+        nrm[i3 + 2] = nz / nl;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("normal", new THREE.BufferAttribute(nrm, 3));
+      geo.setIndex(new THREE.BufferAttribute(new Uint16Array(qIdx), 1));
+      return { geo, mat: getMat(s.color) };
+    });
+    partCache[meshName] = built;
+    return built;
+  }
+
+  const worldRoot = new THREE.Group();
+  worldRoot.name = "world";
+  scene.add(worldRoot);
+  linkObjects["world"] = worldRoot;
+
+  for (const [lname, linfo] of Object.entries(urdf.links)) {
+    const linkGrp = lname === "world" ? worldRoot : new THREE.Group();
+    linkGrp.name = lname;
+    for (const vis of linfo.visuals) {
+      const subList = getSubGeometries(vis.mesh);
+      const visHolder = new THREE.Group();
+      visHolder.position.set(vis.xyz[0], vis.xyz[1], vis.xyz[2]);
+      visHolder.rotation.set(vis.rpy[0], vis.rpy[1], vis.rpy[2], "ZYX");
+      visHolder.scale.set(vis.scale[0], vis.scale[1], vis.scale[2]);
+      for (const { geo, mat } of subList) {
+        visHolder.add(new THREE.Mesh(geo, mat));
+      }
+      linkGrp.add(visHolder);
+    }
+    linkObjects[lname] = linkGrp;
+  }
+
+  for (const j of urdf.joints) {
+    const parentObj = linkObjects[j.parent];
+    const childObj = linkObjects[j.child];
+    if (!parentObj || !childObj) continue;
+    const originGrp = new THREE.Group();
+    originGrp.position.set(j.xyz[0], j.xyz[1], j.xyz[2]);
+    originGrp.rotation.set(j.rpy[0], j.rpy[1], j.rpy[2], "ZYX");
+    const motionGrp = new THREE.Group();
+    originGrp.add(motionGrp);
+    motionGrp.add(childObj);
+    parentObj.add(originGrp);
+    const axisVec = new THREE.Vector3(j.axis[0], j.axis[1], j.axis[2]);
+    if (axisVec.lengthSq() > 1e-9) axisVec.normalize();
+    jointMap[j.name] = { spec: j, originGrp, motionGrp, axisVec };
+  }
+
+  const byChild = {};
+  for (const j of urdf.joints) byChild[j.child] = j;
+  for (const side of ["right", "left"]) {
+    arms[side].chainTcp = buildChainSpecs(byChild, side, "tcp", true);
+    arms[side].chainPico = buildChainSpecs(byChild, side, "pico", false);
+    arms[side].q.set(ARM_Q0[side]);
+    computeChainFKAndJacobian(arms[side].chainTcp, ARM_Q0[side], arms[side].startTcpPos, null, arms[side].startTcpQuat, null);
+    computeChainFKAndJacobian(arms[side].chainPico, ARM_Q0[side], arms[side].startPicoPos, null, arms[side].startPicoQuat, null);
+    applyArmToScene(side);
+  }
+
+  urdfReady = true;
+  document.getElementById("loading-mask").classList.add("hidden");
+  syncDemoUI();
+}
+
+// ---------------- UI Controls & Demo Switching ----------------
+const btnPlay = document.getElementById("btn-play");
+const btnCycle = document.getElementById("btn-cycle");
+const btnCopy = document.getElementById("btn-copy");
+
+function resetArmsToQ0() {
+  for (const s of ["right", "left"]) {
+    arms[s].q.set(ARM_Q0[s]);
+    arms[s].gripperM = 0.018;
+    if (urdfReady) applyArmToScene(s);
+  }
+}
+
+function getRawCommand() {
+  const exec = T.demos[state.demoIdx].exec;
+  return `ros2 launch openarmx_controllers_demo run_demo.launch.py demo:=${exec} side:=${state.side}`;
+}
+
+function syncDemoUI() {
+  const d = T.demos[state.demoIdx];
+  document.getElementById("mux-badge").textContent = d.mux(state.side);
+  document.getElementById("stage-kicker").textContent = d.kicker;
+  document.getElementById("stage-desc").innerHTML = d.desc(state.side);
+
+  document.querySelectorAll(".demo-tab").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.demo) === state.demoIdx);
+  });
+  document.getElementById("btn-right").classList.toggle("active", state.side === "right");
+  document.getElementById("btn-left").classList.toggle("active", state.side === "left");
+
+  btnPlay.textContent = state.playing ? T.pause : T.play;
+  btnCycle.textContent = state.autoCycleAll ? T.cycleAll : T.cycleOne;
+  btnCycle.classList.toggle("active", state.autoCycleAll);
+
+  document.getElementById("cmd-text").innerHTML =
+    `ros2 launch openarmx_controllers_demo run_demo.launch.py demo:=<span class="hl-demo">${d.exec}</span> side:=<span class="hl-side">${state.side}</span>`;
+
+  // Auto-frame gripper close-up when selecting gripper_demo if user was on default iso
+  if (state.demoIdx === 4 && state.camMode === "iso") {
+    applyCameraPreset("wrist");
+  } else if (state.demoIdx !== 4 && state.camMode === "wrist") {
+    applyCameraPreset("iso");
+  } else {
+    applyCameraPreset(state.camMode);
+  }
+}
+
+document.querySelectorAll(".demo-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    state.demoIdx = Number(tab.dataset.demo);
+    state.t = 0;
+    state.playing = true;
+    resetArmsToQ0();
+    resetTrail();
+    syncDemoUI();
+  });
+});
+
+for (const side of ["right", "left"]) {
+  document.getElementById(`btn-${side}`).addEventListener("click", () => {
+    if (state.side === side) return;
+    state.side = side;
+    state.t = 0;
+    resetArmsToQ0();
+    resetTrail();
+    syncDemoUI();
+  });
+}
+
+btnPlay.addEventListener("click", () => {
+  state.playing = !state.playing;
+  btnPlay.textContent = state.playing ? T.pause : T.play;
+});
+
+btnCycle.addEventListener("click", () => {
+  state.autoCycleAll = !state.autoCycleAll;
+  syncDemoUI();
+});
+
+btnCopy.addEventListener("click", async () => {
+  const txt = getRawCommand();
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } finally { ta.remove(); }
+  }
+  btnCopy.textContent = T.copied;
+  setTimeout(() => { btnCopy.textContent = T.copy; }, 1300);
+});
+
+syncDemoUI();
+
+// Smooth cubic Hermite 0..1 with zero start/end velocity (matches FollowJointTrajectory / CTC spline!)
+function smoothHermite01(u) {
+  const x = Math.max(0, Math.min(1, u));
+  return x * x * (3 - 2 * x);
+}
+
+// Duration of one full cycle of each script
+const DEMO_CYCLE_SEC = [4.0, 6.0, 4.0, 5.2, 4.4];
+
+// Projected 3D Labels
+const lblPrimary = document.getElementById("lbl-primary");
+const lblSecondary = document.getElementById("lbl-secondary");
+const lblWaypoint = document.getElementById("lbl-waypoint");
+const _projV = new THREE.Vector3();
+
+function placeLabel(el, worldVec, text, show = true, offsetY = 0) {
+  if (!show || !text) {
+    el.style.opacity = "0";
+    el.dataset.visible = "0";
+    return;
+  }
+  _projV.copy(worldVec).project(camera);
+  if (_projV.z > 1.0 || _projV.z < -1.0) {
+    el.style.opacity = "0";
+    el.dataset.visible = "0";
+    return;
+  }
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  const sx = (_projV.x * 0.5 + 0.5) * w;
+  const sy = (-_projV.y * 0.5 + 0.5) * h + offsetY;
+  el.textContent = text;
+  el.dataset.sx = sx;
+  el.dataset.sy = sy;
+  el.dataset.visible = "1";
+  el.style.left = `${sx.toFixed(1)}px`;
+  el.style.top = `${sy.toFixed(1)}px`;
+  el.style.opacity = "1";
+}
+
+function separateLabels(labels) {
+  const active = labels.filter((el) => el.dataset.visible === "1");
+  const boxes = active.map((el) => ({
+    el,
+    x: parseFloat(el.dataset.sx),
+    y: parseFloat(el.dataset.sy),
+    w: el.offsetWidth || 120,
+    h: el.offsetHeight || 22,
+  }));
+  const minY = 38;
+  const maxY = viewport.clientHeight - 20;
+  for (const b of boxes) {
+    const edge = b.w / 2 + 8;
+    b.x = Math.max(edge, Math.min(viewport.clientWidth - edge, b.x));
+  }
+  for (let pass = 0; pass < 5; pass++) {
+    for (const b of boxes) b.y = Math.max(minY, Math.min(maxY, b.y));
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        const minW = (a.w + b.w) * 0.5 + 10;
+        const minH = (a.h + b.h) * 0.5 + 8;
+        if (Math.abs(b.x - a.x) < minW && Math.abs(b.y - a.y) < minH) {
+          const push = (minH - Math.abs(b.y - a.y)) * 0.58 * (b.y >= a.y ? 1 : -1);
+          a.y -= push;
+          b.y += push;
+        }
+      }
+    }
+  }
+  for (const b of boxes) {
+    b.y = Math.max(minY, Math.min(maxY, b.y));
+    b.el.style.left = `${b.x.toFixed(1)}px`;
+    b.el.style.top = `${b.y.toFixed(1)}px`;
+  }
+}
+
+function handleResize() {
+  const w = viewport.clientWidth || 800;
+  const h = viewport.clientHeight || 400;
+  camera.aspect = w / h;
+  camera.zoom = Math.min(1, camera.aspect / 1.04);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+window.addEventListener("resize", handleResize);
+handleResize();
+
+// Pause WebGL loop automatically when scrolled offscreen
+let visible = false, frame = 0, settleUntil = 0, lastTs = performance.now();
+function schedule() {
+  if (!frame && visible && !document.hidden) frame = requestAnimationFrame(animate);
+}
+function invalidate() {
+  settleUntil = performance.now() + 650;
+  schedule();
+}
+function syncVisibility() {
+  if (!visible || document.hidden) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  } else {
+    lastTs = performance.now();
+    invalidate();
+  }
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncVisibility();
+}).observe(viewport);
+document.addEventListener("visibilitychange", syncVisibility);
+for (const ev of ["wheel", "click", "resize"]) window.addEventListener(ev, invalidate, { passive: true });
+canvas.addEventListener("pointermove", () => { if (orbit.dragging) invalidate(); });
+new ResizeObserver(() => { handleResize(); invalidate(); }).observe(viewport);
+
+const _liveTcpPos = new THREE.Vector3();
+const _liveTcpQuat = new THREE.Quaternion();
+const _livePicoPos = new THREE.Vector3();
+const _livePicoQuat = new THREE.Quaternion();
+const _j4WorldPos = new THREE.Vector3();
+const _j4WorldQuat = new THREE.Quaternion();
+const _goalPos = new THREE.Vector3();
+const _fingerL = new THREE.Vector3();
+const _fingerR = new THREE.Vector3();
+
+function fmtSigned(v, digits = 1) {
+  return (v >= 0 ? "+" : "") + v.toFixed(digits);
+}
+
+function animate(now) {
+  frame = 0;
+  if (compact && now - lastTs < 31) { schedule(); return; }
+  if ((urdfReady && state.playing) || now < settleUntil) schedule();
+  const dt = Math.min(0.05, (now - lastTs) * 0.001);
+  lastTs = now;
+
+  updateCamera();
+
+  if (!urdfReady) {
+    renderer.render(scene, camera);
+    return;
+  }
+
+  const cycleLen = DEMO_CYCLE_SEC[state.demoIdx];
+  if (state.playing) {
+    state.t += dt;
+    if (state.t >= cycleLen) {
+      state.t -= cycleLen;
+      resetTrail();
+      if (state.autoCycleAll) {
+        state.demoIdx = (state.demoIdx + 1) % 5;
+        state.t = 0;
+        resetArmsToQ0();
+        syncDemoUI();
+      }
+    }
+  }
+
+  const side = state.side;
+  const other = side === "right" ? "left" : "right";
+  const arm = arms[side];
+  const q0 = ARM_Q0[side];
+
+  // Keep inactive arm gracefully parked at ready posture
+  arms[other].q.set(ARM_Q0[other]);
+  arms[other].gripperM = 0.018;
+  applyArmToScene(other);
+
+  // Reset gizmo visibility before demo-specific update
+  jointHalo.visible = false;
+  deltaZArrow.visible = false;
+  wpSphere0.visible = false;
+  wpSphere1.visible = false;
+  guideLine.visible = false;
+  tcpTriad.visible = false;
+  gripperGauge.visible = false;
+  trailLine.visible = true;
+
+  const movingMask = [false, false, false, false, false, false, false, false];
+  let readoutHtml = "";
+  let lbl1 = { show: false, pos: _liveTcpPos, text: "", dy: -22 };
+  let lbl2 = { show: false, pos: _liveTcpPos, text: "", dy: 22 };
+  let lbl3 = { show: false, pos: _liveTcpPos, text: "", dy: -22 };
+
+  const t = state.t;
+
+  if (state.demoIdx === 0) {
+    // ① joint_wave_demo.py (& joint_reference_demo.py): 4.0s cosine wave on J4 (+0.15 rad)
+    const omega = (2.0 * Math.PI) / 4.0;
+    const dj4 = 0.15 * 0.5 * (1.0 - Math.cos(omega * t));
+    const dq4 = 0.15 * 0.5 * omega * Math.sin(omega * t);
+    arm.q.set(q0);
+    arm.q[3] = Math.min(1.75, Math.max(0.0, q0[3] + dj4));
+    arm.gripperM = 0.018;
+    movingMask[3] = true;
+
+    applyArmToScene(side);
+    scene.updateMatrixWorld(true);
+    computeChainFKAndJacobian(arm.chainTcp, arm.q, _liveTcpPos, null, _liveTcpQuat, null);
+    pushTrailPoint(_liveTcpPos);
+
+    const j4Obj = jointMap[`openarmx_${side}_joint4`].originGrp;
+    j4Obj.getWorldPosition(_j4WorldPos);
+    j4Obj.getWorldQuaternion(_j4WorldQuat);
+    jointHalo.position.copy(_j4WorldPos);
+    jointHalo.quaternion.copy(_j4WorldQuat);
+    jointHalo.visible = true;
+
+    const armLbl = T.armName(side);
+    lbl1 = {
+      show: true,
+      pos: _j4WorldPos,
+      text: IS_EN
+        ? `${armLbl} J4: +${dj4.toFixed(3)} rad (+${THREE.MathUtils.radToDeg(dj4).toFixed(1)}°)`
+        : `${armLbl} J4 摆角: +${dj4.toFixed(3)} rad (+${THREE.MathUtils.radToDeg(dj4).toFixed(1)}°)`,
+      dy: -28,
+    };
+    lbl2 = {
+      show: true,
+      pos: _liveTcpPos,
+      text: IS_EN ? `J4 Arc Trajectory (50 Hz Stream)` : `末端圆弧轨迹 (50 Hz 连续位置流)`,
+      dy: 20,
+    };
+    readoutHtml = IS_EN
+      ? `t = ${t.toFixed(2)}s &nbsp;|&nbsp; <strong>J4 = ${arm.q[3].toFixed(3)} rad (Δ = +${dj4.toFixed(3)} rad)</strong> &nbsp;|&nbsp; <em>dq4 = ${fmtSigned(dq4, 3)} rad/s</em>`
+      : `t = ${t.toFixed(2)}s &nbsp;|&nbsp; <strong>J4 = ${arm.q[3].toFixed(3)} rad (增量 +${dj4.toFixed(3)} rad)</strong> &nbsp;|&nbsp; <em>前馈角速度 dq4 = ${fmtSigned(dq4, 3)} rad/s</em>`;
+  } else if (state.demoIdx === 1) {
+    // ② jtc_demo.py: FollowJointTrajectory Action: 0..2.5s -> +0.25 rad, 2.5..5.0s -> 0, 5.0..6.0s -> SUCCEEDED hold
+    let dj4 = 0.0;
+    let phaseStr = "";
+    if (t < 2.5) {
+      dj4 = 0.25 * smoothHermite01(t / 2.5);
+      phaseStr = IS_EN ? "Segment 1/2 → P₁ (t=2.5s)" : "第 1/2 段 → 航点 P₁ (2.5s)";
+    } else if (t < 5.0) {
+      dj4 = 0.25 * (1.0 - smoothHermite01((t - 2.5) / 2.5));
+      phaseStr = IS_EN ? "Segment 2/2 → P₂ (t=5.0s)" : "第 2/2 段 → 回归 P₂ (5.0s)";
+    } else {
+      dj4 = 0.0;
+      phaseStr = IS_EN ? "✓ SUCCEEDED (error_code=0)" : "✓ 执行完成 (error_code=0)";
+    }
+    arm.q.set(q0);
+    arm.q[3] = Math.min(1.75, q0[3] + dj4);
+    arm.gripperM = 0.018;
+    movingMask[3] = t < 5.0;
+
+    applyArmToScene(side);
+    scene.updateMatrixWorld(true);
+    computeChainFKAndJacobian(arm.chainTcp, arm.q, _liveTcpPos, null, _liveTcpQuat, null);
+    if (t < 5.05) pushTrailPoint(_liveTcpPos);
+
+    // Compute exact 3D waypoint markers for P0 (q0) and P1 (q0 + 0.25 rad on J4)
+    const qPeak = new Float64Array(q0);
+    qPeak[3] = Math.min(1.75, q0[3] + 0.25);
+    const p1Pos = new THREE.Vector3();
+    computeChainFKAndJacobian(arm.chainTcp, qPeak, p1Pos, null, null, null);
+    wpSphere0.position.copy(arm.startTcpPos);
+    wpSphere1.position.copy(p1Pos);
+    wpSphere0.visible = true;
+    wpSphere1.visible = true;
+
+    const j4Obj = jointMap[`openarmx_${side}_joint4`].originGrp;
+    j4Obj.getWorldPosition(_j4WorldPos);
+    j4Obj.getWorldQuaternion(_j4WorldQuat);
+    jointHalo.position.copy(_j4WorldPos);
+    jointHalo.quaternion.copy(_j4WorldQuat);
+    jointHalo.visible = true;
+
+    lbl1 = {
+      show: true,
+      pos: _j4WorldPos,
+      text: IS_EN ? `J4 Δ = +${dj4.toFixed(3)} rad` : `J4 轨迹插值: +${dj4.toFixed(3)} rad`,
+      dy: -26,
+    };
+    lbl3 = {
+      show: true,
+      pos: p1Pos,
+      text: IS_EN ? `Waypoint P₁ (+0.25 rad @ 2.5s)` : `航点 P₁ (+0.25 rad @ 2.5s)`,
+      dy: -18,
+    };
+    readoutHtml = `t = ${Math.min(5.0, t).toFixed(2)} / 5.00s &nbsp;|&nbsp; <strong>${phaseStr}</strong> &nbsp;|&nbsp; <em>J4 = ${arm.q[3].toFixed(3)} rad</em>`;
+  } else if (state.demoIdx === 2) {
+    // ③ cartesian_rt_demo.py: 250 Hz Cartesian RT vertical +Z 30 mm cosine with strictly constant TCP orientation!
+    const dz = 0.030 * 0.5 * (1.0 - Math.cos((2.0 * Math.PI * t) / 4.0));
+    _goalPos.copy(arm.startTcpPos);
+    _goalPos.z += dz;
+
+    solveArmIK(side, arm.chainTcp, _goalPos, arm.startTcpQuat);
+    arm.gripperM = 0.018;
+    for (let i = 0; i < 7; i++) {
+      if (Math.abs(arm.q[i] - q0[i]) > 0.002) movingMask[i] = true;
+    }
+
+    applyArmToScene(side);
+    scene.updateMatrixWorld(true);
+    computeChainFKAndJacobian(arm.chainTcp, arm.q, _liveTcpPos, null, _liveTcpQuat, null);
+    pushTrailPoint(_liveTcpPos);
+
+    tcpTriad.position.copy(_liveTcpPos);
+    tcpTriad.quaternion.copy(_liveTcpQuat);
+    tcpTriad.visible = true;
+
+    const pTop = arm.startTcpPos.clone();
+    pTop.z += 0.030;
+    guideLine.geometry.setFromPoints([arm.startTcpPos, pTop]);
+    guideLine.computeLineDistances();
+    guideLine.visible = true;
+    wpSphere0.position.copy(arm.startTcpPos);
+    wpSphere0.visible = true;
+
+    if (dz > 0.003) {
+      setThickArrow(deltaZArrow, arm.startTcpPos, _liveTcpPos, 0.0045, 0.0115, 0.022);
+    }
+
+    lbl1 = {
+      show: true,
+      pos: _liveTcpPos,
+      text: IS_EN
+        ? `TCP ΔZ = +${(dz * 1000).toFixed(1)} mm (7-DOF IK)`
+        : `末端 ΔZ = +${(dz * 1000).toFixed(1)} mm (7 轴协同逆解)`,
+      dy: -24,
+    };
+    lbl2 = {
+      show: true,
+      pos: arm.startTcpPos,
+      text: IS_EN ? `Orientation Locked (ΔR = ${latestRotErrDeg.toFixed(2)}°)` : `三维姿态全程锁定 (ΔR = ${latestRotErrDeg.toFixed(2)}°)`,
+      dy: 24,
+    };
+    readoutHtml = IS_EN
+      ? `250 Hz PoseStream &nbsp;|&nbsp; <strong>ΔZ = +${(dz * 1000).toFixed(1)} / 30.0 mm</strong> &nbsp;|&nbsp; <em>IK Err: ${latestIkErrMm.toFixed(2)} mm · ΔR: ${latestRotErrDeg.toFixed(2)}°</em>`
+      : `250 Hz 空间位姿流 &nbsp;|&nbsp; <strong>铅垂 ΔZ = +${(dz * 1000).toFixed(1)} / 30.0 mm</strong> &nbsp;|&nbsp; <em>逆解残差: ${latestIkErrMm.toFixed(2)} mm · 姿态偏差: ${latestRotErrDeg.toFixed(2)}°</em>`;
+  } else if (state.demoIdx === 3) {
+    // ④ ctc_demo.py: FollowCartesianTrajectory Action on link7_pico:
+    //    0..0.5s: strict Pre-Check pass, 0.5..2.5s: P1 (+40mm @ 2.0s), 2.5..4.5s: P2 (0mm @ 4.0s), 4.5..5.2s: SUCCEEDED
+    let dz = 0.0;
+    let statusStr = "";
+    if (t < 0.5) {
+      dz = 0.0;
+      statusStr = IS_EN ? "🔍 strict Pre-Check: IK & Limits PASS" : "🔍 strict 整段逆解/限位预检：通过 ✓";
+    } else if (t < 2.5) {
+      dz = 0.040 * smoothHermite01((t - 0.5) / 2.0);
+      statusStr = IS_EN ? "Feedback: Waypoint 1/2 (+40.0 mm)" : "Action 反馈: 航点进度 1/2 (+40.0 mm)";
+    } else if (t < 4.5) {
+      dz = 0.040 * (1.0 - smoothHermite01((t - 2.5) / 2.0));
+      statusStr = IS_EN ? "Feedback: Waypoint 2/2 (0.0 mm)" : "Action 反馈: 航点进度 2/2 (0.0 mm)";
+    } else {
+      dz = 0.0;
+      statusStr = IS_EN ? "✓ completed_points=2, error_code=0" : "✓ completed_points=2, error_code=0";
+    }
+
+    _goalPos.copy(arm.startPicoPos);
+    _goalPos.z += dz;
+    solveArmIK(side, arm.chainPico, _goalPos, arm.startPicoQuat);
+    arm.gripperM = 0.018;
+    for (let i = 0; i < 7; i++) {
+      if (t >= 0.5 && t < 4.5 && Math.abs(arm.q[i] - q0[i]) > 0.002) movingMask[i] = true;
+    }
+
+    applyArmToScene(side);
+    scene.updateMatrixWorld(true);
+    computeChainFKAndJacobian(arm.chainPico, arm.q, _livePicoPos, null, _livePicoQuat, null);
+    if (t >= 0.5 && t <= 4.55) pushTrailPoint(_livePicoPos);
+
+    const p1Pico = arm.startPicoPos.clone();
+    p1Pico.z += 0.040;
+    wpSphere0.position.copy(arm.startPicoPos);
+    wpSphere1.position.copy(p1Pico);
+    wpSphere0.visible = true;
+    wpSphere1.visible = true;
+    guideLine.geometry.setFromPoints([arm.startPicoPos, p1Pico]);
+    guideLine.computeLineDistances();
+    guideLine.visible = true;
+
+    tcpTriad.position.copy(_livePicoPos);
+    tcpTriad.quaternion.copy(_livePicoQuat);
+    tcpTriad.visible = true;
+
+    if (dz > 0.003) {
+      setThickArrow(deltaZArrow, arm.startPicoPos, _livePicoPos, 0.0045, 0.0115, 0.022);
+    }
+
+    lbl1 = {
+      show: true,
+      pos: _livePicoPos,
+      text: `link7_pico ΔZ = +${(dz * 1000).toFixed(1)} mm`,
+      dy: 22,
+    };
+    lbl3 = {
+      show: true,
+      pos: p1Pico,
+      text: IS_EN ? `P₁ (+40.0 mm @ 2.0s)` : `空间航点 P₁ (+40.0 mm @ 2.0s)`,
+      dy: -20,
+    };
+    readoutHtml = `<strong>${statusStr}</strong> &nbsp;|&nbsp; <em>tracking_error = ${latestIkErrMm.toFixed(2)} mm</em>`;
+  } else if (state.demoIdx === 4) {
+    // ⑤ gripper_demo.py: Open to 32.0 mm (0..0.5s ramp, 0.5..2.2s hold 32mm), Close to 0.0 mm (2.2..2.7s ramp, 2.7..4.4s hold 0mm)
+    trailLine.visible = false;
+    arm.q.set(q0);
+    let widthM = 0.0;
+    let phaseStr = "";
+    if (t < 0.55) {
+      widthM = 0.032 * smoothHermite01(t / 0.55);
+      phaseStr = IS_EN ? "Opening J8 → 32.0 mm" : "J8 平行夹爪张开中 → 32.0 mm";
+    } else if (t < 2.2) {
+      widthM = 0.032;
+      phaseStr = IS_EN ? "Holding Open: 32.0 mm (2.0 s)" : "保持张开宽度: 32.0 mm (2.0 s)";
+    } else if (t < 2.75) {
+      widthM = 0.032 * (1.0 - smoothHermite01((t - 2.2) / 0.55));
+      phaseStr = IS_EN ? "Closing J8 → 0.0 mm" : "J8 平行夹爪闭合中 → 0.0 mm";
+    } else {
+      widthM = 0.0;
+      phaseStr = IS_EN ? "Closed: 0.0 mm (2.0 s)" : "完全闭合: 0.0 mm (2.0 s)";
+    }
+    arm.gripperM = widthM;
+    movingMask[7] = true;
+
+    applyArmToScene(side);
+    scene.updateMatrixWorld(true);
+    computeChainFKAndJacobian(arm.chainTcp, arm.q, _liveTcpPos, null, _liveTcpQuat, null);
+
+    // Draw double-headed parallel opening gauge across hand local ±Y axis at TCP!
+    const yAxisWorld = new THREE.Vector3(0, 1, 0).applyQuaternion(_liveTcpQuat).normalize();
+    const zAxisWorld = new THREE.Vector3(0, 0, 1).applyQuaternion(_liveTcpQuat).normalize();
+    const gaugeCenter = _liveTcpPos.clone().addScaledVector(zAxisWorld, 0.015);
+    const halfVis = 0.008 + widthM * 0.9;
+    _fingerL.copy(gaugeCenter).addScaledVector(yAxisWorld, halfVis);
+    _fingerR.copy(gaugeCenter).addScaledVector(yAxisWorld, -halfVis);
+    setThickArrow(jawArrowL, gaugeCenter, _fingerL, 0.0028, 0.0075, 0.014);
+    setThickArrow(jawArrowR, gaugeCenter, _fingerR, 0.0028, 0.0075, 0.014);
+    gripperGauge.visible = true;
+
+    lbl1 = {
+      show: true,
+      pos: gaugeCenter,
+      text: IS_EN
+        ? `J8 Jaw Opening: ${(widthM * 1000).toFixed(1)} mm`
+        : `J8 夹爪平行开口: ${(widthM * 1000).toFixed(1)} mm`,
+      dy: -26,
+    };
+    readoutHtml = `/${side}_gripper_controller/commands &nbsp;|&nbsp; <strong>data: [${widthM.toFixed(3)}] (${(widthM * 1000).toFixed(1)} mm)</strong> &nbsp;|&nbsp; <em>${phaseStr}</em>`;
+  }
+
+  document.getElementById("math-readout").innerHTML = readoutHtml;
+
+  placeLabel(lblPrimary, lbl1.pos, lbl1.text, lbl1.show, lbl1.dy);
+  placeLabel(lblSecondary, lbl2.pos, lbl2.text, lbl2.show, lbl2.dy);
+  placeLabel(lblWaypoint, lbl3.pos, lbl3.text, lbl3.show, lbl3.dy);
+  separateLabels([lblPrimary, lblSecondary, lblWaypoint]);
+
+  // Update 8-channel joint & gripper strip
+  for (let i = 0; i < 7; i++) {
+    const jc = jCards[i];
+    const qv = arm.q[i];
+    jc.card.classList.toggle("moving", movingMask[i]);
+    jc.valEl.textContent = `${fmtSigned(qv, 2)}r`;
+    const lo = arm.lowers[i], hi = arm.uppers[i];
+    const pct = Math.max(4, Math.min(96, ((qv - lo) / Math.max(0.1, hi - lo)) * 100));
+    jc.fillEl.style.width = `${pct.toFixed(1)}%`;
+  }
+  const gc = jCards[7];
+  gc.card.classList.toggle("moving", movingMask[7]);
+  gc.valEl.textContent = `${(arm.gripperM * 1000).toFixed(1)}mm`;
+  gc.fillEl.style.width = `${Math.max(4, Math.min(100, (arm.gripperM / 0.044) * 100)).toFixed(1)}%`;
+
+  renderer.render(scene, camera);
+}
+
+loadRealOpenArmXRobot().then(invalidate).catch((err) => {
+  console.error("Failed to load OpenArmX URDF meshes:", err);
+  document.getElementById("loading-mask").innerHTML = `<div style="color:#fca5a5;">${T.loadErr}${err.message}</div>`;
+});
+</script>
+</body>
+</html>

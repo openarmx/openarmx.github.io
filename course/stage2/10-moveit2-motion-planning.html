@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 10 章 · MoveIt 2 运动规划相关的配置 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage2/10-moveit2-motion-planning.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage2/10-moveit2-motion-planning.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 10 章 · MoveIt 2 运动规划相关的配置
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="moveit-2">
+<h1>第 10 章 · MoveIt 2 运动规划相关的配置<a class="headerlink" href="#moveit-2" title="Link to this heading">¶</a></h1>
+<p>在上一章中，我们用 <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action 让右臂平稳运动到了目标角度。然而，底层轨迹控制器本质上是一个“蒙着眼睛忠实执行时刻表的司机”——如果你给了一个需要穿过立柱躯干、左臂或者桌面上水壶的目标位置，底层插值器根本不知道中间有障碍物，只会直勾勾地撞过去！</p>
+<p>怎样才能给机械臂装上一颗“<strong>既懂三维几何防撞、又会在高维空间里自动绕迷宫找路</strong>”的运动规划大脑？答案就是全球应用最广泛的开源机器人运动规划框架——<strong>MoveIt 2</strong>。</p>
+<p>本章将以 OpenArmX 官方配置包 <strong><code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config</span></code></strong> 为蓝本，从零讲透 MoveIt 2 的工作原理、核心配置文件（<code class="docutils literal notranslate"><span class="pre">SRDF</span></code>、规划组、自碰撞矩阵、限速配置），并带你亲手完成 <strong>RViz2 交互式规划</strong>与 <strong>Python 添加桌面障碍物自动绕障实战</strong>！</p>
+<hr class="docutils"/>
+<section id="id1">
+<h2>10.1 为什么有了逆解和轨迹控制器，还需要 MoveIt 2？<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>我们可以把 <strong>底层 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 控制栈</strong> 比作汽车的“发动机、方向盘与定速巡航”，而把 <strong>MoveIt 2</strong> 比作“带三维激光雷达防撞的自动驾驶导航系统”。当你在 MoveIt 2 中指定“请把右手夹爪移动到咖啡杯上方”时，它的核心大脑节点 <strong><code class="docutils literal notranslate"><span class="pre">move_group</span></code></strong> 会在几百毫秒内自动完成以下四步流水线：</p>
+<ol class="arabic simple">
+<li><p><strong>目标逆解采样（Kinematics / KDL）</strong>：算出能让末端到达咖啡杯上方的合法 7 轴目标关节角 <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>；</p></li>
+<li><p><strong>三维碰撞检测（FCL + Planning Scene）</strong>：结合第 8 章 URDF 中的 <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> 碰撞包络、双臂自碰撞屏蔽表（ACM）以及外部环境障碍物，构建一个安全检测器；</p></li>
+<li><p><strong>高维采样路径搜索（OMPL 规划库，如 <code class="docutils literal notranslate"><span class="pre">RRTConnect</span></code>）</strong>：在 7 维关节空间里快速生长随机搜索树，像走迷宫一样绕开桌面障碍物和另一只左臂，在给定规划时间内搜索通过碰撞检查的可行路径；</p></li>
+<li><p><strong>时间参数化与下发执行（TOTG → <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code>）</strong>：严格按照关节最大速度与加速度限幅，给路径打上平滑的时间戳与速度曲线，生成标准 <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action Goal 发给第 9 章的 OpenArmX 底层控制器执行！</p></li>
+</ol>
+<figure class="align-default" id="id5">
+<img alt="关节空间截面上，直接连接起终点会穿过碰撞区。绕开后，沿路径按相同时间间隔标出轨迹点。" decoding="async" height="359" loading="lazy" src="../_images/planning-path.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">二维示意图中，每个点代表一组关节角，橙色区域代表会发生碰撞的构型。右图圆点越密，说明相同时间内关节角变化越小。</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<hr class="docutils"/>
+<section id="openarmx-moveit-2">
+<h2>10.2 OpenArmX MoveIt 2 启动链路：仿真与真机双模式<a class="headerlink" href="#openarmx-moveit-2" title="Link to this heading">¶</a></h2>
+<p>在 OpenArmX 中，运行 MoveIt 2 有两种非常灵活的启动范式——“<strong>一键整包启动</strong>” 与 “<strong>在已运行的四合一控制栈上动态挂载（强烈推荐）</strong>”：</p>
+<section id="id2">
+<h3>1. 仿真环境快速体验（零硬件依赖）<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><strong>方式 A —— 一键拉起虚拟硬件 + MoveIt 2 + RViz2（新手首选）</strong>：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+<span class="c1"># 默认使用 CSP 模式仿真；也可加 control_mode:=mit 测试 MIT 轨迹跟踪</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo_sim.launch.py
+</pre></div>
+</div>
+<p><strong>方式 B —— 先起四合一 <code class="docutils literal notranslate"><span class="pre">control_v2</span></code> 控制栈，再单独挂载 <code class="docutils literal notranslate"><span class="pre">move_group_v2</span></code>（工程开发首选）</strong>：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 终端 1：启动四合一控制栈（先不弹基础 RViz，留给 MoveIt RViz）</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>execution:<span class="o">=</span>unified<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>launch_rviz:<span class="o">=</span><span class="nb">false</span>
+
+<span class="c1"># 终端 2：将 MoveIt 2 大脑无缝挂载到正在运行的控制栈上</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>move_group_v2.launch.py
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>为什么工程开发强烈推荐“方式 B（<code class="docutils literal notranslate"><span class="pre">control_v2</span></code> + <code class="docutils literal notranslate"><span class="pre">move_group_v2</span></code>）”？</strong>
+因为在四合一架构下，你可以先调用 MoveIt 2 全局避障规划让机械臂安全绕过桌面障碍物逼近目标上方，到位后<strong>无需重启任何节点</strong>，立刻就能往 <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller/target_pose</span></code> 发送 250 Hz 视觉伺服微调指令完成精密插孔！</p>
+</div>
+</section>
+<section id="id3">
+<h3>2. 真机环境启动<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>确认 <code class="docutils literal notranslate"><span class="pre">can0</span></code>（右臂）与 <code class="docutils literal notranslate"><span class="pre">can1</span></code>（左臂）已按 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code> 拉起且周围安全后，同样既可使用上述方式 B（把终端 1 的 <code class="docutils literal notranslate"><span class="pre">use_fake_hardware</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">false</span></code>），也可使用一键真机入口（建议初次上真机调小 <code class="docutils literal notranslate"><span class="pre">max_velocity</span></code> 以确保从容监护）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>can_fd:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>max_velocity:<span class="o">=</span><span class="m">0</span>.6<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>max_acceleration:<span class="o">=</span><span class="m">0</span>.6
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="openarmx-bimanual-moveit-config-config">
+<h2>10.3 核心配置文件全拆解（<code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config/config/</span></code>）<a class="headerlink" href="#openarmx-bimanual-moveit-config-config" title="Link to this heading">¶</a></h2>
+<p>很多初学者点开一个 MoveIt 配置包会被里面五六个 <code class="docutils literal notranslate"><span class="pre">.srdf</span> <span class="pre">/</span> <span class="pre">.yaml</span></code> 文件吓到。其实它们分工极其明确，我们逐一拆解 OpenArmX 的真实配置：</p>
+<section id="openarmx-bimanual-srdf-urdf">
+<h3>1. <code class="docutils literal notranslate"><span class="pre">openarmx_bimanual.srdf</span></code> —— URDF 的“语义灵魂搭档”<a class="headerlink" href="#openarmx-bimanual-srdf-urdf" title="Link to this heading">¶</a></h3>
+<p>URDF 只描述了冷冰冰的连杆和关节，却没告诉 MoveIt 2 “哪 7 个关节合起来算左臂”、“哪些连杆本来就是拧在一起挨着的不用查碰撞”。这些高级语义全部写在 <strong>SRDF（Semantic Robot Description Format）</strong> 中：</p>
+<ul class="simple">
+<li><p><strong>四大规划组（Planning Groups）</strong>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">left_arm</span></code>：包含 <code class="docutils literal notranslate"><span class="pre">openarmx_left_joint1</span></code> ~ <code class="docutils literal notranslate"><span class="pre">openarmx_left_joint7</span></code>（左臂 7 轴运动链）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">right_arm</span></code>：包含 <code class="docutils literal notranslate"><span class="pre">openarmx_right_joint1</span></code> ~ <code class="docutils literal notranslate"><span class="pre">openarmx_right_joint7</span></code>（右臂 7 轴运动链）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">left_gripper</span></code> / <code class="docutils literal notranslate"><span class="pre">right_gripper</span></code>：分别控制左右夹爪主动指 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_finger_joint1</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>对称预设命名姿态（Named Group States）</strong>：
+SRDF 为 <code class="docutils literal notranslate"><span class="pre">left_arm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">right_arm</span></code> 预置了完全镜像对称的常用快捷姿态，例如：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">home</span></code>：7 轴全 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">rad</span></code> 自然垂直下垂位；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hands_up</span></code>：<code class="docutils literal notranslate"><span class="pre">J4</span> <span class="pre">=</span> <span class="pre">1.8</span> <span class="pre">rad</span></code> 标准屈肘抬手工作位（远离伸直奇异区）；</p></li>
+<li><p>以及 <code class="docutils literal notranslate"><span class="pre">hands_up_low</span></code>、<code class="docutils literal notranslate"><span class="pre">forward_raise</span></code>、<code class="docutils literal notranslate"><span class="pre">lateral_raise</span></code>、<code class="docutils literal notranslate"><span class="pre">diagonal_raise</span></code>、<code class="docutils literal notranslate"><span class="pre">forward_curl</span></code> 等丰富测试姿态；</p></li>
+<li><p>夹爪预设姿态：<code class="docutils literal notranslate"><span class="pre">closed</span> <span class="pre">(0.0</span> <span class="pre">m)</span></code>、<code class="docutils literal notranslate"><span class="pre">half_closed</span> <span class="pre">(0.022</span> <span class="pre">m)</span></code>、<code class="docutils literal notranslate"><span class="pre">open</span> <span class="pre">(0.044</span> <span class="pre">m)</span></code>。</p></li>
+</ul>
+</li>
+</ul>
+<figure class="align-default" id="id6">
+<img alt="右臂 home 自然下垂，hands_up 在 J4 屈肘，forward_raise 通过 J1 向前抬臂。" decoding="async" height="451" loading="lazy" src="../_images/srdf-poses.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">三种姿态取自 SRDF 的 <code class="docutils literal notranslate"><span class="pre">right_arm</span></code> 预设，使用同一视角并隐藏左臂。蓝点标出对比关节，绿点标出 TCP。在 RViz2 的 Goal State 中切换名称即可对照。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>允许碰撞矩阵（Allowed Collision Matrix，ACM）</strong> 决定哪些连杆对可以略过碰撞检查。例如 <code class="docutils literal notranslate"><span class="pre">link1</span></code> 与 <code class="docutils literal notranslate"><span class="pre">link2</span></code> 在关节连接处可能始终接触。SRDF 中的 <code class="docutils literal notranslate"><span class="pre">&lt;disable_collisions&gt;</span></code> 可以排除这类连杆对。实际检查范围取决于当前模型、ACM 和规划场景，预览时还要核对工作台与周边物体是否已加入场景。</p>
+</section>
+<section id="yaml">
+<h3>2. 四大 YAML 参数文件速览<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>配置文件名</p></th>
+<th class="head text-left"><p>核心作用与 OpenArmX 关键设定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="配置文件名"><p><strong><code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="核心作用与 OpenArmX 关键设定"><p>为 <code class="docutils literal notranslate"><span class="pre">left_arm</span></code> 与 <code class="docutils literal notranslate"><span class="pre">right_arm</span></code> 配置 <code class="docutils literal notranslate"><span class="pre">KDLKinematicsPlugin</span></code> 数值逆解器（搜索分辨率 <code class="docutils literal notranslate"><span class="pre">0.005</span> <span class="pre">rad</span></code>，单次求解超时 <code class="docutils literal notranslate"><span class="pre">0.05</span> <span class="pre">s</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="配置文件名"><p><strong><code class="docutils literal notranslate"><span class="pre">joint_limits.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="核心作用与 OpenArmX 关键设定"><p>定义规划阶段的速度与加速度安全包络；在 Launch 启动时可通过 <code class="docutils literal notranslate"><span class="pre">max_velocity</span></code>（默认 <code class="docutils literal notranslate"><span class="pre">1.0</span> <span class="pre">rad/s</span></code>，上限 <code class="docutils literal notranslate"><span class="pre">1.5</span></code>）和 <code class="docutils literal notranslate"><span class="pre">max_acceleration</span></code>（默认 <code class="docutils literal notranslate"><span class="pre">1.0</span> <span class="pre">rad/s²</span></code>，上限 <code class="docutils literal notranslate"><span class="pre">2.0</span></code>）动态全局缩放</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="配置文件名"><p><strong><code class="docutils literal notranslate"><span class="pre">moveit_controllers.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="核心作用与 OpenArmX 关键设定"><p>告诉 MoveIt 规划好轨迹后发给谁：自动绑定 <code class="docutils literal notranslate"><span class="pre">left/right_joint_trajectory_controller</span></code>（<code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code>）与 <code class="docutils literal notranslate"><span class="pre">left/right_gripper_controller</span></code>（<code class="docutils literal notranslate"><span class="pre">GripperCommand</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="配置文件名"><p><strong><code class="docutils literal notranslate"><span class="pre">pilz_cartesian_limits.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="核心作用与 OpenArmX 关键设定"><p>为 Pilz 工业确定性直线/圆弧规划器（<code class="docutils literal notranslate"><span class="pre">LIN</span> <span class="pre">/</span> <span class="pre">PTP</span> <span class="pre">/</span> <span class="pre">CIRC</span></code>）设定最大笛卡尔线速度与角速度阈值</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="rviz2">
+<h2>10.4 动手实战一：RViz2 零代码交互式避障规划<a class="headerlink" href="#rviz2" title="Link to this heading">¶</a></h2>
+<p>按照 10.2 节运行 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">openarmx_bimanual_moveit_config</span> <span class="pre">demo_sim.launch.py</span></code> 打开 MoveIt RViz2 窗口后，你可以立即体验零代码可视化规划：</p>
+<figure class="align-default" id="id7">
+<img alt="RViz2 左侧 MotionPlanning 面板显示规划组和目标状态，右侧为末端交互环" decoding="async" height="758" loading="lazy" src="../_images/moveit-planning.png?v=6.1.4" width="1381"/>
+<figcaption>
+<p><span class="caption-text">左侧设置规划组，右侧拖动目标。图中示例选中 left_arm，本节练习请切换为 right_arm。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p><strong>选择规划组</strong>：在左侧 <code class="docutils literal notranslate"><span class="pre">MotionPlanning</span></code> 面板切到 <strong><code class="docutils literal notranslate"><span class="pre">Planning</span></code></strong> 标签页，将右下角 <code class="docutils literal notranslate"><span class="pre">Planning</span> <span class="pre">Group</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">right_arm</span></code>。</p></li>
+<li><p><strong>设定目标姿态（两种方式任选）</strong>：</p>
+<ul class="simple">
+<li><p><em>使用预设姿态</em>：将 <code class="docutils literal notranslate"><span class="pre">Goal</span> <span class="pre">State</span></code> 下拉框选为 <code class="docutils literal notranslate"><span class="pre">hands_up</span></code>；</p></li>
+<li><p><em>三维交互球拖拽</em>：在 3D 视图中直接用鼠标拖动右臂末端的红绿蓝三色箭头与旋转环，你会看到一条<strong>橙色的虚拟目标手臂（Goal State 预览影）</strong> 实时跟随你的鼠标移动（若拖到不可达位置，橙色虚影会停止跟进或变红提示碰撞）。</p></li>
+</ul>
+</li>
+<li><p><strong>好习惯——先 <code class="docutils literal notranslate"><span class="pre">Plan</span></code> 预览，确认无误再 <code class="docutils literal notranslate"><span class="pre">Execute</span></code></strong>：</p>
+<ul class="simple">
+<li><p>先点击 <strong><code class="docutils literal notranslate"><span class="pre">Plan</span></code></strong>：几百毫秒内，3D 画面中会循环播放完整的运动动画预览，让你提前确认肘部抬起方向是否会扫到周围桌面物品；</p></li>
+<li><p>确认轨迹优雅合理后，点击 <strong><code class="docutils literal notranslate"><span class="pre">Execute</span></code></strong>（熟悉后也可直接点 <code class="docutils literal notranslate"><span class="pre">Plan</span> <span class="pre">&amp;</span> <span class="pre">Execute</span></code>），真实/仿真机械臂随即严格沿着刚才预览的轨迹平滑到位！</p></li>
+</ul>
+</li>
+<li><p><strong>OpenArmX 专属调试利器 —— <code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code> 双语面板</strong>：
+点击 RViz 顶部菜单 <code class="docutils literal notranslate"><span class="pre">Panels</span> <span class="pre">-&gt;</span> <span class="pre">Add</span> <span class="pre">New</span> <span class="pre">Panel</span></code>，你还可以随时调出 <code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> 提供的 <strong><code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code>（MoveIt 命名目标调试面板，右上角支持 <code class="docutils literal notranslate"><span class="pre">CN/EN</span></code> 一键切换）</strong>，直观调节全局速度/加速度比例并一键点击左右臂对称预设姿态按钮！</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="python">
+<h2>10.5 动手实战二：Python 代码注入虚拟障碍物并自动绕障规划<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
+<p>在真实的视觉抓取项目中，摄像头识别到桌面上有一个纸箱障碍物后，我们需要<strong>用代码把障碍物动态放进 MoveIt 2 的规划场景（Planning Scene）里，再命令机械臂自动绕开它</strong>。</p>
+<figure class="align-default" id="id8">
+<img alt="障碍物以躯干基座为参考，中心在 (0.32, −0.22, 0.52) m，沿 X、Y、Z 的尺寸为 12、22、28 cm。" decoding="async" height="469" loading="lazy" src="../_images/obstacle-views.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">绿点表示 <code class="docutils literal notranslate"><span class="pre">pose.position</span></code> 指定的中心，坐标单位为米。矩形表示盒子的投影。沿 Z 轴，上下表面分别在 0.66 m 和 0.38 m，可据此核对 RViz2 中的位置。</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>在已启动 <code class="docutils literal notranslate"><span class="pre">demo_sim.launch.py</span></code> 的前提下，把下面这份基于 ROS 2 Humble 原生标准消息接口（<code class="docutils literal notranslate"><span class="pre">CollisionObject</span></code> + <code class="docutils literal notranslate"><span class="pre">MoveGroup</span></code> Action，零额外第三方包依赖）的完整 Python 脚本保存为 <code class="docutils literal notranslate"><span class="pre">moveit_obstacle_avoidance_demo.py</span></code> 并运行：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""第 10 章实战：向 MoveIt 2 Planning Scene 注入前方障碍物方块，并请求 right_arm 自动避障规划执行。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>from</span><span class="w"> </span><span class="nn">geometry_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pose</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">moveit_msgs.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoveGroup</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">moveit_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">CollisionObject</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">Constraints</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">JointConstraint</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">MotionPlanRequest</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="n">PlanningOptions</span><span class="p">,</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="13"></span>)</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="14"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="15"></span>from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="16"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="17"></span>from</span><span class="w"> </span><span class="nn">shape_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">SolidPrimitive</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="20"></span>class</span><span class="w"> </span><span class="nc">MoveItObstacleDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"moveit_obstacle_demo"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="c1"># 1. 发布者：向 /collision_object 动态添加三维环境障碍物</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">scene_pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span><span class="n">CollisionObject</span><span class="p">,</span> <span class="s2">"/collision_object"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="c1"># 2. Action 客户端：连接 MoveIt 2 核心 /move_action 服务</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">MoveGroup</span><span class="p">,</span> <span class="s2">"/move_action"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">add_front_box_obstacle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="29"></span>        </span><span class="sd">"""在机器人右前方添加一块绿色的悬浮立柱障碍物，迫使右臂规划时主动绕避。"""</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="n">co</span> <span class="o">=</span> <span class="n">CollisionObject</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="n">co</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">frame_id</span> <span class="o">=</span> <span class="s2">"openarmx_body_link0"</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>        <span class="n">co</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="s2">"demo_obstacle_box"</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="n">box</span> <span class="o">=</span> <span class="n">SolidPrimitive</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>        <span class="n">box</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">SolidPrimitive</span><span class="o">.</span><span class="n">BOX</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="n">box</span><span class="o">.</span><span class="n">dimensions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">]</span>  <span class="c1"># 长 12cm × 宽 22cm × 高 28cm</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="n">pose</span> <span class="o">=</span> <span class="n">Pose</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.32</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.22</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.52</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">co</span><span class="o">.</span><span class="n">primitives</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">co</span><span class="o">.</span><span class="n">primitive_poses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pose</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>        <span class="n">co</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">CollisionObject</span><span class="o">.</span><span class="n">ADD</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>        <span class="c1"># 连续发布两次确保 PlanningSceneMonitor 接收渲染</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>            <span class="n">co</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">to_msg</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">scene_pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">co</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"已在 RViz2 场景右前方注入障碍物 demo_obstacle_box！"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">plan_and_execute_right_arm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_joints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"等待 MoveIt 2 /move_action 服务..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>        <span class="n">joint_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"openarmx_right_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="n">constraints</span> <span class="o">=</span> <span class="n">Constraints</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">joint_names</span><span class="p">,</span> <span class="n">target_joints</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>            <span class="n">jc</span> <span class="o">=</span> <span class="n">JointConstraint</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">joint_name</span> <span class="o">=</span> <span class="n">name</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">tolerance_above</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">tolerance_below</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">weight</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>            <span class="n">constraints</span><span class="o">.</span><span class="n">joint_constraints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">jc</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>        <span class="n">req</span> <span class="o">=</span> <span class="n">MotionPlanRequest</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>        <span class="n">req</span><span class="o">.</span><span class="n">group_name</span> <span class="o">=</span> <span class="s2">"right_arm"</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>        <span class="n">req</span><span class="o">.</span><span class="n">num_planning_attempts</span> <span class="o">=</span> <span class="mi">5</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>        <span class="n">req</span><span class="o">.</span><span class="n">allowed_planning_time</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>        <span class="n">req</span><span class="o">.</span><span class="n">max_velocity_scaling_factor</span> <span class="o">=</span> <span class="mf">0.35</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>        <span class="n">req</span><span class="o">.</span><span class="n">max_acceleration_scaling_factor</span> <span class="o">=</span> <span class="mf">0.35</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>        <span class="n">req</span><span class="o">.</span><span class="n">goal_constraints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>        <span class="n">goal</span> <span class="o">=</span> <span class="n">MoveGroup</span><span class="o">.</span><span class="n">Goal</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">request</span> <span class="o">=</span> <span class="n">req</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">planning_options</span> <span class="o">=</span> <span class="n">PlanningOptions</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">planning_options</span><span class="o">.</span><span class="n">plan_only</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># False = 规划成功后立即下发执行！</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"正在请求 OMPL 全局无碰撞路径规划并执行..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>        <span class="n">future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="85"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>        <span class="n">handle</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="87"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">handle</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">handle</span><span class="o">.</span><span class="n">accepted</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="88"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"MoveGroup Goal 被拒绝！"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="89"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="90"></span>
+<span aria-hidden="true" class="line-number" data-line="91"></span>        <span class="n">res_future</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="92"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">res_future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="93"></span>        <span class="n">code</span> <span class="o">=</span> <span class="n">res_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">error_code</span><span class="o">.</span><span class="n">val</span>
+<span aria-hidden="true" class="line-number" data-line="94"></span>        <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># MoveItErrorCodes.SUCCESS == 1</span>
+<span aria-hidden="true" class="line-number" data-line="95"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"避障轨迹规划与执行圆满成功 (SUCCESS)！"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="96"></span>        <span class="k">else</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="97"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"规划结束，MoveItErrorCodes 状态码: </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="98"></span>
+<span aria-hidden="true" class="line-number" data-line="99"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="100"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="101"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="102"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">MoveItObstacleDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="103"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="104"></span>        <span class="n">node</span><span class="o">.</span><span class="n">add_front_box_obstacle</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="105"></span>        <span class="c1"># 命令右臂抬起并横向内摆越过障碍物区域</span>
+<span aria-hidden="true" class="line-number" data-line="106"></span>        <span class="n">node</span><span class="o">.</span><span class="n">plan_and_execute_right_arm</span><span class="p">([</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">1.55</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="107"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="108"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="109"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="110"></span>
+<span aria-hidden="true" class="line-number" data-line="111"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="112"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="113"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>观察 RViz2 画面：脚本运行瞬间，机器人右前方凭空出现了一个绿色的三维障碍物方块，随后 <code class="docutils literal notranslate"><span class="pre">move_group</span></code> 自动规划出一条巧妙避开方块碰撞包络的安全曲线，驱动右臂流畅到位！</p>
+</section>
+<hr class="docutils"/>
+<section id="id4">
+<h2>10.6 MoveIt 2 常见报错与排障速查表<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>MoveIt 报错信息</p></th>
+<th class="head text-left"><p>原因分析</p></th>
+<th class="head text-left"><p>解决方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="MoveIt 报错信息"><p><code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">state</span> <span class="pre">deviates</span> <span class="pre">from</span> <span class="pre">current</span> <span class="pre">robot</span> <span class="pre">state</span> <span class="pre">more</span> <span class="pre">than</span> <span class="pre">0.02</span></code></p></td>
+<td class="text-left" data-label="原因分析"><p>真机 MIT 柔顺模式下受微弱外力影响，某关节实际角与起点指令偏差超过了默认 <code class="docutils literal notranslate"><span class="pre">0.02</span> <span class="pre">rad</span></code>（<span class="math notranslate nohighlight">\(1.15^\circ\)</span>）容差</p></td>
+<td class="text-left" data-label="解决方法"><p>在 <code class="docutils literal notranslate"><span class="pre">MotionPlanning</span></code> 中将 <code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">State</span></code> 保持为 <code class="docutils literal notranslate"><span class="pre">&lt;current&gt;</span></code>，或启动时适当放宽 <code class="docutils literal notranslate"><span class="pre">allowed_start_tolerance:=0.05</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="MoveIt 报错信息"><p><code class="docutils literal notranslate"><span class="pre">START_STATE_IN_COLLISION</span></code></p></td>
+<td class="text-left" data-label="原因分析"><p>当前姿态下机械臂已经碰到了你注入的虚拟障碍物，或者左右臂贴得过近</p></td>
+<td class="text-left" data-label="解决方法"><p>先检查障碍物坐标是否误填进了机身内部；或在 RViz <code class="docutils literal notranslate"><span class="pre">Scene</span> <span class="pre">Objects</span></code> 中移除误加的障碍物</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="MoveIt 报错信息"><p><code class="docutils literal notranslate"><span class="pre">CONTROL_FAILED</span></code> / <code class="docutils literal notranslate"><span class="pre">Action</span> <span class="pre">client</span> <span class="pre">not</span> <span class="pre">connected</span></code></p></td>
+<td class="text-left" data-label="原因分析"><p>底层控制栈处于 <code class="docutils literal notranslate"><span class="pre">Speed</span></code> 模式，或四合一仲裁器正被另一条未结束的轨迹占用</p></td>
+<td class="text-left" data-label="解决方法"><p>确认底层以 <code class="docutils literal notranslate"><span class="pre">control_mode:=mit</span></code> 或 <code class="docutils literal notranslate"><span class="pre">csp</span></code> 运行，且无阻塞中的轨迹任务</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="MoveIt 报错信息"><p>想要走严格笔直的直线（如插拔插头），但 OMPL 规划出的路径弯弯曲曲</p></td>
+<td class="text-left" data-label="原因分析"><p>OMPL <code class="docutils literal notranslate"><span class="pre">RRTConnect</span></code> 是关节空间随机采样避障器，只保证不撞、不保证末端走直线</p></td>
+<td class="text-left" data-label="解决方法"><p>无障碍短距直线任务请直接调用 OpenArmX 原生 <strong><code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code>（CTC）</strong>，或在 MoveIt 中使用 <code class="docutils literal notranslate"><span class="pre">compute_cartesian_path</span></code> / Pilz <code class="docutils literal notranslate"><span class="pre">LIN</span></code> 规划器</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="openarmx">
+<h2>课程结语：从入门走向 OpenArmX 深度二次开发<a class="headerlink" href="#openarmx" title="Link to this heading">¶</a></h2>
+<p>恭喜你圆满通关了 <strong>OpenArmX 机器人与具身智能基础课程（阶段一 &amp; 阶段二全部 10 章）</strong>！</p>
+<p>从一个对 CAN 帧、FOC 电流环、D-H 齐次变换矩阵与雅可比奇异点感到陌生的入门者，到现在你已经能够独立运行 Python SDK、手写 7 轴数值逆解器、理解二阶临界阻尼抑抖与 Pinocchio 重力补偿，并熟练驾驭 ROS 2 Humble 四合一控制栈与 MoveIt 2 双臂避障规划。</p>
+<p>接下来，请点击左上角 「<strong>← 返回 OpenArmX 开发者文档</strong>」，进入面向工程实战的主文档体系：</p>
+<ul class="simple">
+<li><p>在 <strong>《快速开始》</strong> 中体验 3D 交互式 <strong>VR 双臂沉浸遥操作</strong>；</p></li>
+<li><p>在 <strong>《应用控制》</strong> 与 <strong>《ROS 2 通信接口规范》</strong> 中获取四大控制器工业级工程包模板；</p></li>
+<li><p>在 <strong>《URDF 模型解析与末端接入》</strong> 与 <strong>《Hardware 硬件接口解析与接入》</strong> 中，亲手把你自己设计的灵巧手、末端工具与 C++ 驱动插件挂载到 OpenArmX 双臂平台上！</p></li>
+</ul>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/10-moveit2-motion-planning" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id1">10.1 为什么有了逆解和轨迹控制器，还需要 MoveIt 2？</a><a class="h2" href="#openarmx-moveit-2">10.2 OpenArmX MoveIt 2 启动链路：仿真与真机双模式</a><a class="h3" href="#id2">1. 仿真环境快速体验（零硬件依赖）</a><a class="h3" href="#id3">2. 真机环境启动</a><a class="h2" href="#openarmx-bimanual-moveit-config-config">10.3 核心配置文件全拆解（ openarmx_bimanual_moveit_config/config/ ）</a><a class="h3" href="#openarmx-bimanual-srdf-urdf">1. openarmx_bimanual.srdf —— URDF 的“语义灵魂搭档”</a><a class="h3" href="#yaml">2. 四大 YAML 参数文件速览</a><a class="h2" href="#rviz2">10.4 动手实战一：RViz2 零代码交互式避障规划</a><a class="h2" href="#python">10.5 动手实战二：Python 代码注入虚拟障碍物并自动绕障规划</a><a class="h2" href="#id4">10.6 MoveIt 2 常见报错与排障速查表</a><a class="h2" href="#openarmx">课程结语：从入门走向 OpenArmX 深度二次开发</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

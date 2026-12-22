@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>机器人描述和关节状态如何生成 TF 变换</title>
+<defs><marker id="185ccc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#185ccc"/></marker><marker id="007968" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007968"/></marker><marker id="465e7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465e7b"/></marker></defs>
+<rect width="800" height="520" fill="#f8fbff"/>
+<text x="34" y="43" text-anchor="start" font-size="23" font-weight="700" fill="#162c49">从关节角到三维模型</text>
+<rect x="32" y="70" width="350" height="94" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="207" y="107" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">机器人描述  ·  URDF</text>
+<text x="207" y="139" text-anchor="middle" font-size="18" font-weight="500" fill="#465e7b">连杆、关节轴与安装偏移</text>
+<path d="M207 165V185H297V209" stroke="#465e7b" stroke-width="2.7" fill="none" marker-end="url(#465e7b)"/>
+<rect x="418" y="70" width="350" height="94" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="593" y="107" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">关节状态  ·  /joint_states</text>
+<text x="593" y="139" text-anchor="middle" font-size="18" font-weight="500" fill="#465e7b">活动关节的实时位置</text>
+<path d="M593 165V185H503V209" stroke="#465e7b" stroke-width="2.7" fill="none" marker-end="url(#465e7b)"/>
+<rect x="155" y="214" width="490" height="58" rx="10" fill="#162c49" stroke="#162c49" stroke-width="1.5"/>
+<text x="400" y="251" text-anchor="middle" font-size="22" font-weight="650" fill="#fff">robot_state_publisher</text>
+<path d="M297 273V297H207V318" stroke="#007968" stroke-width="2.7" fill="none" marker-end="url(#007968)"/>
+<rect x="32" y="322" width="350" height="62" rx="10" fill="#e2f6f1" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="207" y="360" text-anchor="middle" font-size="20" font-weight="650" fill="#007968">/tf_static   ·   固定关节变换</text>
+<path d="M207 385V409H400" stroke="#465e7b" stroke-width="2.7" fill="none"/>
+<path d="M503 273V297H593V318" stroke="#185ccc" stroke-width="2.7" fill="none" marker-end="url(#185ccc)"/>
+<rect x="418" y="322" width="350" height="62" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="593" y="360" text-anchor="middle" font-size="20" font-weight="650" fill="#185ccc">/tf   ·   活动关节变换</text>
+<path d="M593 385V409H400" stroke="#465e7b" stroke-width="2.7" fill="none"/>
+<path d="M400 409V430" stroke="#465e7b" stroke-width="2.7" fill="none" marker-end="url(#465e7b)"/>
+<rect x="155" y="435" width="490" height="58" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="400" y="471" text-anchor="middle" font-size="20" font-weight="600" fill="#162c49">RViz2 显示位姿   /   tf2_echo 查询变换</text>
+</svg>

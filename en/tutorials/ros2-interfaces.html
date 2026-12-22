@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>ROS 2 Interface Specification · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/tabs.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/tabs.js"></script>
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../tutorials/ros2-interfaces.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../tutorials/ros2-interfaces.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      <span>/</span><a href="index.html">Developer Tutorials</a>
+      <span>/</span>ROS 2 Interface Specification
+    </nav>
+    
+    <article class="rst-content interfaces">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="ros-2-interface-specification">
+<h1>ROS 2 Interface Specification<a class="headerlink" href="#ros-2-interface-specification" title="Link to this heading">¶</a></h1>
+
+<p>This chapter specifies every public <strong>control Topic</strong>, <strong>Action</strong>, <strong>state &amp; hardware telemetry Topic</strong>, and <strong>Service</strong> exposed by the OpenArmX 4-in-1 unified control stack (<code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span> <span class="pre">execution:=unified</span></code>), serving as the canonical protocol reference for secondary development.</p>
+<p>Throughout this page, <code class="docutils literal notranslate"><span class="pre">&lt;side&gt;</span></code> is either <code class="docutils literal notranslate"><span class="pre">left</span></code> or <code class="docutils literal notranslate"><span class="pre">right</span></code> (if a non-empty <code class="docutils literal notranslate"><span class="pre">namespace</span></code> is passed at launch, prepend <code class="docutils literal notranslate"><span class="pre">/&lt;namespace&gt;</span></code> to all paths).</p>
+<hr class="docutils"/>
+<section id="in-1-automatic-arbitration-rules-openarmx-controller-mux">
+<h2>1. 4-in-1 Automatic Arbitration Rules (<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>)<a class="headerlink" href="#in-1-automatic-arbitration-rules-openarmx-controller-mux" title="Link to this heading">¶</a></h2>
+<p>Under <code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code>, four controllers are preloaded per arm and switched seamlessly in milliseconds by <code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>:</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Channel Category</p></th>
+<th class="head text-left"><p>Active Underlying Controller (MIT / CSP)</p></th>
+<th class="head text-left"><p>Public Trigger Endpoint</p></th>
+<th class="head text-left"><p>Preemption &amp; Locking Policy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Channel Category"><p><strong>Joint Realtime (Default Standby)</strong></p></td>
+<td class="text-left" data-label="Active Underlying Controller (MIT / CSP)"><p><code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_forward_position_controller</span></code></p></td>
+<td class="text-left" data-label="Public Trigger Endpoint"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_forward_position_controller/{commands,joint_reference,mit_full_commands}</span></code></p></td>
+<td class="text-left" data-label="Preemption &amp; Locking Policy"><p>Activates within <code class="docutils literal notranslate"><span class="pre">~6–12</span> <span class="pre">ms</span></code> when idle or in another RT mode</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Channel Category"><p><strong>250 Hz Cartesian Realtime</strong></p></td>
+<td class="text-left" data-label="Active Underlying Controller (MIT / CSP)"><p><code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_cartesian_controller</span></code></p></td>
+<td class="text-left" data-label="Public Trigger Endpoint"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/{target_pose,target_twist,target_wrench}</span></code></p></td>
+<td class="text-left" data-label="Preemption &amp; Locking Policy"><p>Activates automatically on incoming RT messages; holds current pose smoothly on stream timeout</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Channel Category"><p><strong>Joint Trajectory (MoveIt / JTC)</strong></p></td>
+<td class="text-left" data-label="Active Underlying Controller (MIT / CSP)"><p><code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_mit_joint_trajectory_controller</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_joint_trajectory_controller</span></code></p></td>
+<td class="text-left" data-label="Public Trigger Endpoint"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_joint_trajectory_controller/follow_joint_trajectory</span></code></p></td>
+<td class="text-left" data-label="Preemption &amp; Locking Policy"><p><strong>Non-preemptive lock</strong>: locks out RT topics while a Goal is executing until completion or cancellation</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Channel Category"><p><strong>Cartesian Trajectory (CTC)</strong></p></td>
+<td class="text-left" data-label="Active Underlying Controller (MIT / CSP)"><p><code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_mit_cartesian_trajectory_controller</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_cartesian_trajectory_controller</span></code></p></td>
+<td class="text-left" data-label="Public Trigger Endpoint"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_joint_trajectory_controller/follow_cartesian_trajectory</span></code></p></td>
+<td class="text-left" data-label="Preemption &amp; Locking Policy"><p><strong>Non-preemptive lock</strong>: locks once pre-check succeeds and execution starts until completion or abort</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The decoupled 8th-axis gripper controller (<code class="docutils literal notranslate"><span class="pre">&lt;side&gt;_gripper_controller</span></code>) remains independently <code class="docutils literal notranslate"><span class="pre">active</span></code> at all times and <strong>does not participate in 7-DOF arm mux arbitration</strong> — you can command gripper opening/closing concurrently during any arm trajectory or real-time teleoperation session.</p>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="control-command-topics">
+<h2>2. Control Command Topics<a class="headerlink" href="#control-command-topics" title="Link to this heading">¶</a></h2>
+<section id="topic-summary">
+<h3>2.1 Topic Summary<a class="headerlink" href="#topic-summary" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Topic Path</p></th>
+<th class="head text-left"><p>Message Type</p></th>
+<th class="head text-left"><p>Recommended Rate</p></th>
+<th class="head text-left"><p>Description &amp; Field Conventions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_forward_position_controller/commands</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p>One-shot or <code class="docutils literal notranslate"><span class="pre">20~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p><code class="docutils literal notranslate"><span class="pre">data</span></code> must contain exactly <strong>7</strong> target joint angles <code class="docutils literal notranslate"><span class="pre">[J1..J7]</span></code> in <code class="docutils literal notranslate"><span class="pre">rad</span></code>, shaped internally by velocity/acceleration limits</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_forward_position_controller/joint_reference</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/msg/JointReference7</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p><code class="docutils literal notranslate"><span class="pre">50~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>Atomic 7-DOF position + velocity + acceleration reference guarded by <code class="docutils literal notranslate"><span class="pre">validity_timeout_s</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_forward_position_controller/mit_full_commands</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/msg/MitFullCommand7</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p><code class="docutils literal notranslate"><span class="pre">100~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>Expert 5-term MIT command (<code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity,</span> <span class="pre">kp,</span> <span class="pre">kd,</span> <span class="pre">effort</span></code>); <strong>Note: bypasses internal RNEA gravity compensation</strong> — caller must supply gravity feedforward in <code class="docutils literal notranslate"><span class="pre">effort</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/target_pose</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/PoseStamped</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p><code class="docutils literal notranslate"><span class="pre">30~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>Target end-effector pose; <code class="docutils literal notranslate"><span class="pre">header.frame_id</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code> and controlled tip defaults to <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link7_pico</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/target_twist</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/TwistStamped</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p><code class="docutils literal notranslate"><span class="pre">30~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>6-DOF end-effector linear (<code class="docutils literal notranslate"><span class="pre">m/s</span></code>) and angular (<code class="docutils literal notranslate"><span class="pre">rad/s</span></code>) velocity stream for visual servoing</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/target_wrench</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/WrenchStamped</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p><code class="docutils literal notranslate"><span class="pre">50~250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>External force/torque bias input for Cartesian admittance control</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_gripper_controller/commands</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Recommended Rate"><p>One-shot or <code class="docutils literal notranslate"><span class="pre">10~50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Description &amp; Field Conventions"><p>Single-element array <code class="docutils literal notranslate"><span class="pre">[opening_m]</span></code> from <code class="docutils literal notranslate"><span class="pre">0.000</span></code> (closed) to <code class="docutils literal notranslate"><span class="pre">0.044</span></code> (<code class="docutils literal notranslate"><span class="pre">44</span> <span class="pre">mm</span></code> wide open)</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="custom-realtime-message-schemas">
+<h3>2.2 Custom Realtime Message Schemas<a class="headerlink" href="#custom-realtime-message-schemas" title="Link to this heading">¶</a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" name="Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" role="tab" tabindex="0">JointReference7.msg</button><button aria-controls="panel-0-TWl0RnVsbENvbW1hbmQ3Lm1zZw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-TWl0RnVsbENvbW1hbmQ3Lm1zZw==" name="TWl0RnVsbENvbW1hbmQ3Lm1zZw==" role="tab" tabindex="-1">MitFullCommand7.msg</button></div><div aria-labelledby="tab-0-Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" class="sphinx-tabs-panel group-tab" id="panel-0-Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" name="Sm9pbnRSZWZlcmVuY2U3Lm1zZw==" role="tabpanel" tabindex="0"><div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>string[7] joint_names          # openarmx_&lt;side&gt;_joint1..joint7
+builtin_interfaces/Time source_stamp
+uint64 sequence                # Monotonically increasing sequence counter
+bool active                    # Must be true to apply command
+float64 validity_timeout_s     # Freshness timeout (s); holds pose safely upon timeout
+float64[7] position            # Target joint positions (rad)
+float64[7] velocity            # Target joint velocity feedforward (rad/s)
+float64[7] acceleration        # Target joint acceleration feedforward (rad/s^2)
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-TWl0RnVsbENvbW1hbmQ3Lm1zZw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-TWl0RnVsbENvbW1hbmQ3Lm1zZw==" name="TWl0RnVsbENvbW1hbmQ3Lm1zZw==" role="tabpanel" tabindex="0"><div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>float64[7] position            # Desired joint angles q_d (rad)
+float64[7] velocity            # Desired joint velocities dq_d (rad/s)
+float64[7] kp                  # Per-joint stiffness gains Kp
+float64[7] kd                  # Per-joint damping gains Kd
+float64[7] effort              # Total feedforward torque tau_ff (N·m; must include gravity compensation)
+</pre></div>
+</div>
+</div></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="action-interfaces-return-codes">
+<h2>3. Action Interfaces &amp; Return Codes<a class="headerlink" href="#action-interfaces-return-codes" title="Link to this heading">¶</a></h2>
+<section id="action-summary">
+<h3>3.1 Action Summary<a class="headerlink" href="#action-summary" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Action Path</p></th>
+<th class="head text-left"><p>Action Type</p></th>
+<th class="head text-left"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Action Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_joint_trajectory_controller/follow_joint_trajectory</span></code></p></td>
+<td class="text-left" data-label="Action Type"><p><code class="docutils literal notranslate"><span class="pre">control_msgs/action/FollowJointTrajectory</span></code></p></td>
+<td class="text-left" data-label="Purpose"><p>Multi-waypoint joint-space trajectory execution (shared by MoveIt 2 and custom clients; disabled in <code class="docutils literal notranslate"><span class="pre">Speed</span></code> mode)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Action Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_joint_trajectory_controller/follow_cartesian_trajectory</span></code></p></td>
+<td class="text-left" data-label="Action Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/action/FollowCartesianTrajectory</span></code></p></td>
+<td class="text-left" data-label="Purpose"><p>Multi-waypoint Cartesian trajectory execution with <code class="docutils literal notranslate"><span class="pre">strict</span></code> and <code class="docutils literal notranslate"><span class="pre">best_effort</span></code> pre-check policies</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Action Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_gripper_controller/gripper_cmd</span></code></p></td>
+<td class="text-left" data-label="Action Type"><p><code class="docutils literal notranslate"><span class="pre">control_msgs/action/GripperCommand</span></code></p></td>
+<td class="text-left" data-label="Purpose"><p>Parallel gripper Action reporting <code class="docutils literal notranslate"><span class="pre">reached_goal</span></code> and <code class="docutils literal notranslate"><span class="pre">stalled</span></code> status</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="followcartesiantrajectory-dual-mode-error-semantics">
+<h3>3.2 <code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code> Dual-Mode Error Semantics<a class="headerlink" href="#followcartesiantrajectory-dual-mode-error-semantics" title="Link to this heading">¶</a></h3>
+<p>Both <strong><code class="docutils literal notranslate"><span class="pre">strict</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">best_effort</span></code></strong> validation modes return structured status codes and diagnostic strings in the Action Result:</p>
+<ul class="simple">
+<li><p><strong>Key Goal Fields</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">arm</span></code>: <code class="docutils literal notranslate"><span class="pre">"left"</span></code> or <code class="docutils literal notranslate"><span class="pre">"right"</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_frame</span></code> / <code class="docutils literal notranslate"><span class="pre">tool_frame</span></code>: defaults to <code class="docutils literal notranslate"><span class="pre">"openarmx_body_link0"</span></code> and <code class="docutils literal notranslate"><span class="pre">"openarmx_&lt;side&gt;_link7_pico"</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trajectory</span></code>: <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/MultiDOFJointTrajectory</span></code> (poses relative to <code class="docutils literal notranslate"><span class="pre">base_frame</span></code> with <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allow_partial_execution</span></code>: <code class="docutils literal notranslate"><span class="pre">false</span></code> = <strong><code class="docutils literal notranslate"><span class="pre">strict</span></code> mode</strong>; <code class="docutils literal notranslate"><span class="pre">true</span></code> = <strong><code class="docutils literal notranslate"><span class="pre">best_effort</span></code> mode</strong>.</p></li>
+</ul>
+</li>
+<li><p><strong>Live Feedback Fields</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">current_point</span></code> / <code class="docutils literal notranslate"><span class="pre">total_points</span></code>: active waypoint index and total waypoint count;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">position_error</span></code> (<code class="docutils literal notranslate"><span class="pre">m</span></code>) / <code class="docutils literal notranslate"><span class="pre">orientation_error</span></code> (<code class="docutils literal notranslate"><span class="pre">rad</span></code>): real-time Cartesian tracking error.</p></li>
+</ul>
+</li>
+<li><p><strong>Result Code &amp; Dual-Mode Behavior</strong>:</p></li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">result.error_code</span></code></p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">strict</span></code> Mode Behavior</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">best_effort</span></code> Mode Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right" data-label="result.error_code"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-left" data-label="Meaning"><p><code class="docutils literal notranslate"><span class="pre">SUCCESS</span></code></p></td>
+<td class="text-left" data-label="strict Mode Behavior"><p>Every dense sample converged within joint limits; full trajectory executed</p></td>
+<td class="text-left" data-label="best_effort Mode Behavior"><p>All samples valid; full trajectory executed</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right" data-label="result.error_code"><p><code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0</span></code> (non-zero)</p></td>
+<td class="text-left" data-label="Meaning"><p>IK non-convergence / joint limit exceeded / singularity / mux lock failure</p></td>
+<td class="text-left" data-label="strict Mode Behavior"><p><strong>Whole-goal rejection (zero motor motion)</strong>: <code class="docutils literal notranslate"><span class="pre">completed_points</span> <span class="pre">=</span> <span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">result.message</span></code> pinpoints the first offending waypoint and joint</p></td>
+<td class="text-left" data-label="best_effort Mode Behavior"><p><strong>Valid prefix execution + safe stop</strong>: smoothly executes the first <code class="docutils literal notranslate"><span class="pre">completed_points</span></code> valid waypoints, halts before the invalid point, and explains the failure in <code class="docutils literal notranslate"><span class="pre">result.message</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At joint limit boundaries, the pre-checker flags a violation only when an IK target <strong>strictly exceeds</strong> the URDF lower/upper limit; postures <strong>equal to</strong> the exact limit boundary pass validation and execute normally.</p>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="state-feedback-hardware-telemetry-topics">
+<h2>4. State Feedback &amp; Hardware Telemetry Topics<a class="headerlink" href="#state-feedback-hardware-telemetry-topics" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Topic Path</p></th>
+<th class="head text-left"><p>Message Type</p></th>
+<th class="head text-left"><p>Rate</p></th>
+<th class="head text-left"><p>Payload Layout &amp; Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Aggregated <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, and <code class="docutils literal notranslate"><span class="pre">effort</span></code> for <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_joint1..7</span></code> and <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_finger_joint1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/current_pose</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/PoseStamped</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Live forward-kinematics pose (position + quaternion) relative to <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/diagnostics</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Solver execution time, Jacobian condition number, limit margins, and shaper diagnostics</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_controller_mux/status</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>JSON status containing <code class="docutils literal notranslate"><span class="pre">active_controller</span></code>, <code class="docutils literal notranslate"><span class="pre">locked</span></code> flag, and last switch latency</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_trajectory_controller/validation_event</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code></p></td>
+<td class="text-left" data-label="Rate"><p>Event-driven</p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>CSP Cartesian trajectory validation broadcast (<code class="docutils literal notranslate"><span class="pre">ACCEPTED|...</span></code>, <code class="docutils literal notranslate"><span class="pre">PARTIAL|...</span></code>, <code class="docutils literal notranslate"><span class="pre">REJECTED|...</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/kp_kd_state</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">Hz</span></code> (Latched)</p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Active MIT stiffness/damping scale and per-axis <code class="docutils literal notranslate"><span class="pre">Kp</span> <span class="pre">/</span> <span class="pre">Kd</span></code> readback</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/motor_temperature</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p><strong>12-element array with 4-element header</strong>: <code class="docutils literal notranslate"><span class="pre">data[0..3]</span></code> = <code class="docutils literal notranslate"><span class="pre">[schema_ver,</span> <span class="pre">seq,</span> <span class="pre">stamp_sec,</span> <span class="pre">stamp_nsec]</span></code>; <code class="docutils literal notranslate"><span class="pre">data[4..11]</span></code> = <strong>J1–J8</strong> winding/driver temperatures (<code class="docutils literal notranslate"><span class="pre">°C</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/motor_torque</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Same 4-element header; <code class="docutils literal notranslate"><span class="pre">data[4..11]</span></code> = measured output torques (<code class="docutils literal notranslate"><span class="pre">N·m</span></code>) for <strong>J1–J8</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/motor_health</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/Float64MultiArray</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Per-motor online state, active drive mode, fault code (<code class="docutils literal notranslate"><span class="pre">0</span></code> = healthy), and CAN feedback frame age</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/safety_alert</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code></p></td>
+<td class="text-left" data-label="Rate"><p>Event-driven (Latched)</p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Latched diagnostic alert string on motor fault, CAN dropout, or limit trip</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Topic Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/torque_guard_status</span></code></p></td>
+<td class="text-left" data-label="Message Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/msg/TorqueGuardStatus</span></code></p></td>
+<td class="text-left" data-label="Rate"><p><code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">Hz</span></code></p></td>
+<td class="text-left" data-label="Payload Layout &amp; Notes"><p>Overload torque guard state, triggering axis, and re-arm readiness flag</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="system-hardware-services">
+<h2>5. System &amp; Hardware Services<a class="headerlink" href="#system-hardware-services" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Service Path</p></th>
+<th class="head text-left"><p>Service Type</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/controller_manager/list_controllers</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">controller_manager_msgs/srv/ListControllers</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Query loaded controller names, plugin types, and <code class="docutils literal notranslate"><span class="pre">active</span> <span class="pre">/</span> <span class="pre">inactive</span></code> states</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/controller_manager/switch_controller</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">controller_manager_msgs/srv/SwitchController</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Manually switch controllers (managed automatically by <code class="docutils literal notranslate"><span class="pre">controller_mux</span></code> in <code class="docutils literal notranslate"><span class="pre">unified</span></code> mode)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/recover_motor</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/srv/RecoverMotor</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Clear a single-axis motor fault or re-arm the arm after physical hazard removal</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/watchdog</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/srv/Watchdog</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Query or configure low-level CAN communication watchdog parameters</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/motor_parameter_directory</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/srv/MotorParameterDirectory</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Query supported semantic parameter names, units, and safe bounds for <code class="docutils literal notranslate"><span class="pre">OB04/OB03/OB00</span></code> actuators</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Service Path"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_&lt;side&gt;_hardware_params/motor_filter_parameter</span></code></p></td>
+<td class="text-left" data-label="Service Type"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces/srv/MotorFilterParameter</span></code></p></td>
+<td class="text-left" data-label="Description"><p>Read/write internal motor filter and loop gain parameters while de-energized in maintenance state</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="actuator-tiers-default-factory-mit-gains">
+<h2>6. Actuator Tiers &amp; Default Factory MIT Gains<a class="headerlink" href="#actuator-tiers-default-factory-mit-gains" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Joint Group</p></th>
+<th class="head text-left"><p>Motor Model</p></th>
+<th class="head text-right"><p>Default <code class="docutils literal notranslate"><span class="pre">Kp</span></code></p></th>
+<th class="head text-right"><p>Default <code class="docutils literal notranslate"><span class="pre">Kd</span></code></p></th>
+<th class="head text-right"><p>Peak Torque (N·m)</p></th>
+<th class="head text-right"><p>Rated Continuous Torque (N·m)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Joint Group"><p><strong>J1, J2</strong></p></td>
+<td class="text-left" data-label="Motor Model"><p><code class="docutils literal notranslate"><span class="pre">OB04</span></code></p></td>
+<td class="text-right" data-label="Default Kp"><p><code class="docutils literal notranslate"><span class="pre">150.0</span></code></p></td>
+<td class="text-right" data-label="Default Kd"><p><code class="docutils literal notranslate"><span class="pre">15.0</span></code></p></td>
+<td class="text-right" data-label="Peak Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">120.0</span></code></p></td>
+<td class="text-right" data-label="Rated Continuous Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">40.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Joint Group"><p><strong>J3</strong></p></td>
+<td class="text-left" data-label="Motor Model"><p><code class="docutils literal notranslate"><span class="pre">OB03</span></code></p></td>
+<td class="text-right" data-label="Default Kp"><p><code class="docutils literal notranslate"><span class="pre">150.0</span></code></p></td>
+<td class="text-right" data-label="Default Kd"><p><code class="docutils literal notranslate"><span class="pre">20.0</span></code></p></td>
+<td class="text-right" data-label="Peak Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">60.0</span></code></p></td>
+<td class="text-right" data-label="Rated Continuous Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">20.0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Joint Group"><p><strong>J4</strong></p></td>
+<td class="text-left" data-label="Motor Model"><p><code class="docutils literal notranslate"><span class="pre">OB03</span></code></p></td>
+<td class="text-right" data-label="Default Kp"><p><code class="docutils literal notranslate"><span class="pre">150.0</span></code></p></td>
+<td class="text-right" data-label="Default Kd"><p><code class="docutils literal notranslate"><span class="pre">15.0</span></code></p></td>
+<td class="text-right" data-label="Peak Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">60.0</span></code></p></td>
+<td class="text-right" data-label="Rated Continuous Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">20.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Joint Group"><p><strong>J5, J6, J7</strong></p></td>
+<td class="text-left" data-label="Motor Model"><p><code class="docutils literal notranslate"><span class="pre">OB00</span></code></p></td>
+<td class="text-right" data-label="Default Kp"><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code></p></td>
+<td class="text-right" data-label="Default Kd"><p><code class="docutils literal notranslate"><span class="pre">2.5</span></code></p></td>
+<td class="text-right" data-label="Peak Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">14.0</span></code></p></td>
+<td class="text-right" data-label="Rated Continuous Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Joint Group"><p><strong>J8 (Parallel Gripper)</strong></p></td>
+<td class="text-left" data-label="Motor Model"><p><code class="docutils literal notranslate"><span class="pre">OB00</span></code></p></td>
+<td class="text-right" data-label="Default Kp"><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code></p></td>
+<td class="text-right" data-label="Default Kd"><p><code class="docutils literal notranslate"><span class="pre">2.5</span></code></p></td>
+<td class="text-right" data-label="Peak Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">14.0</span></code></p></td>
+<td class="text-right" data-label="Rated Continuous Torque (N·m)"><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Next, to remove the stock parallel gripper and mount your own custom gripper, camera, or tool onto the J7 flange, proceed to <a class="reference internal" href="urdf-and-end-effector.html"><span class="std std-doc">URDF Architecture &amp; End-Effector Mounting</span></a>.</p>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#in-1-automatic-arbitration-rules-openarmx-controller-mux">1. 4-in-1 Automatic Arbitration Rules ( openarmx_controller_mux )</a><a class="h2" href="#control-command-topics">2. Control Command Topics</a><a class="h3" href="#topic-summary">2.1 Topic Summary</a><a class="h3" href="#custom-realtime-message-schemas">2.2 Custom Realtime Message Schemas</a><a class="h2" href="#action-interfaces-return-codes">3. Action Interfaces &amp; Return Codes</a><a class="h3" href="#action-summary">3.1 Action Summary</a><a class="h3" href="#followcartesiantrajectory-dual-mode-error-semantics">3.2 FollowCartesianTrajectory Dual-Mode Error Semantics</a><a class="h2" href="#state-feedback-hardware-telemetry-topics">4. State Feedback &amp; Hardware Telemetry Topics</a><a class="h2" href="#system-hardware-services">5. System &amp; Hardware Services</a><a class="h2" href="#actuator-tiers-default-factory-mit-gains">6. Actuator Tiers &amp; Default Factory MIT Gains</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

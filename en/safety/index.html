@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Safety Notice · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../safety/index.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../safety/index.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      
+      <span>/</span>Safety Notice
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="safety-notice">
+<h1>Safety Notice<a class="headerlink" href="#safety-notice" title="Link to this heading">¶</a></h1>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>Read this safety guide carefully before operating OpenArmX. Operate safely at your own risk.</p>
+</div>
+<p>Before installing, commissioning, or operating OpenArmX, verify that you have:</p>
+<ul class="simple">
+<li><p>Read this entire safety guide and all relevant operating chapters;</p></li>
+<li><p>Understood the mechanical, electrical, and software hazards involved;</p></li>
+<li><p>Prepared a functional hardware emergency-stop button and appropriate personal protective equipment (PPE).</p></li>
+</ul>
+
+<section id="safe-operating-requirements">
+<h2>Safe Operating Requirements<a class="headerlink" href="#safe-operating-requirements" title="Link to this heading">¶</a></h2>
+<section id="install-on-a-secure-stable-surface">
+<h3>1. Install on a Secure, Stable Surface<a class="headerlink" href="#install-on-a-secure-stable-surface" title="Link to this heading">¶</a></h3>
+<p>Securely fasten the OpenArmX base plate onto a flat, rigid workbench using bolts or heavy-duty C-clamps.</p>
+<div class="safety-pair docutils container">
+<div class="checklist docutils container">
+<p>Installation checklist:</p>
+<ul class="simple">
+<li><p>Choose a flat, rigid, vibration-free surface;</p></li>
+<li><p>Clamp or bolt the base plate firmly on both sides;</p></li>
+<li><p>Keep clear of fragile items and flammable materials;</p></li>
+<li><p>Keep away from water and moisture sources;</p></li>
+<li><p>Avoid high-traffic walkways.</p></li>
+</ul>
+</div>
+<figure class="align-default" id="id1">
+<img alt="Dual-arm robot base clamped firmly to a workbench with waterproof, fireproof, and restricted-access signs" decoding="async" height="1024" loading="lazy" src="../_images/safety-location.webp?v=6.1.4" width="1536"/>
+<figcaption>
+<p><span class="caption-text">Clamp both sides of the base plate firmly and keep away from water, fire hazards, and walkways.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="maintain-a-safe-operating-distance">
+<h3>2. Maintain a Safe Operating Distance<a class="headerlink" href="#maintain-a-safe-operating-distance" title="Link to this heading">¶</a></h3>
+<p>Never allow any part of your body or unauthorized objects inside the robot’s motion envelope while OpenArmX is powered.</p>
+<div class="safety-pair docutils container">
+<div class="checklist docutils container">
+<p>Distance requirements:</p>
+<ul class="simple">
+<li><p>Stay outside the maximum reach of both arms during motion;</p></li>
+<li><p>Confirm main power is OFF before making mechanical adjustments;</p></li>
+<li><p>Prevent bystanders from accidentally energizing the system;</p></li>
+<li><p>Use physical barriers or floor markings where necessary.</p></li>
+</ul>
+</div>
+<figure class="align-default" id="id2">
+<img alt="Operator standing outside the swept workspace of the dual-arm robot with green motion arrows" decoding="async" height="1024" loading="lazy" src="../_images/safety-distance.webp?v=6.1.4" width="1536"/>
+<figcaption>
+<p><span class="caption-text">Dimensions shown are nominal arm reach only. Define your exclusion zone around the maximum reach of your mounted tool and payload.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<ul class="simple">
+<li><p>Handling large objects or mounting custom end-effectors expands the effective swept workspace.</p></li>
+<li><p>Whenever proximity is unavoidable during teleoperation, keep hands and fingers clear of elbow, shoulder, and gripper pinch points.</p></li>
+</ul>
+</div>
+</section>
+<section id="wear-personal-protective-equipment-ppe">
+<h3>3. Wear Personal Protective Equipment (PPE)<a class="headerlink" href="#wear-personal-protective-equipment-ppe" title="Link to this heading">¶</a></h3>
+<p>Always wear safety goggles when operating OpenArmX.</p>
+<div class="safety-pair docutils container">
+<div class="checklist docutils container">
+<p>Recommended PPE:</p>
+<ul class="simple">
+<li><p><strong>Safety goggles</strong> (mandatory);</p></li>
+<li><p>Hard hat (recommended);</p></li>
+<li><p>Protective gloves (when handling hardware);</p></li>
+<li><p>Safety footwear (recommended);</p></li>
+<li><p>Close-fitting workwear (no loose sleeves, lanyards, or jewelry).</p></li>
+</ul>
+</div>
+<figure class="align-default" id="id3">
+<img alt="Operator wearing safety goggles, hard hat, and protective gloves" decoding="async" height="1535" loading="lazy" src="../_images/safety-ppe.webp?v=6.1.4" width="2356"/>
+<figcaption>
+<p><span class="caption-text">Safety goggles should fit snugly and cuffs must be fastened tightly to prevent entanglement.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+<p>Always wear close-fitting clothing during teleoperation or close-range commissioning so fabric cannot be caught in moving joints.</p>
+</section>
+<section id="operate-within-rated-payload-limits">
+<h3>4. Operate Within Rated Payload Limits<a class="headerlink" href="#operate-within-rated-payload-limits" title="Link to this heading">¶</a></h3>
+<p>Never exceed the rated single-arm or bimanual payload specifications of OpenArmX.</p>
+<div class="safety-pair docutils container">
+<div class="checklist docutils container">
+<p>Payload limits:</p>
+<ul class="simple">
+<li><p>Single-arm max payload: <strong>5 kg</strong> in MIT mode, <strong>2 kg</strong> in CSP mode;</p></li>
+<li><p>Bimanual cooperative max payload: <strong>8 kg</strong> in MIT mode, <strong>5 kg</strong> in CSP mode;</p></li>
+<li><p>Always include the mass of the end-effector and mounting bracket;</p></li>
+<li><p>Overloading can cause hardware damage or loss of control.</p></li>
+</ul>
+</div>
+<figure class="align-default" id="id4">
+<img alt="Robot arm payload diagram comparing an allowed load checkmark against an overloaded cross" decoding="async" height="880" loading="lazy" src="../_images/safety-limitation.webp?v=6.1.4" width="1423"/>
+<figcaption>
+<p><span class="caption-text">The 5 kg figure illustrates the single-arm MIT limit. Re-check the mode-specific and bimanual limits above whenever switching control modes.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="keep-the-emergency-stop-within-reach">
+<h3>5. Keep the Emergency Stop Within Reach<a class="headerlink" href="#keep-the-emergency-stop-within-reach" title="Link to this heading">¶</a></h3>
+<p>Know the exact location and operation of your emergency-stop device so you can cut power immediately if abnormal motion occurs.</p>
+<div class="safety-pair docutils container">
+<div class="checklist docutils container">
+<p>Emergency-stop requirements:</p>
+<ul class="simple">
+<li><p>Place the latching hardware E-stop mushroom button in an unobstructed position within arm’s reach;</p></li>
+<li><p>Ensure all personnel stand at a safe distance from the arms;</p></li>
+<li><p>Test E-stop functionality periodically before experiments.</p></li>
+</ul>
+</div>
+<figure class="align-default" id="id5">
+<img alt="Hand pressing a red mushroom-head emergency stop button" decoding="async" height="1024" loading="lazy" src="../_images/safety-emergency-stop.webp?v=6.1.4" width="1536"/>
+<figcaption>
+<p><span class="caption-text">Keep the E-stop within immediate reach. Beware of arm and payload drop immediately after power cut.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>OpenArmX actuators are highly backdrivable to support compliant bilateral control.
+When main power is cut by an emergency stop, the arms and any held payload will drop under gravity! Never stand or place fragile equipment beneath the arms.</p>
+</div>
+</section>
+<section id="assess-risks-and-continuously-improve">
+<h3>6. Assess Risks and Continuously Improve<a class="headerlink" href="#assess-risks-and-continuously-improve" title="Link to this heading">¶</a></h3>
+<p>Document and periodically review any hazards or near-misses observed during operation.</p>
+<p>Continuous safety loop:</p>
+<ol class="arabic simple">
+<li><p><strong>Identify hazards</strong> — Spot potential mechanical, electrical, or software risks;</p></li>
+<li><p><strong>Evaluate severity</strong> — Assess likelihood and impact;</p></li>
+<li><p><strong>Define mitigations</strong> — Establish engineering or procedural safeguards;</p></li>
+<li><p><strong>Implement changes</strong> — Apply the safeguards before resuming operation;</p></li>
+<li><p><strong>Record &amp; review</strong> — Log incidents and review regularly with your team;</p></li>
+<li><p><strong>Monitor feedback</strong> — Verify ongoing effectiveness.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Robot safety is a continuous team practice rather than a one-time checklist. Join the OpenArmX community to share operational best practices.</p>
+</div>
+</section>
+</section>
+<section id="routine-inspection-preventive-maintenance">
+<h2>Routine Inspection &amp; Preventive Maintenance<a class="headerlink" href="#routine-inspection-preventive-maintenance" title="Link to this heading">¶</a></h2>
+<p>Daily visual and mechanical checks are essential for catching early wear or loosening before powering on.</p>
+<section id="loose-base-fasteners-or-joint-screws">
+<h3>Loose Base Fasteners or Joint Screws<a class="headerlink" href="#loose-base-fasteners-or-joint-screws" title="Link to this heading">¶</a></h3>
+<p><strong>Hazard</strong>: Repeated dynamic motions or vibration can gradually loosen mounting clamps or structural screws around the base and joints, risking tipping or structural failure.</p>
+<p>Inspection checklist:</p>
+<ul class="simple">
+<li><p>Check base clamps and mounting bolts before every session;</p></li>
+<li><p>Inspect fastener rings around shoulder, elbow, and wrist joints;</p></li>
+<li><p>Tighten any loose fasteners immediately;</p></li>
+<li><p>Periodically verify bolt preload with a calibrated torque wrench.</p></li>
+</ul>
+</section>
+<section id="mechanical-hard-stop-damage">
+<h3>Mechanical Hard-Stop Damage<a class="headerlink" href="#mechanical-hard-stop-damage" title="Link to this heading">¶</a></h3>
+<p><strong>Hazard</strong>: Each joint incorporates physical mechanical stops to prevent over-travel and protect internal harnesses. High-energy impacts can deform or crack these stops.</p>
+<p>Inspection checklist:</p>
+<ul class="simple">
+<li><p>Inspect mechanical hard stops periodically;</p></li>
+<li><p>Look for dents, deformation, or cracks;</p></li>
+<li><p>Verify smooth travel up to software limits while unpowered;</p></li>
+<li><p>Replace damaged stop components before returning to service.</p></li>
+</ul>
+</section>
+<section id="abnormal-noise-or-joint-binding">
+<h3>Abnormal Noise or Joint Binding<a class="headerlink" href="#abnormal-noise-or-joint-binding" title="Link to this heading">¶</a></h3>
+<p><strong>Hazard</strong>: Overloading or collisions can deform machined/sheet-metal parts, damage gearboxes, or pinch internal cables, producing grinding noises or resistance.</p>
+<p>Inspection checklist:</p>
+<ul class="simple">
+<li><p>Listen for unusual clicking, grinding, or whining during slow motion;</p></li>
+<li><p>Check that every joint rotates smoothly when unpowered;</p></li>
+<li><p>Isolate the specific joint or harness segment causing friction;</p></li>
+<li><p>Resolve the root cause completely before resuming operation.</p></li>
+</ul>
+<p><span id="_7"></span></p>
+</section>
+<section id="cable-harness-and-connector-wear">
+<h3>Cable Harness and Connector Wear<a class="headerlink" href="#cable-harness-and-connector-wear" title="Link to this heading">¶</a></h3>
+<p><strong>Hazard</strong>: Sharp bending or improper unplugging can damage power and CAN communication harnesses, causing intermittent bus drops or electrical shorts.</p>
+<p>Inspection checklist:</p>
+<ul class="simple">
+<li><p>Inspect outer cable jackets for abrasion, cuts, or pinching;</p></li>
+<li><p>Check that CAN and XT-style power connectors latch firmly without play;</p></li>
+<li><p>Trace the full harness from the base trunk out to the J8 gripper;</p></li>
+<li><p>Power down immediately and replace any damaged cables before use.</p></li>
+</ul>
+<hr class="docutils"/>
+<p>By installing, commissioning, or operating this product, you acknowledge that you have read, understood, and agreed to follow all requirements in this Safety Notice. Contact <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">Technical Support</span></a> before operation if you have any questions.</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#safe-operating-requirements">Safe Operating Requirements</a><a class="h3" href="#install-on-a-secure-stable-surface">1. Install on a Secure, Stable Surface</a><a class="h3" href="#maintain-a-safe-operating-distance">2. Maintain a Safe Operating Distance</a><a class="h3" href="#wear-personal-protective-equipment-ppe">3. Wear Personal Protective Equipment (PPE)</a><a class="h3" href="#operate-within-rated-payload-limits">4. Operate Within Rated Payload Limits</a><a class="h3" href="#keep-the-emergency-stop-within-reach">5. Keep the Emergency Stop Within Reach</a><a class="h3" href="#assess-risks-and-continuously-improve">6. Assess Risks and Continuously Improve</a><a class="h2" href="#routine-inspection-preventive-maintenance">Routine Inspection &amp; Preventive Maintenance</a><a class="h3" href="#loose-base-fasteners-or-joint-screws">Loose Base Fasteners or Joint Screws</a><a class="h3" href="#mechanical-hard-stop-damage">Mechanical Hard-Stop Damage</a><a class="h3" href="#abnormal-noise-or-joint-binding">Abnormal Noise or Joint Binding</a><a class="h3" href="#cable-harness-and-connector-wear">Cable Harness and Connector Wear</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="428" viewBox="0 0 900 428" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Tip trajectories between identical endpoints under joint-space vs. Cartesian interpolation</title>
+<rect width="900" height="428" fill="#f6f9fd"/>
+<text x="225" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="#142e4e" >Joint-Space Interpolation</text>
+<polyline points="225,348 200.86,211.11 70.25,163.57" fill="none" stroke="#b7c9df" stroke-width="10" />
+<circle cx="200.86" cy="211.11" r="7" fill="#fff" stroke="#b7c9df" stroke-width="4"/>
+<polyline points="225,348 355.62,300.46 379.75,163.57" fill="none" stroke="#b7c9df" stroke-width="10" />
+<circle cx="355.62" cy="300.46" r="7" fill="#fff" stroke="#b7c9df" stroke-width="4"/>
+<polyline points="225,348 294.5,227.62 225,107.24" fill="none" stroke="#142e4e" stroke-width="10" />
+<circle cx="294.5" cy="227.62" r="7" fill="#fff" stroke="#142e4e" stroke-width="4"/>
+<polyline points="70.25,163.57 73.49,160.9 76.78,158.28 80.11,155.72 83.49,153.23 86.91,150.78 90.37,148.41 93.88,146.09 97.42,143.83 101,141.63 104.62,139.5 108.28,137.43 111.97,135.43 115.7,133.49 119.46,131.61 123.25,129.8 127.08,128.06 130.93,126.38 134.81,124.78 138.72,123.24 142.66,121.76 146.62,120.36 150.6,119.03 154.61,117.76 158.64,116.57 162.69,115.45 166.76,114.4 170.84,113.42 174.94,112.51 179.06,111.67 183.19,110.9 187.34,110.21 191.49,109.59 195.66,109.04 199.83,108.56 204.02,108.16 208.21,107.83 212.4,107.57 216.6,107.39 220.8,107.28 225,107.24 229.2,107.28 233.4,107.39 237.6,107.57 241.79,107.83 245.98,108.16 250.17,108.56 254.34,109.04 258.51,109.59 262.66,110.21 266.81,110.9 270.94,111.67 275.06,112.51 279.16,113.42 283.24,114.4 287.31,115.45 291.36,116.57 295.39,117.76 299.4,119.03 303.38,120.36 307.34,121.76 311.28,123.24 315.19,124.78 319.07,126.38 322.92,128.06 326.75,129.8 330.54,131.61 334.3,133.49 338.03,135.43 341.72,137.43 345.38,139.5 349,141.63 352.58,143.83 356.12,146.09 359.63,148.41 363.09,150.78 366.51,153.23 369.89,155.72 373.22,158.28 376.51,160.9 379.75,163.57" fill="none" stroke="#165aca" stroke-width="4" />
+<circle cx="70.25" cy="163.57" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="104.62" cy="139.5" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="142.66" cy="121.76" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="183.19" cy="110.9" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="225" cy="107.24" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="266.81" cy="110.9" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="307.34" cy="121.76" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="345.38" cy="139.5" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="379.75" cy="163.57" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="225" cy="348" r="10" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<text x="54.25" y="145" text-anchor="middle" font-size="21" font-weight="600" fill="#165aca" >A</text>
+<text x="395.75" y="145" text-anchor="middle" font-size="21" font-weight="600" fill="#165aca" >B</text>
+<text x="225" y="399" text-anchor="middle" font-size="18.5" font-weight="600" fill="#165aca" >Uniform Joint Steps → Curved Tip Arc</text>
+<text x="675" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="#142e4e" >Cartesian-Space Interpolation</text>
+<polyline points="675,348 650.86,211.11 520.25,163.57" fill="none" stroke="#b7c9df" stroke-width="10" />
+<circle cx="650.86" cy="211.11" r="7" fill="#fff" stroke="#b7c9df" stroke-width="4"/>
+<polyline points="675,348 805.62,300.46 829.75,163.57" fill="none" stroke="#b7c9df" stroke-width="10" />
+<circle cx="805.62" cy="300.46" r="7" fill="#fff" stroke="#b7c9df" stroke-width="4"/>
+<polyline points="675,348 779.01,255.79 675,163.57" fill="none" stroke="#142e4e" stroke-width="10" />
+<circle cx="779.01" cy="255.79" r="7" fill="#fff" stroke="#142e4e" stroke-width="4"/>
+<polyline points="520.25,163.57 524.11,163.57 527.98,163.57 531.85,163.57 535.72,163.57 539.59,163.57 543.46,163.57 547.33,163.57 551.2,163.57 555.07,163.57 558.93,163.57 562.8,163.57 566.67,163.57 570.54,163.57 574.41,163.57 578.28,163.57 582.15,163.57 586.02,163.57 589.89,163.57 593.75,163.57 597.62,163.57 601.49,163.57 605.36,163.57 609.23,163.57 613.1,163.57 616.97,163.57 620.84,163.57 624.7,163.57 628.57,163.57 632.44,163.57 636.31,163.57 640.18,163.57 644.05,163.57 647.92,163.57 651.79,163.57 655.66,163.57 659.52,163.57 663.39,163.57 667.26,163.57 671.13,163.57 675,163.57 678.87,163.57 682.74,163.57 686.61,163.57 690.48,163.57 694.34,163.57 698.21,163.57 702.08,163.57 705.95,163.57 709.82,163.57 713.69,163.57 717.56,163.57 721.43,163.57 725.3,163.57 729.16,163.57 733.03,163.57 736.9,163.57 740.77,163.57 744.64,163.57 748.51,163.57 752.38,163.57 756.25,163.57 760.11,163.57 763.98,163.57 767.85,163.57 771.72,163.57 775.59,163.57 779.46,163.57 783.33,163.57 787.2,163.57 791.07,163.57 794.93,163.57 798.8,163.57 802.67,163.57 806.54,163.57 810.41,163.57 814.28,163.57 818.15,163.57 822.02,163.57 825.89,163.57 829.75,163.57" fill="none" stroke="#007765" stroke-width="4" />
+<circle cx="520.25" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="558.93" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="597.62" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="636.31" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="675" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="713.69" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="752.38" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="791.07" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="829.75" cy="163.57" r="6" fill="#007765" stroke="#fff" stroke-width="2.5"/>
+<circle cx="675" cy="348" r="10" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<text x="504.25" y="145" text-anchor="middle" font-size="21" font-weight="600" fill="#007765" >A</text>
+<text x="845.75" y="145" text-anchor="middle" font-size="21" font-weight="600" fill="#007765" >B</text>
+<text x="675" y="399" text-anchor="middle" font-size="18.5" font-weight="600" fill="#007765" >Constrained Straight-Line Tip Path</text>
+<polyline points="450,25 450,402" fill="none" stroke="#cddbea" stroke-width="2" />
+</svg>

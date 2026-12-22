@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="348" viewBox="0 0 800 348" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>隐性位和显性位的典型 CAN 总线电压</title>
+
+<rect width="800" height="348" fill="#f8fbff"/>
+<text x="42" y="41" text-anchor="start" font-size="23" font-weight="700" fill="#162c49">CAN 差分电压</text>
+<rect x="102" y="70" width="218" height="210" rx="0" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="211" y="104" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">隐性位  1</text>
+<text x="211" y="317" text-anchor="middle" font-size="20" font-weight="600" fill="#465e7b">ΔV ≈ 0 V</text>
+<rect x="320" y="70" width="218" height="210" rx="0" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="429" y="104" text-anchor="middle" font-size="20" font-weight="650" fill="#185ccc">显性位  0</text>
+<text x="429" y="317" text-anchor="middle" font-size="20" font-weight="600" fill="#465e7b">ΔV ≈ 2 V</text>
+<rect x="538" y="70" width="218" height="210" rx="0" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="647" y="104" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">隐性位  1</text>
+<text x="647" y="317" text-anchor="middle" font-size="20" font-weight="600" fill="#465e7b">ΔV ≈ 0 V</text>
+<text x="84" y="140" text-anchor="end" font-size="18" font-weight="500" fill="#465e7b">3.5 V</text>
+<path d="M102 134H756" stroke="#cbd9e9" stroke-width="1" fill="none" stroke-dasharray="4 6"/>
+<text x="84" y="195" text-anchor="end" font-size="18" font-weight="500" fill="#465e7b">2.5 V</text>
+<path d="M102 189H756" stroke="#cbd9e9" stroke-width="1" fill="none" stroke-dasharray="4 6"/>
+<text x="84" y="250" text-anchor="end" font-size="18" font-weight="500" fill="#465e7b">1.5 V</text>
+<path d="M102 244H756" stroke="#cbd9e9" stroke-width="1" fill="none" stroke-dasharray="4 6"/>
+<path d="M103 189H318L324 134H534L540 189H755" stroke="#185ccc" stroke-width="4" fill="none"/>
+<path d="M103 189H318L324 244H534L540 189H755" stroke="#007968" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+<path d="M490 34h33" stroke="#185ccc" stroke-width="4" fill="none"/>
+<text x="538" y="40" text-anchor="start" font-size="18" font-weight="650" fill="#185ccc">CAN_H</text>
+<path d="M630 34h33" stroke="#007968" stroke-width="4" fill="none" stroke-dasharray="6 5"/>
+<text x="678" y="40" text-anchor="start" font-size="18" font-weight="650" fill="#007968">CAN_L</text>
+</svg>

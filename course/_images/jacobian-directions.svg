@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="405" viewBox="0 0 900 405" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>平面二连杆的两个关节分别能产生哪些末端速度</title>
+<rect width="900" height="405" fill="#f6f9fd"/>
+<polyline points="450,26 450,332" fill="none" stroke="#cddbea" stroke-width="2" />
+<text x="225" y="43" text-anchor="middle" font-size="23" font-weight="600" fill="#142e4e" >弯曲 · 两个独立方向</text>
+<polyline points="62,219 278,219" fill="none" stroke="#cddbea" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="62,219 170,138 278,219" fill="none" stroke="#142e4e" stroke-width="14" />
+<circle cx="62" cy="219" r="10" fill="#fff" stroke="#142e4e" stroke-width="5"/>
+<text x="62" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#455e7b" >J1</text>
+<polyline points="278,219 278,133.64" fill="none" stroke="#165aca" stroke-width="5" />
+<polygon points="278,123 271.56,137 284.44,137" fill="#165aca"/>
+<circle cx="170" cy="138" r="10" fill="#fff" stroke="#142e4e" stroke-width="5"/>
+<text x="170" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#455e7b" >J2</text>
+<polyline points="278,219 307.62,179.51" fill="none" stroke="#007765" stroke-width="5" />
+<polygon points="314,171 300.45,178.34 310.75,186.06" fill="#007765"/>
+<circle cx="278" cy="219" r="8" fill="#ae5107" stroke="#fff" stroke-width="2.5"/>
+<text x="225" y="316" text-anchor="middle" font-size="20" font-weight="500" fill="#455e7b" >可合成平面内任意瞬时速度</text>
+<text x="671" y="43" text-anchor="middle" font-size="23" font-weight="600" fill="#142e4e" >伸直 · 速度方向重合</text>
+<polyline points="508,219 778,219" fill="none" stroke="#cddbea" stroke-width="2" stroke-dasharray="7 7"/>
+<polyline points="508,219 643,219 778,219" fill="none" stroke="#142e4e" stroke-width="14" />
+<circle cx="508" cy="219" r="10" fill="#fff" stroke="#142e4e" stroke-width="5"/>
+<text x="508" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#455e7b" >J1</text>
+<polyline points="772,219 772,109.64" fill="none" stroke="#165aca" stroke-width="5" />
+<polygon points="772,99 765.56,113 778.44,113" fill="#165aca"/>
+<circle cx="643" cy="219" r="10" fill="#fff" stroke="#142e4e" stroke-width="5"/>
+<text x="643" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#455e7b" >J2</text>
+<polyline points="784,219 784,169.64" fill="none" stroke="#007765" stroke-width="5" />
+<polygon points="784,159 777.56,173 790.44,173" fill="#007765"/>
+<polyline points="719,219 868,219" fill="none" stroke="#bb3847" stroke-width="3" stroke-dasharray="7 7"/>
+<text x="800" y="257" text-anchor="middle" font-size="19" font-weight="600" fill="#bb3847" >轴向</text>
+<circle cx="778" cy="219" r="8" fill="#ae5107" stroke="#fff" stroke-width="2.5"/>
+<text x="671" y="316" text-anchor="middle" font-size="20" font-weight="500" fill="#455e7b" >瞬时速度只能垂直于杆</text>
+<polyline points="150,369 183,369" fill="none" stroke="#165aca" stroke-width="4" />
+<text x="194" y="376" text-anchor="start" font-size="19" font-weight="650" fill="#165aca" >只转动 J1</text>
+<polyline points="368,369 401,369" fill="none" stroke="#007765" stroke-width="4" />
+<text x="412" y="376" text-anchor="start" font-size="19" font-weight="650" fill="#007765" >只转动 J2</text>
+<circle cx="598" cy="369" r="8" fill="#ae5107" stroke="#fff" stroke-width="2.5"/>
+<text x="623" y="376" text-anchor="start" font-size="19" font-weight="600" fill="#ae5107" >末端位置</text>
+</svg>

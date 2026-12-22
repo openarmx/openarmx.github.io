@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Developer Tutorials · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../tutorials/index.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../tutorials/index.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      
+      <span>/</span>Developer Tutorials
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="developer-tutorials">
+<h1>Developer Tutorials<a class="headerlink" href="#developer-tutorials" title="Link to this heading">¶</a></h1>
+<p>Start with <a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start</span></a> for your first simulation or hardware run. Whenever you want background on robot kinematics, CAN buses, or ROS 2 fundamentals, open the standalone <a class="reference internal" href="../course/index.html"><span class="std std-doc">Fundamentals Course</span></a>. Page sections are listed in the right-hand outline.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Before applying power to a physical OpenArmX robot for the first time, read the <a class="reference internal" href="../safety/index.html"><span class="std std-doc">Safety Notice</span></a> in full, ensure the emergency-stop switch is within immediate reach, and clear all personnel and obstacles from the workspace.</p>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</div>
+<section id="tutorial-roadmap">
+<h2>Tutorial Roadmap<a class="headerlink" href="#tutorial-roadmap" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Chapter</p></th>
+<th class="head text-left"><p>Core Topics</p></th>
+<th class="head text-left"><p>What You Will Master</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Dual-track Manager GUI + equivalent CLI commands, zero-calibration protection rules, Pico VR teleoperation, and <strong>interactive 3D controller-to-robot vector demo</strong></p></td>
+<td class="text-left" data-label="What You Will Master"><p>Safely power up/down in simulation or on real hardware and teleoperate both arms and grippers smoothly with Pico VR controllers</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="../course/index.html"><span class="std std-doc">Basic Concepts</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p><strong>(Standalone Course Portal)</strong> Stage 1 <em>Robot Mechanics &amp; Control</em> (Assembly, CAN, Python SDK, Coordinates &amp; D-H, FK/IK, Trajectory &amp; RT Control) + Stage 2 <em>ROS 2 &amp; MoveIt 2 Integration</em></p></td>
+<td class="text-left" data-label="What You Will Master"><p>Build a complete foundation in robot actuators, kinematics, dynamics, ROS 2 communication, URDF/TF, and MoveIt 2 planning</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="package-guide.html"><span class="std std-doc">Package &amp; Component Guide</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Responsibilities of every workspace repository, 9 bilingual RViz2 panels, prebuilt driver layers, and throttled single-package build workflow</p></td>
+<td class="text-left" data-label="What You Will Master"><p>Quickly locate any controller, Xacro description, RViz2 tool panel, or YAML configuration file</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="application-control.html"><span class="std std-doc">ROS 2 Topic &amp; Action Control</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Direct CLI testing plus building a complete <code class="docutils literal notranslate"><span class="pre">ament_python</span></code> package covering Joint RT, JTC Action, 250 Hz Cartesian RT, dual-mode CTC Action, gripper control, and <strong>live 5-in-1 3D motion preview</strong></p></td>
+<td class="text-left" data-label="What You Will Master"><p>Build your own ROS 2 application package from scratch and debug joint/Cartesian motions alongside MoveIt 2 and RViz2 panels</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="ros2-interfaces.html"><span class="std std-doc">ROS 2 Interface Specification</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Complete protocol reference for all 4-in-1 control Topics, Actions, Services, 12-element hardware telemetry arrays, and error codes</p></td>
+<td class="text-left" data-label="What You Will Master"><p>Look up exact message schemas, QoS rates, pre-check modes, and motor gain tables during secondary development</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="urdf-and-end-effector.html"><span class="std std-doc">URDF Architecture &amp; End-Effector Mounting</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Decoupled 3-package Xacro hierarchy + hands-on guide creating a standalone package that mounts an 8 cm matte-black cube onto the J7 flange</p></td>
+<td class="text-left" data-label="What You Will Master"><p>Detach the stock J8 gripper with zero modifications to official files, mount custom tools/sensors, and verify TF motion</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Chapter"><p><a class="reference internal" href="hardware-interface.html"><span class="std std-doc">Hardware Interface &amp; Plugin Guide</span></a></p></td>
+<td class="text-left" data-label="Core Topics"><p>Deep dive into <code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> / <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">CanBusScheduler</span></code> + hands-on C++ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> plugin tutorial</p></td>
+<td class="text-left" data-label="What You Will Master"><p>Write, build, and verify a standard <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware driver for custom electric grippers, dexterous hands, or actuators</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#tutorial-roadmap">Tutorial Roadmap</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

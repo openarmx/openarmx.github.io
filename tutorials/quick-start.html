@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>快速开始 · OpenArmX Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../index.html" aria-current="page">开发者文档</a>
+    <a href="../course/index.html" >基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../en/tutorials/quick-start.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/quick-start.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者教程</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">软件包与组件导览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">开发者文档</a>
+      <span>/</span><a href="index.html">开发者教程</a>
+      <span>/</span>快速开始
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>快速开始<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+
+<p>从创建机器人工作区到使用 Pico 手柄控制双臂，每一步都先说明图形界面操作，再列出对应的终端命令。<strong>两种方式任选其一</strong>，无需重复启动。首次使用建议先在 <strong>仿真（Fake）</strong> 环境中练习。</p>
+<hr class="docutils"/>
+<section id="id3">
+<h2>前置准备<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>已按 <a class="reference internal" href="../installation/index.html"><span class="std std-doc">安装部署</span></a> 安装 <code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code>（<code class="docutils literal notranslate"><span class="pre">.deb</span></code>）、PyPI 驱动包 <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver&gt;=2.0.0</span></code> 与界面依赖，并完成工作空间编译；</p></li>
+<li><p>如连接真机：机械臂底座已可靠固定，急停开关位于手边，双臂作业半径内无人员与障碍物，且已完整阅读 <a class="reference internal" href="../safety/index.html"><span class="std std-doc">安全声明</span></a>。</p></li>
+</ul>
+<p>使用图形界面时，先在终端启动 <strong>OpenArmX Manager</strong>。以下示例假设已编译的工作空间位于 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code>，请按实际路径替换。</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+python3<span class="w"> </span>src/openarmx_motor_manager/openarmx_manager_gui.py
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="can">
+<h2>1. 设备连接与 CAN 总线启用<a class="headerlink" href="#can" title="Link to this heading">¶</a></h2>
+<p>启动后首先显示 <strong>欢迎</strong> 页。点击中央红框内的 <strong>＋ 添加机器人</strong>。右上角的同名按钮也可以打开配置窗口。</p>
+<p><img alt="OpenArmX Manager 启动后的欢迎页，红框标出中央的添加机器人按钮" decoding="async" height="860" loading="lazy" src="../_images/gui_manager_welcome.png?v=6.1.4" width="1360"/></p>
+<ul class="simple">
+<li><p><strong>仿真</strong>　若检测到的 CAN 接口不足两个，在「创建离线工作区」对话框中选择「是」，然后跳至 <a class="reference internal" href="#start-stack">启动 ROS 2 控制栈</a>。</p></li>
+<li><p><strong>真机</strong>　选择自动配置，或根据接线手动指定通道。默认右臂使用 <code class="docutils literal notranslate"><span class="pre">can0</span></code>，左臂使用 <code class="docutils literal notranslate"><span class="pre">can1</span></code>，波特率为 <strong>1 Mbps</strong>。</p></li>
+</ul>
+<p>添加成功后，机器人工作区中会显示 <strong>设备与连接</strong> 页面：</p>
+<p><img alt="OpenArmX Manager「设备与连接」页面标注图" decoding="async" height="1040" loading="lazy" src="../_images/gui_device_connection_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p>点击左侧导航栏 <strong>① <code class="docutils literal notranslate"><span class="pre">设备与连接</span></code></strong> 进入总线状态面板。</p></li>
+<li><p>点击右上角 <strong>② <code class="docutils literal notranslate"><span class="pre">刷新状态</span></code></strong>，查看右臂与左臂接口卡片及本机已发现的全部 <code class="docutils literal notranslate"><span class="pre">can*</span></code> 通道。</p></li>
+<li><p>若真机状态下卡片显示 <code class="docutils literal notranslate"><span class="pre">DOWN</span> <span class="pre">·</span> <span class="pre">未启用</span></code>，点击底部 <strong>③ <code class="docutils literal notranslate"><span class="pre">启动CAN接口</span></code></strong> 一键拉起双路 1 Mbps 总线（使用结束如需关闭可点 <strong><code class="docutils literal notranslate"><span class="pre">禁用CAN接口</span></code></strong>），随后点击 <strong><code class="docutils literal notranslate"><span class="pre">检查CAN状态</span></code></strong> 确认状态变为 <strong><code class="docutils literal notranslate"><span class="pre">UP</span> <span class="pre">·</span> <span class="pre">已启用</span></code></strong> 且累计错误为 <code class="docutils literal notranslate"><span class="pre">0</span></code>。</p></li>
+</ol>
+<p><strong>对应终端命令</strong></p>
+<p>在终端中初始化双路 1 Mbps SocketCAN 接口并核验链路状态（纯仿真模式可跳过此步）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. 重新拉起 can0（右臂）与 can1（左臂），波特率 1 Mbps</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+
+<span class="c1"># 2. 检查接口是否处于 UP / ERROR-ACTIVE 状态</span>
+ip<span class="w"> </span>-details<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="id4">
+<h2>2. 电机状态点检与安全回零<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>在启动真机控制栈前，建议先对双臂共 16 台电机（左右各 <code class="docutils literal notranslate"><span class="pre">J1~J7</span></code> 手臂关节 + <code class="docutils literal notranslate"><span class="pre">J8</span></code> 夹爪）进行只读点检，确认通信、温度与零位正常（仿真用户可直接跳至第 3 步）。</p>
+<p><img alt="OpenArmX Manager「电机维护」页面标注图（注意黄色虚线框出的「设置零点」日常切勿点击）" decoding="async" height="1040" loading="lazy" src="../_images/gui_motor_maintenance_annotated.png?v=6.1.4" width="1240"/></p>
+<div class="admonition danger">
+<p class="admonition-title">危险</p>
+<p><strong>【重要警告：日常严禁点击「设置零点」！】</strong></p>
+<p>每台出厂交付的 OpenArmX 机械臂在出厂前<strong>均已完成高精度机械零点标定并固化至电机 Flash</strong>，开箱即可直接运行或执行回零，<strong>绝对不需要、也严禁在日常使用中点击「设置零点」</strong>！</p>
+<p>一旦在非标准工装对齐姿态下误点「设置零点」，系统会将机械臂当前的悬停角度覆盖写入为新的 <code class="docutils literal notranslate"><span class="pre">0°</span></code> 原点，导致全部关节软件限位偏移、重力补偿失准乃至引发结构碰撞！该按钮仅在更换电机或拆装减速器后、配合专用标定销钉执行售后标定时使用。</p>
+</div>
+<ol class="arabic simple">
+<li><p>切换至左侧 <strong>电机维护</strong> 页面，点击 <strong>① <code class="docutils literal notranslate"><span class="pre">检查电机状态</span></code></strong> 单次只读读取左右臂共 16 台电机的角度、温度与故障状态；如需实时刷新观测，可点击右侧的 <strong><code class="docutils literal notranslate"><span class="pre">持续监控电机状态</span></code></strong>（开始启动 ROS 控制栈前记得停止持续监控）。</p></li>
+<li><p>若机械臂当前偏离自然下垂零位且需要回归初始姿态，在确认运动轨迹无遮挡后点击 <strong>② <code class="docutils literal notranslate"><span class="pre">回零</span></code></strong>（运行过程中可随时点击停止）。</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>了解项（默认参数即可，无需必点）</strong>：页面右上角的齿轮按钮 <strong><code class="docutils literal notranslate"><span class="pre">⚙</span></code></strong> 用于查看或调整回零速度上限、角度/弧度显示单位以及电机内部参数。出厂默认参数已满足日常使用，常规操作直接跳过即可。</p>
+</div>
+<p><strong>对应终端命令</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager/scripts/</span></code> 提供了完全脱离图形界面的命令行运维脚本：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src/openarmx_motor_manager
+
+<span class="c1"># 1. 只读点检双臂全部 16 台电机的在线状态、当前角度、温度与故障码</span>
+python3<span class="w"> </span>scripts/check_motor_status.py
+
+<span class="c1"># 2. （可选）在确认周围空间安全后执行命令行平滑回零</span>
+python3<span class="w"> </span>scripts/control_motor_gohome.py
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">小心</p>
+<p>命令行目录中的 <code class="docutils literal notranslate"><span class="pre">scripts/set_motor_zero.py</span></code> 与界面上的「设置零点」功能相同，<strong>日常严禁执行</strong>！</p>
+</div>
+<hr class="docutils"/>
+</section>
+<section id="ros-2">
+<span id="start-stack"></span><h2>3. 启动 ROS 2 控制栈（初级 / 高级模式）<a class="headerlink" href="#ros-2" title="Link to this heading">¶</a></h2>
+<p>完成点检后，进入 <strong>ROS 控制栈</strong> 页面一键拉起底层硬件接口、四合一控制器与 RViz2 可视化窗口。</p>
+<p><img alt="OpenArmX Manager「ROS 控制栈」初级模式页面标注图" decoding="async" height="1040" loading="lazy" src="../_images/gui_ros_control_stack_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p><strong>① 选择界面层级</strong>：右上角默认处于 <strong><code class="docutils literal notranslate"><span class="pre">初级模式</span></code></strong>。</p>
+<ul class="simple">
+<li><p><strong>初级模式</strong>专为快速上手与常规遥操作精简设计：仅需选择运行环境与控制模式，后台默认自动采用 <strong>双臂（<code class="docutils literal notranslate"><span class="pre">both</span></code>）· 四合一（<code class="docutils literal notranslate"><span class="pre">unified</span></code>）· QP 求解算法（<code class="docutils literal notranslate"><span class="pre">qp</span></code>）· 快速响应模式（<code class="docutils literal notranslate"><span class="pre">fast</span></code>）</strong>（MIT 模式下默认开启内部 RNEA 重力补偿）。</p></li>
+<li><p>如需单独启用左/右单臂、切换独立控制器拓扑、修改 <code class="docutils literal notranslate"><span class="pre">DLS</span> <span class="pre">/</span> <span class="pre">FD</span></code> 求解器或配置裸法兰与 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 分频，点击切换至 <strong><code class="docutils literal notranslate"><span class="pre">高级模式</span></code></strong> 即可展开完整面板。</p></li>
+</ul>
+</li>
+<li><p><strong>② 选择运行环境</strong>：首次测试点击 <strong><code class="docutils literal notranslate"><span class="pre">仿真</span> <span class="pre">(Fake)</span></code></strong>；连接实体机械臂时点击 <strong><code class="docutils literal notranslate"><span class="pre">真机</span> <span class="pre">(CAN)</span></code></strong>。</p></li>
+<li><p><strong>③ 选择控制模式</strong>：VR 遥操作推荐选择 <strong><code class="docutils literal notranslate"><span class="pre">MIT</span></code></strong>（柔顺力控 + 实时重力补偿）；高精度规划测试可选 <code class="docutils literal notranslate"><span class="pre">CSP</span></code>，纯速度流调试可选 <code class="docutils literal notranslate"><span class="pre">速度</span> <span class="pre">(Speed)</span></code>。</p></li>
+<li><p><strong>④ 确认可视化开关</strong>：保持 <strong><code class="docutils literal notranslate"><span class="pre">启动</span> <span class="pre">RViz2</span></code></strong> 处于开启状态。</p></li>
+<li><p><strong>⑤ 启动系统</strong>：待上方状态栏显示 <code class="docutils literal notranslate"><span class="pre">ROS已连接</span></code> 后，点击蓝色的 <strong><code class="docutils literal notranslate"><span class="pre">启动控制栈</span></code></strong> 按钮（真机模式下会弹出二次安全确认框），等待 RViz2 弹出双臂三维模型。</p></li>
+</ol>
+<p><strong>对应终端命令</strong></p>
+<p>初级模式的默认配置完全等价于调用 <code class="docutils literal notranslate"><span class="pre">openarmx_bringup</span></code> 的统一入口 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code>：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+<span class="c1"># 【推荐首次体验】仿真模式：双臂 + MIT + 四合一 + QP + 快速响应 + RViz2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_solver:<span class="o">=</span>qp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_response_mode:<span class="o">=</span>fast<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>确认无误后切换到<strong>真机模式</strong>时，仅需将 <code class="docutils literal notranslate"><span class="pre">use_fake_hardware</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 并指定左右 CAN 接口：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 真机模式：双臂 + MIT + 四合一 + QP + 快速响应 + RViz2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_solver:<span class="o">=</span>qp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_response_mode:<span class="o">=</span>fast<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>can_fd:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>在另一个新终端中可随时核验控制器激活状态：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="vr">
+<h2>4. 启动 VR 遥操作并控制双臂<a class="headerlink" href="#vr" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>前置仓库说明</strong>：基础 <code class="docutils literal notranslate"><span class="pre">openarmx.repos</span></code> 仅包含核心工具与桌面总控台。如需使用 Pico VR 遥操作，请先从 <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub 组织主页</a> 获取 <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_vr</span></code>（或使用仓内 <code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_vr.repos</span></code> 拉取）并完成 <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> 编译。</p>
+</div>
+<p>控制栈就绪后，我们通过 <strong>Pico VR 手柄</strong> 来实时操控双臂末端位姿与平行夹爪开合。整个 VR 链路由 <strong>UDP 姿态接收桥（<code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr_node</span></code>）</strong> 与 <strong>250 Hz 零外部 IK 实时笛卡尔映射器（<code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code>）</strong> 两级轻量节点组成：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>Pico VR 左右手柄 ──UDP (端口 5100)──&gt; openarmx_teleop_bridge_vr_node
+                                                │ /pico_{left,right}_controller/{pose,grip,trigger}
+                                                ▼
+                                     vr_cartesian_rt_mapper（离合锚定 · 软启动 · 跳变锁存）
+                                         │                                    │
+                                         ▼ /{side}_cartesian_controller/...   ▼ /{side}_gripper_controller/...
+                                250 Hz 实时笛卡尔控制器 (QP)             解耦 J8 平行夹爪控制器
+</pre></div>
+</div>
+<section id="id5">
+<h3>4.1 启动 VR 接收与映射服务<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p><img alt="OpenArmX Manager「VR 接收」页面标注图" decoding="async" height="1040" loading="lazy" src="../_images/gui_vr_receiver_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p>在控制栈保持运行的状态下，点击左侧导航栏 <strong>① <code class="docutils literal notranslate"><span class="pre">VR</span> <span class="pre">接收</span></code></strong>。</p></li>
+<li><p>点击 <strong>② <code class="docutils literal notranslate"><span class="pre">启动接收器</span></code></strong>，总控台会自动联动拉起 UDP 接收桥与 <code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code> 实时映射节点。</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>了解项（非必改）</strong>：</p>
+<ul class="simple">
+<li><p>在 Pico 头显遥操作 App 中填写目标地址时，可直接参考 <code class="docutils literal notranslate"><span class="pre">启动接收器</span></code> 按钮下方自动检测出的本机 IPv4 地址（例如 <code class="docutils literal notranslate"><span class="pre">192.168.18.91</span></code>）与默认 UDP 端口 <strong><code class="docutils literal notranslate"><span class="pre">5100</span></code></strong>。</p></li>
+<li><p>右侧 <strong><code class="docutils literal notranslate"><span class="pre">⚙</span> <span class="pre">启动参数</span></code></strong> 仅用于高级微调（如单帧防跳变阈值、离合阈值或映射范围），默认参数已可直接用于双臂遥操作，无需修改。</p></li>
+</ul>
+</div>
+<p><strong>对应终端命令</strong></p>
+<p>纯命令行启动时，保持第 3 步的控制栈终端运行，另开两个终端分别启动 UDP 接收桥与实时笛卡尔映射器：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 终端 2：启动 Pico UDP 接收桥（监听本机全部网卡 5100 端口）</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teleop_bridge_vr<span class="w"> </span>openarmx_teleop_bridge_vr_node<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>listen_address:<span class="o">=</span><span class="m">0</span>.0.0.0<span class="w"> </span>-p<span class="w"> </span>listen_port:<span class="o">=</span><span class="m">5100</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 终端 3：启动 250 Hz 实时笛卡尔相对位姿映射节点</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_cartesian_vr_adapter<span class="w"> </span>vr_cartesian_rt_mapper.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both
+</pre></div>
+</div>
+<p>在另一个已加载 ROS 2 环境的终端检查数据。第一条命令读取手柄位姿。第二条命令需要映射器收到机械臂当前位姿，并在下方仿真练习中按住右手 Grip 后才会返回。</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/pico_right_controller/pose<span class="w"> </span>--once
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/right_cartesian_controller/target_pose<span class="w"> </span>--once
+</pre></div>
+</div>
+<hr class="docutils"/>
+</section>
+<section id="vr-operation">
+<span id="id6"></span><h3>4.2 手柄操作流程<a class="headerlink" href="#vr-operation" title="Link to this heading">¶</a></h3>
+<p>先在仿真环境中练习单手操作，确认 RViz2 中的响应符合预期后再尝试双手配合。</p>
+<figure class="align-default" id="id9">
+<img alt="PICO 4 Ultra 右手柄内侧。食指扳机 Trigger 控制夹爪，中指侧键 Grip 控制右臂跟随。按住抬手，松开回手，再按住继续。" decoding="async" height="686" loading="lazy" src="../_images/vr-grip-trigger.svg?v=6.1.4" width="1000"/>
+<figcaption>
+<p><span class="caption-text">PICO 4 Ultra 右手柄，按键颜色为示意。虚影表示原位置。第 ③ 步回手时，右臂保持抬高。</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p><strong>检查跟踪</strong>。保持两只手柄的 Grip 侧键松开，确认接收器持续收到位姿数据。</p></li>
+<li><p><strong>接管右臂</strong>。把右手柄放在舒适位置，保持手腕稳定，按住中指下方的 Grip。</p></li>
+<li><p><strong>小幅移动</strong>。缓慢抬高手柄，观察右臂末端的跟随方向。松开 Grip，再把手移回起点。重新按住 Grip 后从当前位置继续。</p></li>
+<li><p><strong>操作夹爪</strong>。先在仿真中轻扣并松开食指扳机 Trigger，在 RViz2 中确认夹爪开合方向。<strong>松开 Grip 后扳机仍然有效</strong>。</p></li>
+<li><p><strong>练习双臂配合</strong>。左手柄按相同步骤控制左臂。结束时松开两侧 Grip，按 <a class="reference internal" href="#stop-stack">安全退出与下电顺序</a> 停止系统。</p></li>
+</ol>
+</section>
+<section id="d">
+<span id="vr-3d"></span><h3>4.3 手柄与机械臂映射（3D 交互演示）<a class="headerlink" href="#d" title="Link to this heading">¶</a></h3>
+<p>OpenArmX 的 VR 遥操作采用<strong>安全相对位姿向量映射机制（Clutch-Anchored Relative Vector Mapping）</strong>：按下接管键瞬间锁定手柄与机械臂末端的起点锚点（<span class="math notranslate nohighlight">\(H_0\)</span> 与 <span class="math notranslate nohighlight">\(T_0\)</span>），此后<strong>手柄在空间中移出多长、什么方向的三维位移向量 <span class="math notranslate nohighlight">\(\Delta\vec{v}\)</span>，机械臂末端就同步移出完全等长、同向的位移向量 <span class="math notranslate nohighlight">\(\Delta\vec{v}\)</span></strong>，且<strong>手柄前端的指尖朝向与机械臂末端平行夹爪的指尖朝向始终保持严格一致</strong>。</p>
+<p>演示中扣动扳机会让夹爪闭合，毫米数表示模拟开口宽度。实际开合方向取决于映射参数和夹爪控制器，请在仿真中确认后再连接真机。</p>
+<p>下方三维交互演示直接加载了 <strong>OpenArmX 真实双臂 URDF 与 16 自由度原厂 CAD 网格模型</strong>，可点击视角按钮切换 <strong>全景斜视 / 侧视看位移向量 / 俯视看指尖平行</strong>，或点击分幕按钮与滑块亲手体验：</p>
+<div style="margin: 14px 0 22px 0;">
+<iframe loading="lazy" src="../_static/widgets/vr_teleop_interactive.html?v=6.1.4" title="OpenArmX 真实 URDF 模型 VR 相对向量与指尖朝向三维交互演示">
+</iframe>
+</div><section id="id7">
+<h4>手柄按键与运动轴向速查表<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>VR 手柄操作输入</p></th>
+<th class="head text-left"><p>ROS 2 原始话题</p></th>
+<th class="head text-left"><p>对机械臂的实际控制效果</p></th>
+<th class="head text-left"><p>操作技巧与安全机制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>左手柄 / 右手柄</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">/pico_left_*</span></code> / <code class="docutils literal notranslate"><span class="pre">/pico_right_*</span></code></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>分别独立控制 <strong>左臂（<code class="docutils literal notranslate"><span class="pre">left</span></code>）</strong> 与 <strong>右臂（<code class="docutils literal notranslate"><span class="pre">right</span></code>）</strong></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>左右离合器完全独立，可单手操作也可双手协同作业</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>中指侧键 <code class="docutils literal notranslate"><span class="pre">Grip</span></code>（松开 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p><strong>离合脱开（保持不动）</strong>：停止发送 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code>，机械臂稳停在当前位置</p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>当手伸到不舒服的边界时，<strong>松开 Grip 把手收回胸前舒适区，再重新按住 Grip</strong> 即可像挪鼠标一样分段扩大行程</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>中指侧键 <code class="docutils literal notranslate"><span class="pre">Grip</span></code>（按住 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.5</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p><strong>离合啮合（锚定跟随）</strong>：锁存当前手柄位姿 <span class="math notranslate nohighlight">\(T_{\text{vr,anchor}}\)</span> 与机械臂末端位姿 <span class="math notranslate nohighlight">\(T_{\text{robot,anchor}}\)</span>，经 <strong><code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code> 软启动</strong>平滑进入 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 1:1 跟随</p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>彻底消除接管瞬间的阶跃猛冲；四合一调度器检测到 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> 后自动切入 <code class="docutils literal notranslate"><span class="pre">cartesian_controller</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>手柄推前 / 拉后（<code class="docutils literal notranslate"><span class="pre">±X</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> 平移 <span class="math notranslate nohighlight">\(\Delta x\)</span></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>机械臂末端沿基座参考系 <strong>向前伸出（<code class="docutils literal notranslate"><span class="pre">+X</span></code>）/ 向后收回（<code class="docutils literal notranslate"><span class="pre">-X</span></code>）</strong></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>默认位移缩放比例 <code class="docutils literal notranslate"><span class="pre">position_scale_xyz</span> <span class="pre">=</span> <span class="pre">[1.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0]</span></code>（1:1 等比移动）</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>手柄向左 / 向右（<code class="docutils literal notranslate"><span class="pre">±Y</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> 平移 <span class="math notranslate nohighlight">\(\Delta y\)</span></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>机械臂末端沿基座参考系 <strong>向左横移（<code class="docutils literal notranslate"><span class="pre">+Y</span></code>）/ 向右横移（<code class="docutils literal notranslate"><span class="pre">-Y</span></code>）</strong></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>与操作者面向机械臂前方同向站立时的直觉方向一致</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>手柄上抬 / 下压（<code class="docutils literal notranslate"><span class="pre">±Z</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> 平移 <span class="math notranslate nohighlight">\(\Delta z\)</span></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>机械臂末端沿竖直方向 <strong>上升（<code class="docutils literal notranslate"><span class="pre">+Z</span></code>）/ 下降（<code class="docutils literal notranslate"><span class="pre">-Z</span></code>）</strong></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>底层 QP 求解器自动处理关节限位与零空间肘部姿态</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>手腕翻滚 / 俯仰 / 偏航</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> 四元数 <span class="math notranslate nohighlight">\(\Delta R\)</span></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>机械臂末端法兰执行同步 <strong>Roll / Pitch / Yaw</strong> 三维姿态旋转</p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>软启动期间采用球面线性插值 <span class="math notranslate nohighlight">\(\mathrm{slerp}(I, \Delta R, \alpha)\)</span> 平滑过渡</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>食指扳机 <code class="docutils literal notranslate"><span class="pre">Trigger</span></code>（<code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">1.0</span></code>）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../trigger</span></code></p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p><strong>独立控制 J8 平行夹爪开合</strong>：映射器默认将输入 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">1.0</span></code> 线性转换为指令 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">0.04</span> <span class="pre">m</span></code>。</p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p><strong>夹爪直通不受 Grip 离合限制</strong>：对准目标物体后可先松开 Grip 让手臂稳停，再单独扣动扳机精准抓取</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>追踪遮挡 / 瞬移（异常保护）</strong></p></td>
+<td class="text-left" data-label="ROS 2 原始话题"><p>内部相邻帧差分校验</p></td>
+<td class="text-left" data-label="对机械臂的实际控制效果"><p>若头显摄像头遮挡恢复导致单帧位移 <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.12</span> <span class="pre">m</span></code> 或旋转 <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.60</span> <span class="pre">rad</span></code>，<strong>立即锁存停发目标</strong></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>触发跳变保护后机械臂原地静止；操作者只需<strong>松开 Grip 再重新按住</strong>即可重新建立安全锚点恢复控制</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils"/>
+</section>
+</section>
+</section>
+<section id="stop-stack">
+<span id="id8"></span><h2>5. 安全退出与下电顺序<a class="headerlink" href="#stop-stack" title="Link to this heading">¶</a></h2>
+<p>完成体验后，请按 <strong>“先停上层输入源 → 再停底层控制栈”</strong> 的规范顺序关闭系统：</p>
+<ol class="arabic simple">
+<li><p><strong>松开双柄 Grip 侧键</strong>，确保机械臂处于平稳静止且不会跌落碰撞的安全姿态（必要时可先在 RViz2 关节面板或回零功能中回到下垂姿态）。</p></li>
+<li><p><strong>停止 VR 接收器</strong>：在 Manager 的 <strong>VR 接收</strong> 页点击 <strong><code class="docutils literal notranslate"><span class="pre">停止接收器</span></code></strong>（终端用户按 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> 依次关闭 <code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code> 与 <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr_node</span></code>）。</p></li>
+<li><p><strong>停止 ROS 控制栈</strong>：回到 Manager 的 <strong>ROS 控制栈</strong> 页点击 <strong><code class="docutils literal notranslate"><span class="pre">停止控制栈</span></code></strong>（终端用户按 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> 关闭 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code>）。<code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 会在退栈生命周期（<code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code>）中自动将全部 16 台电机切回 <strong><code class="docutils literal notranslate"><span class="pre">Reset</span></code> 失能安全模式</strong>。</p></li>
+</ol>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id3">前置准备</a><a class="h2" href="#can">1. 设备连接与 CAN 总线启用</a><a class="h2" href="#id4">2. 电机状态点检与安全回零</a><a class="h2" href="#ros-2">3. 启动 ROS 2 控制栈（初级 / 高级模式）</a><a class="h2" href="#vr">4. 启动 VR 遥操作并控制双臂</a><a class="h3" href="#id5">4.1 启动 VR 接收与映射服务</a><a class="h3" href="#vr-operation">4.2 手柄操作流程</a><a class="h3" href="#d">4.3 手柄与机械臂映射（3D 交互演示）</a><a class="h4" href="#id7">手柄按键与运动轴向速查表</a><a class="h2" href="#stop-stack">5. 安全退出与下电顺序</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Arm and gripper command routing in the unified OpenArmX control stack</title>
+<defs><marker id="185ccc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#185ccc"/></marker><marker id="007968" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007968"/></marker><marker id="465e7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465e7b"/></marker></defs>
+<rect width="800" height="560" fill="#f8fbff"/>
+<text x="37" y="45" text-anchor="start" font-size="23" font-weight="700" fill="#162c49">OpenArmX · Control Command Flow</text>
+<text x="760" y="44" text-anchor="end" font-size="18" font-weight="500" fill="#465e7b">Single-Arm View</text>
+<rect x="36" y="70" width="728" height="64" rx="10" fill="#162c49" stroke="#162c49" stroke-width="1.5"/>
+<text x="400" y="110" text-anchor="middle" font-size="19.5" font-weight="650" fill="#fff">Application Layer:   Python Nodes  /  RViz2  /  MoveIt 2  /  VR Mapper</text>
+<path d="M258 135V182" stroke="#185ccc" stroke-width="2.7" fill="none" marker-end="url(#185ccc)"/>
+<text x="271" y="163" text-anchor="start" font-size="17" font-weight="600" fill="#185ccc">Topic / Action</text>
+<rect x="36" y="188" width="444" height="116" rx="10" fill="#eaf2ff" stroke="#b3d0fa" stroke-width="1.5"/>
+<text x="258" y="224" text-anchor="middle" font-size="20.5" font-weight="700" fill="#185ccc">Arm · 4-Channel Arbiter (Mux)</text>
+<text x="258" y="256" text-anchor="middle" font-size="18" font-weight="500" fill="#162c49">Joint Realtime  /  Joint Trajectory</text>
+<text x="258" y="285" text-anchor="middle" font-size="17.5" font-weight="500" fill="#465e7b">Cartesian Realtime  /  Cartesian Trajectory</text>
+<path d="M258 305V344" stroke="#185ccc" stroke-width="2.7" fill="none" marker-end="url(#185ccc)"/>
+<rect x="36" y="349" width="444" height="68" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="258" y="390" text-anchor="middle" font-size="19" font-weight="650" fill="#162c49">ArmHardware  ·  J1 – J7</text>
+<path d="M258 418V440H400" stroke="#465e7b" stroke-width="2.7" fill="none"/>
+<path d="M634 135V182" stroke="#007968" stroke-width="2.7" fill="none" marker-end="url(#007968)"/>
+<text x="647" y="163" text-anchor="start" font-size="16.5" font-weight="600" fill="#007968">Gripper Cmd</text>
+<rect x="504" y="188" width="260" height="116" rx="10" fill="#e2f6f1" stroke="#9adacc" stroke-width="1.5"/>
+<text x="634" y="224" text-anchor="middle" font-size="20" font-weight="700" fill="#007968">Gripper · Decoupled</text>
+<text x="634" y="256" text-anchor="middle" font-size="18" font-weight="500" fill="#162c49">Jaw Opening Width</text>
+<text x="634" y="285" text-anchor="middle" font-size="17" font-weight="500" fill="#465e7b">Independent of Arm Mux</text>
+<path d="M634 305V344" stroke="#007968" stroke-width="2.7" fill="none" marker-end="url(#007968)"/>
+<rect x="504" y="349" width="260" height="68" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="634" y="390" text-anchor="middle" font-size="19" font-weight="650" fill="#162c49">GripperHardware  ·  J8</text>
+<path d="M634 418V440H400" stroke="#465e7b" stroke-width="2.7" fill="none"/>
+<path d="M400 440V462" stroke="#465e7b" stroke-width="2.7" fill="none" marker-end="url(#465e7b)"/>
+<rect x="36" y="467" width="728" height="68" rx="10" fill="#edf3f9" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="400" y="509" text-anchor="middle" font-size="19" font-weight="600" fill="#162c49">Hardware: SocketCAN (Right can0, Left can1)    ·    Simulation: Fake</text>
+</svg>

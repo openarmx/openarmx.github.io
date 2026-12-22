@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 6 · Trajectories &amp; Real-Time Control · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage1/06-trajectory-realtime-control.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage1/06-trajectory-realtime-control.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 6 · Trajectories &amp; Real-Time Control
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-6-trajectories-real-time-control">
+<h1>Chapter 6 · Trajectories &amp; Real-Time Control<a class="headerlink" href="#chapter-6-trajectories-real-time-control" title="Link to this heading">¶</a></h1>
+<p>While Chapters 4 and 5 determine <strong>where</strong> the arm should go, <strong>Trajectory Generation</strong> and <strong>Real-Time Control</strong> determine <strong>how smoothly, quietly, and droop-free it gets there</strong>.</p>
+<p>Beginners writing motor control code hit two classic pitfalls:</p>
+<ol class="arabic simple">
+<li><p>Sending a large target angle jump in one shot, causing a violent mechanical thud or overload trip;</p></li>
+<li><p>Streaming raw 60–90 Hz camera or VR poses straight into 250 Hz QDD motors, amplifying physiological hand tremor and Wi-Fi packet jitter into audible high-frequency vibration.</p></li>
+</ol>
+<p>This chapter shows how OpenArmX solves both via <strong>quintic minimum-jerk splines, 2nd-order critically damped joint shaping, and Pinocchio RNEA gravity compensation</strong>.</p>
+<hr class="docutils"/>
+<section id="path-vs-trajectory">
+<h2>6.1 Path vs. Trajectory<a class="headerlink" href="#path-vs-trajectory" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Path</strong>: A pure <strong>geometric curve</strong> <span class="math notranslate nohighlight">\(\mathcal{P}(s)\)</span> specifying spatial points without any timing.</p></li>
+<li><p><strong>Trajectory</strong>: <strong>Path + Time-Scaling Law <span class="math notranslate nohighlight">\(s(t)\)</span></strong>, prescribing exact position <span class="math notranslate nohighlight">\(q(t)\)</span>, velocity <span class="math notranslate nohighlight">\(\dot{q}(t)\)</span>, and acceleration <span class="math notranslate nohighlight">\(\ddot{q}(t)\)</span> at every instant <span class="math notranslate nohighlight">\(t \in [0, T]\)</span>:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\text{Trajectory } q(t) = \text{Geometric Path } \mathcal{P}(s) \;+\; \text{Time Law } s(t), \qquad s \in [0, 1]\]</div>
+<p>Sending a raw <span class="math notranslate nohighlight">\(45^\circ\)</span> (<code class="docutils literal notranslate"><span class="pre">0.785</span> <span class="pre">rad</span></code>) step with <span class="math notranslate nohighlight">\(K_p = 80\,\text{N\cdot m/rad}\)</span> commands an instantaneous <span class="math notranslate nohighlight">\(&gt;60\,\text{N\cdot m}\)</span> torque spike on frame 1! Trajectory generation slices large moves into hundreds of gentle intermediate references respecting physical velocity and acceleration envelopes.</p>
+</section>
+<hr class="docutils"/>
+<section id="joint-space-vs-cartesian-straight-line-trajectories">
+<h2>6.2 Joint-Space vs. Cartesian Straight-Line Trajectories<a class="headerlink" href="#joint-space-vs-cartesian-straight-line-trajectories" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id1">
+<img alt="Side-by-side planar arm comparison showing curved TCP motion under joint-space interpolation versus a strict straight line under Cartesian interpolation" decoding="async" height="428" loading="lazy" src="../_images/joint-cartesian-paths.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Same start A and goal B: joint interpolation sweeps a curved arc, whereas Cartesian interpolation tracks sampled points along a straight line.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p><strong>Joint-Space Trajectory (<code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> / JTC)</strong>: Interpolates each of the 7 joints independently from <span class="math notranslate nohighlight">\(q_{\text{start}}\)</span> to <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>. Fast, no per-step IK needed, and serves as MoveIt 2’s execution backend.</p></li>
+<li><p><strong>Cartesian Straight-Line Trajectory (<code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code> / CTC)</strong>: Linearly interpolates 3D position + <strong>SLERP</strong> quaternion orientation along a true spatial line, solving IK across dense samples. OpenArmX CTC runs <strong><code class="docutils literal notranslate"><span class="pre">strict</span></code> whole-path pre-checking</strong> in memory before moving a single motor so invalid or out-of-limit paths are rejected safely upfront!</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="polynomial-splines-why-robots-love-quintic-minimum-jerk">
+<h2>6.3 Polynomial Splines: Why Robots Love Quintic Minimum-Jerk<a class="headerlink" href="#polynomial-splines-why-robots-love-quintic-minimum-jerk" title="Link to this heading">¶</a></h2>
+<p>For normalized time <span class="math notranslate nohighlight">\(\tau = t / T \in [0, 1]\)</span> and <span class="math notranslate nohighlight">\(q(t) = q_0 + (q_f - q_0)\,s(\tau)\)</span>:</p>
+<ol class="arabic simple">
+<li><p><strong>Linear (<span class="math notranslate nohighlight">\(s(\tau) = \tau\)</span>)</strong>: Instantaneous velocity jump at <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=T\)</span> (<span class="math notranslate nohighlight">\(\ddot{q} \to \infty\)</span>) — harsh mechanical shock.</p></li>
+<li><p><strong>Cubic (<span class="math notranslate nohighlight">\(s(\tau) = 3\tau^2 - 2\tau^3\)</span>)</strong>: Zero endpoint velocity, but <strong>nonzero endpoint acceleration</strong> (<span class="math notranslate nohighlight">\(\ddot{s}(0) = +6/T^2\)</span>), causing a step jump in motor current and infinite jerk (<span class="math notranslate nohighlight">\(\dddot{q} \to \infty\)</span>).</p></li>
+<li><p><strong>Quintic Minimum-Jerk (<span class="math notranslate nohighlight">\(s(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5\)</span>)</strong>: Enforces <strong>continuous zero velocity AND zero acceleration</strong> at both start and end:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\dot{q}(t) = \frac{q_f - q_0}{T}\left(30\tau^2 - 60\tau^3 + 30\tau^4\right), \qquad \ddot{q}(t) = \frac{q_f - q_0}{T^2}\left(60\tau - 180\tau^2 + 120\tau^3\right)\]</div>
+<figure class="align-default" id="id2">
+<img alt="Plots of position, velocity, and acceleration for linear, cubic, and quintic interpolation showing quintic starting and ending with both zero velocity and zero acceleration" decoding="async" height="292" loading="lazy" src="../_images/interpolation.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Normalized time plots comparing linear, cubic, and quintic profiles. Only quintic achieves zero acceleration at both endpoints.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Compare boundary smoothness of cubic vs. quintic polynomial trajectories."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="4"></span>q0</span><span class="p">,</span> <span class="n">qf</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="6"></span>for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pos_fn</span><span class="p">,</span> <span class="n">vel_fn</span><span class="p">,</span> <span class="n">acc_fn</span> <span class="ow">in</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="7"></span>    <span class="p">(</span><span class="s2">"Cubic  "</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mi">3</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="n">u</span> <span class="o">-</span> <span class="mi">6</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span> <span class="o">-</span> <span class="mi">12</span><span class="o">*</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="p">(</span><span class="s2">"Quintic"</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mi">10</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">15</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">30</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">60</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">30</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="o">*</span><span class="n">u</span> <span class="o">-</span> <span class="mi">180</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">120</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="15"></span>]:</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"=== </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">u</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Start t=0.0s"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Mid   t=1.0s"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"End   t=2.0s"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]:</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="n">q</span> <span class="o">=</span> <span class="n">q0</span> <span class="o">+</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">pos_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="n">dq</span> <span class="o">=</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">vel_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="n">ddq</span> <span class="o">=</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">acc_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: pos=</span><span class="si">{</span><span class="n">q</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad | vel=</span><span class="si">{</span><span class="n">dq</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> rad/s | acc=</span><span class="si">{</span><span class="n">ddq</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> rad/s^2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="suppressing-real-time-streaming-jitter-2nd-order-critically-damped-shaper">
+<h2>6.4 Suppressing Real-Time Streaming Jitter: 2nd-Order Critically Damped Shaper<a class="headerlink" href="#suppressing-real-time-streaming-jitter-2nd-order-critically-damped-shaper" title="Link to this heading">¶</a></h2>
+<p>During VR teleoperation, visual servoing, or VLA policy inference, future waypoints are unknown — targets arrive frame-by-frame at <code class="docutils literal notranslate"><span class="pre">30–90</span> <span class="pre">Hz</span></code> with hand tremor and network jitter while <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> runs at <strong><code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code>)</strong>.</p>
+<p>A simple 1st-order low-pass filter still produces velocity corners on step inputs. OpenArmX instead filters joint references through a <strong>2nd-Order Critically Damped Joint Shaper</strong> (<span class="math notranslate nohighlight">\(\zeta = 1.0\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\ddot{y}(t) + 2\zeta\omega_n\,\dot{y}(t) + \omega_n^2\,y(t) = \omega_n^2\,u(t), \qquad \zeta = 1.0\]</div>
+<figure class="align-default" id="id3">
+<img alt="Step response comparison showing underdamped overshoot, critically damped fastest non-overshooting convergence, and sluggish overdamped response" decoding="async" height="412" loading="lazy" src="../_images/damping-step.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Step responses normalized by natural frequency: critical damping (ζ = 1.0) achieves the fastest possible rise with strictly 0% overshoot.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Damping Regime</p></th>
+<th class="head text-left"><p>Dynamic Behavior</p></th>
+<th class="head text-left"><p>Effect on Robot Control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Damping Regime"><p><strong>Underdamped (<span class="math notranslate nohighlight">\(\zeta &lt; 1\)</span>)</strong></p></td>
+<td class="text-left" data-label="Dynamic Behavior"><p>Overshoots and rings</p></td>
+<td class="text-left" data-label="Effect on Robot Control"><p><strong>Dangerous!</strong> Can slam into tabletops during close grasping</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Damping Regime"><p><strong>Overdamped (<span class="math notranslate nohighlight">\(\zeta &gt; 1\)</span>)</strong></p></td>
+<td class="text-left" data-label="Dynamic Behavior"><p>Zero overshoot, sluggish rise</p></td>
+<td class="text-left" data-label="Effect on Robot Control"><p>Feels laggy during VR teleoperation</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Damping Regime"><p><strong>Critically Damped (<span class="math notranslate nohighlight">\(\zeta = 1.0\)</span>)</strong></p></td>
+<td class="text-left" data-label="Dynamic Behavior"><p><strong>Fastest theoretical convergence with 0% overshoot</strong></p></td>
+<td class="text-left" data-label="Effect on Robot Control"><p>Smooths step jitter with continuous position and velocity</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Fast vs. Precision Mode in OpenArmX Manager</strong>: Switching between <strong>Fast</strong> and <strong>Precision</strong> response modes in the GUI tunes <span class="math notranslate nohighlight">\(\omega_n\)</span> and tracking bandwidth — higher <span class="math notranslate nohighlight">\(\omega_n\)</span> for snappy VR responsiveness, narrower <span class="math notranslate nohighlight">\(\omega_n\)</span> for ultra-smooth fine manipulation!</p>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="rigid-body-dynamics-pinocchio-rnea-gravity-compensation">
+<h2>6.5 Rigid-Body Dynamics &amp; Pinocchio RNEA Gravity Compensation<a class="headerlink" href="#rigid-body-dynamics-pinocchio-rnea-gravity-compensation" title="Link to this heading">¶</a></h2>
+<p>Pure PD feedback <span class="math notranslate nohighlight">\(\tau = K_p(q_d - q) - K_d\dot{q}\)</span> cannot generate torque when <span class="math notranslate nohighlight">\(q_d - q = 0\)</span>, forcing a horizontal arm to droop before producing support force. Using the 7-DOF Lagrangian dynamics equation:</p>
+<div class="math notranslate nohighlight">
+\[M(q)\,\ddot{q} + C(q, \dot{q})\,\dot{q} + g(q) = \tau\]</div>
+<figure class="align-default" id="id4">
+<img alt="Uniform link horizontal with moment arm L/2 versus raised 60 degrees where horizontal moment arm shrinks to L/4" decoding="async" height="382" loading="lazy" src="../_images/gravity-arm.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Gravity torque τ = mg·d depends on posture-dependent horizontal moment arm d, doubling between 60° elevation and horizontal extension.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> parses link masses, centers of mass, and inertias from URDF and evaluates <strong>Pinocchio’s Recursive Newton–Euler Algorithm (RNEA)</strong> every <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code> (<code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code>), injecting <span class="math notranslate nohighlight">\(\tau_{\text{ff}}\)</span> directly into the MIT law:</p>
+<div class="math notranslate nohighlight">
+\[\tau_{\text{cmd}} = K_p\,(q_d - q) + K_d\,(\dot{q}_d - \dot{q}) + \tau_{\text{ff}}(q, \dot{q}, \ddot{q}_d)\]</div>
+<p>With gravity actively canceled by <span class="math notranslate nohighlight">\(\tau_{\text{ff}} \approx g(q)\)</span>, gentle <span class="math notranslate nohighlight">\(K_p\)</span> gains achieve millimeter-accurate tracking while remaining safely compliant — and setting <span class="math notranslate nohighlight">\(K_p = 0\)</span> enables weightless two-finger hand-guiding!</p>
+</section>
+<hr class="docutils"/>
+<section id="stage-1-wrap-up">
+<h2>Stage 1 Wrap-Up<a class="headerlink" href="#stage-1-wrap-up" title="Link to this heading">¶</a></h2>
+<p>Congratulations on completing <strong>Stage 1 (Chapters 1–6)</strong>! Next, in <strong>Stage 2 (Chapters 7–10)</strong>, we scale up from standalone scripts to the distributed <strong>ROS 2 Humble</strong> middleware and <strong>MoveIt 2</strong> collision-free dual-arm motion planning!</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/06-trajectory-realtime-control" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#path-vs-trajectory">6.1 Path vs. Trajectory</a><a class="h2" href="#joint-space-vs-cartesian-straight-line-trajectories">6.2 Joint-Space vs. Cartesian Straight-Line Trajectories</a><a class="h2" href="#polynomial-splines-why-robots-love-quintic-minimum-jerk">6.3 Polynomial Splines: Why Robots Love Quintic Minimum-Jerk</a><a class="h2" href="#suppressing-real-time-streaming-jitter-2nd-order-critically-damped-shaper">6.4 Suppressing Real-Time Streaming Jitter: 2nd-Order Critically Damped Shaper</a><a class="h2" href="#rigid-body-dynamics-pinocchio-rnea-gravity-compensation">6.5 Rigid-Body Dynamics &amp; Pinocchio RNEA Gravity Compensation</a><a class="h2" href="#stage-1-wrap-up">Stage 1 Wrap-Up</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

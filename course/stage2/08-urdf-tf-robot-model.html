@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 8 章 · URDF、TF 与机器人模型 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage2/08-urdf-tf-robot-model.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage2/08-urdf-tf-robot-model.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 8 章 · URDF、TF 与机器人模型
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="urdftf">
+<h1>第 8 章 · URDF、TF 与机器人模型<a class="headerlink" href="#urdftf" title="Link to this heading">¶</a></h1>
+<p>在上一章中，我们向控制器发送了一串冷冰冰的数字 <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0.6,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>，RViz2 画面里就立刻出现了一台立体逼真的双臂机器人做出屈肘动作，MoveIt 2 还能自动算出左臂会不会撞上右臂。</p>
+<p>这一切魔法的源头，都来自机器人在软件世界里的“数字基因图纸”——<strong>URDF / Xacro 机器人描述模型</strong>与 <strong>TF2 实时坐标变换树</strong>。</p>
+<hr class="docutils"/>
+<section id="urdf-xacro">
+<h2>8.1 什么是 URDF 与 Xacro？<a class="headerlink" href="#urdf-xacro" title="Link to this heading">¶</a></h2>
+<section id="urdf">
+<h3>1. URDF：机器人的“数字骨架说明书”<a class="headerlink" href="#urdf" title="Link to this heading">¶</a></h3>
+<p><strong>URDF（Unified Robot Description Format，统一机器人描述格式）</strong> 是 ROS 2 标准化的 XML 文件格式。它用树状层级清晰地回答了关于机器人本体的四个终极问题：</p>
+<ol class="arabic simple">
+<li><p><strong>有哪些刚体零件（<code class="docutils literal notranslate"><span class="pre">Link</span></code>）？</strong> 每节零件长什么样、防撞体积多大、有多重？</p></li>
+<li><p><strong>零件之间怎么拼装（<code class="docutils literal notranslate"><span class="pre">Joint</span></code>）？</strong> 谁连着谁、绕哪根轴转、最多能转多少度？</p></li>
+<li><p><strong>躯干、左臂、右臂和夹爪的相对安装位置在哪里？</strong></p></li>
+<li><p><strong>每个关节对应底层哪台 CAN 电机（<code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 硬件映射）？</strong></p></li>
+</ol>
+</section>
+<section id="xacro">
+<h3>2. Xacro：告别复制粘贴的“参数化宏模板”<a class="headerlink" href="#xacro" title="Link to this heading">¶</a></h3>
+<p>OpenArmX 是一台拥有左右对称双臂、共 16 个自由度的机器人。如果直接手写纯静态 URDF，左臂的 7 节连杆和右臂的 7 节连杆得复制粘贴两遍，一旦要修改某个螺孔偏移或更换末端工具，就得改好几处，极易出错。</p>
+<p><strong>Xacro（XML Macros）</strong> 就像是给 XML 加上了“函数、变量与 <code class="docutils literal notranslate"><span class="pre">if/else</span></code> 条件判断”：我们只需编写一份通用的单臂宏 <code class="docutils literal notranslate"><span class="pre">openarmx_arm(arm_id,</span> <span class="pre">reflect,</span> <span class="pre">...)</span></code>，传入 <code class="docutils literal notranslate"><span class="pre">left</span></code> 和 <code class="docutils literal notranslate"><span class="pre">right</span></code> 参数调用两次，就能在启动瞬间动态展开成完整无误的整机 URDF！</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="link-joint">
+<h2>8.2 模型的两大核心积木：<code class="docutils literal notranslate"><span class="pre">Link</span></code>（连杆）与 <code class="docutils literal notranslate"><span class="pre">Joint</span></code>（关节）<a class="headerlink" href="#link-joint" title="Link to this heading">¶</a></h2>
+<p>任何复杂的串联机器人在 URDF 中都是一棵由 <strong><code class="docutils literal notranslate"><span class="pre">Link</span></code>（节点）</strong> 与 <strong><code class="docutils literal notranslate"><span class="pre">Joint</span></code>（有向边）</strong> 交替连接而成的<strong>单根树（Tree）</strong>：</p>
+<figure class="align-default" id="id1">
+<img alt="从 world 经躯干和左右肩分别到两个手腕。每侧 link7 分出 link7_pico 和 hand，hand 再连接 TCP 与两指。" decoding="async" height="596" loading="lazy" src="../_images/urdf-tree.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">方框是连杆，箭头是从父连杆指向子连杆的关节。图中合并了每侧的七个旋转关节，腕部以下省略左右前缀，只保留主要分支。</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>在 OpenArmX 的模型中，主要使用以下三种 <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;</span></code> 类型：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>URDF 关节类型</p></th>
+<th class="head text-left"><p>自由度与运动形式</p></th>
+<th class="head text-left"><p>OpenArmX 中的真实应用</p></th>
+<th class="head text-left"><p>关键安全标签</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="URDF 关节类型"><p><strong><code class="docutils literal notranslate"><span class="pre">revolute</span></code></strong>（限位旋转关节）</p></td>
+<td class="text-left" data-label="自由度与运动形式"><p>绕单轴旋转 1 DOF，有严格物理上下限</p></td>
+<td class="text-left" data-label="OpenArmX 中的真实应用"><p>左右臂主关节 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_joint1</span></code> ~ <code class="docutils literal notranslate"><span class="pre">joint7</span></code></p></td>
+<td class="text-left" data-label="关键安全标签"><p><code class="docutils literal notranslate"><span class="pre">&lt;axis</span> <span class="pre">xyz="..."/&gt;</span></code> 定义转轴，<code class="docutils literal notranslate"><span class="pre">&lt;limit</span> <span class="pre">lower="..."</span> <span class="pre">upper="..."</span> <span class="pre">effort="..."</span> <span class="pre">velocity="..."/&gt;</span></code> 定义软硬限位</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="URDF 关节类型"><p><strong><code class="docutils literal notranslate"><span class="pre">prismatic</span></code></strong>（限位直线滑动关节）</p></td>
+<td class="text-left" data-label="自由度与运动形式"><p>沿单轴直线平移 1 DOF</p></td>
+<td class="text-left" data-label="OpenArmX 中的真实应用"><p>平行夹爪主动指 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_finger_joint1</span></code>（行程 <code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">~</span> <span class="pre">0.044</span> <span class="pre">m</span></code>），另一侧手指通过 <code class="docutils literal notranslate"><span class="pre">&lt;mimic&gt;</span></code> 标签自动镜像联动</p></td>
+<td class="text-left" data-label="关键安全标签"><p><code class="docutils literal notranslate"><span class="pre">&lt;limit</span> <span class="pre">lower="0.0"</span> <span class="pre">upper="0.044"</span> <span class="pre">.../&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="URDF 关节类型"><p><strong><code class="docutils literal notranslate"><span class="pre">fixed</span></code></strong>（刚性固连关节）</p></td>
+<td class="text-left" data-label="自由度与运动形式"><p>0 DOF，两个零件死死拧在一起</p></td>
+<td class="text-left" data-label="OpenArmX 中的真实应用"><p>躯干与世界原点连接、左右肩基座挂载、J7 法兰安装相机支架或自定义工具</p></td>
+<td class="text-left" data-label="关键安全标签"><p>仅需 <code class="docutils literal notranslate"><span class="pre">&lt;origin</span> <span class="pre">xyz="..."</span> <span class="pre">rpy="..."/&gt;</span></code> 指定安装偏移</p></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="align-default" id="id2">
+<img alt="同一视角下，夹爪从闭合到全开时两指各向外平移 44 mm，绿色 TCP 仍在中线上。" decoding="async" height="415" loading="lazy" src="../_images/finger-travel.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">主动指的关节值从 0 增到 0.044 m。从动指通过 <code class="docutils literal notranslate"><span class="pre">mimic</span></code> 跟随，两指的局部移动轴方向相反，因此开口增量为 88 mm。绿色点表示模型定义的 TCP。</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<hr class="docutils"/>
+<section id="visualcollision-inertial">
+<h2>8.3 连杆的“三重身份”：<code class="docutils literal notranslate"><span class="pre">Visual</span></code>、<code class="docutils literal notranslate"><span class="pre">Collision</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Inertial</span></code><a class="headerlink" href="#visualcollision-inertial" title="Link to this heading">¶</a></h2>
+<p>打开任意一节 <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code> 的源码，你会发现它内部整齐地并列着三个子标签。<strong>初学者一定要分清它们各自服务于谁</strong>——这在后续接入自定义夹爪或工具时至关重要：</p>
+<figure class="align-default" id="id3">
+<img alt="同一右臂 link4 的外观网格、碰撞网格和惯性参数。质量约 0.780 kg，质心与连杆原点不重合。" decoding="async" height="391" loading="lazy" src="../_images/link-models.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">取自 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link4</span></code>。这里两份网格的轮廓和面数接近，用途却不同。右图的橙点标出质心。下方 XML 另用一个自定义工具演示三组标签的写法。</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"my_tool_link"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- 1. 视觉层：给人类眼睛和 RViz2 渲染看的外观 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.04"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;&lt;mesh</span><span class="w"> </span><span class="na">filename=</span><span class="s">"package://.../meshes/visual/tool.dae"</span><span class="nt">/&gt;&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/visual&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 2. 碰撞层：给 MoveIt 2 防撞检测器快速算距离的简化外包络 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.04"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">"0.08 0.08 0.08"</span><span class="nt">/&gt;&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/collision&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 3. 惯性动力学层：给 Pinocchio RNEA 算重力补偿力矩的真实质量与惯量 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;inertial&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.035"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;mass</span><span class="w"> </span><span class="na">value=</span><span class="s">"0.350"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;inertia</span><span class="w"> </span><span class="na">ixx=</span><span class="s">"0.0004"</span><span class="w"> </span><span class="na">ixy=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">ixz=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">iyy=</span><span class="s">"0.0004"</span><span class="w"> </span><span class="na">iyz=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">izz=</span><span class="s">"0.0003"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/inertial&gt;</span>
+<span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>属性标签</p></th>
+<th class="head text-left"><p>消费者是谁？</p></th>
+<th class="head text-left"><p>工程设计黄金准则</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="属性标签"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code></strong>（视觉外观）</p></td>
+<td class="text-left" data-label="消费者是谁？"><p>RViz2、仿真相机渲染</p></td>
+<td class="text-left" data-label="工程设计黄金准则"><p>可以使用带精细倒角、螺丝纹理和彩色材质的高面数 <code class="docutils literal notranslate"><span class="pre">.dae</span> <span class="pre">/</span> <span class="pre">.stl</span></code> 网格，<strong>完全不影响控制与规划速度</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="属性标签"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code></strong>（碰撞包络）</p></td>
+<td class="text-left" data-label="消费者是谁？"><p>MoveIt 2 / FCL 碰撞检测引擎</p></td>
+<td class="text-left" data-label="工程设计黄金准则"><p><strong>宁简勿繁、略微外扩</strong>！MoveIt 2 每秒要做数千次三维碰撞检测，若直接拿几万个三角面的精细外观网格做碰撞体，规划速度会暴跌十倍；通常使用简化的凸包网格或长方体/圆柱体包络</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="属性标签"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code></strong>（质量与惯量）</p></td>
+<td class="text-left" data-label="消费者是谁？"><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code>（Pinocchio 重力补偿）</strong> 与物理引擎</p></td>
+<td class="text-left" data-label="工程设计黄金准则"><p><strong>必须填写真实物理重量（<code class="docutils literal notranslate"><span class="pre">kg</span></code>）与质心坐标（<code class="docutils literal notranslate"><span class="pre">m</span></code>）！</strong> 回顾第 6 章的重力补偿公式 <span class="math notranslate nohighlight">\(\tau_{\text{ff}} = g(q)\)</span>：如果你在末端装了一个 <span class="math notranslate nohighlight">\(0.5\,\text{kg}\)</span> 的重型夹具却不在 <code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code> 中声明（或错写成 <code class="docutils literal notranslate"><span class="pre">0</span></code>），MIT 模式下机械臂手腕就会因为少算了这 <span class="math notranslate nohighlight">\(0.5\,\text{kg}\)</span> 的重力矩而轻微低头！</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="openarmx">
+<h2>8.4 OpenArmX 三包解耦描述架构<a class="headerlink" href="#openarmx" title="Link to this heading">¶</a></h2>
+<p>为了方便高校与企业开发者随时拆掉原装第 8 关节夹爪、换上自研的灵巧手、吸盘或六维力传感器，OpenArmX 没有把所有零件焊死在一个巨大的 URDF 包里，而是采用了高度模块化的 <strong>三层解耦描述包设计</strong>（位于 <code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/openarmx_description/</span></code>）：</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_arm_description</span></code>（纯 7 轴机械臂本体包）</strong>：
+只负责 <code class="docutils literal notranslate"><span class="pre">link0</span></code> 到 <code class="docutils literal notranslate"><span class="pre">link7</span></code> 的 7 个自由度机械臂与 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span> <span class="pre">/</span> <span class="pre">limits.yaml</span></code> 几何限位表，末端干净利落地停在 <strong><code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link7</span></code> 沿 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 轴偏移 <code class="docutils literal notranslate"><span class="pre">0.115</span> <span class="pre">m</span></code> 的标准物理法兰面</strong>。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_gripper_description</span></code>（独立末端夹爪包）</strong>：
+单独描述原装平行夹爪（<code class="docutils literal notranslate"><span class="pre">ee_type:=openarmx_hand</span></code>）。当你不需要原装夹爪时，只需在启动参数中传入 <code class="docutils literal notranslate"><span class="pre">ee_type:=none</span></code>（或单侧 <code class="docutils literal notranslate"><span class="pre">left_ee_type:=none</span></code>），整套原装夹爪模型与硬件接口就会被彻底卸载！</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description</span></code>（整机总装集成包）</strong>：
+顶层入口 <code class="docutils literal notranslate"><span class="pre">urdf/robot/openarmx.urdf.xacro</span></code>，负责把躯干底座（<code class="docutils literal notranslate"><span class="pre">openarmx_body</span></code>）、左右两条 7 轴手臂以及你指定的末端执行器像拼乐高一样组装成整机，并注入 <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 硬件驱动插件声明。</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="tf2-robot-state-publisher">
+<h2>8.5 TF2 实时坐标树与 <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code><a class="headerlink" href="#tf2-robot-state-publisher" title="Link to this heading">¶</a></h2>
+<p>有了 URDF 静态图纸还不够——机械臂一旦动起来，手腕相机相对躯干底座的三维位置每一毫秒都在变化！ROS 2 是如何让系统里所有节点随时查到“此时此刻任意两个坐标系之间的相对位姿”的呢？</p>
+<p><strong>TF2</strong> 负责查询不同坐标系间的变换。节点 <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> 结合机器人描述和关节状态计算并发布这些变换。</p>
+<figure class="align-default" id="id4">
+<img alt="机器人状态发布器结合 URDF 和关节状态，在 /tf_static 与 /tf 上发布固定与活动关节的变换" decoding="async" height="520" loading="lazy" src="../_images/tf-pipeline.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">固定安装关系由 URDF 给出，活动关节的变换还需要实时关节状态。RViz2 与 tf2_echo 都可以使用这些变换。</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/tf_static</span></code></strong>：所有 <code class="docutils literal notranslate"><span class="pre">fixed</span></code> 固定关节（如躯干到左右肩基座、法兰到相机光心）只需在启动时广播一次，永久有效；</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/tf</span></code></strong>：所有 <code class="docutils literal notranslate"><span class="pre">revolute</span> <span class="pre">/</span> <span class="pre">prismatic</span></code> 活动关节在每个周期算出最新的父子齐次变换矩阵 <span class="math notranslate nohighlight">\({}^{i-1}T_i(q_i)\)</span> 并持续广播；</p></li>
+<li><p><strong>跨层级自动矩阵连乘 + 时间戳插值</strong>：当你的视觉节点向 TF2 提问“请告诉我 <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">ms</span></code> 前拍下照片那一刻，左腕相机在右夹爪坐标系下的位姿是多少？”时，TF2 会自动沿着整棵树做逆变换与矩阵连乘，并按时间戳做精确插值！</p></li>
+</ul>
+</section>
+<hr class="docutils"/>
+<section id="xacro-tf">
+<h2>8.6 动手实战：展开 Xacro、校验骨架树与查询实时 TF<a class="headerlink" href="#xacro-tf" title="Link to this heading">¶</a></h2>
+<p>在已编译的工作空间根目录打开终端。以下实验无需连接真机。</p>
+<section id="xacro-urdf-check-urdf">
+<h3>实验 1：将 Xacro 宏展开为纯 URDF 并用 <code class="docutils literal notranslate"><span class="pre">check_urdf</span></code> 体检<a class="headerlink" href="#xacro-urdf-check-urdf" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="c1"># 1. 将双臂总装 Xacro（保留原装夹爪）展开生成到 /tmp/openarmx_check.urdf</span>
+xacro<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>openarmx_integrated_description<span class="k">)</span><span class="s2">/urdf/robot/openarmx.urdf.xacro"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bimanual:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>ee_type:<span class="o">=</span>openarmx_hand<span class="w"> </span>&gt;<span class="w"> </span>/tmp/openarmx_check.urdf
+
+<span class="c1"># 2. 使用官方工具校验 XML 语法并打印整机树状连杆拓扑</span>
+check_urdf<span class="w"> </span>/tmp/openarmx_check.urdf
+</pre></div>
+</div>
+<p>终端末尾打印出 <code class="docutils literal notranslate"><span class="pre">robot</span> <span class="pre">name</span> <span class="pre">is:</span> <span class="pre">openarmx</span></code> 以及从 <code class="docutils literal notranslate"><span class="pre">world</span></code> 分叉至左右臂 <code class="docutils literal notranslate"><span class="pre">link1..link7</span></code> 和 <code class="docutils literal notranslate"><span class="pre">finger</span></code> 的完整父子树图，即代表模型 100% 合法！（试着把 <code class="docutils literal notranslate"><span class="pre">ee_type:=openarmx_hand</span></code> 改成 <code class="docutils literal notranslate"><span class="pre">ee_type:=none</span></code> 再跑一次，你会发现左右夹爪连杆瞬间从树上干净卸除了！）</p>
+</section>
+<section id="tf2-echo">
+<span id="tf-model-start"></span><h3>实验 2：实时追踪右臂末端在躯干系下的三维坐标（<code class="docutils literal notranslate"><span class="pre">tf2_echo</span></code>）<a class="headerlink" href="#tf2-echo" title="Link to this heading">¶</a></h3>
+<p>在终端 1 启动仿真控制栈：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>在终端 2 运行 <code class="docutils literal notranslate"><span class="pre">tf2_echo</span></code>，查询躯干基座 <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code> 到右臂第 7 连杆 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code> 的实时变换：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_body_link0<span class="w"> </span>openarmx_right_link7
+</pre></div>
+</div>
+<p>你将看到终端每秒实时刷出平移坐标 <code class="docutils literal notranslate"><span class="pre">Translation:</span> <span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code>、四元数 <code class="docutils literal notranslate"><span class="pre">Rotation:</span> <span class="pre">in</span> <span class="pre">Quaternion</span> <span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">w]</span></code> 以及欧拉角 <code class="docutils literal notranslate"><span class="pre">in</span> <span class="pre">RPY</span> <span class="pre">(radian)</span></code>——如果此时同时运行第 7 章末尾的正弦摆动脚本，你会看到 <code class="docutils literal notranslate"><span class="pre">Translation</span></code> 数值随着肘关节摆动实时平滑跳动，这正是第 4、5 章空间变换与正运动学在 ROS 2 中的鲜活体现！</p>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>进阶实战指引</strong>
+当你准备把自己的末端工具（哪怕先从在 J7 法兰上接一个 <span class="math notranslate nohighlight">\(8\,\text{cm}\)</span> 的黑色正方体开始）接入 OpenArmX 时，请点击左上角返回开发者主文档，查阅 <strong>《URDF 模型解析与末端接入》</strong> 章节——那里提供了可直接复制编译的完整 overlay 功能包模板！</p>
+</div>
+<p>搞懂了 ROS 2 通信与 URDF/TF 数字骨架后，下一步最关键的问题来了：<strong>底层的 16 台物理 CAN 电机到底是怎么跟 ROS 2 对接起来的？OpenArmX 独创的“四合一（Unified）控制栈”内部又是如何运转的？</strong> 下一章《ROS 2 与 OpenArmX 集成》，为你彻底拆解整套控制链路！</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/08-urdf-tf-robot-model" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#urdf-xacro">8.1 什么是 URDF 与 Xacro？</a><a class="h3" href="#urdf">1. URDF：机器人的“数字骨架说明书”</a><a class="h3" href="#xacro">2. Xacro：告别复制粘贴的“参数化宏模板”</a><a class="h2" href="#link-joint">8.2 模型的两大核心积木： Link （连杆）与 Joint （关节）</a><a class="h2" href="#visualcollision-inertial">8.3 连杆的“三重身份”： Visual 、 Collision 与 Inertial</a><a class="h2" href="#openarmx">8.4 OpenArmX 三包解耦描述架构</a><a class="h2" href="#tf2-robot-state-publisher">8.5 TF2 实时坐标树与 robot_state_publisher</a><a class="h2" href="#xacro-tf">8.6 动手实战：展开 Xacro、校验骨架树与查询实时 TF</a><a class="h3" href="#xacro-urdf-check-urdf">实验 1：将 Xacro 宏展开为纯 URDF 并用 check_urdf 体检</a><a class="h3" href="#tf2-echo">实验 2：实时追踪右臂末端在躯干系下的三维坐标（ tf2_echo ）</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

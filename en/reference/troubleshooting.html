@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Troubleshooting &amp; FAQ · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../reference/troubleshooting.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../reference/troubleshooting.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      
+      <span>/</span>Troubleshooting &amp; FAQ
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="troubleshooting-faq">
+<h1>Troubleshooting &amp; FAQ<a class="headerlink" href="#troubleshooting-faq" title="Link to this heading">¶</a></h1>
+<p>This page summarizes common issues and standard diagnostic steps encountered during real-hardware commissioning, simulation, and secondary development on OpenArmX.</p>
+
+<section id="can-interface-fails-to-start-or-bus-is-busy">
+<h2>1 CAN Interface Fails to Start or Bus Is Busy<a class="headerlink" href="#can-interface-fails-to-start-or-bus-is-busy" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Inspect physical SocketCAN link state and error counters:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-details<span class="w"> </span>-statistics<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>can0<span class="w"> </span>can1
+</pre></div>
+</div>
+</li>
+<li><p>Re-initialize CAN 2.0 at <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+</pre></div>
+</div>
+</li>
+<li><p>Verify that two programs are not opening the same CAN interface simultaneously (for example, running a standalone Python go-home script while the ROS 2 real-hardware control stack is active). You can inspect and safely terminate lingering processes from the <strong>Diagnostics</strong> tab in OpenArmX Manager.</p></li>
+</ol>
+</section>
+<section id="unexpected-arm-motion-on-startup-or-commands-being-overridden">
+<h2>2 Unexpected Arm Motion on Startup or Commands Being Overridden<a class="headerlink" href="#unexpected-arm-motion-on-startup-or-commands-being-overridden" title="Link to this heading">¶</a></h2>
+<p>This is typically caused by a leftover background publisher node from an earlier session. Locate active publishers with:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list
+ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/right_forward_position_controller/commands<span class="w"> </span>-v
+ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/right_cartesian_controller/target_pose<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>Stop any unintended publisher node and re-test.</p>
+</section>
+<section id="cartesian-trajectory-ctc-goal-rejected-or-aborted">
+<h2>3 Cartesian Trajectory (CTC) Goal Rejected or Aborted<a class="headerlink" href="#cartesian-trajectory-ctc-goal-rejected-or-aborted" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>IK Limit Violation or Singularity</strong>: Inspect <code class="docutils literal notranslate"><span class="pre">result.message</span></code> returned by <code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code> (or echo <code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_trajectory_controller/validation_event</span></code>) to identify the failing waypoint index and joint name, then adjust waypoint position or orientation.</p></li>
+<li><p><strong>Waypoint Speed Too High</strong>: Default Cartesian speed caps are <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">mm/s</span></code> linear and <code class="docutils literal notranslate"><span class="pre">~28.6</span> <span class="pre">deg/s</span></code> angular. Increase waypoint <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> or lower the velocity scaling factor.</p></li>
+<li><p><strong>Validation Mode</strong>: In <code class="docutils literal notranslate"><span class="pre">strict</span></code> mode, any invalid sample rejects the entire trajectory with zero motion. To execute valid leading waypoints up to the offending point, set <code class="docutils literal notranslate"><span class="pre">allow_partial_execution</span> <span class="pre">=</span> <span class="pre">True</span></code> in the Goal or launch with <code class="docutils literal notranslate"><span class="pre">cartesian_validation_mode:=best_effort</span></code>.</p></li>
+</ol>
+</section>
+<section id="hardware-fault-latch-motion-paused-or-torque-guard-triggered">
+<h2>4 Hardware Fault Latch (<code class="docutils literal notranslate"><span class="pre">MOTION_PAUSED</span></code>) or Torque Guard Triggered<a class="headerlink" href="#hardware-fault-latch-motion-paused-or-torque-guard-triggered" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Open <strong>MotorLoadPanel</strong> in RViz2 and inspect the red top alert banner for the first triggering joint and decoded motor fault code.</p></li>
+<li><p>Clear any physical obstruction, check 48 V power, wiring, and payload, and physically support links that may sag under gravity.</p></li>
+<li><p>Click <strong>Reset</strong> on the faulted joint row to clear the single-axis motor fault and re-enable it.</p></li>
+<li><p>Once all axes report <strong>Running</strong>, click <strong>Rearm Both Arms</strong> at the bottom of the panel to complete manual safety re-arming.</p></li>
+<li><p>If the banner reports a CAN transmit error (<code class="docutils literal notranslate"><span class="pre">CAN</span> <span class="pre">TX</span> <span class="pre">failed</span></code>), check physical USB-CAN cables and restart the control stack.</p></li>
+</ol>
+</section>
+<section id="custom-end-effector-urdf-fails-to-expand-or-load">
+<h2>5 Custom End-Effector URDF Fails to Expand or Load<a class="headerlink" href="#custom-end-effector-urdf-fails-to-expand-or-load" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Validate Xacro expansion and link tree offline using <code class="docutils literal notranslate"><span class="pre">xacro</span></code> and <code class="docutils literal notranslate"><span class="pre">check_urdf</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>xacro<span class="w"> </span>&lt;your_robot.urdf.xacro&gt;<span class="w"> </span>left_ee_type:<span class="o">=</span>none<span class="w"> </span>right_ee_type:<span class="o">=</span>none<span class="w"> </span>&gt;<span class="w"> </span>/tmp/check.urdf
+check_urdf<span class="w"> </span>/tmp/check.urdf
+</pre></div>
+</div>
+</li>
+<li><p>Confirm that <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> installs <code class="docutils literal notranslate"><span class="pre">urdf/</span></code> and <code class="docutils literal notranslate"><span class="pre">launch/</span></code>, and that you ran <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> followed by <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">install/setup.bash</span></code>.</p></li>
+<li><p>Verify that the parent link is <code class="docutils literal notranslate"><span class="pre">openarmx_left_link7</span></code> or <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code>, and pass <code class="docutils literal notranslate"><span class="pre">hand:=false</span></code> (or <code class="docutils literal notranslate"><span class="pre">left_ee_type:=none</span> <span class="pre">right_ee_type:=none</span></code>) to <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> so the stock J8 gripper links and hardware blocks are cleanly excluded.</p></li>
+</ol>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#can-interface-fails-to-start-or-bus-is-busy">1 CAN Interface Fails to Start or Bus Is Busy</a><a class="h2" href="#unexpected-arm-motion-on-startup-or-commands-being-overridden">2 Unexpected Arm Motion on Startup or Commands Being Overridden</a><a class="h2" href="#cartesian-trajectory-ctc-goal-rejected-or-aborted">3 Cartesian Trajectory (CTC) Goal Rejected or Aborted</a><a class="h2" href="#hardware-fault-latch-motion-paused-or-torque-guard-triggered">4 Hardware Fault Latch ( MOTION_PAUSED ) or Torque Guard Triggered</a><a class="h2" href="#custom-end-effector-urdf-fails-to-expand-or-load">5 Custom End-Effector URDF Fails to Expand or Load</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

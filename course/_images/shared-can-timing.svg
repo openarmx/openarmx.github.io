@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="318" viewBox="0 0 800 318" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>默认分频下的十个控制周期</title>
+
+<rect width="800" height="318" fill="#f8fbff"/>
+<text x="36" y="45" text-anchor="start" font-size="23" font-weight="700" fill="#162c49">同一条 CAN 总线上的调度周期</text>
+<text x="34" y="122" text-anchor="start" font-size="20" font-weight="700" fill="#185ccc">手臂 J1 – J7</text>
+<text x="34" y="148" text-anchor="start" font-size="17" font-weight="600" fill="#465e7b">250 Hz</text>
+<text x="34" y="211" text-anchor="start" font-size="20" font-weight="700" fill="#007968">夹爪 J8</text>
+<text x="34" y="237" text-anchor="start" font-size="17" font-weight="600" fill="#465e7b">50 Hz</text>
+<text x="198" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">1</text>
+<rect x="172" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M181 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="172" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M192 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="257" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">2</text>
+<rect x="231" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M240 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="231" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M251 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="316" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">3</text>
+<rect x="290" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M299 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="290" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M310 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="375" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">4</text>
+<rect x="349" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M358 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="349" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M369 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="434" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">5</text>
+<rect x="408" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M417 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="408" y="190" width="52" height="52" rx="10" fill="#e2f6f1" stroke="#cbd9e9" stroke-width="1.5"/>
+<circle cx="434" cy="216" r="11" fill="#007968" stroke="#fff" stroke-width="2"/>
+<text x="493" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">6</text>
+<rect x="467" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M476 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="467" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M487 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="552" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">7</text>
+<rect x="526" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M535 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="526" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M546 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="611" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">8</text>
+<rect x="585" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M594 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="585" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M605 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="670" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">9</text>
+<rect x="644" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M653 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="644" y="190" width="52" height="52" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M664 216h12" stroke="#cbd9e9" stroke-width="3" fill="none"/>
+<text x="729" y="86" text-anchor="middle" font-size="17" font-weight="600" fill="#465e7b">10</text>
+<rect x="703" y="102" width="52" height="52" rx="10" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="1.5"/>
+<path d="M712 128h34" stroke="#185ccc" stroke-width="7" fill="none"/>
+<rect x="703" y="190" width="52" height="52" rx="10" fill="#e2f6f1" stroke="#cbd9e9" stroke-width="1.5"/>
+<circle cx="729" cy="216" r="11" fill="#007968" stroke="#fff" stroke-width="2"/>
+<path d="M173 260v9h287v-9" stroke="#465e7b" stroke-width="1.8" fill="none"/>
+<text x="317" y="297" text-anchor="middle" font-size="18" font-weight="600" fill="#465e7b">5 × 4 ms = 20 ms</text>
+<path d="M468 260v9h287v-9" stroke="#465e7b" stroke-width="1.8" fill="none"/>
+<text x="612" y="297" text-anchor="middle" font-size="18" font-weight="600" fill="#465e7b">5 × 4 ms = 20 ms</text>
+</svg>

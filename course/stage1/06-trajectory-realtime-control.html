@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 6 章 · 轨迹与实时控制 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage1/06-trajectory-realtime-control.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage1/06-trajectory-realtime-control.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 6 章 · 轨迹与实时控制
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第 6 章 · 轨迹与实时控制<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>如果说第 4、5 章的运动学决定了机械臂“<strong>该去哪里</strong>”，那么本章的<strong>轨迹规划（Trajectory Generation）与实时控制（Real-Time Control）</strong> 就决定了机械臂“<strong>如何优雅、平稳、不抖动、不垂头地走过去</strong>”。</p>
+<p>初学者自己写代码控制真实机械臂时，最常踩的两个坑就是：</p>
+<ol class="arabic simple">
+<li><p>直接往电机发送一个跨度很大的目标角度，结果机械臂“哐”的一声剧烈弹跳甚至触发过载保护；</p></li>
+<li><p>接入相机或 VR 手柄做高频实时跟踪时，人手微小的生理颤抖或网络包间隔波动被电机原样放大，导致机械臂末端持续嗡鸣抖动。</p></li>
+</ol>
+<p>读完本章，你将彻底理解工业机器人与 OpenArmX 是如何用<strong>五次多项式插值、二阶临界阻尼关节整形器以及 Pinocchio RNEA 动力学重力补偿</strong>完美化解这些难题的。</p>
+<hr class="docutils"/>
+<section id="path-vs-trajectory">
+<h2>6.1 路径（Path）vs 轨迹（Trajectory）<a class="headerlink" href="#path-vs-trajectory" title="Link to this heading">¶</a></h2>
+<p>在日常生活中我们常把“路径”和“轨迹”混为一谈，但在机器人控制中它们有着严格的区分：</p>
+<ul class="simple">
+<li><p><strong>路径（Path）</strong>：纯粹的<strong>空间几何曲线</strong>，只规定“经过哪些空间点”，不包含任何时间信息。好比高德地图上从起点画到终点的一条蓝线。</p></li>
+<li><p><strong>轨迹（Trajectory）</strong>：<strong>路径 + 时间调度律（Time Scaling）</strong>，即明确规定在每一个时刻 <span class="math notranslate nohighlight">\(t \in [0, T]\)</span> 机械臂必须处于什么位置 <span class="math notranslate nohighlight">\(q(t)\)</span>、具有多快的速度 <span class="math notranslate nohighlight">\(\dot{q}(t)\)</span> 以及多大的加速度 <span class="math notranslate nohighlight">\(\ddot{q}(t)\)</span>。好比高铁列车时刻表，精确规定了何时平稳加速出站、何时巡航、何时柔和制动进站。</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\text{轨迹 } q(t) = \text{几何路径 } \mathcal{P}(s) \;+\; \text{时间映射函数 } s(t), \qquad s \in [0, 1]\]</div>
+<p>为什么不能省掉轨迹规划，直接把终点 <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span> 发给电机？
+假设机械臂当前在 <span class="math notranslate nohighlight">\(0^\circ\)</span>，你直接下发 <span class="math notranslate nohighlight">\(45^\circ\)</span>（约 <span class="math notranslate nohighlight">\(0.785\,\text{rad}\)</span>）。在收到指令的那一个控制周期（<span class="math notranslate nohighlight">\(4\,\text{ms}\)</span>）内，位置误差瞬间达到 <span class="math notranslate nohighlight">\(0.785\,\text{rad}\)</span>，按 <span class="math notranslate nohighlight">\(K_p = 80\,\text{N\cdot m/rad}\)</span> 计算，电机会在瞬间爆发超过 <span class="math notranslate nohighlight">\(60\,\text{N\cdot m}\)</span> 的阶跃力矩冲击！<strong>平滑轨迹规划的本质，就是在时间轴上把巨大的位置跨度切分成几百个连续、微小的中间参考点，让速度与加速度始终处在机械结构舒适的物理包络之内。</strong></p>
+</section>
+<hr class="docutils"/>
+<section id="vs">
+<h2>6.2 关节空间轨迹 vs 笛卡尔空间直线轨迹<a class="headerlink" href="#vs" title="Link to this heading">¶</a></h2>
+<p>根据插值发生在“关节空间”还是“笛卡尔空间”，轨迹控制分为两大类（正好对应 OpenArmX 四合一控制栈中的两大轨迹 Action 控制器）：</p>
+<figure class="align-default" id="id6">
+<img alt="相同的平面二连杆从 A 到 B，关节角插值产生弧线，笛卡尔直线插值经过直线上的采样点。" decoding="async" height="428" loading="lazy" src="../_images/joint-cartesian-paths.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">浅色连杆表示起点和终点，深色表示中间构型。两图的起点和终点完全相同，比较中间时刻的末端高度即可看出区别。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="joint-space-trajectory">
+<h3>1. 关节空间轨迹（Joint-Space Trajectory）<a class="headerlink" href="#joint-space-trajectory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>做法</strong>：先求出终点关节角 <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>，然后让 7 个关节各自独立按照时间平滑函数从 <span class="math notranslate nohighlight">\(q_{\text{start}}\)</span> 过渡到 <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>。</p></li>
+<li><p><strong>特点</strong>：插值过程中无需逐点求逆解。末端路径通常是曲线，途中仍可能经过奇异构型。</p></li>
+<li><p><strong>OpenArmX 对应组件</strong>：<code class="docutils literal notranslate"><span class="pre">left/right_joint_trajectory_controller</span></code>（标准 <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action 接口，也是 MoveIt 2 避障规划的默认底层执行通道）。</p></li>
+</ul>
+</section>
+<section id="cartesian-straight-line-trajectory">
+<h3>2. 笛卡尔空间直线轨迹（Cartesian Straight-Line Trajectory）<a class="headerlink" href="#cartesian-straight-line-trajectory" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>做法</strong>：在三维空间中将起点位姿 <span class="math notranslate nohighlight">\((p_0, R_0)\)</span> 与终点位姿 <span class="math notranslate nohighlight">\((p_1, R_1)\)</span> 连成一条几何直线（位置做三维线性插值，姿态四元数做球面线性插值 <strong>SLERP</strong>），以高密度采样出数百个空间路点，再逐点求解逆运动学得到关节序列。</p></li>
+<li><p><strong>特点</strong>：末端严格走笔直的空间直线（适合水平插拔插头、擦拭桌面、端平装满水的水杯）；但如果直线恰好穿过不可达区域或超限位姿态，中途逆解就会失败。</p></li>
+<li><p><strong>OpenArmX 对应组件</strong>：<code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_trajectory_controller</span></code>（简称 <strong>CTC</strong>）。为了防止机械臂“走到一半才发现前面超限位卡死”，OpenArmX CTC 默认启用 <strong><code class="docutils literal notranslate"><span class="pre">strict</span></code>（严格预检模式）</strong>：在机械臂真正动起来之前，先在内存中对整条直线上的所有加密采样点一次性跑完逆解与关节限位校验（仅当采样点<strong>真正超出</strong>物理限位边界而非恰好等于边界值时才拒绝执行），确认 100% 可行后才下发电机执行！</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id2">
+<h2>6.3 多项式平滑插值：为什么机械臂偏爱“五次多项式”？<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>有了起点 <span class="math notranslate nohighlight">\(q_0\)</span>、终点 <span class="math notranslate nohighlight">\(q_f\)</span> 和总耗时 <span class="math notranslate nohighlight">\(T\)</span>，中间每一时刻 <span class="math notranslate nohighlight">\(t \in [0, T]\)</span> 该怎么插值？让我们对比三种最经典的归一化时间映射函数 <span class="math notranslate nohighlight">\(s(\tau)\)</span>（其中 <span class="math notranslate nohighlight">\(\tau = t / T \in [0, 1]\)</span>，关节位置 <span class="math notranslate nohighlight">\(q(t) = q_0 + (q_f - q_0)\,s(\tau)\)</span>）：</p>
+<section id="s-tau-tau">
+<h3>1. 线性插值：<span class="math notranslate nohighlight">\(s(\tau) = \tau\)</span>（生硬折线 —— 严禁直接用于重载关节）<a class="headerlink" href="#s-tau-tau" title="Link to this heading">¶</a></h3>
+<p>速度在整个过程中是常数 <span class="math notranslate nohighlight">\(\dot{q} = (q_f - q_0)/T\)</span>，这意味着在起步瞬间 <span class="math notranslate nohighlight">\(t=0^+\)</span> 和停止瞬间 <span class="math notranslate nohighlight">\(t=T^-\)</span>，速度发生了瞬时跳变，理论加速度 <span class="math notranslate nohighlight">\(\ddot{q} \to \infty\)</span>，机械臂在起停两端会产生明显的顿挫撞击声。</p>
+</section>
+<section id="cubic-s-tau-3-tau-2-2-tau-3">
+<h3>2. 三次多项式（Cubic）：<span class="math notranslate nohighlight">\(s(\tau) = 3\tau^2 - 2\tau^3\)</span><a class="headerlink" href="#cubic-s-tau-3-tau-2-2-tau-3" title="Link to this heading">¶</a></h3>
+<p>满足起止位置与起止速度为零（<span class="math notranslate nohighlight">\(s(0)=0,\, s(1)=1,\, \dot{s}(0)=0,\, \dot{s}(1)=0\)</span>）。速度曲线变成了平滑的抛物线，<strong>但起止瞬间的加速度不为零</strong>（<span class="math notranslate nohighlight">\(\ddot{s}(0) = +6/T^2\)</span>，<span class="math notranslate nohighlight">\(\ddot{s}(1) = -6/T^2\)</span>）。由于电机力矩与加速度成正比（<span class="math notranslate nohighlight">\(\tau \propto I\ddot{q}\)</span>），起步瞬间电机电流与输出力矩仍会出现阶跃跳变，即 <strong>加加速度（Jerk，<span class="math notranslate nohighlight">\(\dddot{q}\)</span>）无穷大</strong>，高速下容易激发悬臂梁结构残余振动。</p>
+</section>
+<section id="quintic-minimum-jerk-openarmx">
+<h3>3. 五次多项式（Quintic Minimum-Jerk —— OpenArmX 安全平滑标配）<a class="headerlink" href="#quintic-minimum-jerk-openarmx" title="Link to this heading">¶</a></h3>
+<p>进一步强制要求<strong>起步与停止瞬间的位置、速度、加速度三者同时连续且边界为零</strong>（共 6 个边界条件：<span class="math notranslate nohighlight">\(s(0)=0,\, \dot{s}(0)=0,\, \ddot{s}(0)=0\)</span> 以及 <span class="math notranslate nohighlight">\(s(1)=1,\, \dot{s}(1)=0,\, \ddot{s}(1)=0\)</span>），唯一解出著名的 <strong>五次最小加加速度多项式</strong>：</p>
+<div class="math notranslate nohighlight">
+\[s(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5, \qquad \tau = \frac{t}{T} \in [0, 1]\]</div>
+<p>对其求一阶与二阶时间导数，立即得到平滑的速度与加速度前馈曲线：</p>
+<div class="math notranslate nohighlight">
+\[\dot{q}(t) = \frac{q_f - q_0}{T}\left(30\tau^2 - 60\tau^3 + 30\tau^4\right), \qquad \ddot{q}(t) = \frac{q_f - q_0}{T^2}\left(60\tau - 180\tau^2 + 120\tau^3\right)\]</div>
+<figure class="align-default" id="id7">
+<img alt="三种插值的位置、速度、加速度曲线，五次插值在起点和终点的速度及加速度均为零" decoding="async" height="292" loading="lazy" src="../_images/interpolation.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">横轴为归一化时间。对比曲线两端，三次插值的端点速度为零，五次插值的端点加速度也为零。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>你可以运行下面这段 25 行 Python 脚本，直观对比三种插值在起步瞬间（<span class="math notranslate nohighlight">\(t=0\)</span>）与中点（<span class="math notranslate nohighlight">\(t=T/2\)</span>）的速度和加速度表现：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""对比线性、三次多项式与五次多项式插值在起点、中点、终点的运动学平滑度。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="6"></span>q0</span><span class="p">,</span> <span class="n">qf</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span>  <span class="c1"># 从 0 rad 用 2.0 秒平滑旋转到 1.0 rad</span>
+<span aria-hidden="true" class="line-number" data-line="7"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="8"></span>for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pos_fn</span><span class="p">,</span> <span class="n">vel_fn</span><span class="p">,</span> <span class="n">acc_fn</span> <span class="ow">in</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="p">(</span><span class="s2">"三次多项式 (Cubic)  "</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mi">3</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="n">u</span> <span class="o">-</span> <span class="mi">6</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">6</span> <span class="o">-</span> <span class="mi">12</span><span class="o">*</span><span class="n">u</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="p">(</span><span class="s2">"五次多项式 (Quintic)"</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mi">10</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">15</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">6</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">30</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">60</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">30</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="n">T</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>     <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="mi">60</span><span class="o">*</span><span class="n">u</span> <span class="o">-</span> <span class="mi">180</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">120</span><span class="o">*</span><span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">T</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="17"></span>]:</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"=== </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">u</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"起步 t=0.0s"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"中点 t=1.0s"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"停稳 t=2.0s"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]:</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="n">q</span> <span class="o">=</span> <span class="n">q0</span> <span class="o">+</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">pos_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="n">dq</span> <span class="o">=</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">vel_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="n">ddq</span> <span class="o">=</span> <span class="p">(</span><span class="n">qf</span> <span class="o">-</span> <span class="n">q0</span><span class="p">)</span> <span class="o">*</span> <span class="n">acc_fn</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: pos=</span><span class="si">{</span><span class="n">q</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad | vel=</span><span class="si">{</span><span class="n">dq</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> rad/s | acc=</span><span class="si">{</span><span class="n">ddq</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> rad/s^2"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>你会看到：<strong>五次多项式在起步 <code class="docutils literal notranslate"><span class="pre">t=0.0s</span></code> 和停稳 <code class="docutils literal notranslate"><span class="pre">t=2.0s</span></code> 时的速度与加速度全都是严格的 <code class="docutils literal notranslate"><span class="pre">0.000</span></code></strong>！这也是为什么在第 3 章 Python SDK 安全回零以及 OpenArmX 关节轨迹插值中，我们普遍采用五次多项式来生成零冲击曲线。</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id3">
+<h2>6.4 实时控制如何消除抖动？二阶临界阻尼关节整形器<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>五次多项式非常擅长处理“<strong>提前知道终点和总耗时 <span class="math notranslate nohighlight">\(T\)</span></strong>”的离线轨迹规划。但在 <strong>VR 遥操作、视觉伺服（Visual Servoing）或 VLA 大模型实时推理</strong>场景中，控制器根本不知道下一秒用户的手会往哪儿动——外部目标是以 <span class="math notranslate nohighlight">\(30 \sim 90\,\text{Hz}\)</span> 一帧接一帧实时流式涌入的！</p>
+<p>这时就会出现一个棘手的工程矛盾：</p>
+<ul class="simple">
+<li><p>底层 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 与电机驱动环运行在严格的 <strong><span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span>（每 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 一次）</strong>；</p></li>
+<li><p>上层 VR 网络包或视觉目标只有 <span class="math notranslate nohighlight">\(60 \sim 90\,\text{Hz}\)</span>，且混杂着<strong>人手 <span class="math notranslate nohighlight">\(3 \sim 8\,\text{Hz}\)</span> 的生理微颤</strong>与 <strong>Wi-Fi 传输抖动</strong>。</p></li>
+</ul>
+<p>如果把上游阶梯状跳变的目标直接喂给高响应的 QDD 电机，每来一帧新数据电机就猛冲一下，等下一帧之间的几个 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 周期又突然急刹，表现在机械臂末端就是<strong>肉眼可见的连续高频抖动</strong>！</p>
+<section id="id4">
+<h3>为什么一阶低通滤波不够，必须用“二阶临界阻尼关节整形器”？<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>普通的一阶低通滤波器（指数平滑 <span class="math notranslate nohighlight">\(y_k = \alpha u_k + (1-\alpha) y_{k-1}\)</span>）虽然能削弱幅值毛刺，但当输入发生阶跃时，它的<strong>输出速度 <span class="math notranslate nohighlight">\(\dot{y}\)</span> 依然存在瞬时折角跳变</strong>（加速度不连续）。</p>
+<p>为此，OpenArmX 在实时控制器内部设计了专属的 <strong>二阶临界阻尼关节整形器（2nd-Order Critically Damped Joint Shaper）</strong>，把每个关节的参考指令建模为一个具有固有自然频率 <span class="math notranslate nohighlight">\(\omega_n\)</span>、阻尼比严格锁定为 <strong><span class="math notranslate nohighlight">\(\zeta = 1.0\)</span></strong> 的物理二阶动力系统：</p>
+<div class="math notranslate nohighlight">
+\[\ddot{y}(t) + 2\zeta\omega_n\,\dot{y}(t) + \omega_n^2\,y(t) = \omega_n^2\,u(t), \qquad \zeta = 1.0\]</div>
+<figure class="align-default" id="id8">
+<img alt="相同阶跃输入下，欠阻尼曲线越过目标并振荡，临界阻尼曲线平滑接近目标，过阻尼曲线上升更慢。" decoding="async" height="412" loading="lazy" src="../_images/damping-step.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">三条曲线从静止开始，目标值均为 1。先看是否越过目标，再比较接近目标所需的时间。横轴用自然频率归一化，曲线由上式计算。</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>其中 <span class="math notranslate nohighlight">\(u(t)\)</span> 是上游逆解算出的原始粗糙关节目标，<span class="math notranslate nohighlight">\(y(t), \dot{y}(t), \ddot{y}(t)\)</span> 是整形器实时输出给电机的平滑参考位置、平滑参考速度与加速度：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>阻尼比区间</p></th>
+<th class="head text-left"><p>动态响应特性</p></th>
+<th class="head text-left"><p>对机械臂实时控制的影响</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="阻尼比区间"><p><strong>欠阻尼（<span class="math notranslate nohighlight">\(\zeta &lt; 1\)</span>）</strong></p></td>
+<td class="text-left" data-label="动态响应特性"><p>像软弹簧一样冲过头再来回震荡收敛</p></td>
+<td class="text-left" data-label="对机械臂实时控制的影响"><p><strong>危险！</strong> 存在超调（Overshoot），抓桌面物体时会一头撞上桌面</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="阻尼比区间"><p><strong>过阻尼（<span class="math notranslate nohighlight">\(\zeta &gt; 1\)</span>）</strong></p></td>
+<td class="text-left" data-label="动态响应特性"><p>绝对不超调，但拖泥带水、响应迟钝</p></td>
+<td class="text-left" data-label="对机械臂实时控制的影响"><p>遥操作跟手性变差，操作员感觉“像在水里抡胳膊”</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="阻尼比区间"><p><strong>临界阻尼（<span class="math notranslate nohighlight">\(\zeta = 1.0\)</span>）</strong></p></td>
+<td class="text-left" data-label="动态响应特性"><p><strong>在严格保证 0% 超调的前提下，理论收敛速度最快！</strong></p></td>
+<td class="text-left" data-label="对机械臂实时控制的影响"><p>减弱高频抖动，阶跃输入下位置和速度连续，加速度仍可能突变</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>与 OpenArmX Manager GUI 的对应关系</strong>
+你在 OpenArmX Manager 的 <code class="docutils literal notranslate"><span class="pre">ROS</span> <span class="pre">控制栈</span></code> 面板中看到的 <strong>「快速模式（Fast）」</strong> 与 <strong>「精准模式（Precision）」</strong>，核心调节的正是这套二阶临界阻尼整形器的自然频率带宽 <span class="math notranslate nohighlight">\(\omega_n\)</span> 与跟踪增益——快速模式提高 <span class="math notranslate nohighlight">\(\omega_n\)</span> 以获得极致的 VR 跟手性，精准模式适度收窄带宽以换取更柔和细腻的微操作稳定性！</p>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id5">
+<h2>6.5 从运动学走向动力学：前馈控制与重力补偿<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>最后，让我们把整套控制拼图的最后一块补齐：<strong>动力学（Dynamics）与重力补偿（Gravity Compensation）</strong>。</p>
+<p>如果只靠误差反馈（比如单纯的 PD 控制 <span class="math notranslate nohighlight">\(\tau = K_p(q_d - q) - K_d\dot{q}\)</span>）去控制真实机械臂，你会发现一个无奈的物理事实：<strong>当机械臂水平伸出时，重力一直在往下拉它；如果没有误差（<span class="math notranslate nohighlight">\(q_d - q = 0\)</span>），<span class="math notranslate nohighlight">\(K_p(q_d - q)\)</span> 算出来的支撑力矩就是 <span class="math notranslate nohighlight">\(0\)</span>！</strong> 换句话说，纯反馈控制“必须等手臂先往下垂一段距离、产生静态下垂误差后，才有足够力气撑住自己”。如果你为了减小下垂而把刚度 <span class="math notranslate nohighlight">\(K_p\)</span> 调得极大，机械臂又会变得邦邦硬，丧失柔顺安全性。</p>
+<p>怎么才能<strong>既用很小的柔顺刚度 <span class="math notranslate nohighlight">\(K_p\)</span>，又实现零下垂、高精度的轨迹跟踪</strong>？答案就是引入基于刚体动力学方程的 <strong>前馈力矩补偿（Feedforward Dynamics Compensation）</strong>！</p>
+<p>7 自由度串联机械臂的拉格朗日刚体动力学标准方程为：</p>
+<div class="math notranslate nohighlight">
+\[M(q)\,\ddot{q} + C(q, \dot{q})\,\dot{q} + g(q) = \tau\]</div>
+<p>方程左边三项各自有着非常直观的物理含义：</p>
+<ol class="arabic simple">
+<li><p><strong><span class="math notranslate nohighlight">\(M(q)\,\ddot{q}\)</span>（惯性力矩项）</strong>：与姿态相关的 <span class="math notranslate nohighlight">\(7\times 7\)</span> 对称正定质量惯量矩阵乘以角加速度——手臂伸直时转动惯量比缩拢时大得多；</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(C(q, \dot{q})\,\dot{q}\)</span>（科氏力与离心力项）</strong>：高速多轴联动时关节之间相互甩动产生的耦合力矩；</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(g(q)\)</span>（重力力矩向量）</strong>：在当前姿态 <span class="math notranslate nohighlight">\(q\)</span> 下，地球引力作用在各节连杆质心上所产生的下坠力矩——这也是低中速运动中最主要的外界干扰项！</p></li>
+</ol>
+<figure class="align-default" id="id9">
+<img alt="均匀连杆水平时重力力臂为长度的一半，上抬 60 度后力臂变为长度的四分之一。" decoding="async" height="382" loading="lazy" src="../_images/gravity-arm.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">以长度 L 的均匀连杆为例。重力 mg 始终竖直向下，重力矩大小为 mg 乘以水平力臂 d。两幅图中的质量相同，需要补偿的力矩却相差一倍。</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>在 OpenArmX 的核心算法库 <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> 中，系统在启动时自动加载 URDF 中每一节连杆的质量、质心与转动惯量参数，利用高性能 C++ 刚体动力学引擎 <strong>Pinocchio</strong> 的 <strong>递归牛顿–欧拉算法（RNEA）</strong>，在每个 <span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span> 控制周期内实时算出精确的重力补偿（及逆动力学）前馈力矩 <span class="math notranslate nohighlight">\(\tau_{\text{ff}}\)</span>，注入 MIT 阻抗控制律中：</p>
+<div class="math notranslate nohighlight">
+\[\tau_{\text{cmd}} = \underbrace{K_p\,(q_d - q) + K_d\,(\dot{q}_d - \dot{q})}_{\text{温和柔顺的误差闭环微调}} + \underbrace{\tau_{\text{ff}}(q, \dot{q}, \ddot{q}_d)}_{\text{Pinocchio RNEA 实时抵消连杆自身重力与惯性}}\]</div>
+<p>这样一来：</p>
+<ul class="simple">
+<li><p><strong>当正常跟踪轨迹时</strong>：连杆沉重的自重已经由 <span class="math notranslate nohighlight">\(\tau_{\text{ff}} \approx g(q)\)</span> 100% 主动托住，反馈环只需很温和的 <span class="math notranslate nohighlight">\(K_p\)</span> 就能轻松消除毫弧度级的残余误差，即使碰到人手也柔顺不伤人；</p></li>
+<li><p><strong>当令 <span class="math notranslate nohighlight">\(K_p = 0\)</span>、仅保留微小阻尼 <span class="math notranslate nohighlight">\(K_d\)</span> 与重力前馈 <span class="math notranslate nohighlight">\(g(q)\)</span> 时</strong>：整条机械臂就像漂浮在太空失重舱里一样——你用两根手指就能轻轻拖动它摆出任何姿势，松手后它就能稳稳悬停在空中（即<strong>零力拖动示教模式</strong>）！</p></li>
+</ul>
+</section>
+<hr class="docutils"/>
+<section id="ros-2">
+<h2>阶段一小结：准备迈入 ROS 2 机器人软件生态<a class="headerlink" href="#ros-2" title="Link to this heading">¶</a></h2>
+<p>恭喜你完成了 <strong>阶段一：机械臂结构与控制（第 1 ~ 6 章）</strong> 的全部学习！回顾这 6 章，你已经打通了一条完整的底层硬核知识链：</p>
+<ol class="arabic simple">
+<li><p>认识了 OpenArmX <code class="docutils literal notranslate"><span class="pre">7+1</span></code> 自由度硬件架构与 <code class="docutils literal notranslate"><span class="pre">OB04</span> <span class="pre">/</span> <span class="pre">OB03</span> <span class="pre">/</span> <span class="pre">OB00</span></code> 准直驱电机安全规范；</p></li>
+<li><p>掌握了 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code> 双路 SocketCAN 差分通信与 <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code> 脱离 ROS 的纯 Python 控制；</p></li>
+<li><p>深入理解了电机内部的 <strong>FOC 电流环、级联 PID 与 MIT 阻抗控制律</strong>；</p></li>
+<li><p>掌握了三维空间齐次变换、<strong>标准/改进 D-H 四参数建模</strong>、<strong>7 轴冗余 DLS/QP 零空间逆运动学</strong>、<strong>五次多项式插值、二阶临界阻尼抑抖整形器</strong>以及 <strong>Pinocchio 重力补偿原理</strong>。</p></li>
+</ol>
+<p>然而，真正的具身智能机器人绝不只有“底层算关节角”——它需要同时接入双目相机、VR 头显、碰撞检测器、双臂避障规划器与图形监控面板。如果把所有功能都塞进一个巨大的 Python 脚本里，代码很快就会变成一团无法维护的乱麻。</p>
+<p>从下一章开始，我们将正式进入 <strong>阶段二：ROS 2 与机械臂集成（第 7 ~ 10 章）</strong>，学习全球机器人行业通用的分布式软件神经系统 <strong>ROS 2 Humble</strong> 与 <strong>MoveIt 2 双臂运动规划</strong>！</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/06-trajectory-realtime-control" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#path-vs-trajectory">6.1 路径（Path）vs 轨迹（Trajectory）</a><a class="h2" href="#vs">6.2 关节空间轨迹 vs 笛卡尔空间直线轨迹</a><a class="h3" href="#joint-space-trajectory">1. 关节空间轨迹（Joint-Space Trajectory）</a><a class="h3" href="#cartesian-straight-line-trajectory">2. 笛卡尔空间直线轨迹（Cartesian Straight-Line Trajectory）</a><a class="h2" href="#id2">6.3 多项式平滑插值：为什么机械臂偏爱“五次多项式”？</a><a class="h3" href="#s-tau-tau">1. 线性插值： \(s(\tau) = \tau\) （生硬折线 —— 严禁直接用于重载关节）</a><a class="h3" href="#cubic-s-tau-3-tau-2-2-tau-3">2. 三次多项式（Cubic）： \(s(\tau) = 3\tau^2 - 2\tau^3\)</a><a class="h3" href="#quintic-minimum-jerk-openarmx">3. 五次多项式（Quintic Minimum-Jerk —— OpenArmX 安全平滑标配）</a><a class="h2" href="#id3">6.4 实时控制如何消除抖动？二阶临界阻尼关节整形器</a><a class="h3" href="#id4">为什么一阶低通滤波不够，必须用“二阶临界阻尼关节整形器”？</a><a class="h2" href="#id5">6.5 从运动学走向动力学：前馈控制与重力补偿</a><a class="h2" href="#ros-2">阶段一小结：准备迈入 ROS 2 机器人软件生态</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 8 · URDF, TF &amp; Robot Models · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage2/08-urdf-tf-robot-model.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage2/08-urdf-tf-robot-model.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 8 · URDF, TF &amp; Robot Models
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-8-urdf-tf-robot-models">
+<h1>Chapter 8 · URDF, TF &amp; Robot Models<a class="headerlink" href="#chapter-8-urdf-tf-robot-models" title="Link to this heading">¶</a></h1>
+<p>When we published <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0.6,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code> in Chapter 7, RViz2 rendered a realistic 3D dual-arm robot flexing its elbow, and MoveIt 2 knew its exact collision geometry. Both rely on the robot’s digital blueprint — <strong>URDF / Xacro</strong> — paired with the <strong>TF2 real-time coordinate transform tree</strong>.</p>
+<hr class="docutils"/>
+<section id="what-are-urdf-and-xacro">
+<h2>8.1 What Are URDF and Xacro?<a class="headerlink" href="#what-are-urdf-and-xacro" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>URDF (Unified Robot Description Format)</strong>: An XML tree answering four questions about the robot:</p>
+<ul class="simple">
+<li><p><strong>Which rigid bodies (<code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code>) exist</strong>, and what are their visual meshes, collision shapes, and masses/inertias?</p></li>
+<li><p><strong>How are links connected (<code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;</span></code>)</strong>, around which axes, and within what limits?</p></li>
+<li><p><strong>Where are the torso, left arm, right arm, and grippers mounted?</strong></p></li>
+<li><p><strong>Which CAN actuators map to each joint (<code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code>)?</strong></p></li>
+</ul>
+</li>
+<li><p><strong>Xacro (XML Macros)</strong>: Adds parameterized macros, variables, and conditionals so a single <code class="docutils literal notranslate"><span class="pre">openarmx_arm</span></code> macro instantiates both <code class="docutils literal notranslate"><span class="pre">left</span></code> and <code class="docutils literal notranslate"><span class="pre">right</span></code> 7-DOF arms cleanly without copy-paste duplication.</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="links-and-joints-building-the-kinematic-tree">
+<h2>8.2 Links and Joints: Building the Kinematic Tree<a class="headerlink" href="#links-and-joints-building-the-kinematic-tree" title="Link to this heading">¶</a></h2>
+<p>Every serial/branched robot in URDF forms a single-root <strong>Tree</strong> of alternating <strong><code class="docutils literal notranslate"><span class="pre">Link</span></code> (nodes)</strong> and <strong><code class="docutils literal notranslate"><span class="pre">Joint</span></code> (directed edges)</strong>:</p>
+<figure class="align-default" id="id1">
+<img alt="URDF tree branching from world through openarmx_body_link0 to left and right shoulders, down 7 joints to link7, splitting into link7_pico and hand with TCP and two fingers" decoding="async" height="596" loading="lazy" src="../_images/urdf-tree.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Boxes represent Links; arrows represent Joints from parent to child.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>URDF Joint Type</p></th>
+<th class="head text-left"><p>Motion &amp; DOFs</p></th>
+<th class="head text-left"><p>Usage in OpenArmX</p></th>
+<th class="head text-left"><p>Key Tags</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="URDF Joint Type"><p><strong><code class="docutils literal notranslate"><span class="pre">revolute</span></code></strong></p></td>
+<td class="text-left" data-label="Motion &amp; DOFs"><p>1-DOF bounded rotation</p></td>
+<td class="text-left" data-label="Usage in OpenArmX"><p>Arm joints <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_joint1</span></code> … <code class="docutils literal notranslate"><span class="pre">joint7</span></code></p></td>
+<td class="text-left" data-label="Key Tags"><p><code class="docutils literal notranslate"><span class="pre">&lt;axis</span> <span class="pre">xyz="..."/&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;limit</span> <span class="pre">lower="..."</span> <span class="pre">upper="..."</span> <span class="pre">effort="..."</span> <span class="pre">velocity="..."/&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="URDF Joint Type"><p><strong><code class="docutils literal notranslate"><span class="pre">prismatic</span></code></strong></p></td>
+<td class="text-left" data-label="Motion &amp; DOFs"><p>1-DOF bounded linear slide</p></td>
+<td class="text-left" data-label="Usage in OpenArmX"><p>Active gripper jaw <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_finger_joint1</span></code> (<code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">~</span> <span class="pre">0.044</span> <span class="pre">m</span></code>), mirrored by <code class="docutils literal notranslate"><span class="pre">&lt;mimic&gt;</span></code> on the second jaw</p></td>
+<td class="text-left" data-label="Key Tags"><p><code class="docutils literal notranslate"><span class="pre">&lt;limit</span> <span class="pre">lower="0.0"</span> <span class="pre">upper="0.044"</span> <span class="pre">.../&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="URDF Joint Type"><p><strong><code class="docutils literal notranslate"><span class="pre">fixed</span></code></strong></p></td>
+<td class="text-left" data-label="Motion &amp; DOFs"><p>0-DOF rigid attachment</p></td>
+<td class="text-left" data-label="Usage in OpenArmX"><p>Torso-to-world mount, shoulder mounts, J7 camera brackets &amp; custom tools</p></td>
+<td class="text-left" data-label="Key Tags"><p><code class="docutils literal notranslate"><span class="pre">&lt;origin</span> <span class="pre">xyz="..."</span> <span class="pre">rpy="..."/&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="align-default" id="id2">
+<img alt="Parallel gripper comparison from closed to fully open showing each finger sliding outward by 44 mm while the green TCP stays centered" decoding="async" height="415" loading="lazy" src="../_images/finger-travel.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">As the active prismatic joint moves from 0 to 0.044 m, the mimic joint mirrors it in the opposite local direction while the TCP stays on the centerline.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<hr class="docutils"/>
+<section id="three-roles-inside-every-link-visual-collision-and-inertial">
+<h2>8.3 Three Roles Inside Every <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">Visual</span></code>, <code class="docutils literal notranslate"><span class="pre">Collision</span></code>, and <code class="docutils literal notranslate"><span class="pre">Inertial</span></code><a class="headerlink" href="#three-roles-inside-every-link-visual-collision-and-inertial" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id3">
+<img alt="Comparison of visual mesh, collision mesh, and 0.780 kg center-of-mass inertial properties for openarmx_right_link4" decoding="async" height="391" loading="lazy" src="../_images/link-models.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Visual mesh, collision envelope, and center-of-mass / inertia tensor on openarmx_right_link4.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"my_tool_link"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- 1. Visual: high-detail mesh rendered for human eyes &amp; RViz2 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;visual&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.04"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;&lt;mesh</span><span class="w"> </span><span class="na">filename=</span><span class="s">"package://.../meshes/visual/tool.dae"</span><span class="nt">/&gt;&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/visual&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 2. Collision: simplified convex/primitive envelope for fast MoveIt 2 FCL checks --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;collision&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.04"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;geometry&gt;&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">"0.08 0.08 0.08"</span><span class="nt">/&gt;&lt;/geometry&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/collision&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 3. Inertial: true physical mass &amp; inertia tensor for Pinocchio RNEA gravity compensation --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;inertial&gt;</span>
+<span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.035"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;mass</span><span class="w"> </span><span class="na">value=</span><span class="s">"0.350"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;inertia</span><span class="w"> </span><span class="na">ixx=</span><span class="s">"0.0004"</span><span class="w"> </span><span class="na">ixy=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">ixz=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">iyy=</span><span class="s">"0.0004"</span><span class="w"> </span><span class="na">iyz=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">izz=</span><span class="s">"0.0003"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/inertial&gt;</span>
+<span class="nt">&lt;/link&gt;</span>
+</pre></div>
+</div>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Sub-Tag</p></th>
+<th class="head text-left"><p>Consumer</p></th>
+<th class="head text-left"><p>Engineering Rule of Thumb</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Sub-Tag"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code></strong></p></td>
+<td class="text-left" data-label="Consumer"><p>RViz2 &amp; camera renderers</p></td>
+<td class="text-left" data-label="Engineering Rule of Thumb"><p>Detailed multi-color CAD meshes have zero impact on control or planning speed</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Sub-Tag"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code></strong></p></td>
+<td class="text-left" data-label="Consumer"><p>MoveIt 2 / FCL collision engine</p></td>
+<td class="text-left" data-label="Engineering Rule of Thumb"><p><strong>Keep simple and slightly conservative</strong> (primitives or convex hulls) so thousands of collision checks per second stay sub-millisecond</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Sub-Tag"><p><strong><code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code></strong></p></td>
+<td class="text-left" data-label="Consumer"><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> (Pinocchio RNEA)</strong></p></td>
+<td class="text-left" data-label="Engineering Rule of Thumb"><p><strong>Always enter true mass (<code class="docutils literal notranslate"><span class="pre">kg</span></code>) and CoM (<code class="docutils literal notranslate"><span class="pre">m</span></code>)!</strong> Omitting a <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">kg</span></code> tool mass causes slight wrist droop in MIT mode because gravity feedforward under-compensates</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="openarmx-s-three-package-decoupled-description-design">
+<h2>8.4 OpenArmX’s Three-Package Decoupled Description Design<a class="headerlink" href="#openarmx-s-three-package-decoupled-description-design" title="Link to this heading">¶</a></h2>
+<p>Located under <code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/openarmx_description/</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_arm_description</span></code></strong>: Pure 7-DOF arm (<code class="docutils literal notranslate"><span class="pre">link0</span></code> … <code class="docutils literal notranslate"><span class="pre">link7</span></code>), terminating cleanly at the <strong><code class="docutils literal notranslate"><span class="pre">+0.115</span> <span class="pre">m</span></code> J7 physical flange</strong> without any gripper links.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_gripper_description</span></code></strong>: Standalone J8 parallel gripper (<code class="docutils literal notranslate"><span class="pre">ee_type:=openarmx_hand</span></code>). Passing <code class="docutils literal notranslate"><span class="pre">ee_type:=none</span></code> (or <code class="docutils literal notranslate"><span class="pre">hand:=false</span></code>) detaches the stock gripper model and hardware block completely.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description</span></code></strong>: Top-level <code class="docutils literal notranslate"><span class="pre">urdf/robot/openarmx.urdf.xacro</span></code> assembling the torso (<code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code>), arms, and chosen end-effectors.</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="real-time-tf2-coordinate-tree-robot-state-publisher">
+<h2>8.5 Real-Time TF2 Coordinate Tree &amp; <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code><a class="headerlink" href="#real-time-tf2-coordinate-tree-robot-state-publisher" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id4">
+<img alt="Pipeline diagram showing URDF and /joint_states feeding robot_state_publisher to broadcast /tf_static and /tf for RViz2 and tf2_echo" decoding="async" height="520" loading="lazy" src="../_images/tf-pipeline.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">robot_state_publisher broadcasts fixed transforms once on /tf_static and live joint transforms continuously on /tf.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/tf_static</span></code></strong>: Broadcasts <code class="docutils literal notranslate"><span class="pre">fixed</span></code> transforms once at startup (latched).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/tf</span></code></strong>: Broadcasts <code class="docutils literal notranslate"><span class="pre">revolute</span> <span class="pre">/</span> <span class="pre">prismatic</span></code> transforms <span class="math notranslate nohighlight">\({}^{i-1}T_i(q_i)\)</span> at control rate, enabling time-interpolated relative pose queries across any two frames on the robot!</p></li>
+</ul>
+</section>
+<hr class="docutils"/>
+<section id="hands-on-expand-xacro-validate-urdf-echo-live-tf">
+<h2>8.6 Hands-On: Expand Xacro, Validate URDF &amp; Echo Live TF<a class="headerlink" href="#hands-on-expand-xacro-validate-urdf-echo-live-tf" title="Link to this heading">¶</a></h2>
+<section id="lab-1-expand-xacro-to-urdf-and-run-check-urdf">
+<h3>Lab 1: Expand Xacro to URDF and Run <code class="docutils literal notranslate"><span class="pre">check_urdf</span></code><a class="headerlink" href="#lab-1-expand-xacro-to-urdf-and-run-check-urdf" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="c1"># 1. Expand the dual-arm Xacro into /tmp/openarmx_check.urdf</span>
+xacro<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>openarmx_integrated_description<span class="k">)</span><span class="s2">/urdf/robot/openarmx.urdf.xacro"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bimanual:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>ee_type:<span class="o">=</span>openarmx_hand<span class="w"> </span>&gt;<span class="w"> </span>/tmp/openarmx_check.urdf
+
+<span class="c1"># 2. Validate XML syntax and print the complete link tree</span>
+check_urdf<span class="w"> </span>/tmp/openarmx_check.urdf
+</pre></div>
+</div>
+</section>
+<section id="lab-2-track-live-right-wrist-coordinates-in-base-frame-tf2-echo">
+<span id="tf-model-start"></span><h3>Lab 2: Track Live Right-Wrist Coordinates in Base Frame (<code class="docutils literal notranslate"><span class="pre">tf2_echo</span></code>)<a class="headerlink" href="#lab-2-track-live-right-wrist-coordinates-in-base-frame-tf2-echo" title="Link to this heading">¶</a></h3>
+<p>In Terminal 1, launch the simulated stack:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>In Terminal 2, echo the live transform from <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code> to <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_body_link0<span class="w"> </span>openarmx_right_link7
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Ready to mount your own custom end-effector onto the J7 flange? Click <strong>← Back to OpenArmX Developer Docs</strong> in the top-left sidebar and open <strong>URDF Architecture &amp; End-Effector Mounting</strong> for a complete copy-and-build overlay package template!</p>
+</div>
+<p>Next, how do physical CAN actuators plug into ROS 2, and how does OpenArmX’s <strong>4-in-1 Unified Control Stack</strong> arbitrate motion channels automatically? Let’s dive into <strong>Chapter 9 · ROS 2 &amp; OpenArmX Integration</strong>!</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/08-urdf-tf-robot-model" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#what-are-urdf-and-xacro">8.1 What Are URDF and Xacro?</a><a class="h2" href="#links-and-joints-building-the-kinematic-tree">8.2 Links and Joints: Building the Kinematic Tree</a><a class="h2" href="#three-roles-inside-every-link-visual-collision-and-inertial">8.3 Three Roles Inside Every &lt;link&gt; : Visual , Collision , and Inertial</a><a class="h2" href="#openarmx-s-three-package-decoupled-description-design">8.4 OpenArmX’s Three-Package Decoupled Description Design</a><a class="h2" href="#real-time-tf2-coordinate-tree-robot-state-publisher">8.5 Real-Time TF2 Coordinate Tree &amp; robot_state_publisher</a><a class="h2" href="#hands-on-expand-xacro-validate-urdf-echo-live-tf">8.6 Hands-On: Expand Xacro, Validate URDF &amp; Echo Live TF</a><a class="h3" href="#lab-1-expand-xacro-to-urdf-and-run-check-urdf">Lab 1: Expand Xacro to URDF and Run check_urdf</a><a class="h3" href="#lab-2-track-live-right-wrist-coordinates-in-base-frame-tf2-echo">Lab 2: Track Live Right-Wrist Coordinates in Base Frame ( tf2_echo )</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

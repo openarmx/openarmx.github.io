@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="532" viewBox="0 0 800 532" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>话题、服务和动作的消息方向与返回时机</title>
+<defs><marker id="185ccc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#185ccc"/></marker><marker id="007968" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#007968"/></marker><marker id="b35d09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b35d09"/></marker></defs>
+<rect width="800" height="532" fill="#f8fbff"/>
+<rect x="20" y="22" width="760" height="116" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="43" y="80" text-anchor="start" font-size="23" font-weight="700" fill="#185ccc">Topic</text>
+<text x="43" y="110" text-anchor="start" font-size="18" font-weight="500" fill="#465e7b">持续发布</text>
+<rect x="190" y="54" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="248" y="87" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">发布者</text>
+<rect x="630" y="54" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="688" y="87" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">订阅者</text>
+<text x="468" y="79" text-anchor="middle" font-size="18" font-weight="650" fill="#185ccc">消息  ·  消息  ·  消息</text>
+<path d="M322 90H613" stroke="#185ccc" stroke-width="2.7" fill="none" marker-end="url(#185ccc)"/>
+<rect x="20" y="154" width="760" height="146" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="43" y="227" text-anchor="start" font-size="23" font-weight="700" fill="#007968">Service</text>
+<text x="43" y="257" text-anchor="start" font-size="18" font-weight="500" fill="#465e7b">请求与响应</text>
+<rect x="190" y="201" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="248" y="234" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">客户端</text>
+<rect x="630" y="201" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="688" y="234" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">服务端</text>
+<text x="468" y="202" text-anchor="middle" font-size="18" font-weight="650" fill="#007968">请求</text>
+<path d="M322 213H613" stroke="#007968" stroke-width="2.7" fill="none" marker-end="url(#007968)"/>
+<text x="468" y="250" text-anchor="middle" font-size="18" font-weight="650" fill="#007968">响应</text>
+<path d="M613 261H322" stroke="#007968" stroke-width="2.7" fill="none" marker-end="url(#007968)"/>
+<rect x="20" y="316" width="760" height="194" rx="10" fill="#fff" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="43" y="413" text-anchor="start" font-size="23" font-weight="700" fill="#b35d09">Action</text>
+<text x="43" y="443" text-anchor="start" font-size="18" font-weight="500" fill="#465e7b">长任务</text>
+<rect x="190" y="387" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="248" y="420" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">客户端</text>
+<rect x="630" y="387" width="116" height="52" rx="10" fill="#f2f6fa" stroke="#cbd9e9" stroke-width="1.5"/>
+<text x="688" y="420" text-anchor="middle" font-size="20" font-weight="650" fill="#162c49">服务端</text>
+<text x="468" y="364" text-anchor="middle" font-size="18" font-weight="650" fill="#b35d09">目标</text>
+<path d="M322 375H613" stroke="#b35d09" stroke-width="2.7" fill="none" marker-end="url(#b35d09)"/>
+<text x="468" y="412" text-anchor="middle" font-size="18" font-weight="650" fill="#b35d09">执行反馈（可多次）</text>
+<path d="M613 423H322" stroke="#b35d09" stroke-width="2.7" fill="none" stroke-dasharray="7 5" marker-end="url(#b35d09)"/>
+<text x="468" y="460" text-anchor="middle" font-size="18" font-weight="650" fill="#b35d09">结果</text>
+<path d="M613 471H322" stroke="#b35d09" stroke-width="2.7" fill="none" marker-end="url(#b35d09)"/>
+</svg>

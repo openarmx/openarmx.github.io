@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 2 章 · CAN 总线与通信 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage1/02-can-bus-communication.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage1/02-can-bus-communication.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 2 章 · CAN 总线与通信
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="can">
+<h1>第 2 章 · CAN 总线与通信<a class="headerlink" href="#can" title="Link to this heading">¶</a></h1>
+<p>上一章我们仅用两根细细的双绞信号线（<code class="docutils literal notranslate"><span class="pre">can0</span></code> 与 <code class="docutils literal notranslate"><span class="pre">can1</span></code>），就同时连起了左右臂整整 <strong>16 台一体化关节电机</strong>，并且能以每秒 <strong>250 次（4 毫秒一拍）</strong> 的极高节奏下发力矩指令并收回实时状态。对于刚接触机器人的同学来说，很容易产生两个疑问：</p>
+<ol class="arabic simple">
+<li><p>为什么不用大家最熟悉的 USB 或普通串口（UART）去连每台电机？</p></li>
+<li><p>8 台电机挂在同一根线上同时说话，信号不会“撞车”乱成一团吗？</p></li>
+</ol>
+<p>本章将从零基础视角带你彻底读懂 <strong>CAN 总线（Controller Area Network）</strong> 的工作机理，以及在 Ubuntu Linux 下如何像管理网卡一样轻松驾驭它。</p>
+<hr class="docutils"/>
+<section id="id1">
+<h2>2.1 为什么现代机械臂都偏爱 CAN 总线？<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>设想一条 7 轴机械臂加 1 个夹爪共有 8 台电机。如果采用传统的点对点串口接线，你需要从肩部一路穿过狭小的肘关节和手腕穿进 <strong>8 组独立通信线</strong>——不仅手腕根本穿不下，而且机械臂每天成千上万次弯折，粗重的线束很快就会磨损断裂。</p>
+<p>1986 年由博世（Bosch）为汽车电子发明的 <strong>CAN 总线</strong> 完美解决了这一痛点，并迅速成为足式机器人与力控机械臂的工业标准：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>对比维度</p></th>
+<th class="head text-left"><p>传统点对点串口（UART）</p></th>
+<th class="head text-left"><p>RS-485 半双工轮询总线</p></th>
+<th class="head text-left"><p><strong>CAN 总线（OpenArmX 采用）</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>穿线复杂度</strong></p></td>
+<td class="text-left" data-label="传统点对点串口（UART）"><p>每台电机独立走线，线束极粗</p></td>
+<td class="text-left" data-label="RS-485 半双工轮询总线"><p>双绞线串联（菊花链）</p></td>
+<td class="text-left" data-label="CAN 总线（OpenArmX 采用）"><p><strong>仅需一对双绞线（<code class="docutils literal notranslate"><span class="pre">CAN_H</span> <span class="pre">/</span> <span class="pre">CAN_L</span></code>）串联全臂</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>多节点并发机制</strong></p></td>
+<td class="text-left" data-label="传统点对点串口（UART）"><p>不支持多节点共线</p></td>
+<td class="text-left" data-label="RS-485 半双工轮询总线"><p>主从严格一问一答，从机不能主动抢发</p></td>
+<td class="text-left" data-label="CAN 总线（OpenArmX 采用）"><p><strong>多主对等 + 硬件级非破坏性逐位仲裁（零碰撞丢包）</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>抗电机强磁干扰</strong></p></td>
+<td class="text-left" data-label="传统点对点串口（UART）"><p>单端电平，极易被电机高频 PWM 干扰</p></td>
+<td class="text-left" data-label="RS-485 半双工轮询总线"><p>差分电平，抗干扰较强</p></td>
+<td class="text-left" data-label="CAN 总线（OpenArmX 采用）"><p><strong>差分信号 + 硬件 CRC 校验 + 故障节点自动隔离</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>实时闭环性能</strong></p></td>
+<td class="text-left" data-label="传统点对点串口（UART）"><p>多口同步抖动大</p></td>
+<td class="text-left" data-label="RS-485 半双工轮询总线"><p>轮询延迟随节点数成倍累加</p></td>
+<td class="text-left" data-label="CAN 总线（OpenArmX 采用）"><p><strong>1 Mbps 下单帧仅约 130 μs，轻松支撑 250 Hz 实时力控</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="id2">
+<h2>2.2 物理层揭秘：差分信号与 120 Ω 终端电阻<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>电机运转时内部大电流以数万赫兹高频斩波，周围充满强烈的电磁噪声。如果用单根信号线对地电压（比如 <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">V</span></code> 代表 <code class="docutils literal notranslate"><span class="pre">0</span></code>，<code class="docutils literal notranslate"><span class="pre">3.3</span> <span class="pre">V</span></code> 代表 <code class="docutils literal notranslate"><span class="pre">1</span></code>）传数据，外部电磁干扰让电压抖动 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">V</span></code>，数据就彻底错乱了。</p>
+<section id="can-h-can-l">
+<h3>2.2.1 <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> 与 <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> 的“同涨同跌抵消术”<a class="headerlink" href="#can-h-can-l" title="Link to this heading">¶</a></h3>
+<p>CAN 总线使用两根紧密缠绕在一起的<strong>双绞线</strong>（<code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> 和 <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code>），接收芯片根本不看单根线对地的绝对电压，只看<strong>两根线之间的电压差</strong> <span class="math notranslate nohighlight">\(\Delta V = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}\)</span>：</p>
+<ul class="simple">
+<li><p><strong>隐性电平（逻辑 <code class="docutils literal notranslate"><span class="pre">1</span></code>）</strong>：<span class="math notranslate nohighlight">\(V_{\text{CAN\_H}} \approx 2.5\,\text{V}\)</span>，<span class="math notranslate nohighlight">\(V_{\text{CAN\_L}} \approx 2.5\,\text{V}\)</span>，压差 <span class="math notranslate nohighlight">\(\Delta V \approx 0\,\text{V}\)</span>；</p></li>
+<li><p><strong>显性电平（逻辑 <code class="docutils literal notranslate"><span class="pre">0</span></code>）</strong>：<span class="math notranslate nohighlight">\(V_{\text{CAN\_H}} \approx 3.5\,\text{V}\)</span>，<span class="math notranslate nohighlight">\(V_{\text{CAN\_L}} \approx 1.5\,\text{V}\)</span>，压差 <span class="math notranslate nohighlight">\(\Delta V \approx 2.0\,\text{V}\)</span>。</p></li>
+</ul>
+<figure class="align-default" id="id7">
+<img alt="隐性位两根线均约 2.5 V，显性位 CAN_H 升至 3.5 V，CAN_L 降至 1.5 V" decoding="async" height="348" loading="lazy" src="../_images/can-differential.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">实线表示 CAN_H，虚线表示 CAN_L。两线重合时压差接近 0 V，分开时压差约为 2 V。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>当电机电磁干扰袭来时，紧挨着的两根双绞线会<strong>同时升高或同时降低相同的干扰电压</strong>（共模干扰），一做减法 <span class="math notranslate nohighlight">\(\Delta V\)</span> 瞬间将干扰完全抵消！这就是机械臂大功率满载运动时通信依然零误码的秘密。</p>
+</section>
+<section id="id3">
+<h3>2.2.2 为什么总线首尾需要 120 Ω 终端电阻？<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>在 <strong>1 Mbps</strong> 高速通信下，电信号在导线末端如果遇到开路，会像声波撞到墙壁一样产生<strong>信号反射回波</strong>，导致方波畸变报错。在整条 CAN 菊花链的<strong>最首端（USB-CAN 适配器侧）与最末端各并联一颗 <code class="docutils literal notranslate"><span class="pre">120</span> <span class="pre">Ω</span></code> 终端匹配电阻</strong>（断电时用万用表测量 <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> 与 <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> 之间电阻约为 <span class="math notranslate nohighlight">\(120 \parallel 120 = 60\,\Omega\)</span>），即可干净吸收高频反射能量。</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id4">
+<h2>2.3 数据链路层：扩展帧与“谁优先级高谁先说”<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3>2.3.1 29 位扩展数据帧与无碰撞仲裁<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>CAN 总线上的每一条消息都打包成一帧固定格式的数据包。相比早期只有 11 位标识符的标准帧，OpenArmX 采用表达能力更丰富的 <strong>CAN 2.0B 扩展数据帧</strong>，每一帧核心由两部分构成：</p>
+<ol class="arabic simple">
+<li><p><strong>29 位仲裁标识符（Arbitration ID）</strong>：不仅编码了目标电机的 <strong>CAN ID（<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">~</span> <span class="pre">8</span></code>）</strong>，还编码了指令语义类别（如实时运控指令、使能/失能状态切换、参数只读查询或电机状态反馈）；</p></li>
+<li><p><strong>最高 8 字节紧凑数据载荷（Payload，<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">~</span> <span class="pre">8</span> <span class="pre">Bytes</span></code>）</strong>：在实时 MIT 运控帧中，目标角度、角速度、<code class="docutils literal notranslate"><span class="pre">Kp</span></code>、<code class="docutils literal notranslate"><span class="pre">Kd</span></code> 与前馈力矩会被量化压缩进这短短 8 个字节内，一次收发即可完成单轴全状态闭环。</p></li>
+</ol>
+<p><strong>那两台节点同时发帧怎么办？</strong> CAN 总线利用“显性位 <code class="docutils literal notranslate"><span class="pre">0</span></code> 覆盖隐性位 <code class="docutils literal notranslate"><span class="pre">1</span></code>”的物理特性实现<strong>非破坏性逐位仲裁</strong>：两个节点一边发 ID 一边监听总线，一旦某个节点发的是 <code class="docutils literal notranslate"><span class="pre">1</span></code> 却听到了总线上的 <code class="docutils literal notranslate"><span class="pre">0</span></code>，它立刻明白“有更高优先级的帧正在发送”，于是主动闭嘴转为接收，等对方发完再重发——<strong>高优先级帧丝毫不受耽误，没有任何一帧因为冲突而损坏</strong>。</p>
+</section>
+<section id="mbps-openarmx">
+<h3>2.3.2 1 Mbps 带宽核算与 OpenArmX 双层分频智慧<a class="headerlink" href="#mbps-openarmx" title="Link to this heading">¶</a></h3>
+<p>让我们算一笔简单的工程账：</p>
+<ul class="simple">
+<li><p>在标准 CAN 2.0 <strong>1 Mbps</strong> 波特率下，1 帧带 8 字节数据的 29 位扩展帧（算上帧头、CRC 校验、应答位和位填充）大约占用 <strong><code class="docutils literal notranslate"><span class="pre">130</span> <span class="pre">~</span> <span class="pre">150</span> <span class="pre">bits</span></code></strong>，耗时约 <strong><code class="docutils literal notranslate"><span class="pre">0.14</span> <span class="pre">ms</span></code></strong>；</p></li>
+<li><p>单条手臂在 <strong>250 Hz</strong>（每周期 <code class="docutils literal notranslate"><span class="pre">4.0</span> <span class="pre">ms</span></code>）实时控制下，<code class="docutils literal notranslate"><span class="pre">J1</span> <span class="pre">~</span> <span class="pre">J7</span></code> 共 7 台手臂电机每周期各需“1 帧下发指令 + 1 帧状态回传” = <strong>14 帧</strong>，约占 <code class="docutils literal notranslate"><span class="pre">14</span> <span class="pre">×</span> <span class="pre">0.14</span> <span class="pre">ms</span> <span class="pre">≈</span> <span class="pre">1.96</span> <span class="pre">ms</span></code>（总线负载约 <code class="docutils literal notranslate"><span class="pre">49%</span></code>）；</p></li>
+<li><p>如果第 8 号夹爪电机也按 250 Hz 满速收发，负载会继续攀升；因此 OpenArmX 设计了精巧的 <strong><code class="docutils literal notranslate"><span class="pre">1/5</span></code> 时分复用机制</strong>：<strong><code class="docutils literal notranslate"><span class="pre">J1</span> <span class="pre">~</span> <span class="pre">J7</span></code> 独占 250 Hz 主拍，第 8 号夹爪按 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code>（每 5 拍穿插 1 次）通信</strong>，从而将整条 1 Mbps 总线的峰值负载稳稳锁定在 <strong><code class="docutils literal notranslate"><span class="pre">~60%</span></code> 的黄金安全区内</strong>！</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="linux-socketcan-can">
+<h2>2.4 Linux SocketCAN 实战：把 CAN 总线当网卡用<a class="headerlink" href="#linux-socketcan-can" title="Link to this heading">¶</a></h2>
+<p>在 Windows 或单片机上操作 CAN 往往要调各家厂商私有的 DLL 库；而在 Ubuntu Linux 中，内核原生提供了强大的 <strong>SocketCAN 子系统</strong>——它直接把 USB-CAN 适配器虚拟成标准网络接口（就像有线网卡 <code class="docutils literal notranslate"><span class="pre">eth0</span></code>、无线网卡 <code class="docutils literal notranslate"><span class="pre">wlan0</span></code> 一样，命名为 <code class="docutils literal notranslate"><span class="pre">can0</span></code>、<code class="docutils literal notranslate"><span class="pre">can1</span></code>）。</p>
+<section id="id6">
+<h3>2.4.1 常用终端运维三板斧<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. 查看本机已识别的所有 CAN 接口及当前链路健康度</span>
+ip<span class="w"> </span>-details<span class="w"> </span>-statistics<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can
+
+<span class="c1"># 2. 配置并启动双路 1 Mbps 标准 CAN 2.0 接口（右臂 can0，左臂 can1）</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+
+<span class="c1"># 3. 调试结束后如需关闭接口</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down
+</pre></div>
+</div>
+</section>
+<section id="can-error-active-vs-bus-off">
+<h3>2.4.2 读懂 CAN 总线健康状态（<code class="docutils literal notranslate"><span class="pre">ERROR-ACTIVE</span></code> vs <code class="docutils literal notranslate"><span class="pre">BUS-OFF</span></code>）<a class="headerlink" href="#can-error-active-vs-bus-off" title="Link to this heading">¶</a></h3>
+<p>运行 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-details</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">can0</span></code> 时，重点观察 <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">state</span></code> 这一行：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ERROR-ACTIVE</span></code>（正常健康态）</strong>：收发错误计数器（<code class="docutils literal notranslate"><span class="pre">berr-counter</span> <span class="pre">tx</span> <span class="pre">/</span> <span class="pre">rx</span></code>）均为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 或极低，总线通信完美；</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ERROR-WARNING</span></code> / <code class="docutils literal notranslate"><span class="pre">ERROR-PASSIVE</span></code>（告警 / 被动态）</strong>：通常由波特率配错（例如误配成 500 kbps）、插头松动接触不良或缺少终端电阻引起，错误计数超过 <code class="docutils literal notranslate"><span class="pre">127</span></code>；</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BUS-OFF</span></code>（总线自动脱网保护）</strong>：发送错误计数累计超过 <code class="docutils literal notranslate"><span class="pre">255</span></code> 时，CAN 控制器为避免干扰整条总线会自动断网。排查好接线与供电后，执行一次 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">can0</span> <span class="pre">down</span> <span class="pre">&amp;&amp;</span> <span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">can0</span> <span class="pre">up</span> <span class="pre">type</span> <span class="pre">can</span> <span class="pre">bitrate</span> <span class="pre">1000000</span></code> 即可恢复。</p></li>
+</ul>
+<p>在 OpenArmX 中，所有繁琐的底层二进制帧编解码与时序握手都已经封装在预编译驱动库（C++ <code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code> 与 Python <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver</span></code>）内部。下一章，我们就直接用最简洁的 <strong>Python SDK</strong> 写出你的第一段机械臂交互与控制程序！</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/02-can-bus-communication" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id1">2.1 为什么现代机械臂都偏爱 CAN 总线？</a><a class="h2" href="#id2">2.2 物理层揭秘：差分信号与 120 Ω 终端电阻</a><a class="h3" href="#can-h-can-l">2.2.1 CAN_H 与 CAN_L 的“同涨同跌抵消术”</a><a class="h3" href="#id3">2.2.2 为什么总线首尾需要 120 Ω 终端电阻？</a><a class="h2" href="#id4">2.3 数据链路层：扩展帧与“谁优先级高谁先说”</a><a class="h3" href="#id5">2.3.1 29 位扩展数据帧与无碰撞仲裁</a><a class="h3" href="#mbps-openarmx">2.3.2 1 Mbps 带宽核算与 OpenArmX 双层分频智慧</a><a class="h2" href="#linux-socketcan-can">2.4 Linux SocketCAN 实战：把 CAN 总线当网卡用</a><a class="h3" href="#id6">2.4.1 常用终端运维三板斧</a><a class="h3" href="#can-error-active-vs-bus-off">2.4.2 读懂 CAN 总线健康状态（ ERROR-ACTIVE vs BUS-OFF ）</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

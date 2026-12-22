@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 9 · ROS 2 &amp; OpenArmX Integration · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage2/09-ros2-openarmx-integration.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage2/09-ros2-openarmx-integration.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 9 · ROS 2 &amp; OpenArmX Integration
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-9-ros-2-openarmx-integration">
+<h1>Chapter 9 · ROS 2 &amp; OpenArmX Integration<a class="headerlink" href="#chapter-9-ros-2-openarmx-integration" title="Link to this heading">¶</a></h1>
+<p>Now let’s connect the ROS 2 middleware (Chapter 7) and digital URDF skeleton (Chapter 8) all the way down to physical actuators:</p>
+<ul class="simple">
+<li><p><strong>How does a ROS 2 topic float turn into 3-phase currents across 16 <code class="docutils literal notranslate"><span class="pre">OB04</span> <span class="pre">/</span> <span class="pre">OB03</span> <span class="pre">/</span> <span class="pre">OB00</span></code> actuators?</strong></p></li>
+<li><p><strong>How can OpenArmX run simulation on any laptop without CAN hardware, yet mix MoveIt 2 trajectories and 250 Hz VR teleoperation seamlessly without restarting nodes?</strong></p></li>
+</ul>
+<hr class="docutils"/>
+<section id="end-to-end-architecture-from-socketcan-to-the-4-in-1-unified-stack">
+<h2>9.1 End-to-End Architecture: From SocketCAN to the 4-in-1 Unified Stack<a class="headerlink" href="#end-to-end-architecture-from-socketcan-to-the-4-in-1-unified-stack" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id1">
+<img alt="Four-layer OpenArmX control architecture showing application topics/actions, 4-in-1 arm mux alongside decoupled gripper controller, ArmHardware and GripperHardware plugins, and SocketCAN" decoding="async" height="560" loading="lazy" src="../_images/control-stack.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Trace a command top-to-bottom: 7-DOF arm channels pass through 4-in-1 mux arbitration while the J8 gripper runs independently; simulation swaps hardware plugins for GenericSystem automatically.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Three architectural highlights make secondary development effortless:</p>
+<section id="decoupled-arm-gripper-plugins-250-hz-50-hz-shared-can-scheduling">
+<h3>1. Decoupled Arm/Gripper Plugins &amp; <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span> <span class="pre">+</span> <span class="pre">50</span> <span class="pre">Hz</span></code> Shared-CAN Scheduling<a class="headerlink" href="#decoupled-arm-gripper-plugins-250-hz-50-hz-shared-can-scheduling" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> separates the 7-DOF arm (<code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code>) from the 8th-axis gripper (<code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code>), sharing a single 1 Mbps CAN bus via <code class="docutils literal notranslate"><span class="pre">CanBusScheduler</span></code>:</p>
+<ul class="simple">
+<li><p><strong>J1–J7 Arm Joints</strong>: Dedicated <strong><code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code>) deterministic TX/RX + Pinocchio RNEA gravity feedforward;</p></li>
+<li><p><strong>J8 Parallel Gripper</strong>: <code class="docutils literal notranslate"><span class="pre">1/5</span></code> divided tail slot (<strong><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></strong>, every <code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">ms</span></code>), keeping bus load safe while allowing <code class="docutils literal notranslate"><span class="pre">ee_type:=none</span></code> gripper removal with zero changes to arm control!</p></li>
+</ul>
+<figure class="align-default" id="id2">
+<img alt="Ten 4 ms control cycles illustrating J1-J7 arm communication every cycle and J8 gripper communication every fifth cycle" decoding="async" height="318" loading="lazy" src="../_images/shared-can-timing.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Each column represents one 4 ms (250 Hz) tick: the arm communicates every tick, while the gripper uses every 5th tail slot (20 ms).</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="one-parameter-switch-between-simulation-and-real-hardware">
+<h3>2. One-Parameter Switch Between Simulation and Real Hardware<a class="headerlink" href="#one-parameter-switch-between-simulation-and-real-hardware" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=true</span></code> swaps physical SocketCAN plugins for <code class="docutils literal notranslate"><span class="pre">fake_components/GenericSystem</span></code> while keeping all upper-level Topics and Actions 100% identical.</p>
+</section>
+<section id="execution-unified-4-in-1-automatic-channel-arbitration">
+<h3>3. <code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code> 4-in-1 Automatic Channel Arbitration<a class="headerlink" href="#execution-unified-4-in-1-automatic-channel-arbitration" title="Link to this heading">¶</a></h3>
+<p>Under <strong><code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code> arbitrates Joint RT, Cartesian RT, Joint Trajectory, and Cartesian Trajectory per arm automatically:</p>
+<ul class="simple">
+<li><p><strong>Realtime Channels</strong>: Hold ownership while streaming and release <code class="docutils literal notranslate"><span class="pre">idle_release_s</span> <span class="pre">=</span> <span class="pre">0.30</span> <span class="pre">s</span></code> after the last message;</p></li>
+<li><p><strong>Trajectory Actions</strong>: Lock ownership non-preemptively while an Action Goal is active until completion or cancellation.</p></li>
+</ul>
+<figure class="align-default" id="id3">
+<img alt="Timeline showing Joint RT stream holding mux ownership until 0.30 s after stopping, followed by non-preemptive JTC Action locking out conflicting commands until completion" decoding="async" height="340" loading="lazy" src="../_images/mux-ownership.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Timeline of right-arm mux ownership: red markers indicate conflicting requests rejected while a channel is active or within its 0.30 s release window.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="workspace-layout-throttled-build-rule">
+<h2>9.2 Workspace Layout &amp; Throttled Build Rule<a class="headerlink" href="#workspace-layout-throttled-build-rule" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Top-Level Directory</p></th>
+<th class="head text-left"><p>Contents</p></th>
+<th class="head text-center"><p>Built via <code class="docutils literal notranslate"><span class="pre">colcon</span></code>?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Top-Level Directory"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/</span></code></p></td>
+<td class="text-left" data-label="Contents"><p>Interfaces, hardware plugins, Pinocchio core, 4 controllers, descriptions, bringup &amp; MoveIt 2</p></td>
+<td class="text-center" data-label="Built via colcon ?"><p>Yes (C++ / CMake)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Top-Level Directory"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code></p></td>
+<td class="text-left" data-label="Contents"><p>Cartesian trajectory gateway &amp; 9 bilingual RViz2 panels</p></td>
+<td class="text-center" data-label="Built via colcon ?"><p>Yes (C++ / Qt5)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Top-Level Directory"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_vr/</span></code></p></td>
+<td class="text-left" data-label="Contents"><p>Pico VR UDP bridge &amp; 250 Hz Cartesian mapper</p></td>
+<td class="text-center" data-label="Built via colcon ?"><p>Yes (C++ / Python)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Top-Level Directory"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_motor_manager/</span></code></p></td>
+<td class="text-left" data-label="Contents"><p>Standalone <code class="docutils literal notranslate"><span class="pre">PySide6</span></code> desktop console (not a ROS node)</p></td>
+<td class="text-center" data-label="Built via colcon ?"><p>No (<code class="docutils literal notranslate"><span class="pre">COLCON_IGNORE</span></code>)</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Throttled Build Rule (Important!)</strong>: Heavy Eigen and Pinocchio C++ templates consume significant RAM per compiler thread. <strong>Avoid running unconstrained <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> across all packages at once</strong> — instead rebuild modified packages selectively with 2 threads:</p>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--symlink-install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--parallel-workers<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>openarmx_bringup
+
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="launching-the-4-in-1-control-stack-simulation-vs-real-hardware">
+<h2>9.3 Launching the 4-in-1 Control Stack (Simulation vs. Real Hardware)<a class="headerlink" href="#launching-the-4-in-1-control-stack-simulation-vs-real-hardware" title="Link to this heading">¶</a></h2>
+<section id="simulation-launch-no-hardware-needed">
+<h3>1. Simulation Launch (No Hardware Needed)<a class="headerlink" href="#simulation-launch-no-hardware-needed" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id4">
+<img alt="Annotated OpenArmX Manager ROS Control Stack tab showing Basic Mode, Simulation, MIT, Launch RViz2, and Start Control Stack" decoding="async" height="1040" loading="lazy" src="../_images/gui_ros_control_stack_annotated.png?v=6.1.4" width="1240"/>
+<figcaption>
+<p><span class="caption-text">GUI equivalent in OpenArmX Manager (use either the GUI button or the CLI launch command above, not both simultaneously).</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="real-hardware-launch-dual-1-mbps-socketcan">
+<h3>2. Real-Hardware Launch (Dual 1 Mbps SocketCAN)<a class="headerlink" href="#real-hardware-launch-dual-1-mbps-socketcan" title="Link to this heading">¶</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Pre-Power Safety Checklist</strong>:</p>
+<ol class="arabic simple">
+<li><p>Keep the E-Stop within immediate reach and clear a <code class="docutils literal notranslate"><span class="pre">0.8</span> <span class="pre">m</span></code> radius around both arms;</p></li>
+<li><p><strong>Factory zero calibration is permanently stored in motor Flash — never run “Set Zero”!</strong></p></li>
+<li><p>Default wiring: <strong>Right Arm = <code class="docutils literal notranslate"><span class="pre">can0</span></code></strong>, <strong>Left Arm = <code class="docutils literal notranslate"><span class="pre">can1</span></code></strong> at <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code>.</p></li>
+</ol>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Step 1: Initialize dual 1 Mbps SocketCAN interfaces</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+
+<span class="c1"># Step 2: Launch real-hardware MIT 4-in-1 stack (with Pinocchio RNEA gravity compensation)</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>can_fd:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p>Check mux arbitration state anytime via <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/right_controller_mux/status</span> <span class="pre">--once</span></code>.</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="multi-channel-coding-lab-action-trajectory-gripper-temperature-telemetry">
+<h2>9.4 Multi-Channel Coding Lab: Action Trajectory + Gripper + Temperature Telemetry<a class="headerlink" href="#multi-channel-coding-lab-action-trajectory-gripper-temperature-telemetry" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id5">
+<img alt="12-element Float64MultiArray layout showing indices 0..3 as schema version, sequence, sec, nsec header and indices 4..11 as J1..J8 temperatures" decoding="async" height="293" loading="lazy" src="../_images/temperature-slice.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Telemetry array layout: indices 0..3 carry header metadata, while data[4:12] holds J1–J8 temperatures (°C) or torques (N·m).</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Note that hardware telemetry uses <code class="docutils literal notranslate"><span class="pre">qos_profile_sensor_data</span></code> (<code class="docutils literal notranslate"><span class="pre">Best</span> <span class="pre">Effort</span></code> QoS from Chapter 7):</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Chapter 9 Lab: execute a 3 s right-arm FollowJointTrajectory Action + open gripper + read J1~J8 temperatures."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>from</span><span class="w"> </span><span class="nn">builtin_interfaces.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Duration</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>from</span><span class="w"> </span><span class="nn">control_msgs.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">FollowJointTrajectory</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="9"></span>from</span><span class="w"> </span><span class="nn">rclpy.qos</span><span class="w"> </span><span class="kn">import</span> <span class="n">qos_profile_sensor_data</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="10"></span>from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="11"></span>from</span><span class="w"> </span><span class="nn">trajectory_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointTrajectoryPoint</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="14"></span>class</span><span class="w"> </span><span class="nc">OpenArmXIntegrationDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"openarmx_integration_demo"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">traj_client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>            <span class="bp">self</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>            <span class="n">FollowJointTrajectory</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>            <span class="s2">"/right_joint_trajectory_controller/follow_joint_trajectory"</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">gripper_pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>            <span class="n">Float64MultiArray</span><span class="p">,</span> <span class="s2">"/right_gripper_controller/commands"</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">temp_sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>            <span class="n">Float64MultiArray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>            <span class="s2">"/openarmx_right_hardware_params/motor_temperature"</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">_on_temp</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="n">qos_profile_sensor_data</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_printed_telemetry</span> <span class="o">=</span> <span class="kc">False</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_temp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">Float64MultiArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_printed_telemetry</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">12</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>            <span class="n">temps</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">12</span><span class="p">]]</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Right Arm J1~J8 live temperatures (°C): </span><span class="si">{</span><span class="n">temps</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">_printed_telemetry</span> <span class="o">=</span> <span class="kc">True</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">send_smooth_pose_and_open_gripper</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Waiting for FollowJointTrajectory Action server..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">traj_client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="c1"># Command parallel gripper to 25 mm concurrently</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">grip_msg</span> <span class="o">=</span> <span class="n">Float64MultiArray</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">grip_msg</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.025</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">gripper_pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">grip_msg</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>        <span class="n">goal</span> <span class="o">=</span> <span class="n">FollowJointTrajectory</span><span class="o">.</span><span class="n">Goal</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">joint_names</span> <span class="o">=</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>            <span class="sa">f</span><span class="s2">"openarmx_right_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="n">pt</span> <span class="o">=</span> <span class="n">JointTrajectoryPoint</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="n">pt</span><span class="o">.</span><span class="n">positions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>        <span class="n">pt</span><span class="o">.</span><span class="n">velocities</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">7</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">pt</span><span class="o">.</span><span class="n">time_from_start</span> <span class="o">=</span> <span class="n">Duration</span><span class="p">(</span><span class="n">sec</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">nanosec</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">pt</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Submitting 3.0 s trajectory Goal..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>        <span class="n">future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">traj_client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>        <span class="n">goal_handle</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">goal_handle</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">goal_handle</span><span class="o">.</span><span class="n">accepted</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Goal rejected! Confirm control_mode is mit or csp (not speed)."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>        <span class="n">res_future</span> <span class="o">=</span> <span class="n">goal_handle</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">res_future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>            <span class="sa">f</span><span class="s2">"Trajectory complete! error_code = </span><span class="si">{</span><span class="n">res_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">error_code</span><span class="si">}</span><span class="s2">"</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="73"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">OpenArmXIntegrationDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>        <span class="n">node</span><span class="o">.</span><span class="n">send_smooth_pose_and_open_gripper</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="83"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="safe-shutdown-troubleshooting-quick-table">
+<h2>9.5 Safe Shutdown &amp; Troubleshooting Quick Table<a class="headerlink" href="#safe-shutdown-troubleshooting-quick-table" title="Link to this heading">¶</a></h2>
+<p>Because OpenArmX uses backdrivable QDD actuators, <strong>return both arms to a low hanging posture (or support the forearms) before pressing <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code></strong>, allowing <code class="docutils literal notranslate"><span class="pre">ArmHardware::on_deactivate()</span></code> to place all 16 actuators safely into <code class="docutils literal notranslate"><span class="pre">Reset</span></code> mode.</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Symptom / Error</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Resolution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Symptom / Error"><p><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">open</span> <span class="pre">CAN</span> <span class="pre">socket</span></code> / <code class="docutils literal notranslate"><span class="pre">Network</span> <span class="pre">is</span> <span class="pre">down</span></code></p></td>
+<td class="text-left" data-label="Root Cause"><p><code class="docutils literal notranslate"><span class="pre">can0</span></code> / <code class="docutils literal notranslate"><span class="pre">can1</span></code> down or USB-CAN unplugged</p></td>
+<td class="text-left" data-label="Resolution"><p>Check <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-details</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">can0</span> <span class="pre">can1</span></code> for <code class="docutils literal notranslate"><span class="pre">UP</span></code> and <code class="docutils literal notranslate"><span class="pre">ERROR-ACTIVE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Symptom / Error"><p>Left and right arms swapped</p></td>
+<td class="text-left" data-label="Root Cause"><p>Physical CAN plugs swapped</p></td>
+<td class="text-left" data-label="Resolution"><p>Default is right=<code class="docutils literal notranslate"><span class="pre">can0</span></code>, left=<code class="docutils literal notranslate"><span class="pre">can1</span></code>; swap cables or pass <code class="docutils literal notranslate"><span class="pre">right_can_interface:=can1</span> <span class="pre">left_can_interface:=can0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Symptom / Error"><p><code class="docutils literal notranslate"><span class="pre">follow_joint_trajectory</span></code> unavailable</p></td>
+<td class="text-left" data-label="Root Cause"><p>Launched in <code class="docutils literal notranslate"><span class="pre">control_mode:=speed</span></code></p></td>
+<td class="text-left" data-label="Resolution"><p><code class="docutils literal notranslate"><span class="pre">Speed</span></code> mode supports RT streaming only; relaunch with <code class="docutils literal notranslate"><span class="pre">control_mode:=mit</span></code> or <code class="docutils literal notranslate"><span class="pre">csp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Symptom / Error"><p>CTC returns <code class="docutils literal notranslate"><span class="pre">error_code</span> <span class="pre">&lt;</span> <span class="pre">0</span></code> with zero motion</p></td>
+<td class="text-left" data-label="Root Cause"><p><code class="docutils literal notranslate"><span class="pre">strict</span></code> pre-check caught a joint-limit violation</p></td>
+<td class="text-left" data-label="Resolution"><p>Inspect <code class="docutils literal notranslate"><span class="pre">result.message</span></code> for the offending axis and shorten stroke or adjust elbow posture</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Finally, how do we give OpenArmX 3D spatial obstacle awareness so both arms plan collision-free trajectories automatically around tabletop objects and each other? Welcome to our capstone chapter — <strong>Chapter 10 · MoveIt 2 Motion Planning</strong>!</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/09-ros2-openarmx-integration" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#end-to-end-architecture-from-socketcan-to-the-4-in-1-unified-stack">9.1 End-to-End Architecture: From SocketCAN to the 4-in-1 Unified Stack</a><a class="h3" href="#decoupled-arm-gripper-plugins-250-hz-50-hz-shared-can-scheduling">1. Decoupled Arm/Gripper Plugins &amp; 250 Hz + 50 Hz Shared-CAN Scheduling</a><a class="h3" href="#one-parameter-switch-between-simulation-and-real-hardware">2. One-Parameter Switch Between Simulation and Real Hardware</a><a class="h3" href="#execution-unified-4-in-1-automatic-channel-arbitration">3. execution:=unified 4-in-1 Automatic Channel Arbitration</a><a class="h2" href="#workspace-layout-throttled-build-rule">9.2 Workspace Layout &amp; Throttled Build Rule</a><a class="h2" href="#launching-the-4-in-1-control-stack-simulation-vs-real-hardware">9.3 Launching the 4-in-1 Control Stack (Simulation vs. Real Hardware)</a><a class="h3" href="#simulation-launch-no-hardware-needed">1. Simulation Launch (No Hardware Needed)</a><a class="h3" href="#real-hardware-launch-dual-1-mbps-socketcan">2. Real-Hardware Launch (Dual 1 Mbps SocketCAN)</a><a class="h2" href="#multi-channel-coding-lab-action-trajectory-gripper-temperature-telemetry">9.4 Multi-Channel Coding Lab: Action Trajectory + Gripper + Temperature Telemetry</a><a class="h2" href="#safe-shutdown-troubleshooting-quick-table">9.5 Safe Shutdown &amp; Troubleshooting Quick Table</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

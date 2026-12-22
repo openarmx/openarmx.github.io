@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="359" viewBox="0 0 900 359" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Collision checking, feasible path search, and time parameterization in joint space</title>
+<rect width="900" height="359" fill="#f6f9fd"/>
+<g transform="translate(0,0)">
+<text x="150" y="42" text-anchor="middle" font-size="20.5" font-weight="600" fill="#142e4e" >1. Direct Check</text>
+<rect x="111" y="159" width="85" height="96" rx="13" fill="#ffe2d9" stroke="#eab39e" stroke-width="1.5"/>
+<text x="153" y="190" text-anchor="middle" font-size="15.5" font-weight="600" fill="#ae5107" >Collision</text>
+<polyline points="40,68 40,288 265,288" fill="none" stroke="#cddbea" stroke-width="2" />
+<polyline points="70,251 231,211" fill="none" stroke="#bb3847" stroke-width="3" stroke-dasharray="7 7"/>
+<polyline points="144,219 162,237" fill="none" stroke="#bb3847" stroke-width="5" />
+<polyline points="144,237 162,219" fill="none" stroke="#bb3847" stroke-width="5" />
+<circle cx="70" cy="251" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<circle cx="231" cy="211" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<text x="85" y="279" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Start</text>
+<text x="232" y="242" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Goal</text>
+<text x="150" y="331" text-anchor="middle" font-size="17.5" font-weight="600" fill="#bb3847" >Direct Line Hits Collision</text>
+</g>
+<g transform="translate(300,0)">
+<text x="150" y="42" text-anchor="middle" font-size="20.5" font-weight="600" fill="#142e4e" >2. Feasible Path Search</text>
+<rect x="111" y="159" width="85" height="96" rx="13" fill="#ffe2d9" stroke="#eab39e" stroke-width="1.5"/>
+<text x="153" y="190" text-anchor="middle" font-size="15.5" font-weight="600" fill="#ae5107" >Collision</text>
+<polyline points="40,68 40,288 265,288" fill="none" stroke="#cddbea" stroke-width="2" />
+<polyline points="70,251 114,132 211,100 231,211" fill="none" stroke="#165aca" stroke-width="4" />
+<circle cx="114" cy="132" r="7" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="211" cy="100" r="7" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="70" cy="251" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<circle cx="231" cy="211" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<text x="85" y="279" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Start</text>
+<text x="232" y="242" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Goal</text>
+<text x="150" y="331" text-anchor="middle" font-size="17.5" font-weight="600" fill="#165aca" >Detours Around Obstacle</text>
+</g>
+<g transform="translate(600,0)">
+<text x="150" y="42" text-anchor="middle" font-size="20.5" font-weight="600" fill="#142e4e" >3. Time Parameterization</text>
+<rect x="111" y="159" width="85" height="96" rx="13" fill="#ffe2d9" stroke="#eab39e" stroke-width="1.5"/>
+<text x="153" y="190" text-anchor="middle" font-size="15.5" font-weight="600" fill="#ae5107" >Collision</text>
+<polyline points="40,68 40,288 265,288" fill="none" stroke="#cddbea" stroke-width="2" />
+<polyline points="70,251 114,132 211,100 231,211" fill="none" stroke="#007765" stroke-width="4" />
+<circle cx="71.01" cy="248.26" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="76.87" cy="232.43" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="89.33" cy="198.72" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="107.63" cy="149.23" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="155.81" cy="118.21" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="211.76" cy="104.22" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="221.12" cy="156.14" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="227.49" cy="191.52" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="230.48" cy="208.12" r="5" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+<circle cx="70" cy="251" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<circle cx="231" cy="211" r="7" fill="#142e4e" stroke="#fff" stroke-width="2.5"/>
+<text x="85" y="279" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Start</text>
+<text x="232" y="242" text-anchor="middle" font-size="17" font-weight="600" fill="#142e4e" >Goal</text>
+<text x="150" y="331" text-anchor="middle" font-size="17.5" font-weight="600" fill="#007765" >Uniform Time-Step Samples</text>
+</g>
+</svg>

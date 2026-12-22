@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="596" viewBox="0 0 900 596" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>OpenArmX 双臂的主要连杆与关节类型</title>
+<rect width="900" height="596" fill="#f6f9fd"/>
+<rect x="139" y="32" width="130" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="204" y="62" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >world</text>
+<polyline points="271,55 363.88,55" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="373,55 361,49.48 361,60.52" fill="#455e7b"/>
+<rect x="377" y="32" width="282" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="518" y="62" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >openarmx_body_link0</text>
+<polyline points="518,80 518,101 230,101 230,116.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="230,126 235.52,114 224.48,114" fill="#455e7b"/>
+<rect x="85" y="129" width="290" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="230" y="159" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >openarmx_left_link0</text>
+<polyline points="230,178 230,249.12" fill="none" stroke="#165aca" stroke-width="4" />
+<polygon points="230,259 235.98,246 224.02,246" fill="#165aca"/>
+<text x="244" y="226" text-anchor="start" font-size="19" font-weight="650" fill="#165aca" >J1 … J7</text>
+<rect x="85" y="263" width="290" height="46" rx="8" fill="#e6f0ff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="230" y="293" text-anchor="middle" font-size="20" font-weight="600" fill="#165aca" >openarmx_left_link7</text>
+<polyline points="230,311 230,333 141,333 141,347.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="141,357 146.52,345 135.48,345" fill="#455e7b"/>
+<rect x="63.5" y="360" width="155" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="141" y="390" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >link7_pico</text>
+<polyline points="230,311 230,333 321,333 321,347.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="321,357 326.52,345 315.48,345" fill="#455e7b"/>
+<rect x="264" y="360" width="114" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="321" y="390" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >hand</text>
+<polyline points="321,409 321,436 146,436 146,452.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="146,462 151.52,450 140.48,450" fill="#455e7b"/>
+<polyline points="321,409 321,452.88" fill="none" stroke="#007765" stroke-width="3" />
+<polygon points="321,462 326.52,450 315.48,450" fill="#007765"/>
+<rect x="65.5" y="465" width="161" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="146" y="495" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >hand_tcp</text>
+<rect x="246" y="465" width="150" height="46" rx="8" fill="#def5ed" stroke="#cddbea" stroke-width="1.5"/>
+<text x="321" y="495" text-anchor="middle" font-size="20" font-weight="600" fill="#007765" >两侧手指</text>
+<polyline points="518,80 518,101 670,101 670,116.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="670,126 675.52,114 664.48,114" fill="#455e7b"/>
+<rect x="525" y="129" width="290" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="670" y="159" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >openarmx_right_link0</text>
+<polyline points="670,178 670,249.12" fill="none" stroke="#165aca" stroke-width="4" />
+<polygon points="670,259 675.98,246 664.02,246" fill="#165aca"/>
+<text x="684" y="226" text-anchor="start" font-size="19" font-weight="650" fill="#165aca" >J1 … J7</text>
+<rect x="525" y="263" width="290" height="46" rx="8" fill="#e6f0ff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="670" y="293" text-anchor="middle" font-size="20" font-weight="600" fill="#165aca" >openarmx_right_link7</text>
+<polyline points="670,311 670,333 581,333 581,347.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="581,357 586.52,345 575.48,345" fill="#455e7b"/>
+<rect x="503.5" y="360" width="155" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="581" y="390" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >link7_pico</text>
+<polyline points="670,311 670,333 761,333 761,347.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="761,357 766.52,345 755.48,345" fill="#455e7b"/>
+<rect x="704" y="360" width="114" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="761" y="390" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >hand</text>
+<polyline points="761,409 761,436 586,436 586,452.88" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="586,462 591.52,450 580.48,450" fill="#455e7b"/>
+<polyline points="761,409 761,452.88" fill="none" stroke="#007765" stroke-width="3" />
+<polygon points="761,462 766.52,450 755.48,450" fill="#007765"/>
+<rect x="505.5" y="465" width="161" height="46" rx="8" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="586" y="495" text-anchor="middle" font-size="20" font-weight="600" fill="#142e4e" >hand_tcp</text>
+<rect x="686" y="465" width="150" height="46" rx="8" fill="#def5ed" stroke="#cddbea" stroke-width="1.5"/>
+<text x="761" y="495" text-anchor="middle" font-size="20" font-weight="600" fill="#007765" >两侧手指</text>
+<polyline points="112,559 145,559" fill="none" stroke="#455e7b" stroke-width="4" />
+<text x="156" y="566" text-anchor="start" font-size="19" font-weight="650" fill="#455e7b" >固定关节</text>
+<polyline points="371,559 404,559" fill="none" stroke="#165aca" stroke-width="4" />
+<text x="415" y="566" text-anchor="start" font-size="19" font-weight="650" fill="#165aca" >旋转关节</text>
+<polyline points="628,559 661,559" fill="none" stroke="#007765" stroke-width="4" />
+<text x="672" y="566" text-anchor="start" font-size="19" font-weight="650" fill="#007765" >移动关节</text>
+</svg>

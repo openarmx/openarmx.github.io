@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 4 · Arm Fundamentals &amp; Coordinate Frames · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage1/04-fundamentals-coordinates-dh.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage1/04-fundamentals-coordinates-dh.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 4 · Arm Fundamentals &amp; Coordinate Frames
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-4-arm-fundamentals-coordinate-frames">
+<h1>Chapter 4 · Arm Fundamentals &amp; Coordinate Frames<a class="headerlink" href="#chapter-4-arm-fundamentals-coordinate-frames" title="Link to this heading">¶</a></h1>
+<p>The exact same reaching motion can be described in two ways: <strong>joint space</strong> specifies each motor’s angle, whereas <strong>Cartesian space</strong> specifies the gripper’s 3D position and orientation relative to a reference frame. This chapter explains how QDD actuators close their torque loops, introduces <a class="reference internal" href="#cartesian-frames">OpenArmX’s dual-arm coordinate frames</a>, <a class="reference internal" href="#cartesian-dof">6-DOF end-effector poses</a>, and <a class="reference internal" href="#cartesian-tcp">Tool Center Point (TCP)</a>, and concludes by computing the TCP pose in Python from 7 joint angles.</p>
+<hr class="docutils"/>
+<section id="quasi-direct-drive-qdd-actuators">
+<h2>4.1 Quasi-Direct-Drive (QDD) Actuators<a class="headerlink" href="#quasi-direct-drive-qdd-actuators" title="Link to this heading">¶</a></h2>
+<p>Inside every OpenArmX joint module (<code class="docutils literal notranslate"><span class="pre">OB04</span></code>, <code class="docutils literal notranslate"><span class="pre">OB03</span></code>, or <code class="docutils literal notranslate"><span class="pre">OB00</span></code>), four subsystems are integrated into a single compact housing to form a <strong>Quasi-Direct-Drive (QDD)</strong> actuator:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────────────────────────┐
+│ Integrated Quasi-Direct-Drive Actuator (OB04 / OB03 / OB00)             │
+│                                                                         │
+│  [1. High-Torque Outer-Rotor PMSM] ──&gt; [2. Low-Ratio Planetary Gear] ──&gt; Flange │
+│             ▲                                      │                    │
+│             │ 3-Phase High-Freq PWM                ▼                    │
+│  [4. Onboard FOC &amp; CAN Driver PCB] &lt;── [3. Absolute Magnetic Encoder]   │
+└─────────────────────────────────────────────────────────────────────────┘
+</pre></div>
+</div>
+<ol class="arabic">
+<li><p><strong>High-Pole-Count Outer-Rotor PMSM</strong>: Large rotor diameter maximizes electromagnetic moment arm for high torque at low speed.</p></li>
+<li><p><strong>Low-Ratio Precision Planetary Gearbox (Core QDD Trait)</strong>:</p>
+<ul>
+<li><p>Traditional industrial arms use <code class="docutils literal notranslate"><span class="pre">80:1</span> <span class="pre">~</span> <span class="pre">120:1</span></code> harmonic drives with high friction that cannot be backdriven without expensive torque sensors;</p></li>
+<li><p>OpenArmX uses <strong>low-to-moderate planetary ratios</strong> with minimal friction and <strong>high backdrivability</strong>, preserving a clean linear relationship between q-axis current and output torque:</p>
+<div class="math notranslate nohighlight">
+\[\tau_{\text{out}} \approx N \cdot K_t \cdot i_q\]</div>
+<p>where <span class="math notranslate nohighlight">\(N\)</span> is gear ratio, <span class="math notranslate nohighlight">\(K_t\)</span> is torque constant, and <span class="math notranslate nohighlight">\(i_q\)</span> is quadrature current — enabling <strong>proprioceptive torque control and collision sensing directly via current control without fragile external torque sensors</strong>!</p>
+</li>
+</ul>
+</li>
+<li><p><strong>High-Resolution Absolute Magnetic Encoder</strong>: Measures joint angle <span class="math notranslate nohighlight">\(q\)</span> (<code class="docutils literal notranslate"><span class="pre">rad</span></code>) and filtered velocity <span class="math notranslate nohighlight">\(\dot{q}\)</span> (<code class="docutils literal notranslate"><span class="pre">rad/s</span></code>), retaining single-turn absolute zero across power cycles.</p></li>
+<li><p><strong>Onboard FOC Driver</strong>: Executes microsecond-scale field-oriented current control with hardware over-current, over-temperature, and under-voltage protection.</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="joint-control-loop-principles">
+<h2>4.2 Joint Control Loop Principles<a class="headerlink" href="#joint-control-loop-principles" title="Link to this heading">¶</a></h2>
+<p>Every motion mode (<code class="docutils literal notranslate"><span class="pre">CSP</span></code>, <code class="docutils literal notranslate"><span class="pre">Speed</span></code>, <code class="docutils literal notranslate"><span class="pre">MIT</span></code>) rests on the same inner foundation: the <strong>FOC current (torque) loop</strong>.</p>
+<section id="field-oriented-control-foc-the-current-loop">
+<h3>4.2.1 Field-Oriented Control (FOC) &amp; the Current Loop<a class="headerlink" href="#field-oriented-control-foc-the-current-loop" title="Link to this heading">¶</a></h3>
+<p>Pushing a merry-go-round is most efficient when you push <strong>tangentially (<span class="math notranslate nohighlight">\(90^\circ\)</span> to the radius)</strong>; pushing radially toward the center hub produces zero rotation and wastes energy as heat.</p>
+<p>Running at <strong>10–20 kHz</strong> on the motor MCU, <strong>FOC</strong> reads the rotor magnetic angle <span class="math notranslate nohighlight">\(\theta_e\)</span> and transforms 3-phase currents <span class="math notranslate nohighlight">\((i_a, i_b, i_c)\)</span> via Clarke/Park transforms into a <strong>rotor-locked <span class="math notranslate nohighlight">\((d, q)\)</span> frame</strong>:</p>
+<ul class="simple">
+<li><p><strong><span class="math notranslate nohighlight">\(d\)</span>-axis (direct / radial)</strong>: Regulated to <span class="math notranslate nohighlight">\(i_d = 0\)</span> by PI gains (<code class="docutils literal notranslate"><span class="pre">cur_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">cur_ki</span></code>);</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(q\)</span>-axis (quadrature / tangential)</strong>: Converts 100% into rotational torque, tracking <span class="math notranslate nohighlight">\(i_{q,\text{ref}} = \frac{\tau_{\text{ref}}}{N K_t}\)</span> in sub-millisecond time.</p></li>
+</ul>
+<p>On top of this fast torque inner loop sit two distinct control philosophies: <strong>Cascade PID (<code class="docutils literal notranslate"><span class="pre">CSP</span></code>)</strong> and <strong>MIT Impedance Control (<code class="docutils literal notranslate"><span class="pre">MIT</span></code>)</strong>.</p>
+</section>
+<hr class="docutils"/>
+<section id="three-loop-cascade-control-csp-speed">
+<h3>4.2.2 Three-Loop Cascade Control (<code class="docutils literal notranslate"><span class="pre">CSP</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">Speed</span></code>)<a class="headerlink" href="#three-loop-cascade-control-csp-speed" title="Link to this heading">¶</a></h3>
+<p>Classic industrial servo mode (<strong><code class="docutils literal notranslate"><span class="pre">CSP</span></code></strong>) nests <strong>Position P → Velocity PI → FOC Current PI</strong>:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>Target q_d ──&gt;(+)──[ Position P (loc_kp) ]──&gt; dq_ref ──&gt;(+)──[ Velocity PI (spd_kp/ki) ]──&gt; i_q ──[ FOC Loop ]──&gt; Motor
+               ▲ -                                       ▲ -
+               └────────────── Measured angle q ─────────┴────── Measured velocity dq
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Velocity Loop (<code class="docutils literal notranslate"><span class="pre">Speed</span></code> mode entry)</strong>: Contains an <strong>integral term <span class="math notranslate nohighlight">\(K_{i,v}\)</span></strong> that accumulates current until steady-state speed error vanishes.</p></li>
+<li><p><strong>Position Loop (<code class="docutils literal notranslate"><span class="pre">CSP</span></code> mode entry)</strong>: Computes <span class="math notranslate nohighlight">\(\dot{q}_{\text{ref}} = K_{p,\text{loc}}(q_d - q)\)</span> bounded by <code class="docutils literal notranslate"><span class="pre">limit_spd</span></code>.</p></li>
+</ul>
+<p><strong>Why is <code class="docutils literal notranslate"><span class="pre">CSP</span></code> ultra-stiff?</strong> Because of the velocity <strong>integrator</strong>: it eliminates static gravity droop down to <code class="docutils literal notranslate"><span class="pre">~0.000</span> <span class="pre">rad</span></code>, ideal for MoveIt 2 point-to-point precision, at the cost of pushing current up to <code class="docutils literal notranslate"><span class="pre">limit_cur</span></code> if blocked by an obstacle.</p>
+</section>
+<hr class="docutils"/>
+<section id="mit-compliant-impedance-control">
+<h3>4.2.3 MIT Compliant Impedance Control<a class="headerlink" href="#mit-compliant-impedance-control" title="Link to this heading">¶</a></h3>
+<p>Popularized by the MIT Cheetah quadruped, <strong><code class="docutils literal notranslate"><span class="pre">MIT</span></code> mode</strong> bypasses the rigid internal velocity integrator and sends 5 physical terms <span class="math notranslate nohighlight">\((q_d, \dot{q}_d, K_p, K_d, \tau_{\text{ff}})\)</span> at <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code>, synthesizing torque via one transparent physical law:</p>
+<div class="math notranslate nohighlight">
+\[\tau_{\text{ref}} = \underbrace{K_p \,(q_d - q)}_{\text{① Virtual Torsional Spring}} + \underbrace{K_d \,(\dot{q}_d - \dot{q})}_{\text{② Virtual Hydraulic Damper}} + \underbrace{\tau_{\text{ff}}}_{\text{③ Dynamic Feedforward Support}}\]</div>
+<ol class="arabic simple">
+<li><p><strong>Virtual Spring <span class="math notranslate nohighlight">\(K_p (q_d - q)\)</span></strong>: Pulls <span class="math notranslate nohighlight">\(q\)</span> toward <span class="math notranslate nohighlight">\(q_d\)</span> like an adjustable rubber band; raise <span class="math notranslate nohighlight">\(K_p\)</span> for crisp stiffness, lower <span class="math notranslate nohighlight">\(K_p\)</span> for soft compliance, or set <span class="math notranslate nohighlight">\(K_p = 0\)</span> for zero-force hand-guiding!</p></li>
+<li><p><strong>Virtual Damper <span class="math notranslate nohighlight">\(K_d (\dot{q}_d - \dot{q})\)</span></strong>: Absorbs kinetic energy to prevent oscillation and overshoot.</p></li>
+<li><p><strong>Feedforward Torque <span class="math notranslate nohighlight">\(\tau_{\text{ff}}\)</span></strong>: Every <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> runs <strong>Pinocchio RNEA</strong> to compute exact gravity torque <span class="math notranslate nohighlight">\(\tau_g(q)\)</span> and injects it into <span class="math notranslate nohighlight">\(\tau_{\text{ff}}\)</span>, holding the arm effortlessly aloft without needing a stiff integrator!</p></li>
+</ol>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Dimension</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">MIT</span></code> Mode (Compliant Impedance)</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">CSP</span></code> Mode (Cascade Position)</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">Speed</span></code> Mode (Velocity Loop)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Control Law</strong></p></td>
+<td class="text-left" data-label="MIT Mode (Compliant Impedance)"><p><span class="math notranslate nohighlight">\(\tau = K_p(q_d-q) + K_d(\dot{q}_d-\dot{q}) + \tau_{\text{ff}}\)</span></p></td>
+<td class="text-left" data-label="CSP Mode (Cascade Position)"><p>Position P → Velocity PI → FOC PI</p></td>
+<td class="text-left" data-label="Speed Mode (Velocity Loop)"><p>Velocity PI → FOC PI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Internal Integrator</strong></p></td>
+<td class="text-left" data-label="MIT Mode (Compliant Impedance)"><p><strong>None</strong> (gravity supported by host RNEA)</p></td>
+<td class="text-left" data-label="CSP Mode (Cascade Position)"><p><strong>Yes</strong> (eliminates steady-state error)</p></td>
+<td class="text-left" data-label="Speed Mode (Velocity Loop)"><p><strong>Yes</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Contact Behavior</strong></p></td>
+<td class="text-left" data-label="MIT Mode (Compliant Impedance)"><p>Yields compliantly like a spring</p></td>
+<td class="text-left" data-label="CSP Mode (Cascade Position)"><p>High stiffness up to overload trip</p></td>
+<td class="text-left" data-label="Speed Mode (Velocity Loop)"><p>Maintains target speed</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Best Suited For</strong></p></td>
+<td class="text-left" data-label="MIT Mode (Compliant Impedance)"><p><strong>VR teleop, teaching, contact assembly, research</strong></p></td>
+<td class="text-left" data-label="CSP Mode (Cascade Position)"><p><strong>High-precision planning &amp; repeatability</strong></p></td>
+<td class="text-left" data-label="Speed Mode (Velocity Loop)"><p><strong>Velocity-stream visual servoing</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils"/>
+</section>
+</section>
+<section id="cartesian-frames-end-effector-pose">
+<span id="cartesian-frames"></span><h2>4.3 Cartesian Frames &amp; End-Effector Pose<a class="headerlink" href="#cartesian-frames-end-effector-pose" title="Link to this heading">¶</a></h2>
+<p>Saying <em>“raise the gripper by 5 cm”</em> requires agreeing on two things: <strong>which point on the gripper is measured, and along which frame’s axis?</strong> On OpenArmX, we typically measure the Tool Center Point (<strong>TCP</strong>) between the fingertips relative to the torso base frame.</p>
+<section id="robot-base-coordinate-frame">
+<h3>4.3.1 Robot Base Coordinate Frame<a class="headerlink" href="#robot-base-coordinate-frame" title="Link to this heading">¶</a></h3>
+<p>OpenArmX uses a right-handed 3D Cartesian coordinate system: from the robot’s own perspective, torso base <strong><code class="docutils literal notranslate"><span class="pre">+X</span></code> points forward, <code class="docutils literal notranslate"><span class="pre">+Y</span></code> points left, and <code class="docutils literal notranslate"><span class="pre">+Z</span></code> points straight up</strong> (red, green, and blue arrows represent <code class="docutils literal notranslate"><span class="pre">+X</span></code>, <code class="docutils literal notranslate"><span class="pre">+Y</span></code>, and <code class="docutils literal notranslate"><span class="pre">+Z</span></code>).</p>
+<figure class="align-default" id="id1">
+<img alt="Full OpenArmX model showing world and base frames sharing the base-plate origin, with right and left TCP frames rotating with the grippers" decoding="async" height="780" loading="lazy" src="../_images/base-axes.svg?v=6.1.4" width="1000"/>
+<figcaption>
+<p><span class="caption-text">Viewed from the robot’s front-right. By default, world coincides with openarmx_body_link0. Notice the right gripper’s local +Z points diagonally downward while base +Z points straight up.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>Reading the diagram</strong>: The right TCP sits near <span class="math notranslate nohighlight">\((0.372,-0.534,0.483)\,\mathrm{m}\)</span> in the base frame — <code class="docutils literal notranslate"><span class="pre">372</span> <span class="pre">mm</span></code> forward, <code class="docutils literal notranslate"><span class="pre">534</span> <span class="pre">mm</span></code> to the right (<code class="docutils literal notranslate"><span class="pre">-Y</span></code>), and <code class="docutils literal notranslate"><span class="pre">483</span> <span class="pre">mm</span></code> above the base origin.</p>
+</section>
+<section id="six-degrees-of-freedom-of-a-rigid-end-effector">
+<span id="cartesian-dof"></span><h3>4.3.2 Six Degrees of Freedom of a Rigid End-Effector<a class="headerlink" href="#six-degrees-of-freedom-of-a-rigid-end-effector" title="Link to this heading">¶</a></h3>
+<p><strong>Position</strong> tells where the TCP origin is; <strong>orientation</strong> tells where the tool’s three axes point. Together they form a <strong>6-DOF pose</strong> (3 translations + 3 rotations):</p>
+<figure class="align-default" id="id2">
+<img alt="Diagram showing 3 translational DOFs along X, Y, Z and 3 rotational DOFs Roll, Pitch, Yaw around X, Y, Z" decoding="async" height="474" loading="lazy" src="../_images/cartesian-dof.svg?v=6.1.4" width="1000"/>
+<figcaption>
+<p><span class="caption-text">Straight arrows indicate positive translation; curved arrows follow the right-hand rule for Roll, Pitch, and Yaw.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Axis</p></th>
+<th class="head"><p>Translation Along Axis (Constant Orientation)</p></th>
+<th class="head"><p>Rotation About Axis (Constant TCP Position)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="Axis"><p>X</p></td>
+<td data-label="Translation Along Axis (Constant Orientation)"><p>Forward / Backward</p></td>
+<td data-label="Rotation About Axis (Constant TCP Position)"><p><strong>Roll</strong> (tilting the gripper sideways)</p></td>
+</tr>
+<tr class="row-odd"><td data-label="Axis"><p>Y</p></td>
+<td data-label="Translation Along Axis (Constant Orientation)"><p>Left / Right</p></td>
+<td data-label="Rotation About Axis (Constant TCP Position)"><p><strong>Pitch</strong> (nodding the forward-pointing gripper up/down)</p></td>
+</tr>
+<tr class="row-even"><td data-label="Axis"><p>Z</p></td>
+<td data-label="Translation Along Axis (Constant Orientation)"><p>Up / Down</p></td>
+<td data-label="Rotation About Axis (Constant TCP Position)"><p><strong>Yaw</strong> (turning left/right in the horizontal plane)</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>How do we lift the right TCP straight up by 5 cm?</strong>
+In the base frame, keep orientation constant and add <code class="docutils literal notranslate"><span class="pre">0.050</span> <span class="pre">m</span></code> to <span class="math notranslate nohighlight">\(z\)</span> <span class="math notranslate nohighlight">\(\implies (0.372,-0.534,0.533)\,\mathrm{m}\)</span>. Moving <code class="docutils literal notranslate"><span class="pre">+0.050</span> <span class="pre">m</span></code> along the gripper’s <em>own</em> local <code class="docutils literal notranslate"><span class="pre">+Z</span></code> would instead push it diagonally forward-downward!</p>
+</div>
+<p><strong>Why 7 joints per arm for a 6-DOF pose?</strong> Having 7 revolute joints gives <strong>kinematic redundancy</strong>: while holding the 6-DOF gripper pose completely fixed, the arm can still swivel its elbow to avoid obstacles or joint limits.</p>
+</section>
+<section id="from-world-to-the-tool-center-point">
+<span id="cartesian-tcp"></span><h3>4.3.3 From <code class="docutils literal notranslate"><span class="pre">world</span></code> to the Tool Center Point<a class="headerlink" href="#from-world-to-the-tool-center-point" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">world</span></code></strong>: Fixed scene frame.</p></li>
+<li><p><strong>Torso Base (<code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code>)</strong>: Default <code class="docutils literal notranslate"><span class="pre">base_frame</span></code> for dual-arm Cartesian control (coincides with <code class="docutils literal notranslate"><span class="pre">world</span></code> by default).</p></li>
+<li><p><strong>Shoulder &amp; Arm Links (<code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link0</span></code> … <code class="docutils literal notranslate"><span class="pre">link7</span></code>)</strong>: Mounted onto the upper torso column with tilted shoulder bases.</p></li>
+<li><p><strong>Tool Frame (<code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_hand_tcp</span></code>)</strong>: Centered between the parallel fingertips.</p></li>
+</ul>
+<figure class="align-default" id="id3">
+<img alt="Close-up of the right wrist showing link7_pico blue Z axis pointing backward-left while hand_tcp blue Z points forward-right, 115 mm to flange plus 80 mm to TCP" decoding="async" height="505" loading="lazy" src="../_images/wrist-tcp.svg?v=6.1.4" width="1000"/>
+<figcaption>
+<p><span class="caption-text">Close-up of the right wrist (prefix openarmx_right_ omitted). Total offset along link7 +Z from wrist center to TCP is 115 + 80 = 195 mm.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>Which frame does the Cartesian controller track by default?</strong> <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link7_pico</span></code>, which shares <code class="docutils literal notranslate"><span class="pre">link7</span></code>’s wrist origin (so it remains valid even when the J8 gripper is removed!). Always confirm whether your target pose refers to <code class="docutils literal notranslate"><span class="pre">link7_pico</span></code> or <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code>.</p>
+<p>Once you launch the model in <a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html#tf-model-start"><span class="std std-ref">Chapter 8</span></a>, you can verify these fixed offsets live with <code class="docutils literal notranslate"><span class="pre">tf2_echo</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>world<span class="w"> </span>openarmx_body_link0
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_right_link7<span class="w"> </span>openarmx_right_hand_tcp
+</pre></div>
+</div>
+</section>
+<section id="mathematical-pose-representation-se-3-quaternions">
+<h3>4.3.4 Mathematical Pose Representation (<code class="docutils literal notranslate"><span class="pre">SE(3)</span></code> &amp; Quaternions)<a class="headerlink" href="#mathematical-pose-representation-se-3-quaternions" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Position vector</strong>: <span class="math notranslate nohighlight">\(p = [x, y, z]^T \in \mathbb{R}^3\)</span>.</p></li>
+<li><p><strong>Rotation matrix</strong>: <span class="math notranslate nohighlight">\(R \in SO(3)\)</span> (<span class="math notranslate nohighlight">\(R^T R = I, \det R = 1\)</span>), e.g., rotation around <span class="math notranslate nohighlight">\(Z\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}R_z(\theta) = \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\end{split}\]</div>
+</li>
+<li><p><strong>4×4 Homogeneous Transform <span class="math notranslate nohighlight">\(T \in SE(3)\)</span></strong>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}T = \begin{bmatrix} R_{3\times 3} &amp; p_{3\times 1} \\ 0_{1\times 3} &amp; 1 \end{bmatrix}\end{split}\]</div>
+<p>Chaining 7 links reduces to clean matrix multiplication:</p>
+<div class="math notranslate nohighlight">
+\[{}^{0}T_{7} = {}^{0}T_{1}\,{}^{1}T_{2}\,{}^{2}T_{3}\,{}^{3}T_{4}\,{}^{4}T_{5}\,{}^{5}T_{6}\,{}^{6}T_{7}\]</div>
+</li>
+<li><p><strong>Unit Quaternions <span class="math notranslate nohighlight">\((x, y, z, w)\)</span></strong>: Avoid Euler gimbal lock at <span class="math notranslate nohighlight">\(\text{pitch} = \pm 90^\circ\)</span> and are used throughout ROS 2 <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/Pose</span></code> (<span class="math notranslate nohighlight">\(x^2+y^2+z^2+w^2=1\)</span>).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="denavithartenberg-d-h-modeling-python-verification">
+<h2>4.4 Denavit–Hartenberg (D-H) Modeling &amp; Python Verification<a class="headerlink" href="#denavithartenberg-d-h-modeling-python-verification" title="Link to this heading">¶</a></h2>
+<section id="the-four-d-h-parameters">
+<h3>4.4.1 The Four D-H Parameters<a class="headerlink" href="#the-four-d-h-parameters" title="Link to this heading">¶</a></h3>
+<p>By aligning each frame’s <span class="math notranslate nohighlight">\(Z\)</span> axis with the joint rotation axis and <span class="math notranslate nohighlight">\(X\)</span> axis along the common normal between adjacent <span class="math notranslate nohighlight">\(Z\)</span> axes, Denavit and Hartenberg reduced general 6-parameter link transforms to <strong>4 geometric parameters <span class="math notranslate nohighlight">\((a_i, \alpha_i, d_i, \theta_i)\)</span></strong>:</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Symbol</p></th>
+<th class="head text-left"><p>Name</p></th>
+<th class="head text-left"><p>Geometric Meaning</p></th>
+<th class="head text-left"><p>Constant or Variable (Revolute)?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center" data-label="Symbol"><p><strong><span class="math notranslate nohighlight">\(a_i\)</span></strong></p></td>
+<td class="text-left" data-label="Name"><p>Link Length</p></td>
+<td class="text-left" data-label="Geometric Meaning"><p>Shortest distance along common normal <span class="math notranslate nohighlight">\(X\)</span> between adjacent joint axes</p></td>
+<td class="text-left" data-label="Constant or Variable (Revolute)?"><p>Structural constant</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Symbol"><p><strong><span class="math notranslate nohighlight">\(\alpha_i\)</span></strong></p></td>
+<td class="text-left" data-label="Name"><p>Link Twist</p></td>
+<td class="text-left" data-label="Geometric Meaning"><p>Twist angle between adjacent joint axes about common normal <span class="math notranslate nohighlight">\(X\)</span></p></td>
+<td class="text-left" data-label="Constant or Variable (Revolute)?"><p>Structural constant</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="Symbol"><p><strong><span class="math notranslate nohighlight">\(d_i\)</span></strong></p></td>
+<td class="text-left" data-label="Name"><p>Link Offset</p></td>
+<td class="text-left" data-label="Geometric Meaning"><p>Axial offset along joint axis <span class="math notranslate nohighlight">\(Z\)</span> between common normals</p></td>
+<td class="text-left" data-label="Constant or Variable (Revolute)?"><p>Structural constant</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Symbol"><p><strong><span class="math notranslate nohighlight">\(\theta_i\)</span></strong></p></td>
+<td class="text-left" data-label="Name"><p><strong>Joint Angle</strong></p></td>
+<td class="text-left" data-label="Geometric Meaning"><p>Rotation angle about joint axis <span class="math notranslate nohighlight">\(Z\)</span></p></td>
+<td class="text-left" data-label="Constant or Variable (Revolute)?"><p><strong>Active joint variable (<span class="math notranslate nohighlight">\(q_i + \theta_{i,0}\)</span>)</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="standard-d-h-vs-modified-craig-d-h">
+<h3>4.4.2 Standard D-H vs. Modified (Craig) D-H<a class="headerlink" href="#standard-d-h-vs-modified-craig-d-h" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Standard D-H (SDH)</strong> attaches frame <span class="math notranslate nohighlight">\(\{i\}\)</span> to the distal axis <span class="math notranslate nohighlight">\(i+1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{}^{i-1}T_i^{\text{SDH}} = \mathrm{Rot}_z(\theta_i)\,\mathrm{Trans}_z(d_i)\,\mathrm{Trans}_x(a_i)\,\mathrm{Rot}_x(\alpha_i) = \begin{bmatrix} c\theta_i &amp; -s\theta_i c\alpha_i &amp; s\theta_i s\alpha_i &amp; a_i c\theta_i \\ s\theta_i &amp; c\theta_i c\alpha_i &amp; -c\theta_i s\alpha_i &amp; a_i s\theta_i \\ 0 &amp; s\alpha_i &amp; c\alpha_i &amp; d_i \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\end{split}\]</div>
+</li>
+<li><p><strong>Modified D-H (MDH / Craig)</strong> attaches frame <span class="math notranslate nohighlight">\(\{i\}\)</span> directly to axis <span class="math notranslate nohighlight">\(i\)</span> (matching ROS URDF’s child-link convention):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{}^{i-1}T_i^{\text{MDH}} = \mathrm{Rot}_x(\alpha_{i-1})\,\mathrm{Trans}_x(a_{i-1})\,\mathrm{Rot}_z(\theta_i)\,\mathrm{Trans}_z(d_i) = \begin{bmatrix} c\theta_i &amp; -s\theta_i &amp; 0 &amp; a_{i-1} \\ s\theta_i c\alpha_{i-1} &amp; c\theta_i c\alpha_{i-1} &amp; -s\alpha_{i-1} &amp; -d_i s\alpha_{i-1} \\ s\alpha_{i-1} s\theta_i &amp; c\theta_i s\alpha_{i-1} &amp; c\alpha_{i-1} &amp; d_i c\alpha_{i-1} \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\end{split}\]</div>
+</li>
+</ul>
+</section>
+<section id="computing-right-arm-tcp-pose-in-python">
+<h3>4.4.3 Computing Right-Arm TCP Pose in Python<a class="headerlink" href="#computing-right-arm-tcp-pose-in-python" title="Link to this heading">¶</a></h3>
+<p>Below is the exact OpenArmX right-arm kinematic chain from URDF (<code class="docutils literal notranslate"><span class="pre">openarmx_</span></code> prefix omitted):</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Joint</p></th>
+<th class="head text-left"><p>Parent → Child</p></th>
+<th class="head text-center"><p>Motor</p></th>
+<th class="head text-left"><p>Translation Offset <span class="math notranslate nohighlight">\((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)</span></p></th>
+<th class="head text-center"><p>Local Axis <span class="math notranslate nohighlight">\(\hat{\omega}_i\)</span></p></th>
+<th class="head text-left"><p>Physical Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center" data-label="Joint"><p><strong>Base</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">body_link0</span> <span class="pre">→</span> <span class="pre">right_link0</span></code></p></td>
+<td class="text-center" data-label="Motor"><p>—</p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(0.0000,</span> <span class="pre">-0.0310,</span> <span class="pre">0.7350)</span></code>, <code class="docutils literal notranslate"><span class="pre">rpy=(+π/2,</span> <span class="pre">0,</span> <span class="pre">0)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p>Fixed mount</p></td>
+<td class="text-left" data-label="Physical Role"><p>Mounts right shoulder at <code class="docutils literal notranslate"><span class="pre">0.735</span> <span class="pre">m</span></code> torso height</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Joint"><p><strong>J1</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link0</span> <span class="pre">→</span> <span class="pre">link1</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB04</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0000,</span>  <span class="pre">0.0000,</span> <span class="pre">0.0580)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span>  <span class="pre">0,</span>  <span class="pre">1]</span></code> (<span class="math notranslate nohighlight">\(+Z\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Shoulder base yaw (<span class="math notranslate nohighlight">\(d_1 = 58.0\,\text{mm}\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="Joint"><p><strong>J2</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link1</span> <span class="pre">→</span> <span class="pre">link2</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB04</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(-0.0205,</span>  <span class="pre">0.0000,</span> <span class="pre">0.0810)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[-1,</span>  <span class="pre">0,</span>  <span class="pre">0]</span></code> (<span class="math notranslate nohighlight">\(-X\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Mounting rotation <code class="docutils literal notranslate"><span class="pre">rpy=(1.5708,</span> <span class="pre">0,</span> <span class="pre">0)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Joint"><p><strong>J3</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link2</span> <span class="pre">→</span> <span class="pre">link3</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB03</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0200,</span>  <span class="pre">0.0000,</span> <span class="pre">0.0990)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span>  <span class="pre">0,</span>  <span class="pre">1]</span></code> (<span class="math notranslate nohighlight">\(+Z\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Upper-arm axial roll</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="Joint"><p><strong>J4</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link3</span> <span class="pre">→</span> <span class="pre">link4</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB03</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0000,</span>  <span class="pre">0.0310,</span> <span class="pre">0.14181)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span>  <span class="pre">1,</span>  <span class="pre">0]</span></code> (<span class="math notranslate nohighlight">\(+Y\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Elbow flexion (upper arm <span class="math notranslate nohighlight">\(\approx 240.8\,\text{mm}\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Joint"><p><strong>J5</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link4</span> <span class="pre">→</span> <span class="pre">link5</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB00</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0000,</span> <span class="pre">-0.0309,</span> <span class="pre">0.1260)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span>  <span class="pre">0,</span>  <span class="pre">1]</span></code> (<span class="math notranslate nohighlight">\(+Z\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Forearm roll</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="Joint"><p><strong>J6</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link5</span> <span class="pre">→</span> <span class="pre">link6</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB00</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.037426,</span> <span class="pre">0.0000,</span> <span class="pre">0.1310)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span>  <span class="pre">0,</span>  <span class="pre">0]</span></code> (<span class="math notranslate nohighlight">\(+X\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Wrist deviation (forearm <span class="math notranslate nohighlight">\(= 257.0\,\text{mm}\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Joint"><p><strong>J7</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link6</span> <span class="pre">→</span> <span class="pre">link7</span></code></p></td>
+<td class="text-center" data-label="Motor"><p><code class="docutils literal notranslate"><span class="pre">OB00</span></code></p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(-0.0375,</span>  <span class="pre">0.0000,</span> <span class="pre">0.0000)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span>  <span class="pre">1,</span>  <span class="pre">0]</span></code> (<span class="math notranslate nohighlight">\(+Y\)</span>)</p></td>
+<td class="text-left" data-label="Physical Role"><p>Wrist output pitch</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="Joint"><p><strong>Flange</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">link7</span> <span class="pre">→</span> <span class="pre">flange</span></code></p></td>
+<td class="text-center" data-label="Motor"><p>—</p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0000,</span>  <span class="pre">0.0000,</span> <span class="pre">0.1150)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p>Fixed plane</p></td>
+<td class="text-left" data-label="Physical Role"><p>J7 physical mounting flange</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="Joint"><p><strong>TCP</strong></p></td>
+<td class="text-left" data-label="Parent → Child"><p><code class="docutils literal notranslate"><span class="pre">hand</span> <span class="pre">→</span> <span class="pre">hand_tcp</span></code></p></td>
+<td class="text-center" data-label="Motor"><p>—</p></td>
+<td class="text-left" data-label="Translation Offset \((\Delta x, \Delta y, \Delta z)\,\text{[m]}\)"><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">0.0000,</span>  <span class="pre">0.0000,</span> <span class="pre">0.0800)</span></code></p></td>
+<td class="text-center" data-label="Local Axis \(\hat{\omega}_i\)"><p>Fixed offset</p></td>
+<td class="text-left" data-label="Physical Role"><p>Parallel gripper TCP</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run this standalone NumPy script to reproduce the exact TCP coordinates from the <a class="reference internal" href="#cartesian-frames">full-robot diagram</a>:</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Hands-on verification: compute right flange &amp; TCP pose from 7 joint angles."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>def</span><span class="w"> </span><span class="nf">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="8"></span>    </span><span class="sd">"""Construct a 4x4 rotation matrix about an arbitrary unit axis via Rodrigues' formula."""</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">u</span> <span class="o">=</span> <span class="n">u</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">,</span> <span class="n">uz</span> <span class="o">=</span> <span class="n">u</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="n">R</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">uz</span><span class="p">,</span> <span class="n">uy</span><span class="p">],</span> <span class="p">[</span><span class="n">uz</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">ux</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">uy</span><span class="p">,</span> <span class="n">ux</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">R</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="21"></span>def</span><span class="w"> </span><span class="nf">trans</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="27"></span>CHAIN</span> <span class="o">=</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.05800</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J1</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0205</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.08100</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J2</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>    <span class="p">(</span> <span class="mf">0.0200</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.09900</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J3</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.031002</span><span class="p">,</span> <span class="mf">0.14181</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J4</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.030900</span><span class="p">,</span> <span class="mf">0.12600</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J5</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="p">(</span> <span class="mf">0.037426</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.13100</span><span class="p">,</span> <span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J6</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0375</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.00000</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J7</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="35"></span>]</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="38"></span>def</span><span class="w"> </span><span class="nf">compute_flange_pose</span><span class="p">(</span><span class="n">q</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">((</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">axis</span><span class="p">),</span> <span class="n">angle</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">CHAIN</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>            <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">1.5708</span><span class="p">)</span>  <span class="c1"># Fixed J2 mounting rotation</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>    <span class="k">return</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.115</span><span class="p">)</span>  <span class="c1"># Extend to J7 flange face</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="48"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>    <span class="n">q</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.17</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.34</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.10</span><span class="p">]</span>  <span class="c1"># rad</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>    <span class="n">base_shoulder</span> <span class="o">=</span> <span class="n">trans</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.031</span><span class="p">,</span> <span class="mf">0.735</span><span class="p">)</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">1.5708</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>    <span class="n">shoulder_flange</span> <span class="o">=</span> <span class="n">compute_flange_pose</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>    <span class="n">base_tcp</span> <span class="o">=</span> <span class="n">base_shoulder</span> <span class="o">@</span> <span class="n">shoulder_flange</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.080</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Right TCP position in base frame (m):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">base_tcp</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tool +Z direction in base frame:     "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">base_tcp</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The first line prints <code class="docutils literal notranslate"><span class="pre">[0.372</span> <span class="pre">-0.534</span> <span class="pre">0.483]</span></code>, matching our diagram exactly! Mapping joint angles to end-effector pose is called <a class="reference internal" href="05-forward-inverse-kinematics.html"><span class="std std-doc">Forward Kinematics</span></a>.</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/04-fundamentals-coordinates-dh" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#quasi-direct-drive-qdd-actuators">4.1 Quasi-Direct-Drive (QDD) Actuators</a><a class="h2" href="#joint-control-loop-principles">4.2 Joint Control Loop Principles</a><a class="h3" href="#field-oriented-control-foc-the-current-loop">4.2.1 Field-Oriented Control (FOC) &amp; the Current Loop</a><a class="h3" href="#three-loop-cascade-control-csp-speed">4.2.2 Three-Loop Cascade Control ( CSP &amp; Speed )</a><a class="h3" href="#mit-compliant-impedance-control">4.2.3 MIT Compliant Impedance Control</a><a class="h2" href="#cartesian-frames-end-effector-pose">4.3 Cartesian Frames &amp; End-Effector Pose</a><a class="h3" href="#robot-base-coordinate-frame">4.3.1 Robot Base Coordinate Frame</a><a class="h3" href="#six-degrees-of-freedom-of-a-rigid-end-effector">4.3.2 Six Degrees of Freedom of a Rigid End-Effector</a><a class="h3" href="#from-world-to-the-tool-center-point">4.3.3 From world to the Tool Center Point</a><a class="h3" href="#mathematical-pose-representation-se-3-quaternions">4.3.4 Mathematical Pose Representation ( SE(3) &amp; Quaternions)</a><a class="h2" href="#denavithartenberg-d-h-modeling-python-verification">4.4 Denavit–Hartenberg (D-H) Modeling &amp; Python Verification</a><a class="h3" href="#the-four-d-h-parameters">4.4.1 The Four D-H Parameters</a><a class="h3" href="#standard-d-h-vs-modified-craig-d-h">4.4.2 Standard D-H vs. Modified (Craig) D-H</a><a class="h3" href="#computing-right-arm-tcp-pose-in-python">4.4.3 Computing Right-Arm TCP Pose in Python</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

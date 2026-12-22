@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 2 · CAN Bus &amp; SocketCAN Communication · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage1/02-can-bus-communication.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage1/02-can-bus-communication.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 2 · CAN Bus &amp; SocketCAN Communication
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-2-can-bus-socketcan-communication">
+<h1>Chapter 2 · CAN Bus &amp; SocketCAN Communication<a class="headerlink" href="#chapter-2-can-bus-socketcan-communication" title="Link to this heading">¶</a></h1>
+<p>In Chapter 1, just two thin twisted-pair cables (<code class="docutils literal notranslate"><span class="pre">can0</span></code> and <code class="docutils literal notranslate"><span class="pre">can1</span></code>) linked all <strong>16 integrated actuators</strong> across both arms to our PC, streaming torque commands and feedback <strong>250 times per second (every 4 milliseconds)</strong>. Beginners naturally ask two questions:</p>
+<ol class="arabic simple">
+<li><p>Why not connect each motor over familiar USB or standard UART serial cables?</p></li>
+<li><p>If 8 motors share the exact same wire pair and talk at once, why don’t their signals collide into garbled noise?</p></li>
+</ol>
+<p>This chapter explains how <strong>CAN (Controller Area Network)</strong> works physically and how Ubuntu Linux lets you manage CAN adapters just like network cards.</p>
+<hr class="docutils"/>
+<section id="why-modern-robotic-arms-standardize-on-can">
+<h2>2.1 Why Modern Robotic Arms Standardize on CAN<a class="headerlink" href="#why-modern-robotic-arms-standardize-on-can" title="Link to this heading">¶</a></h2>
+<p>A 7-DOF arm plus gripper contains 8 actuators. Point-to-point UART wiring would require threading <strong>8 separate communication bundles</strong> through compact elbow and wrist joints — physically impossible in a slim humanoid wrist and prone to fatigue failure under thousands of daily flex cycles.</p>
+<p>Originally invented by Bosch for automotive electronics, <strong>CAN</strong> solved this cleanly and became the de-facto standard across legged robots and torque-controlled manipulators:</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Dimension</p></th>
+<th class="head text-left"><p>Point-to-Point UART</p></th>
+<th class="head text-left"><p>Half-Duplex RS-485</p></th>
+<th class="head text-left"><p><strong>CAN Bus (Used by OpenArmX)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Harness Routing</strong></p></td>
+<td class="text-left" data-label="Point-to-Point UART"><p>Separate cable per motor; bulky bundle</p></td>
+<td class="text-left" data-label="Half-Duplex RS-485"><p>Single daisy-chained twisted pair</p></td>
+<td class="text-left" data-label="CAN Bus (Used by OpenArmX)"><p><strong>Single twisted pair (<code class="docutils literal notranslate"><span class="pre">CAN_H</span> <span class="pre">/</span> <span class="pre">CAN_L</span></code>) daisy-chained through the whole arm</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Multi-Node Concurrency</strong></p></td>
+<td class="text-left" data-label="Point-to-Point UART"><p>No shared bus support</p></td>
+<td class="text-left" data-label="Half-Duplex RS-485"><p>Strict master-poll / slave-reply</p></td>
+<td class="text-left" data-label="CAN Bus (Used by OpenArmX)"><p><strong>Multi-master peer bus + hardware non-destructive bitwise arbitration (zero packet loss on collision)</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>EMI Immunity Near Motors</strong></p></td>
+<td class="text-left" data-label="Point-to-Point UART"><p>Single-ended voltage; fragile under PWM noise</p></td>
+<td class="text-left" data-label="Half-Duplex RS-485"><p>Differential signaling; good noise immunity</p></td>
+<td class="text-left" data-label="CAN Bus (Used by OpenArmX)"><p><strong>Differential signaling + hardware CRC + automatic fault confinement</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Real-Time Loop Latency</strong></p></td>
+<td class="text-left" data-label="Point-to-Point UART"><p>High multi-port sync jitter</p></td>
+<td class="text-left" data-label="Half-Duplex RS-485"><p>Polling latency scales linearly with nodes</p></td>
+<td class="text-left" data-label="CAN Bus (Used by OpenArmX)"><p><strong>~130 μs per frame at 1 Mbps — easily sustains 250 Hz torque control</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="physical-layer-differential-signaling-120-termination">
+<h2>2.2 Physical Layer: Differential Signaling &amp; 120 Ω Termination<a class="headerlink" href="#physical-layer-differential-signaling-120-termination" title="Link to this heading">¶</a></h2>
+<p>Inside a running brushless motor, phase currents switch at tens of kilohertz, radiating intense electromagnetic interference (EMI). On a single-ended wire referenced to ground (<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">V</span></code> = <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">3.3</span> <span class="pre">V</span></code> = <code class="docutils literal notranslate"><span class="pre">1</span></code>), a <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">V</span></code> EMI spike corrupts bits immediately.</p>
+<section id="common-mode-noise-cancellation-on-can-h-can-l">
+<h3>2.2.1 Common-Mode Noise Cancellation on <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code><a class="headerlink" href="#common-mode-noise-cancellation-on-can-h-can-l" title="Link to this heading">¶</a></h3>
+<p>CAN transmits over a tightly twisted pair (<code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code>). Transceivers ignore absolute voltage to ground and measure only the <strong>voltage difference</strong> <span class="math notranslate nohighlight">\(\Delta V = V_{\text{CAN\_H}} - V_{\text{CAN\_L}}\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Recessive Bit (Logic <code class="docutils literal notranslate"><span class="pre">1</span></code>)</strong>: <span class="math notranslate nohighlight">\(V_{\text{CAN\_H}} \approx 2.5\,\text{V}\)</span>, <span class="math notranslate nohighlight">\(V_{\text{CAN\_L}} \approx 2.5\,\text{V}\)</span> <span class="math notranslate nohighlight">\(\implies \Delta V \approx 0\,\text{V}\)</span>;</p></li>
+<li><p><strong>Dominant Bit (Logic <code class="docutils literal notranslate"><span class="pre">0</span></code>)</strong>: <span class="math notranslate nohighlight">\(V_{\text{CAN\_H}} \approx 3.5\,\text{V}\)</span>, <span class="math notranslate nohighlight">\(V_{\text{CAN\_L}} \approx 1.5\,\text{V}\)</span> <span class="math notranslate nohighlight">\(\implies \Delta V \approx 2.0\,\text{V}\)</span>.</p></li>
+</ul>
+<figure class="align-default" id="id1">
+<img alt="Differential CAN waveform showing recessive bits near 2.5 V on both lines and dominant bits splitting CAN_H to 3.5 V and CAN_L to 1.5 V" decoding="async" height="348" loading="lazy" src="../_images/can-differential.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Solid line: CAN_H; dashed line: CAN_L. Overlapping lines produce ~0 V difference (recessive 1); split lines produce ~2 V difference (dominant 0).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>When external motor EMI hits the cable, both tightly twisted wires shift up or down by the <strong>exact same voltage offset</strong> (common-mode noise). Subtracting <span class="math notranslate nohighlight">\(V_{\text{CAN\_H}} - V_{\text{CAN\_L}}\)</span> cancels the spike to zero!</p>
+</section>
+<section id="why-120-termination-resistors-sit-at-both-ends">
+<h3>2.2.2 Why 120 Ω Termination Resistors Sit at Both Ends<a class="headerlink" href="#why-120-termination-resistors-sit-at-both-ends" title="Link to this heading">¶</a></h3>
+<p>At <strong>1 Mbps</strong>, an unterminated wire end reflects high-frequency square waves like an echo off a concrete wall, ringing and corrupting bits. Placing a <strong><code class="docutils literal notranslate"><span class="pre">120</span> <span class="pre">Ω</span></code> termination resistor across <code class="docutils literal notranslate"><span class="pre">CAN_H</span></code> and <code class="docutils literal notranslate"><span class="pre">CAN_L</span></code> at each physical end of the daisy chain</strong> (measuring <span class="math notranslate nohighlight">\(120 \parallel 120 \approx 60\,\Omega\)</span> across the bus when powered off) absorbs signal energy cleanly without reflections.</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="data-link-layer-29-bit-extended-frames-bitwise-arbitration">
+<h2>2.3 Data-Link Layer: 29-Bit Extended Frames &amp; Bitwise Arbitration<a class="headerlink" href="#data-link-layer-29-bit-extended-frames-bitwise-arbitration" title="Link to this heading">¶</a></h2>
+<section id="extended-frames-collision-free-priority">
+<h3>2.3.1 Extended Frames &amp; Collision-Free Priority<a class="headerlink" href="#extended-frames-collision-free-priority" title="Link to this heading">¶</a></h3>
+<p>OpenArmX uses <strong>CAN 2.0B extended frames</strong>, consisting of two primary parts:</p>
+<ol class="arabic simple">
+<li><p><strong>29-Bit Arbitration ID</strong>: Encodes both the target motor’s <strong>CAN ID (<code class="docutils literal notranslate"><span class="pre">1–8</span></code>)</strong> and the command type (real-time MIT control, mode enable/reset, read-only parameter query, or motor telemetry reply);</p></li>
+<li><p><strong>Up to 8-Byte Compact Payload (<code class="docutils literal notranslate"><span class="pre">0–8</span> <span class="pre">Bytes</span></code>)</strong>: In real-time MIT mode, target position, velocity, <code class="docutils literal notranslate"><span class="pre">Kp</span></code>, <code class="docutils literal notranslate"><span class="pre">Kd</span></code>, and feedforward torque are quantized into 8 bytes so a single frame exchange closes the full loop for one joint.</p></li>
+</ol>
+<p><strong>What happens if two nodes transmit at the exact same microsecond?</strong> Because a dominant <code class="docutils literal notranslate"><span class="pre">0</span></code> electrically overrides a recessive <code class="docutils literal notranslate"><span class="pre">1</span></code>, every node monitors the bus bit-by-bit as it transmits its ID. The instant a node sends a <code class="docutils literal notranslate"><span class="pre">1</span></code> but reads a <code class="docutils literal notranslate"><span class="pre">0</span></code> on the wire, it yields immediately and switches to receive mode, retrying automatically once the higher-priority frame finishes — <strong>zero corruption and zero delay for the highest-priority message</strong>.</p>
+</section>
+<section id="mbps-bandwidth-budget-openarmx-s-1-5-time-division-scheduling">
+<h3>2.3.2 1 Mbps Bandwidth Budget &amp; OpenArmX’s <code class="docutils literal notranslate"><span class="pre">1/5</span></code> Time-Division Scheduling<a class="headerlink" href="#mbps-bandwidth-budget-openarmx-s-1-5-time-division-scheduling" title="Link to this heading">¶</a></h3>
+<p>Let’s check the timing budget on a single arm bus:</p>
+<ul class="simple">
+<li><p>At <strong>1 Mbps</strong>, one 8-byte 29-bit extended frame (including headers, CRC, ACK, and bit-stuffing) occupies roughly <strong><code class="docutils literal notranslate"><span class="pre">130–150</span> <span class="pre">bits</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">~0.14</span> <span class="pre">ms</span></code>);</p></li>
+<li><p>At <strong>250 Hz</strong> (<code class="docutils literal notranslate"><span class="pre">4.0</span> <span class="pre">ms</span></code> period), <code class="docutils literal notranslate"><span class="pre">J1–J7</span></code> require <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">TX</span> <span class="pre">+</span> <span class="pre">7</span> <span class="pre">RX</span> <span class="pre">=</span> <span class="pre">14</span> <span class="pre">frames</span></code> per cycle <span class="math notranslate nohighlight">\(\implies 14 \times 0.14\,\text{ms} \approx 1.96\,\text{ms}\)</span> (<code class="docutils literal notranslate"><span class="pre">~49%</span></code> bus load);</p></li>
+<li><p>Running the <code class="docutils literal notranslate"><span class="pre">J8</span></code> gripper at <code class="docutils literal notranslate"><span class="pre">1/5</span></code> divider (<strong><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code></strong>, 1 TX/RX pair every 5th cycle) keeps peak 1 Mbps bus utilization comfortably locked near <strong><code class="docutils literal notranslate"><span class="pre">~60%</span></code></strong>!</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="linux-socketcan-in-practice">
+<h2>2.4 Linux SocketCAN in Practice<a class="headerlink" href="#linux-socketcan-in-practice" title="Link to this heading">¶</a></h2>
+<p>Unlike proprietary vendor DLLs on other platforms, the Linux kernel provides <strong>SocketCAN</strong>, exposing USB-CAN adapters as standard network interfaces (<code class="docutils literal notranslate"><span class="pre">can0</span></code>, <code class="docutils literal notranslate"><span class="pre">can1</span></code>) alongside <code class="docutils literal notranslate"><span class="pre">eth0</span></code> and <code class="docutils literal notranslate"><span class="pre">wlan0</span></code>.</p>
+<section id="essential-terminal-commands">
+<h3>2.4.1 Essential Terminal Commands<a class="headerlink" href="#essential-terminal-commands" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. Inspect all recognized CAN interfaces and error statistics</span>
+ip<span class="w"> </span>-details<span class="w"> </span>-statistics<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can
+
+<span class="c1"># 2. Configure and bring up dual 1 Mbps CAN 2.0 channels (can0 = right, can1 = left)</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+
+<span class="c1"># 3. Bring interfaces down after testing if desired</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down
+</pre></div>
+</div>
+</section>
+<section id="reading-bus-health-states-error-active-vs-bus-off">
+<h3>2.4.2 Reading Bus Health States (<code class="docutils literal notranslate"><span class="pre">ERROR-ACTIVE</span></code> vs <code class="docutils literal notranslate"><span class="pre">BUS-OFF</span></code>)<a class="headerlink" href="#reading-bus-health-states-error-active-vs-bus-off" title="Link to this heading">¶</a></h3>
+<p>Check the <code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">state</span></code> field in <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">-details</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">can0</span></code>:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ERROR-ACTIVE</span></code> (Healthy)</strong>: TX/RX error counters (<code class="docutils literal notranslate"><span class="pre">berr-counter</span></code>) are <code class="docutils literal notranslate"><span class="pre">0</span></code> or near zero;</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ERROR-WARNING</span></code> / <code class="docutils literal notranslate"><span class="pre">ERROR-PASSIVE</span></code></strong>: Error count exceeded <code class="docutils literal notranslate"><span class="pre">127</span></code> — typically caused by mismatched bitrate (e.g., 500 kbps), loose connectors, or missing 120 Ω termination;</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BUS-OFF</span></code></strong>: TX error count exceeded <code class="docutils literal notranslate"><span class="pre">255</span></code>, causing the controller to isolate itself from the bus. Fix wiring/power first, then reset via <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">can0</span> <span class="pre">down</span> <span class="pre">&amp;&amp;</span> <span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">can0</span> <span class="pre">up</span> <span class="pre">type</span> <span class="pre">can</span> <span class="pre">bitrate</span> <span class="pre">1000000</span></code>.</p></li>
+</ul>
+<p>In OpenArmX, all low-level binary bit-packing and handshakes are already encapsulated inside our prebuilt driver libraries (<code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code> for C++ and <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver</span></code> for Python). Next, in Chapter 3, let’s write your very first Python program to read and move the robot!</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/02-can-bus-communication" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#why-modern-robotic-arms-standardize-on-can">2.1 Why Modern Robotic Arms Standardize on CAN</a><a class="h2" href="#physical-layer-differential-signaling-120-termination">2.2 Physical Layer: Differential Signaling &amp; 120 Ω Termination</a><a class="h3" href="#common-mode-noise-cancellation-on-can-h-can-l">2.2.1 Common-Mode Noise Cancellation on CAN_H &amp; CAN_L</a><a class="h3" href="#why-120-termination-resistors-sit-at-both-ends">2.2.2 Why 120 Ω Termination Resistors Sit at Both Ends</a><a class="h2" href="#data-link-layer-29-bit-extended-frames-bitwise-arbitration">2.3 Data-Link Layer: 29-Bit Extended Frames &amp; Bitwise Arbitration</a><a class="h3" href="#extended-frames-collision-free-priority">2.3.1 Extended Frames &amp; Collision-Free Priority</a><a class="h3" href="#mbps-bandwidth-budget-openarmx-s-1-5-time-division-scheduling">2.3.2 1 Mbps Bandwidth Budget &amp; OpenArmX’s 1/5 Time-Division Scheduling</a><a class="h2" href="#linux-socketcan-in-practice">2.4 Linux SocketCAN in Practice</a><a class="h3" href="#essential-terminal-commands">2.4.1 Essential Terminal Commands</a><a class="h3" href="#reading-bus-health-states-error-active-vs-bus-off">2.4.2 Reading Bus Health States ( ERROR-ACTIVE vs BUS-OFF )</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="399" viewBox="0 0 900 399" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>一个关节状态话题连接多个订阅者</title>
+<rect width="900" height="399" fill="#f6f9fd"/>
+<text x="152" y="55" text-anchor="middle" font-size="22" font-weight="600" fill="#455e7b" >发布者</text>
+<text x="420" y="55" text-anchor="middle" font-size="22" font-weight="600" fill="#455e7b" >话题</text>
+<text x="729" y="55" text-anchor="middle" font-size="22" font-weight="600" fill="#455e7b" >订阅者</text>
+<rect x="18" y="149" width="270" height="82" rx="10" fill="#e6f0ff" stroke="none" stroke-width="1.5"/>
+<text x="153" y="182" text-anchor="middle" font-size="22" font-weight="700" fill="#165aca" >关节状态广播器</text>
+<text x="153" y="211" text-anchor="middle" font-size="18" font-weight="500" fill="#142e4e" >joint_state_broadcaster</text>
+<rect x="325" y="161" width="190" height="58" rx="27" fill="#def5ed" stroke="none" stroke-width="1.5"/>
+<text x="420" y="198" text-anchor="middle" font-size="22" font-weight="600" fill="#007765" >/joint_states</text>
+<polyline points="288,190 312.88,190" fill="none" stroke="#165aca" stroke-width="3" />
+<polygon points="322,190 310,184.48 310,195.52" fill="#165aca"/>
+<rect x="588" y="87" width="282" height="82" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="729" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#142e4e" >计算连杆变换</text>
+<text x="729" y="149" text-anchor="middle" font-size="18" font-weight="500" fill="#142e4e" >robot_state_publisher</text>
+<polyline points="515,190 552,190 552,128 575.88,128" fill="none" stroke="#007765" stroke-width="3" />
+<polygon points="585,128 573,122.48 573,133.52" fill="#007765"/>
+<rect x="588" y="190" width="282" height="82" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="729" y="223" text-anchor="middle" font-size="22" font-weight="700" fill="#142e4e" >记录关节消息</text>
+<text x="729" y="252" text-anchor="middle" font-size="18" font-weight="500" fill="#142e4e" >ros2 bag record</text>
+<polyline points="515,190 552,190 552,231 575.88,231" fill="none" stroke="#007765" stroke-width="3" />
+<polygon points="585,231 573,225.48 573,236.52" fill="#007765"/>
+<rect x="588" y="293" width="282" height="82" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="729" y="326" text-anchor="middle" font-size="22" font-weight="700" fill="#142e4e" >读取右臂 J4</text>
+<text x="729" y="355" text-anchor="middle" font-size="18" font-weight="500" fill="#142e4e" >right_arm_hello_node</text>
+<polyline points="515,190 552,190 552,334 575.88,334" fill="none" stroke="#007765" stroke-width="3" />
+<polygon points="585,334 573,328.48 573,339.52" fill="#007765"/>
+<text x="272" y="303" text-anchor="middle" font-size="21" font-weight="600" fill="#165aca" >sensor_msgs/msg/JointState</text>
+<text x="272" y="339" text-anchor="middle" font-size="19" font-weight="500" fill="#455e7b" >同一条消息可被多个节点接收</text>
+</svg>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="./../" data-assets="./../" data-content_root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>OpenArmX 机器人与具身智能基础课程 · OpenArmX 基础课程</title>
+<link rel="icon" href="./../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="./../_static/pygments.css">
+
+<link rel="stylesheet" href="./../_static/custom.css?v=6.1.4">
+
+<script defer src="./../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="./../index.html"><img src="./../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="./../index.html" >开发者文档</a>
+    <a href="./../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="./../en/course/index.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="./../index.html">开发者文档</a><a href="./../course/index.html">基础课程</a><a href="./../en/course/index.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="./../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="./../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="./../course/index.html">基础课程</a>
+      
+      <span>/</span>OpenArmX 机器人与具身智能基础课程
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="openarmx">
+<h1>OpenArmX 机器人与具身智能基础课程<a class="headerlink" href="#openarmx" title="Link to this heading">¶</a></h1>
+<p>欢迎来到 <strong>OpenArmX 基础课程站点</strong>！本课程专为<strong>零基础入门者、高校学生及初次接触现代力控机械臂的工程师</strong>编写，从“如何安全给第一台机械臂上电”和“关节电机内部为什么能既走位置又输出柔顺力矩”讲起，一步步带你掌握 <strong>CAN 通信、Python SDK、刚体空间数学与 D-H 建模、正逆运动学、平滑轨迹与重力补偿</strong>，并无缝衔接到 <strong>ROS 2 Humble 与 MoveIt 2 双臂运动规划</strong>。</p>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p>如果你已经熟悉机械臂基础理论与 ROS 2 概念，随时可点击左上角 <strong>「← 返回 OpenArmX 开发者文档」</strong>，直接查阅快速开始（含 VR 遥操）、四大控制器开发模板及自定义 URDF / Hardware 接入实战。</p>
+</div>
+<hr class="docutils"/>
+<section id="id1">
+<h2>课程阶段规划<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>本课程目前开放 <strong>两大核心阶段（共 10 章）</strong>，建议零基础读者按章节顺序循序渐进学习：</p>
+<section id="id2">
+<h3>阶段一：机械臂结构与控制（第 1 ~ 6 章）<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>从物理硬件、总线通信与纯 Python 控制出发，打牢关节执行器控制原理与机械臂运动学数学根基：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>章节</p></th>
+<th class="head text-left"><p>主题</p></th>
+<th class="head text-left"><p>你将学到的核心知识</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/01-assembly-power-on.html"><span class="std std-doc">第 1 章 · 组装上线</span></a></p></td>
+<td class="text-left" data-label="主题"><p>机械结构、供电接线与首次上电</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>OpenArmX <code class="docutils literal notranslate"><span class="pre">7+1</span></code> 自由度双臂结构、<code class="docutils literal notranslate"><span class="pre">OB04/OB03/OB00</span></code> 三级电机布局、电源与急停规范、首次安全上电点检</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/02-can-bus-communication.html"><span class="std std-doc">第 2 章 · CAN 总线与通信</span></a></p></td>
+<td class="text-left" data-label="主题"><p>差分总线原理与 Linux SocketCAN</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>为什么机械臂普遍采用 CAN 总线、双绞线差分抗干扰与仲裁机制、1 Mbps 双路通道分配与 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span></code> 实操</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/03-python-sdk-control.html"><span class="std std-doc">第 3 章 · Python SDK 控制</span></a></p></td>
+<td class="text-left" data-label="主题"><p>脱离 ROS 的纯 Python 电机与机械臂控制</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>使用 <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code> 连接双臂、只读状态采集、安全回零、零点保护红线及 <code class="docutils literal notranslate"><span class="pre">MIT</span> <span class="pre">/</span> <span class="pre">CSP</span></code> 运动控制</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/04-fundamentals-coordinates-dh.html"><span class="std std-doc">第 4 章 · 机械臂基础与坐标系</span></a></p></td>
+<td class="text-left" data-label="主题"><p>关节控制、笛卡尔坐标系与 D-H 建模</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>结合<a class="reference internal" href="stage1/04-fundamentals-coordinates-dh.html#cartesian-frames"><span class="std std-ref">整机坐标系</span></a>和<a class="reference internal" href="stage1/04-fundamentals-coordinates-dh.html#cartesian-dof"><span class="std std-ref">六自由度图</span></a>区分基座与工具坐标系，用七个关节角计算 TCP 位姿</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/05-forward-inverse-kinematics.html"><span class="std std-doc">第 5 章 · 正向、逆向运动学</span></a></p></td>
+<td class="text-left" data-label="主题"><p>FK、IK、雅可比矩阵与奇异点</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>关节空间 vs 笛卡尔空间、正运动学连乘推导、解析逆解 vs 数值逆解、雅可比矩阵物理意义、奇异规避与 7 轴冗余 <code class="docutils literal notranslate"><span class="pre">DLS</span> <span class="pre">/</span> <span class="pre">QP</span></code> 零空间求解</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage1/06-trajectory-realtime-control.html"><span class="std std-doc">第 6 章 · 轨迹与实时控制</span></a></p></td>
+<td class="text-left" data-label="主题"><p>平滑插值、二阶整形抑抖与动力学补偿</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>路径 vs 轨迹、三次/五次多项式最小加加速度插值、二阶临界阻尼关节整形器抑抖原理、Pinocchio RNEA 重力补偿前馈</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="ros-2-7-10">
+<h3>阶段二：ROS 2 与机械臂集成（第 7 ~ 10 章）<a class="headerlink" href="#ros-2-7-10" title="Link to this heading">¶</a></h3>
+<p>完成单机数学与控制入门后，迈入现代机器人工业级中间件 <strong>ROS 2 Humble</strong> 与双臂协同规划生态：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>章节</p></th>
+<th class="head text-left"><p>主题</p></th>
+<th class="head text-left"><p>你将学到的核心知识</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage2/07-ros2-communication.html"><span class="std std-doc">第 7 章 · ROS 2 通信</span></a></p></td>
+<td class="text-left" data-label="主题"><p>机器人软件神经系统</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>为什么复杂机器人必须用 ROS 2、Node 节点、Topic / Service / Action 三大通信模型选型、Message、QoS、Parameter、Launch 与 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage2/08-urdf-tf-robot-model.html"><span class="std std-doc">第 8 章 · URDF、TF 与机器人模型</span></a></p></td>
+<td class="text-left" data-label="主题"><p>机器人的数字骨架与空间感知</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>URDF 与 Xacro 宏、<code class="docutils literal notranslate"><span class="pre">Link</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Joint</span></code>、<code class="docutils literal notranslate"><span class="pre">Visual</span> <span class="pre">/</span> <span class="pre">Collision</span> <span class="pre">/</span> <span class="pre">Inertial</span></code> 三大物理属性、TF2 实时坐标树、<code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> 与 OpenArmX 三包解耦设计</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage2/09-ros2-openarmx-integration.html"><span class="std std-doc">第 9 章 · ROS 2 与 OpenArmX 集成</span></a></p></td>
+<td class="text-left" data-label="主题"><p>从底层驱动到四合一控制栈</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>C++ <code class="docutils literal notranslate"><span class="pre">.deb</span></code> 驱动与 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">ArmHardware</span> <span class="pre">/</span> <span class="pre">GripperHardware</span></code> 架构、工作空间编译、四合一统一控制栈启动、Topic/Action 编程与安全停机排障</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage2/10-moveit2-motion-planning.html"><span class="std std-doc">第 10 章 · MoveIt 2 运动规划相关的配置</span></a></p></td>
+<td class="text-left" data-label="主题"><p>双臂无碰撞轨迹规划实战</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>MoveIt 2 架构与仿真/真机启动链路、<code class="docutils literal notranslate"><span class="pre">SRDF</span></code> 与双臂 <code class="docutils literal notranslate"><span class="pre">Planning</span> <span class="pre">Group</span></code>、关节限位、自碰撞矩阵 ACM、<code class="docutils literal notranslate"><span class="pre">Planning</span> <span class="pre">Scene</span></code> 避障规划、笛卡尔路径与双臂规划实战</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id3">
+<h2>联系我们<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p><strong>成都长数机器人有限公司（Chengdu Changshu Robotics Co., Ltd.）</strong></p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>联系方式</p></th>
+<th class="head text-left"><p>信息</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="联系方式"><p>邮箱</p></td>
+<td class="text-left" data-label="信息"><p>openarmrobot@gmail.com</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="联系方式"><p>电话 / 微信</p></td>
+<td class="text-left" data-label="信息"><p>+86-17746530375</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="联系方式"><p>官网</p></td>
+<td class="text-left" data-label="信息"><p>https://openarmx.com/</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="联系方式"><p>文档</p></td>
+<td class="text-left" data-label="信息"><p>http://docs.openarmx.com/</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="联系方式"><p>地址</p></td>
+<td class="text-left" data-label="信息"><p>天津市西青区・稻潮机器人体验基地（明日之城）・天津市人形机器人中心</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="联系方式"><p>联系人</p></td>
+<td class="text-left" data-label="信息"><p>王先生</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id1">课程阶段规划</a><a class="h3" href="#id2">阶段一：机械臂结构与控制（第 1 ~ 6 章）</a><a class="h3" href="#ros-2-7-10">阶段二：ROS 2 与机械臂集成（第 7 ~ 10 章）</a><a class="h2" href="#id3">联系我们</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

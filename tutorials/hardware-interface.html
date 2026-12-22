@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>硬件接口解析与接入 · OpenArmX Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/tabs.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+
+<script defer src="../_static/tabs.js"></script>
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../index.html" aria-current="page">开发者文档</a>
+    <a href="../course/index.html" >基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../en/tutorials/hardware-interface.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/hardware-interface.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">软件包与组件导览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">硬件接口解析与接入</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">开发者文档</a>
+      <span>/</span><a href="index.html">开发者教程</a>
+      <span>/</span>硬件接口解析与接入
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>硬件接口解析与接入<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+
+<p>当你在机械臂第 7 关节法兰上安装了带主动自由度的自定义末端（如自研电动夹爪、多指灵巧手或旋转电主轴）时，需要在 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 层把它的电机状态与控制指令接入 ROS 2 控制栈。</p>
+<p>本章分为两部分：<strong>第一部分深度解析 OpenArmX 官方 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 的双插件解耦架构、生命周期安全状态机与 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 双层 CAN 调度机制</strong>；<strong>第二部分手把手带你从零编写、编译并运行验证一个标准的 C++ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 自定义末端硬件插件</strong>。</p>
+<hr class="docutils"/>
+<section id="openarmx-ros2-control">
+<h2>1. OpenArmX <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 硬件层深度解析<a class="headerlink" href="#openarmx-ros2-control" title="Link to this heading">¶</a></h2>
+<p>OpenArmX 的底层硬件接口位于 <code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/openarmx_core/openarmx_hardware/</span></code>，通过链接系统预编译的 <code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code>（<code class="docutils literal notranslate"><span class="pre">libopenarmx_can.so</span></code> / <code class="docutils literal notranslate"><span class="pre">liboribot_motor.so</span></code>）驱动物理 SocketCAN 总线。</p>
+<section id="id3">
+<h3>1.1 双插件物理与逻辑解耦架构<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>与 URDF 三包解耦一一对应，<code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 导出了两个彼此独立的 <code class="docutils literal notranslate"><span class="pre">hardware_interface::SystemInterface</span></code> 插件：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>controller_manager (250 Hz 实时主循环)
+ ├── openarmx_hardware/ArmHardware      ──&gt; 负责单臂 J1~J7（OB04×2 + OB03×2 + OB00×3）
+ │     ├── 状态接口 (StateInterfaces)   : position, velocity, effort (7 轴 × 3)
+ │     ├── 命令接口 (CommandInterfaces) : position, velocity, effort, kp, kd (按 MIT/CSP/Speed 激活)
+ │     └── 辅助节点 (hardware_params)   : 温度/力矩/健康遥测、Kp/Kd 状态、过载护栏与单轴故障恢复服务
+ │
+ └── openarmx_hardware/GripperHardware  ──&gt; 负责可拆卸 J8 原厂夹爪（OB00×1，hand:=false 时不加载）
+       ├── 状态接口 (StateInterfaces)   : finger_joint1/{position, velocity, effort}
+       └── 命令接口 (CommandInterfaces) : finger_joint1/position（底层线性映射电机弧度与 0~44 mm 行程）
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>1.2 硬件生命周期与防跳变安全机制<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 严格遵循 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 托管生命周期，内置多重硬件级防呆保护：</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">on_init()</span></code></strong>：解析 URDF <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 传入的 <code class="docutils literal notranslate"><span class="pre">can_interface</span></code>、<code class="docutils literal notranslate"><span class="pre">control_mode</span></code>（<code class="docutils literal notranslate"><span class="pre">mit</span></code> / <code class="docutils literal notranslate"><span class="pre">csp</span></code> / <code class="docutils literal notranslate"><span class="pre">speed</span></code>）、电机方向系数与限位参数，预分配零动态内存实时缓冲区。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">on_activate()</span></code>（防上电猛甩核心阶段）</strong>：</p>
+<ul class="simple">
+<li><p>获取对应 CAN 接口的进程级 <code class="docutils literal notranslate"><span class="pre">flock</span></code> 独占文件锁（<code class="docutils literal notranslate"><span class="pre">/tmp/openarmx_can_&lt;iface&gt;.lock</span></code>），防止外部脚本双主抢占总线；</p></li>
+<li><p>发送只读握手并基于 <strong><code class="docutils literal notranslate"><span class="pre">ReceiveEpoch</span></code>（接收纪元号）</strong> 排空内核缓存中的历史陈旧帧，确保拿到<strong>激活当刻的真实物理关节角 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span></strong>；</p></li>
+<li><p>将初始目标位置 <span class="math notranslate nohighlight">\(q_{\text{cmd}}\)</span> 强制对齐为 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span>，随后才切入 <code class="docutils literal notranslate"><span class="pre">MIT</span> <span class="pre">/</span> <span class="pre">CSP</span> <span class="pre">/</span> <span class="pre">Speed</span></code> 使能态，彻底杜绝上电瞬间向 <code class="docutils literal notranslate"><span class="pre">0</span></code> 位猛甩。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">read(time,</span> <span class="pre">period)</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">write(time,</span> <span class="pre">period)</span></code>（250 Hz 实时拍）</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">read()</span></code> 有界排空 SocketCAN 接收队列，更新关节位置/速度/力矩/温度/故障码，并校验反馈年龄与过载护栏（<code class="docutils literal notranslate"><span class="pre">TorqueGuard</span></code>）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write()</span></code> 在 <code class="docutils literal notranslate"><span class="pre">MIT</span></code> 模式下合成控制器指令与 <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> RNEA 重力补偿前馈力矩，经关节/力矩限幅后下发底层 CAN 帧；一旦检测到电机故障或看门狗超时，自动降级为零力矩阻尼/安全保持。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">on_deactivate()</span></code></strong>：在退栈或 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> 时向全部在线电机发送失能指令，确认退回 <strong><code class="docutils literal notranslate"><span class="pre">Reset</span></code> 复位安全模式</strong> 并释放总线锁。</p></li>
+</ol>
+</section>
+<section id="canbusscheduler">
+<h3>1.3 <code class="docutils literal notranslate"><span class="pre">CanBusScheduler</span></code> 双层时分总线仲裁<a class="headerlink" href="#canbusscheduler" title="Link to this heading">¶</a></h3>
+<p>当原厂 J8 夹爪与 7 轴手臂共用同一条 1 Mbps CAN 2.0 通道（<code class="docutils literal notranslate"><span class="pre">gripper_transport:=shared_can</span></code>）时，如果 8 台电机全部以 250 Hz 收发，总线峰值负载会逼近物理上限。为此 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 设计了进程内单例调度器 <strong><code class="docutils literal notranslate"><span class="pre">CanBusScheduler</span></code></strong>：</p>
+<ul class="simple">
+<li><p><strong>Layer 1（优先级 0 · 250 Hz 主拍）</strong>：每周期无条件保障 J1–J7 共 7 台手臂电机的控制与反馈；</p></li>
+<li><p><strong>Layer 2（尾部时隙 · 默认 <code class="docutils literal notranslate"><span class="pre">1/5</span></code> 分频 = <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code>）</strong>：末端设备仅在分频命中的周期尾部发送 1 帧报文（整条总线峰值负载稳定在 <code class="docutils literal notranslate"><span class="pre">~60%</span></code>）；若当拍手臂触发故障恢复，自动推迟 Layer-2 报文优先保障手臂安全帧。</p></li>
+</ul>
+<figure class="align-default" id="id7">
+<img alt="十个控制周期中，手臂每周期通信，夹爪每五个周期获得一次发送时隙" decoding="async" height="318" loading="lazy" src="../_images/shared-can-timing.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">默认共享总线下，手臂每 4 ms 通信一次，夹爪每 20 ms 获得一次时隙。图中省略故障恢复等特殊调度。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id5">
+<h2>2. 自定义末端硬件接入方案选型<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>为你自己的主动末端编写驱动时，请根据末端的物理通信线缆选择对应路线：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>对比维度</p></th>
+<th class="head text-left"><p>路线 A：独立通信端口（推荐，最通用）</p></th>
+<th class="head text-left"><p>路线 B：共享手臂物理 CAN 总线（<code class="docutils literal notranslate"><span class="pre">shared_can</span></code>）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>适用硬件</strong></p></td>
+<td class="text-left" data-label="路线 A：独立通信端口（推荐，最通用）"><p>USB 转串口 / RS-485（<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB*</span></code>）、EtherCAT / 以太网，或接在<strong>第 2 个独立 USB-CAN 盒</strong>（如 <code class="docutils literal notranslate"><span class="pre">can2</span></code>）上的末端</p></td>
+<td class="text-left" data-label="路线 B：共享手臂物理 CAN 总线（ shared_can ）"><p>与手臂 J1–J7 串接在同一根 <code class="docutils literal notranslate"><span class="pre">can0</span></code> / <code class="docutils literal notranslate"><span class="pre">can1</span></code> 物理线束上的末端电机</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>耦合程度</strong></p></td>
+<td class="text-left" data-label="路线 A：独立通信端口（推荐，最通用）"><p><strong>零耦合</strong>：编写纯标准 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 插件，与 <code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 并行运行</p></td>
+<td class="text-left" data-label="路线 B：共享手臂物理 CAN 总线（ shared_can ）"><p>需通过 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware::CanBusScheduler</span></code> 申请 Layer-2 分频时隙（严禁重复直接打开同一 <code class="docutils literal notranslate"><span class="pre">can0</span></code>/<code class="docutils literal notranslate"><span class="pre">can1</span></code> 套接字）</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>对手臂实时性影响</strong></p></td>
+<td class="text-left" data-label="路线 A：独立通信端口（推荐，最通用）"><p>物理总线完全隔离，对 250 Hz 手臂环路零影响</p></td>
+<td class="text-left" data-label="路线 B：共享手臂物理 CAN 总线（ shared_can ）"><p>受 Layer-2 配额保护，CAN 2.0 总负载严格控制在安全阈值内</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="c-systeminterface-a">
+<h2>3. 实战：开发并验证自定义末端 C++ <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 插件（路线 A）<a class="headerlink" href="#c-systeminterface-a" title="Link to this heading">¶</a></h2>
+<p>下面我们在 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code> 下从零创建一个完整可编译、可加载、可发话题驱动的 C++ 硬件插件包 <code class="docutils literal notranslate"><span class="pre">my_custom_ee_hardware</span></code>，为一个 1 自由度自定义夹爪关节 <code class="docutils literal notranslate"><span class="pre">openarmx_right_custom_ee_joint</span></code> 提供 <code class="docutils literal notranslate"><span class="pre">position</span></code> 控制与 <code class="docutils literal notranslate"><span class="pre">position</span> <span class="pre">/</span> <span class="pre">velocity</span></code> 状态反馈。</p>
+<section id="c">
+<h3>3.1 步骤 1：创建 C++ 硬件插件功能包<a class="headerlink" href="#c" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>my_custom_ee_hardware<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dependencies<span class="w"> </span>hardware_interface<span class="w"> </span>pluginlib<span class="w"> </span>rclcpp<span class="w"> </span>rclcpp_lifecycle
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>my_custom_ee_hardware/<span class="o">{</span>include/my_custom_ee_hardware,src,urdf,config,launch<span class="o">}</span>
+</pre></div>
+</div>
+<p>完整包目录结构如下：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>my_custom_ee_hardware/
+├── CMakeLists.txt
+├── package.xml
+├── plugin_description.xml
+├── include/my_custom_ee_hardware/
+│   └── custom_ee_hardware.hpp
+├── src/
+│   └── custom_ee_hardware.cpp
+├── urdf/
+│   └── test_custom_ee.urdf
+├── config/
+│   └── custom_ee_controllers.yaml
+└── launch/
+    └── test_custom_ee_hw.launch.py
+</pre></div>
+</div>
+</section>
+<section id="systeminterface">
+<h3>3.2 步骤 2：实现 <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 头文件与源文件<a class="headerlink" href="#systeminterface" title="Link to this heading">¶</a></h3>
+<p>在真实硬件接入中，你只需在 <code class="docutils literal notranslate"><span class="pre">on_activate()</span></code> 打开串口/SocketCAN、在 <code class="docutils literal notranslate"><span class="pre">read()</span></code> 解析传感器位置、在 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 下发目标位置。此处我们在 <code class="docutils literal notranslate"><span class="pre">read()</span></code> 中内置一个平滑一阶跟随模型，方便你在未接实体夹爪时也能直接在电脑上闭环验证插件加载与话题控制：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" name="aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" role="tab" tabindex="0">include/my_custom_ee_hardware/custom_ee_hardware.hpp</button><button aria-controls="panel-0-c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" name="c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" role="tab" tabindex="-1">src/custom_ee_hardware.cpp</button></div><div aria-labelledby="tab-0-aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" class="sphinx-tabs-panel group-tab" id="panel-0-aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" name="aW5jbHVkZS9teV9jdXN0b21fZWVfaGFyZHdhcmUvY3VzdG9tX2VlX2hhcmR3YXJlLmhwcA==" role="tabpanel" tabindex="0"><div class="highlight-cpp notranslate" data-language="cpp"><div class="highlight"><pre><span></span><span class="cp"><span aria-hidden="true" class="line-number" data-line="1"></span>#pragma once</span>
+<span aria-hidden="true" class="line-number" data-line="2"></span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="3"></span>#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="4"></span>#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="6"></span>#include</span><span class="w"> </span><span class="cpf">"hardware_interface/system_interface.hpp"</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="7"></span>#include</span><span class="w"> </span><span class="cpf">"hardware_interface/types/hardware_interface_return_values.hpp"</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="8"></span>#include</span><span class="w"> </span><span class="cpf">"rclcpp/macros.hpp"</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="9"></span>#include</span><span class="w"> </span><span class="cpf">"rclcpp_lifecycle/state.hpp"</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="11"></span>namespace</span><span class="w"> </span><span class="nn">my_custom_ee_hardware</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="12"></span>{</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="14"></span>class</span><span class="w"> </span><span class="nc">CustomEEHardware</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="15"></span>{</span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="16"></span>public</span><span class="o">:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="17"></span>  </span><span class="n">RCLCPP_SHARED_PTR_DEFINITIONS</span><span class="p">(</span><span class="n">CustomEEHardware</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="19"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="n">on_init</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="20"></span>    </span><span class="k">const</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="22"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">StateInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">export_state_interfaces</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="23"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CommandInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">export_command_interfaces</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="25"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_activate</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="26"></span>    </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">previous_state</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="27"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_deactivate</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="28"></span>    </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">previous_state</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="30"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="31"></span>    </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">period</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="32"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="33"></span>    </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">period</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="35"></span>private</span><span class="o">:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="36"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">device_port_</span><span class="p">{</span><span class="s">"/dev/ttyUSB0"</span><span class="p">};</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="37"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">joint_name_</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="38"></span>  </span><span class="kt">double</span><span class="w"> </span><span class="n">cmd_position_</span><span class="p">{</span><span class="mf">0.0</span><span class="p">};</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="39"></span>  </span><span class="kt">double</span><span class="w"> </span><span class="n">state_position_</span><span class="p">{</span><span class="mf">0.0</span><span class="p">};</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="40"></span>  </span><span class="kt">double</span><span class="w"> </span><span class="n">state_velocity_</span><span class="p">{</span><span class="mf">0.0</span><span class="p">};</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="41"></span>};</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="43"></span>}</span><span class="w">  </span><span class="c1">// namespace my_custom_ee_hardware</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" name="c3JjL2N1c3RvbV9lZV9oYXJkd2FyZS5jcHA=" role="tabpanel" tabindex="0"><div class="highlight-cpp notranslate" data-language="cpp"><div class="highlight"><pre><span></span><span class="cp"><span aria-hidden="true" class="line-number" data-line="1"></span>#include</span><span class="w"> </span><span class="cpf">"my_custom_ee_hardware/custom_ee_hardware.hpp"</span>
+<span aria-hidden="true" class="line-number" data-line="2"></span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="3"></span>#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="4"></span>#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_list_macros.hpp&gt;</span>
+<span class="cp"><span aria-hidden="true" class="line-number" data-line="5"></span>#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>namespace</span><span class="w"> </span><span class="nn">my_custom_ee_hardware</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="8"></span>{</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="10"></span>hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">CustomEEHardware::on_init</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="11"></span>  </span><span class="k">const</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="12"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="13"></span>  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="o">::</span><span class="n">on_init</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="14"></span>      </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">)</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="15"></span>  </span><span class="p">{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="16"></span>    </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="17"></span>  </span><span class="p">}</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="18"></span>  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info_</span><span class="p">.</span><span class="n">joints</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="19"></span>    </span><span class="n">RCLCPP_ERROR</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">get_logger</span><span class="p">(</span><span class="s">"CustomEEHardware"</span><span class="p">),</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="20"></span>                 </span><span class="s">"Expected 1 joint, got %zu"</span><span class="p">,</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">joints</span><span class="p">.</span><span class="n">size</span><span class="p">());</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="21"></span>    </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="22"></span>  </span><span class="p">}</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="23"></span>  </span><span class="n">joint_name_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">joints</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">name</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="24"></span>  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">hardware_parameters</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="s">"device_port"</span><span class="p">);</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="25"></span>      </span><span class="n">it</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">hardware_parameters</span><span class="p">.</span><span class="n">end</span><span class="p">())</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="26"></span>  </span><span class="p">{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="27"></span>    </span><span class="n">device_port_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">second</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="28"></span>  </span><span class="p">}</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="29"></span>  </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">get_logger</span><span class="p">(</span><span class="s">"CustomEEHardware"</span><span class="p">),</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="30"></span>              </span><span class="s">"Initialized custom EE joint '%s' on port '%s'"</span><span class="p">,</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="31"></span>              </span><span class="n">joint_name_</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">device_port_</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="32"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="33"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="35"></span>std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">StateInterface</span><span class="o">&gt;</span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="36"></span>CustomEEHardware</span><span class="o">::</span><span class="n">export_state_interfaces</span><span class="p">()</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="37"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="38"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">StateInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="39"></span>  </span><span class="n">out</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">joint_name_</span><span class="p">,</span><span class="w"> </span><span class="s">"position"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">state_position_</span><span class="p">);</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="40"></span>  </span><span class="n">out</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">joint_name_</span><span class="p">,</span><span class="w"> </span><span class="s">"velocity"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">state_velocity_</span><span class="p">);</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="41"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="42"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="44"></span>std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CommandInterface</span><span class="o">&gt;</span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="45"></span>CustomEEHardware</span><span class="o">::</span><span class="n">export_command_interfaces</span><span class="p">()</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="46"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="47"></span>  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CommandInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="48"></span>  </span><span class="n">out</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">joint_name_</span><span class="p">,</span><span class="w"> </span><span class="s">"position"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cmd_position_</span><span class="p">);</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="49"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="50"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="52"></span>hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="n">CustomEEHardware</span><span class="o">::</span><span class="n">on_activate</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="53"></span>  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="54"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="55"></span>  </span><span class="c1">// 真机在此打开通信端口并先读取一次真实位置，将 cmd_position_ 对齐当前位置防止跳变</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="56"></span>  </span><span class="n">cmd_position_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state_position_</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="57"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="58"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="60"></span>hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="n">CustomEEHardware</span><span class="o">::</span><span class="n">on_deactivate</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="61"></span>  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="62"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="63"></span>  </span><span class="c1">// 真机在此发送失能帧并安全关闭通信端口</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="64"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="65"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="67"></span>hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="n">CustomEEHardware</span><span class="o">::</span><span class="n">read</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="68"></span>  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">period</span><span class="p">)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="69"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="70"></span>  </span><span class="c1">// 教学演示：平滑一阶响应跟随 cmd_position_；接入真机时替换为设备读帧解析</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="71"></span>  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">period</span><span class="p">.</span><span class="n">seconds</span><span class="p">();</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="72"></span>  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state_position_</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="73"></span>  </span><span class="n">state_position_</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">clamp</span><span class="p">((</span><span class="n">cmd_position_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">state_position_</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">15.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.05</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">);</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="74"></span>  </span><span class="n">state_velocity_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="n">state_position_</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">prev</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="75"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="o">::</span><span class="n">OK</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="76"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="78"></span>hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="n">CustomEEHardware</span><span class="o">::</span><span class="n">write</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="79"></span>  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="80"></span>{</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="81"></span>  </span><span class="c1">// 接入真机时在此处将 cmd_position_ 编码发往串口 / 独立 CAN 设备</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="82"></span>  </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="o">::</span><span class="n">OK</span><span class="p">;</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="83"></span>}</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="85"></span>}</span><span class="w">  </span><span class="c1">// namespace my_custom_ee_hardware</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="87"></span>PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="88"></span>  </span><span class="n">my_custom_ee_hardware</span><span class="o">::</span><span class="n">CustomEEHardware</span><span class="p">,</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="89"></span>  </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="pluginlib-package-xml-cmakelists-txt">
+<h3>3.3 步骤 3：配置 Pluginlib 导出文件、<code class="docutils literal notranslate"><span class="pre">package.xml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code><a class="headerlink" href="#pluginlib-package-xml-cmakelists-txt" title="Link to this heading">¶</a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" name="cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" role="tab" tabindex="0">plugin_description.xml</button><button aria-controls="panel-1-cGFja2FnZS54bWw=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tab" tabindex="-1">package.xml</button><button aria-controls="panel-1-Q01ha2VMaXN0cy50eHQ=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Q01ha2VMaXN0cy50eHQ=" name="Q01ha2VMaXN0cy50eHQ=" role="tab" tabindex="-1">CMakeLists.txt</button></div><div aria-labelledby="tab-1-cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" class="sphinx-tabs-panel group-tab" id="panel-1-cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" name="cGx1Z2luX2Rlc2NyaXB0aW9uLnhtbA==" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">"my_custom_ee_hardware"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">name=</span><span class="s">"my_custom_ee_hardware/CustomEEHardware"</span>
+<span class="w">         </span><span class="na">type=</span><span class="s">"my_custom_ee_hardware::CustomEEHardware"</span>
+<span class="w">         </span><span class="na">base_class_type=</span><span class="s">"hardware_interface::SystemInterface"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;description&gt;</span>Custom<span class="w"> </span>end-effector<span class="w"> </span>ros2_control<span class="w"> </span>SystemInterface<span class="w"> </span>plugin.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/class&gt;</span>
+<span class="nt">&lt;/library&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-cGFja2FnZS54bWw=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="cp">&lt;?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?&gt;</span>
+<span class="nt">&lt;package</span><span class="w"> </span><span class="na">format=</span><span class="s">"3"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>my_custom_ee_hardware<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;description&gt;</span>Custom<span class="w"> </span>end-effector<span class="w"> </span>ros2_control<span class="w"> </span>SystemInterface<span class="w"> </span>plugin<span class="w"> </span>demo.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"openarmrobot@gmail.com"</span><span class="nt">&gt;</span>OpenArmX<span class="w"> </span>Developer<span class="nt">&lt;/maintainer&gt;</span>
+<span class="w">  </span><span class="nt">&lt;license&gt;</span>Apache-2.0<span class="nt">&lt;/license&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;buildtool_depend&gt;</span>ament_cmake<span class="nt">&lt;/buildtool_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;depend&gt;</span>hardware_interface<span class="nt">&lt;/depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;depend&gt;</span>pluginlib<span class="nt">&lt;/depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;depend&gt;</span>rclcpp<span class="nt">&lt;/depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;depend&gt;</span>rclcpp_lifecycle<span class="nt">&lt;/depend&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>controller_manager<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>forward_command_controller<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>joint_state_broadcaster<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>robot_state_publisher<span class="nt">&lt;/exec_depend&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;export&gt;</span>
+<span class="w">    </span><span class="nt">&lt;build_type&gt;</span>ament_cmake<span class="nt">&lt;/build_type&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/export&gt;</span>
+<span class="nt">&lt;/package&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-Q01ha2VMaXN0cy50eHQ=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-Q01ha2VMaXN0cy50eHQ=" name="Q01ha2VMaXN0cy50eHQ=" role="tabpanel" tabindex="0"><div class="highlight-cmake notranslate" data-language="cmake"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.8</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">my_custom_ee_hardware</span><span class="p">)</span>
+
+<span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">hardware_interface</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">pluginlib</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">rclcpp</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">rclcpp_lifecycle</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">add_library</span><span class="p">(</span><span class="s">my_custom_ee_hardware</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/custom_ee_hardware.cpp</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">my_custom_ee_hardware</span><span class="w"> </span><span class="s">PUBLIC</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="o">$&lt;</span><span class="nv">INSTALL_INTERFACE:include</span><span class="o">&gt;</span>
+<span class="p">)</span>
+<span class="nb">ament_target_dependencies</span><span class="p">(</span><span class="s">my_custom_ee_hardware</span>
+<span class="w">  </span><span class="s">hardware_interface</span><span class="w"> </span><span class="s">pluginlib</span><span class="w"> </span><span class="s">rclcpp</span><span class="w"> </span><span class="s">rclcpp_lifecycle</span>
+<span class="p">)</span>
+<span class="nb">pluginlib_export_plugin_description_file</span><span class="p">(</span><span class="s">hardware_interface</span><span class="w"> </span><span class="s">plugin_description.xml</span><span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">my_custom_ee_hardware</span>
+<span class="w">  </span><span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="w">  </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">include/</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">include</span><span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">FILES</span><span class="w"> </span><span class="s">plugin_description.xml</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">urdf</span><span class="w"> </span><span class="s">config</span><span class="w"> </span><span class="s">launch</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="p">)</span>
+
+<span class="nb">ament_package</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="urdf-yaml">
+<h3>3.4 步骤 4：编写验证 URDF、控制器 YAML 与启动脚本<a class="headerlink" href="#urdf-yaml" title="Link to this heading">¶</a></h3>
+<p>为了先独立测试你的新硬件插件（测试通过后直接把其中的 <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 块粘进上一章的 <code class="docutils literal notranslate"><span class="pre">black_cube_macro.xacro</span></code> 即可与双臂同栈运行），写入以下三个文件：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" name="dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" role="tab" tabindex="0">urdf/test_custom_ee.urdf</button><button aria-controls="panel-2-Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" name="Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" role="tab" tabindex="-1">config/custom_ee_controllers.yaml</button><button aria-controls="panel-2-bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" name="bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" role="tab" tabindex="-1">launch/test_custom_ee_hw.launch.py</button></div><div aria-labelledby="tab-2-dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" class="sphinx-tabs-panel group-tab" id="panel-2-dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" name="dXJkZi90ZXN0X2N1c3RvbV9lZS51cmRm" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;robot</span><span class="w"> </span><span class="na">name=</span><span class="s">"custom_ee_bench"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"base_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"ee_finger_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"openarmx_right_custom_ee_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"prismatic"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">"base_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">"ee_finger_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 1 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;limit</span><span class="w"> </span><span class="na">lower=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">upper=</span><span class="s">"0.05"</span><span class="w"> </span><span class="na">effort=</span><span class="s">"20.0"</span><span class="w"> </span><span class="na">velocity=</span><span class="s">"0.5"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/joint&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"openarmx_right_custom_ee_hardware"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">      </span><span class="nt">&lt;plugin&gt;</span>my_custom_ee_hardware/CustomEEHardware<span class="nt">&lt;/plugin&gt;</span>
+<span class="w">      </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"device_port"</span><span class="nt">&gt;</span>/dev/ttyUSB0<span class="nt">&lt;/param&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/hardware&gt;</span>
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"openarmx_right_custom_ee_joint"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/joint&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/ros2_control&gt;</span>
+<span class="nt">&lt;/robot&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" name="Y29uZmlnL2N1c3RvbV9lZV9jb250cm9sbGVycy55YW1s" role="tabpanel" tabindex="0"><div class="highlight-yaml notranslate" data-language="yaml"><div class="highlight"><pre><span></span><span class="nt">controller_manager</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">update_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">    </span><span class="nt">joint_state_broadcaster</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">joint_state_broadcaster/JointStateBroadcaster</span>
+<span class="w">    </span><span class="nt">my_right_ee_controller</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forward_command_controller/ForwardCommandController</span>
+
+<span class="nt">my_right_ee_controller</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">joints</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openarmx_right_custom_ee_joint</span>
+<span class="w">    </span><span class="nt">interface_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">position</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" name="bGF1bmNoL3Rlc3RfY3VzdG9tX2VlX2h3LmxhdW5jaC5weQ==" role="tabpanel" tabindex="0"><div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="kn"><span aria-hidden="true" class="line-number" data-line="1"></span>import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="2"></span>from</span><span class="w"> </span><span class="nn">ament_index_python.packages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_package_share_directory</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="3"></span>from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">share</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s1">'my_custom_ee_hardware'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">urdf</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="s1">'urdf'</span><span class="p">,</span> <span class="s1">'test_custom_ee.urdf'</span><span class="p">))</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">cfg</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="s1">'config'</span><span class="p">,</span> <span class="s1">'custom_ee_controllers.yaml'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>        <span class="n">Node</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>            <span class="n">package</span><span class="o">=</span><span class="s1">'robot_state_publisher'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>            <span class="n">executable</span><span class="o">=</span><span class="s1">'robot_state_publisher'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>            <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">'robot_description'</span><span class="p">:</span> <span class="n">urdf</span><span class="p">}],</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="n">Node</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>            <span class="n">package</span><span class="o">=</span><span class="s1">'controller_manager'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>            <span class="n">executable</span><span class="o">=</span><span class="s1">'ros2_control_node'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>            <span class="n">output</span><span class="o">=</span><span class="s1">'screen'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>            <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">'robot_description'</span><span class="p">:</span> <span class="n">urdf</span><span class="p">},</span> <span class="n">cfg</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="n">Node</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="n">package</span><span class="o">=</span><span class="s1">'controller_manager'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>            <span class="n">executable</span><span class="o">=</span><span class="s1">'spawner'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>            <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">'joint_state_broadcaster'</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>        <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="n">Node</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="n">package</span><span class="o">=</span><span class="s1">'controller_manager'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>            <span class="n">executable</span><span class="o">=</span><span class="s1">'spawner'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>            <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">'my_right_ee_controller'</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>        <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="id6">
+<h3>3.5 步骤 5：单包编译与闭环控制验证<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 终端 1：单独限流编译并启动自定义硬件插件台架</span>
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--parallel-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>my_custom_ee_hardware
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>my_custom_ee_hardware<span class="w"> </span>test_custom_ee_hw.launch.py
+</pre></div>
+</div>
+<p>看到日志输出 <code class="docutils literal notranslate"><span class="pre">Initialized</span> <span class="pre">custom</span> <span class="pre">EE</span> <span class="pre">joint</span> <span class="pre">'openarmx_right_custom_ee_joint'</span> <span class="pre">on</span> <span class="pre">port</span> <span class="pre">'/dev/ttyUSB0'</span></code> 且 <code class="docutils literal notranslate"><span class="pre">my_right_ee_controller</span></code> 激活后，打开 <strong>终端 2</strong> 下发目标位置 <code class="docutils literal notranslate"><span class="pre">0.025</span> <span class="pre">m</span></code> 并核验 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> 反馈：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+<span class="c1"># 1. 向自定义硬件插件发送 0.025 m（25 mm）目标指令</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/my_right_ee_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.025]}"</span>
+
+<span class="c1"># 2. 查看 /joint_states 反馈，确认 openarmx_right_custom_ee_joint 平滑跟随至 0.0250</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states<span class="w"> </span>--once
+</pre></div>
+</div>
+<p>验证通过后，将该 <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 块放入上一章 <a class="reference internal" href="urdf-and-end-effector.html"><span class="std std-doc">URDF 模型解析与末端接入</span></a> 的自定义末端 Xacro 宏中，并将 <code class="docutils literal notranslate"><span class="pre">my_right_ee_controller</span></code> 的 YAML 参数通过 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span> <span class="pre">config_file:=/path/to/my_ee_controllers.yaml</span> <span class="pre">hand:=false</span></code> 传入，即可让双臂 7 轴控制栈与你的自研末端驱动在同一个 <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> 中无缝协同运行！</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="can-b">
+<h2>4. 进阶：共享手臂物理 CAN 总线时的接入要点（路线 B）<a class="headerlink" href="#can-b" title="Link to this heading">¶</a></h2>
+<div class="admonition caution">
+<p class="admonition-title">小心</p>
+<p>如果你的自定义末端电机直接串接在手臂的 <code class="docutils literal notranslate"><span class="pre">can0</span></code> 或 <code class="docutils literal notranslate"><span class="pre">can1</span></code> 线束上，<strong>切勿在自定义插件中自行创建新的 SocketCAN 套接字打开 <code class="docutils literal notranslate"><span class="pre">can0</span></code> / <code class="docutils literal notranslate"><span class="pre">can1</span></code></strong>，否则会与 <code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 的 <code class="docutils literal notranslate"><span class="pre">flock</span></code> 文件锁及接收队列产生抢占冲突！</p>
+</div>
+<p>当必须复用手臂物理 CAN 通道时，请参照 <code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/openarmx_core/openarmx_hardware/src/gripper_hardware.cpp</span></code> 的官方模式对接 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware::CanBusScheduler</span></code>：</p>
+<ol class="arabic simple">
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> 中 <code class="docutils literal notranslate"><span class="pre">find_package(openarmx_hardware</span> <span class="pre">REQUIRED)</span></code> 并链接共享调度器；</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">on_configure()</span></code> 中通过 <code class="docutils literal notranslate"><span class="pre">CanBusScheduler::instance().acquire_channel(can_interface,</span> <span class="pre">false)</span></code> 获取与 <code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 共享的通道实例，注册 Layer-2 末端槽位与分频比 <code class="docutils literal notranslate"><span class="pre">bus_divider</span></code>（推荐 <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">5</span></code>，即 <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">50</span> <span class="pre">Hz</span></code>）；</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">write()</span></code> 中仅当调度器返回当前周期允许发送许可时下发 1 帧末端 CAN 报文，确保手臂 250 Hz 主控制拍拥有绝对优先权。</p></li>
+</ol>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#openarmx-ros2-control">1. OpenArmX ros2_control 硬件层深度解析</a><a class="h3" href="#id3">1.1 双插件物理与逻辑解耦架构</a><a class="h3" href="#id4">1.2 硬件生命周期与防跳变安全机制</a><a class="h3" href="#canbusscheduler">1.3 CanBusScheduler 双层时分总线仲裁</a><a class="h2" href="#id5">2. 自定义末端硬件接入方案选型</a><a class="h2" href="#c-systeminterface-a">3. 实战：开发并验证自定义末端 C++ SystemInterface 插件（路线 A）</a><a class="h3" href="#c">3.1 步骤 1：创建 C++ 硬件插件功能包</a><a class="h3" href="#systeminterface">3.2 步骤 2：实现 SystemInterface 头文件与源文件</a><a class="h3" href="#pluginlib-package-xml-cmakelists-txt">3.3 步骤 3：配置 Pluginlib 导出文件、 package.xml 与 CMakeLists.txt</a><a class="h3" href="#urdf-yaml">3.4 步骤 4：编写验证 URDF、控制器 YAML 与启动脚本</a><a class="h3" href="#id6">3.5 步骤 5：单包编译与闭环控制验证</a><a class="h2" href="#can-b">4. 进阶：共享手臂物理 CAN 总线时的接入要点（路线 B）</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

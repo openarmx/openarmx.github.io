@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 5 章 · 正向、逆向运动学 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage1/05-forward-inverse-kinematics.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage1/05-forward-inverse-kinematics.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 5 章 · 正向、逆向运动学
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第 5 章 · 正向、逆向运动学<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>在上一章末尾，我们用 7 个 <span class="math notranslate nohighlight">\(4\times 4\)</span> 齐次变换矩阵连乘，根据关节角算出了 OpenArmX 右臂末端法兰的三维坐标。这一章，我们将正式揭开机器人运动控制最核心的数学引擎——<strong>正向运动学（FK）、逆向运动学（IK）、雅可比矩阵（Jacobian）以及 7 自由度冗余机械臂独有的零空间与二次规划求解</strong>。</p>
+<hr class="docutils"/>
+<section id="vs">
+<h2>5.1 关节空间 vs 笛卡尔任务空间<a class="headerlink" href="#vs" title="Link to this heading">¶</a></h2>
+<p>在控制机械臂时，人类与电机其实生活在“两个完全不同的世界”里：</p>
+<ul>
+<li><p><strong>关节空间（Joint Space）</strong>：由单臂 7 台电机的旋转角度组成的向量空间：</p>
+<div class="math notranslate nohighlight">
+\[q = \begin{bmatrix} q_1 &amp; q_2 &amp; q_3 &amp; q_4 &amp; q_5 &amp; q_6 &amp; q_7 \end{bmatrix}^T \in \mathbb{R}^7\]</div>
+<p>电机驱动器只听得懂关节空间的话——“请让 <code class="docutils literal notranslate"><span class="pre">J4</span></code> 转到 <span class="math notranslate nohighlight">\(0.85\,\text{rad}\)</span>”。</p>
+</li>
+<li><p><strong>笛卡尔任务空间（Cartesian / Task Space）</strong>：人类大脑、摄像头与 VR 手柄所感知的三维物理空间，描述末端工具在基座坐标系下的位置与姿态：</p>
+<div class="math notranslate nohighlight">
+\[x = (p, R) \in SE(3), \qquad p = (x, y, z)^T \in \mathbb{R}^3,\; R \in SO(3)\]</div>
+<p>任务规划者只关心笛卡尔空间的话——“请把夹爪移动到桌面上方 <span class="math notranslate nohighlight">\((0.35, -0.18, 0.22)\,\text{m}\)</span> 并垂直朝下抓取水杯”。</p>
+</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>对比维度</p></th>
+<th class="head text-left"><p>关节空间（Joint Space）</p></th>
+<th class="head text-left"><p>笛卡尔任务空间（Cartesian Space）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>描述变量</strong></p></td>
+<td class="text-left" data-label="关节空间（Joint Space）"><p>7 个关节角 <span class="math notranslate nohighlight">\(q_1 \dots q_7\)</span>（单位：<code class="docutils literal notranslate"><span class="pre">rad</span></code>）</p></td>
+<td class="text-left" data-label="笛卡尔任务空间（Cartesian Space）"><p>末端三维位置 <span class="math notranslate nohighlight">\((x, y, z)\)</span> + 三维姿态（四元数或 RPY）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>物理直观性</strong></p></td>
+<td class="text-left" data-label="关节空间（Joint Space）"><p>对电机直观，对人类很难在脑中想象末端轨迹</p></td>
+<td class="text-left" data-label="笛卡尔任务空间（Cartesian Space）"><p>对人类、视觉相机与 VR 遥操作极其直观</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>运动奇异性</strong></p></td>
+<td class="text-left" data-label="关节空间（Joint Space）"><p><strong>天然无奇异点</strong>，只要在关节限位内即可插值</p></td>
+<td class="text-left" data-label="笛卡尔任务空间（Cartesian Space）"><p>存在运动学奇异点（如手臂完全绷直时）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>典型应用场景</strong></p></td>
+<td class="text-left" data-label="关节空间（Joint Space）"><p>开机安全回零、点到点快速大范围转移</p></td>
+<td class="text-left" data-label="笛卡尔任务空间（Cartesian Space）"><p>直线插拔插头、水平端水杯、VR 实时遥操作、视觉抓取</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>而<strong>正向运动学（FK）</strong> 与<strong>逆向运动学（IK）</strong>，就是连接这两个世界的双向翻译官：</p>
+<div class="math notranslate nohighlight">
+\[\text{关节空间 } q \in \mathbb{R}^7 \;\underset{\text{逆向运动学 (IK)}}{\overset{\text{正向运动学 (FK)}}{\rightleftharpoons}}\; \text{笛卡尔空间 } {}^{0}T_{\text{ee}} \in SE(3)\]</div>
+</section>
+<hr class="docutils"/>
+<section id="forward-kinematics-fk">
+<h2>5.2 正向运动学（Forward Kinematics, FK）<a class="headerlink" href="#forward-kinematics-fk" title="Link to this heading">¶</a></h2>
+<p><strong>正向运动学</strong>解决的问题是：<strong>已知当前 7 个关节编码器的读数 <span class="math notranslate nohighlight">\(q = [q_1, \dots, q_7]^T\)</span>，求末端工具在基座坐标系下的精确位姿。</strong></p>
+<figure class="align-default" id="id8">
+<img alt="右臂模型标出 J1 到 J7 和 TCP。正向运动学从关节角计算 TCP 位姿，逆向运动学从位姿求可行关节角。" decoding="async" height="463" loading="lazy" src="../_images/fk-ik.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">沿蓝箭头读 FK，沿绿箭头读 IK。图中沿用第 4 章的右臂姿态，关节角按 J1 至 J7 排列，单位为 rad。TCP 位置以躯干基座为参考，逆解可能有多组。</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>下面的公式从肩部 <code class="docutils literal notranslate"><span class="pre">link0</span></code> 连乘到法兰或夹爪 TCP。要对照上图，还需在左侧乘上躯干基座到右肩的固定变换。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{}^{0}T_{\text{ee}}(q) = {}^{0}T_{1}(q_1)\,{}^{1}T_{2}(q_2)\,{}^{2}T_{3}(q_3)\,{}^{3}T_{4}(q_4)\,{}^{4}T_{5}(q_5)\,{}^{5}T_{6}(q_6)\,{}^{6}T_{7}(q_7)\,{}^{7}T_{\text{ee}} = \begin{bmatrix} R(q) &amp; p(q) \\ \mathbf{0}^T &amp; 1 \end{bmatrix}\end{split}\]</div>
+<p>正向运动学具有两个非常友好的数学性质：</p>
+<ol class="arabic simple">
+<li><p><strong>永远有唯一确定解</strong>：只要给定一组确定的 7 个关节角，物理世界中机械臂末端的位置与朝向就是唯一确定的，不存在“二选一”的歧义。</p></li>
+<li><p><strong>计算极快（微秒级闭式矩阵乘法）</strong>：只需 7 次 <span class="math notranslate nohighlight">\(4\times 4\)</span> 矩阵乘法即可完成。在 OpenArmX 系统中，ROS 2 的 <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> 节点以及 C++ 控制核心 <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code>（基于 Pinocchio 动力学库）在每个 <span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span>（<span class="math notranslate nohighlight">\(4\,\text{ms}\)</span>）周期内都会实时执行正运动学，用于更新 RViz 三维画面并计算当前末端跟踪误差。</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="inverse-kinematics-ik-7">
+<h2>5.3 逆向运动学（Inverse Kinematics, IK）与 7 轴冗余优势<a class="headerlink" href="#inverse-kinematics-ik-7" title="Link to this heading">¶</a></h2>
+<p><strong>逆向运动学</strong>则是反过来提问：<strong>已知目标位姿 <span class="math notranslate nohighlight">\(T_d = (R_d, p_d)\)</span>，求应该让 7 台电机分别转到什么角度 <span class="math notranslate nohighlight">\(q\)</span>，才能使 <span class="math notranslate nohighlight">\({}^{0}T_{\text{ee}}(q) = T_d\)</span> 且不超出任何关节限位？</strong></p>
+<p>初学者第一次接触逆运动学时，往往会惊讶地发现：<strong>正着乘只需 10 行代码，反过来解却复杂了上百倍！</strong> 这是因为三角函数 <span class="math notranslate nohighlight">\(\sin(q_i), \cos(q_i)\)</span> 在 7 层矩阵连乘后高度非线性耦合，导致逆解面临三大挑战：</p>
+<section id="id2">
+<h3>1. 无解（目标不可达）<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>OpenArmX 单臂从肩部到法兰的有效工作半径约为 <span class="math notranslate nohighlight">\(0.65\,\text{m}\)</span>。如果你要求末端去抓 <span class="math notranslate nohighlight">\(1.5\,\text{m}\)</span> 外的物体，或者目标姿态要求某个关节超出物理机械限位（<span class="math notranslate nohighlight">\(q_i \notin [q_{i,\min}, q_{i,\max}]\)</span>），方程在实数域内根本不存在合法解。</p>
+</section>
+<section id="id3">
+<h3>2. 多解（离散构型分支）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>即便是传统的 6 轴工业机械臂，到达同一个空间点也往往存在 8 组甚至 16 组离散解（例如“肘部朝上 vs 肘部朝下”、“手腕翻转 <span class="math notranslate nohighlight">\(+180^\circ\)</span> vs <span class="math notranslate nohighlight">\(-180^\circ\)</span>”）。如果控制器在连续运动中突然从一组解跳到另一组解，机械臂就会发生危险的剧烈甩臂。</p>
+<figure class="align-default" id="id9">
+<img alt="平面二连杆有肘部在上和肘部在下两种构型，均能到达同一个目标点" decoding="async" height="395" loading="lazy" src="../_images/ik-branches.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">两幅图的基座、杆长和目标点相同。这里只约束末端位置，末端朝向可以不同。</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h3>3. 无穷多解——7 自由度仿人机械臂的“冗余超能力”<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>三维空间中一个刚体的完整位姿（3 个平移 + 3 个旋转）一共只有 <strong>6 个自由度</strong>。而 OpenArmX 单臂拥有 <strong>7 个旋转关节</strong>（<span class="math notranslate nohighlight">\(7 &gt; 6\)</span>）！</p>
+<p>你可以立刻用自己的右手做一个实验：<strong>把右手手掌稳稳按在桌面上不动（锁死末端 6 个自由度），你会发现你的手肘依然可以围绕“肩部—手腕连线”自由地向内收拢或向外抬起！</strong></p>
+<p>这段手掌不动、手肘自由摆动的连续圆弧轨迹，在机器人学中称为 <strong>自运动流形（Self-Motion Manifold）</strong> 或 <strong>臂角冗余（Swivel Angle Redundancy）</strong>。多出来的这 1 个自由度赋予了 OpenArmX 传统 6 轴工业臂无法比拟的三大核心优势：</p>
+<ul class="simple">
+<li><p><strong>绕障抓取</strong>：在保持末端水杯水平不洒的前提下，抬高或收拢肘部以避开桌面边缘、立柱躯干或另一只手臂；</p></li>
+<li><p><strong>远离限位与奇异区</strong>：在连续笛卡尔跟踪中自动把各个关节“往舒适区中间拉”，大幅拓宽灵活工作空间；</p></li>
+<li><p><strong>拟人遥操作体验</strong>：精准复刻人类手臂的自然姿态，方便双臂在胸前狭窄空间内协同作业。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>解析逆解 vs 数值迭代逆解<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>求解流派</p></th>
+<th class="head text-left"><p>核心思路</p></th>
+<th class="head text-left"><p>优点</p></th>
+<th class="head text-left"><p>局限与在 OpenArmX 中的定位</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="求解流派"><p><strong>解析解（Analytical IK）</strong></p></td>
+<td class="text-left" data-label="核心思路"><p>利用几何结构（如三轴交汇球腕）直接推导出反三角函数 <span class="math notranslate nohighlight">\(\text{atan2}\)</span> 闭式公式</p></td>
+<td class="text-left" data-label="优点"><p>单次求解微秒级，可一次性列出所有离散分支</p></td>
+<td class="text-left" data-label="局限与在 OpenArmX 中的定位"><p>高度依赖特定几何构型；7 轴臂必须额外人工指定“臂角参数”才能消去冗余自由度</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="求解流派"><p><strong>数值迭代解（Numerical IK）</strong></p></td>
+<td class="text-left" data-label="核心思路"><p>从当前真实关节角 <span class="math notranslate nohighlight">\(q_k\)</span> 出发，利用<strong>雅可比矩阵</strong>线性化误差，小步迭代逼近目标</p></td>
+<td class="text-left" data-label="优点"><p>通用性强（可直接吸收精确标定参数），<strong>天然从当前姿态平滑过渡不会跳变</strong>，极易融入限位与零空间优化</p></td>
+<td class="text-left" data-label="局限与在 OpenArmX 中的定位"><p>依赖初始种子与奇异阻尼保护；OpenArmX 250 Hz 实时控制与 KDL 规划均采用现代数值方法</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="jacobian">
+<h2>5.4 雅可比矩阵（Jacobian）与运动学奇异点<a class="headerlink" href="#jacobian" title="Link to this heading">¶</a></h2>
+<p>数值逆运动学与实时笛卡尔速度控制的灵魂，是一个 <span class="math notranslate nohighlight">\(6 \times 7\)</span> 的矩阵——<strong>几何雅可比矩阵 <span class="math notranslate nohighlight">\(J(q) \in \mathbb{R}^{6 \times 7}\)</span></strong>。</p>
+<section id="id6">
+<h3>1. 雅可比矩阵的物理意义：关节速度到末端速度的桥梁<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>如果 7 个关节此刻正以角速度 <span class="math notranslate nohighlight">\(\dot{q} = [\dot{q}_1, \dots, \dot{q}_7]^T\)</span> 转动，末端工具在基座坐标系下的线速度 <span class="math notranslate nohighlight">\(\dot{p} = [\dot{x}, \dot{y}, \dot{z}]^T\)</span> 和角速度 <span class="math notranslate nohighlight">\(\omega = [\omega_x, \omega_y, \omega_z]^T\)</span> 是多少？答案是一个极其优美的线性关系：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} \dot{p} \\ \omega \end{bmatrix} = J(q)\,\dot{q}\end{split}\]</div>
+<p>更棒的是，对于全部由旋转关节组成的 OpenArmX，雅可比矩阵的第 <span class="math notranslate nohighlight">\(i\)</span> 列 <span class="math notranslate nohighlight">\(J_i(q)\)</span> <strong>根本不需要手算繁琐的偏导数</strong>，直接用高中物理的“圆周运动线速度公式 <span class="math notranslate nohighlight">\(v = \omega \times r\)</span>”就能写出来：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J_i(q) = \begin{bmatrix} \hat{z}_i(q) \times \big(p_{\text{ee}}(q) - p_i(q)\big) \\ \hat{z}_i(q) \end{bmatrix} \in \mathbb{R}^{6 \times 1}, \qquad i = 1, \dots, 7\end{split}\]</div>
+<p>其中（均在基座坐标系下表示）：</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\hat{z}_i(q)\)</span> 是第 <span class="math notranslate nohighlight">\(i\)</span> 个关节当前的单位旋转轴方向向量；</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_i(q)\)</span> 是第 <span class="math notranslate nohighlight">\(i\)</span> 个关节的中心位置坐标；</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_{\text{ee}}(q)\)</span> 是末端工具中心的位置坐标。</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>2. 静力学对偶：不用六维力传感器也能做末端柔顺力控<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>根据虚功原理（关节做功 <span class="math notranslate nohighlight">\(\tau^T \dot{q}\)</span> 等于末端对外做功 <span class="math notranslate nohighlight">\(F_{\text{ext}}^T \dot{x}\)</span>），雅可比矩阵的转置 <span class="math notranslate nohighlight">\(J^T(q)\)</span> 直接给出了<strong>末端六维广义力 <span class="math notranslate nohighlight">\(F = [f_x, f_y, f_z, m_x, m_y, m_z]^T\)</span> 与 7 个关节力矩 <span class="math notranslate nohighlight">\(\tau\)</span> 的精确映射</strong>：</p>
+<div class="math notranslate nohighlight">
+\[\tau = J^T(q)\,F\]</div>
+<p>这正是第 4 章所讲 <strong>QDD 准直驱电机 + MIT 力矩模式</strong> 威力无穷的原因：即便腕部不安装昂贵的六维力/力矩传感器，控制器也能通过 <span class="math notranslate nohighlight">\(\tau = J^T(q) F\)</span> 将空间虚拟弹簧力直接换算成 7 台电机的电流力矩，实现笛卡尔空间阻抗柔顺控制！</p>
+</section>
+<section id="singularity">
+<h3>3. 什么是运动学奇异点（Singularity）？<a class="headerlink" href="#singularity" title="Link to this heading">¶</a></h3>
+<p>当机械臂运动到某些特殊姿态时，多个关节的旋转轴发生共线或共面，导致 <span class="math notranslate nohighlight">\(6 \times 7\)</span> 雅可比矩阵的秩掉到 6 以下（<span class="math notranslate nohighlight">\(\text{rank}(J(q)) &lt; 6\)</span>），这种状态称为 <strong>运动学奇异（Kinematic Singularity）</strong>：</p>
+<figure class="align-default" id="id10">
+<img alt="平面二连杆弯曲时两个速度箭头方向不同，伸直时两箭头重合，无法合成沿杆的瞬时速度。" decoding="async" height="405" loading="lazy" src="../_images/jacobian-directions.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">分别让 J1 和 J2 以相同角速度单独转动，蓝、绿箭头表示各自产生的末端速度。右图即使反转其中一个关节，也无法得到沿红色虚线的速度。</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>肘部接近伸直</strong>时，某些方向的末端运动可能需要很高的关节速度。图中是理想平面二连杆。OpenArmX 存在安装偏移，判断整臂是否奇异需要计算实际雅可比矩阵。</p></li>
+<li><p><strong>腕部转轴接近共线</strong>时，两个关节产生的转动方向接近。七轴机械臂能否用其他关节补足所需方向，取决于整条运动链的构型。</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>为什么奇异点附近严禁直接对雅可比求伪逆？</strong>
+若直接使用无保护的摩尔–彭罗斯伪逆 <span class="math notranslate nohighlight">\(\dot{q} = J^+ \dot{x}\)</span>，当接近奇异点时，雅可比矩阵的最小奇异值 <span class="math notranslate nohighlight">\(\sigma_{\min} \to 0\)</span>，求逆时除以 <span class="math notranslate nohighlight">\(\sigma_{\min}\)</span> 会令计算出的关节速度 <span class="math notranslate nohighlight">\(\dot{q} \to \infty\)</span>，导致电机剧烈抖动甚至触发过流保护！这也是为什么在进行 VR 遥操或笛卡尔点动前，我们总是推荐先将机械臂移动到 <code class="docutils literal notranslate"><span class="pre">hands_up</span></code>（<code class="docutils literal notranslate"><span class="pre">J4</span></code> 预弯曲）等非奇异工作姿态。</p>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="openarmx-250-hz-dls-qp">
+<h2>5.5 OpenArmX 250 Hz 冗余逆解实战：DLS、零空间与 QP 规划<a class="headerlink" href="#openarmx-250-hz-dls-qp" title="Link to this heading">¶</a></h2>
+<p>为了在 <span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span> 实时闭环中既消除奇异点暴冲、又充分利用 7 轴冗余自由度，OpenArmX 的 <code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_controller</span></code> 提供了三种工业级求解器（可在 OpenArmX Manager GUI 的 <code class="docutils literal notranslate"><span class="pre">ROS</span> <span class="pre">控制栈</span> <span class="pre">-&gt;</span> <span class="pre">高级模式</span></code> 中一键切换）：</p>
+<section id="dls">
+<h3>1. DLS（阻尼最小二乘法）与零空间姿态引导<a class="headerlink" href="#dls" title="Link to this heading">¶</a></h3>
+<p><strong>阻尼最小二乘法（Damped Least Squares, Levenberg–Marquardt）</strong> 在求逆时引入阻尼项 <span class="math notranslate nohighlight">\(\lambda^2 I_6\)</span>：</p>
+<div class="math notranslate nohighlight">
+\[J^{\#}_{\lambda} = J^T \left(J J^T + \lambda^2 I_6\right)^{-1}\]</div>
+<p>当远离奇异点（奇异值 <span class="math notranslate nohighlight">\(\sigma_i \gg \lambda\)</span>）时，它与精确伪逆几乎一致；当逼近奇异点（<span class="math notranslate nohighlight">\(\sigma_i \to 0\)</span>）时，增益因子 <span class="math notranslate nohighlight">\(\frac{\sigma_i}{\sigma_i^2 + \lambda^2}\)</span> 会平滑衰减至 <span class="math notranslate nohighlight">\(0\)</span>，从而<strong>彻底封死关节速度爆炸的风险</strong>。</p>
+<p>在此基础上，加上 <strong>7 轴零空间投影算子 <span class="math notranslate nohighlight">\(\mathcal{N}(q) = I_7 - J^{\#}_{\lambda} J\)</span></strong>：</p>
+<div class="math notranslate nohighlight">
+\[\Delta q = \underbrace{J^{\#}_{\lambda}\,e}_{\text{主任务：消除末端 6D 位姿误差}} + \underbrace{\left(I_7 - J^{\#}_{\lambda} J\right)\,\big(-k_{\text{null}}(q - q_{\text{nominal}})\big)}_{\text{副任务：在不影响末端丝毫的前提下，将肘部拉向舒适姿态}}\]</div>
+<p>因为 <span class="math notranslate nohighlight">\(J \cdot (I_7 - J^{\#}_{\lambda} J) \approx \mathbf{0}\)</span>，第二项产生的所有关节微调都会被精确投影到雅可比矩阵的“零空间”中——<strong>末端纹丝不动，而肘部自动远离关节死角！</strong></p>
+</section>
+<section id="qp-openarmx-fd">
+<h3>2. QP（二次规划求解器 —— OpenArmX 默认首选）与 FD（正向动力学求解）<a class="headerlink" href="#qp-openarmx-fd" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>QP（Quadratic Programming，默认推荐）</strong>：DLS 虽然抗奇异，但只能通过事后截断来处理关节硬限位；一旦某个关节被硬截断，其余 6 个关节的合速度方向就会偏离直线。OpenArmX 默认启用的 <strong>单步凸二次规划（QP）求解器</strong> 将位置硬限位 <span class="math notranslate nohighlight">\(q_{\min} \le q + \Delta q \le q_{\max}\)</span> 与速度上限 <span class="math notranslate nohighlight">\(|\dot{q}| \le \dot{q}_{\max}\)</span> 直接作为不等式约束写进优化器内部：当某个关节即将触碰限位时，QP 会自动调动其余冗余关节协同补偿，保证末端依然精准走直线！</p></li>
+<li><p><strong>FD（Forward Dynamics，正向动力学虚拟导纳求解）</strong>：将末端位姿误差视为虚拟弹簧阻尼力 <span class="math notranslate nohighlight">\(F = K_p e - K_d \dot{x}\)</span>，通过虚拟惯量矩阵驱动关节加速度积分，适合需要高柔顺缓冲的交互场景。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="python">
+<h2>5.6 用 Python 验证七轴数值逆解<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
+<p>下面的 NumPy 示例以右肩 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link0</span></code> 为参考，求解法兰位姿。它只做离线计算，未加入关节限位和碰撞检查。</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""动手实验：基于几何雅可比 + DLS 阻尼最小二乘 + 零空间投影的 OpenArmX 7 轴逆运动学求解器。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span class="c1"><span aria-hidden="true" class="line-number" data-line="6"></span># OpenArmX 右臂相对 right_link0 的 7 节运动学链参数 (dx, dy, dz, axis)</span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="7"></span>CHAIN</span> <span class="o">=</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.05800</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J1 (OB04)</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0205</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.08100</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J2 (OB04)</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="p">(</span> <span class="mf">0.0200</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.09900</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J3 (OB03)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.031002</span><span class="p">,</span> <span class="mf">0.14181</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J4 (OB03)</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.030900</span><span class="p">,</span> <span class="mf">0.12600</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J5 (OB00)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="p">(</span> <span class="mf">0.037426</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.13100</span><span class="p">,</span> <span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J6 (OB00)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0375</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.00000</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J7 (OB00)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="15"></span>]</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="18"></span>def</span><span class="w"> </span><span class="nf">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="n">u</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">,</span> <span class="n">uz</span> <span class="o">=</span> <span class="n">u</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>    <span class="n">R</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">uz</span><span class="p">,</span> <span class="n">uy</span><span class="p">],</span> <span class="p">[</span><span class="n">uz</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">ux</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">uy</span><span class="p">,</span> <span class="n">ux</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>    <span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">R</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="31"></span>def</span><span class="w"> </span><span class="nf">trans</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="37"></span>def</span><span class="w"> </span><span class="nf">fk_and_jacobian</span><span class="p">(</span><span class="n">q</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="38"></span>    </span><span class="sd">"""同时计算 J7 法兰正运动学位姿 T_ee 与 6x7 几何雅可比矩阵 J(q)。"""</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>    <span class="n">origins</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">((</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">axis</span><span class="p">),</span> <span class="n">angle</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">CHAIN</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>            <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">1.5708</span><span class="p">)</span>  <span class="c1"># 与第 4 章相同的 J2 固定安装角</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">origins</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>        <span class="n">axes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">axis</span><span class="p">)))</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>    <span class="n">T_ee</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.115</span><span class="p">)</span>  <span class="c1"># J7 法兰端面</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>    <span class="n">p_ee</span> <span class="o">=</span> <span class="n">T_ee</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>    <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>        <span class="n">J</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">p_ee</span> <span class="o">-</span> <span class="n">origins</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>  <span class="c1"># v = w x r</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">J</span><span class="p">[</span><span class="mi">3</span><span class="p">:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>    <span class="k">return</span> <span class="n">T_ee</span><span class="p">,</span> <span class="n">J</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="59"></span>def</span><span class="w"> </span><span class="nf">pose_error_6d</span><span class="p">(</span><span class="n">T_curr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">T_goal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="60"></span>    </span><span class="sd">"""计算右肩系下的 6D 位姿误差向量 [dp(3), dtheta(3)]。"""</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>    <span class="n">dp</span> <span class="o">=</span> <span class="n">T_goal</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">T_curr</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>    <span class="n">R_err</span> <span class="o">=</span> <span class="n">T_goal</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_curr</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>    <span class="c1"># 反对称部提取旋转误差轴角近似 (小角度精确收敛)</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>    <span class="n">cos_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">R_err</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>    <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">cos_angle</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>    <span class="k">if</span> <span class="n">angle</span> <span class="o">&lt;</span> <span class="mf">1e-7</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>        <span class="n">drot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>    <span class="k">else</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="n">axis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>        <span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>        <span class="n">drot</span> <span class="o">=</span> <span class="n">axis</span> <span class="o">*</span> <span class="n">angle</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">dp</span><span class="p">,</span> <span class="n">drot</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="78"></span>def</span><span class="w"> </span><span class="nf">solve_ik_dls</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>    <span class="n">T_goal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>    <span class="n">q_init</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>    <span class="n">q_nominal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>    <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>    <span class="n">max_iters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="84"></span>)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="85"></span>    <span class="n">q</span> <span class="o">=</span> <span class="n">q_init</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iters</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="87"></span>        <span class="n">T_curr</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="88"></span>        <span class="n">err</span> <span class="o">=</span> <span class="n">pose_error_6d</span><span class="p">(</span><span class="n">T_curr</span><span class="p">,</span> <span class="n">T_goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="89"></span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-5</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="90"></span>            <span class="k">break</span>
+<span aria-hidden="true" class="line-number" data-line="91"></span>        <span class="c1"># 自适应阻尼 DLS 伪逆 + 7 轴零空间舒适姿态引导（接近目标时自动减小阻尼消除稳态偏差）</span>
+<span aria-hidden="true" class="line-number" data-line="92"></span>        <span class="n">lam</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">damping</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">)),</span> <span class="mf">1e-4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="93"></span>        <span class="n">J_pinv</span> <span class="o">=</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">J</span> <span class="o">@</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">lam</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="94"></span>        <span class="n">null_proj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="o">-</span> <span class="n">J_pinv</span> <span class="o">@</span> <span class="n">J</span>
+<span aria-hidden="true" class="line-number" data-line="95"></span>        <span class="n">dq</span> <span class="o">=</span> <span class="mf">0.85</span> <span class="o">*</span> <span class="p">(</span><span class="n">J_pinv</span> <span class="o">@</span> <span class="n">err</span><span class="p">)</span> <span class="o">+</span> <span class="n">null_proj</span> <span class="o">@</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.10</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="n">q_nominal</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="96"></span>        <span class="n">q</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="97"></span>    <span class="k">return</span> <span class="n">q</span>
+<span aria-hidden="true" class="line-number" data-line="98"></span>
+<span aria-hidden="true" class="line-number" data-line="99"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="100"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="101"></span>    <span class="c1"># 1. 以舒适屈肘姿态为初始种子与零空间参考姿态</span>
+<span aria-hidden="true" class="line-number" data-line="102"></span>    <span class="n">q_seed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.10</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="103"></span>    <span class="n">T_start</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q_seed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="104"></span>
+<span aria-hidden="true" class="line-number" data-line="105"></span>    <span class="c1"># 2. 要求末端在保持原有朝向不变的前提下，在右肩系下沿 +X、+Y、−Z 分别移动 8、5、4 cm</span>
+<span aria-hidden="true" class="line-number" data-line="106"></span>    <span class="n">T_target</span> <span class="o">=</span> <span class="n">T_start</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="107"></span>    <span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="108"></span>
+<span aria-hidden="true" class="line-number" data-line="109"></span>    <span class="n">q_sol</span> <span class="o">=</span> <span class="n">solve_ik_dls</span><span class="p">(</span><span class="n">T_target</span><span class="p">,</span> <span class="n">q_init</span><span class="o">=</span><span class="n">q_seed</span><span class="p">,</span> <span class="n">q_nominal</span><span class="o">=</span><span class="n">q_seed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="110"></span>    <span class="n">T_check</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q_sol</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="111"></span>    <span class="n">pos_err_mm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">T_check</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1000.0</span>
+<span aria-hidden="true" class="line-number" data-line="112"></span>
+<span aria-hidden="true" class="line-number" data-line="113"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"求得的 7 轴关节角 (rad):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">q_sol</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="114"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"目标法兰坐标 (m):       "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="115"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"验证正运动学坐标 (m):   "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">T_check</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="116"></span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"位置收敛残差:            </span><span class="si">{</span><span class="n">pos_err_mm</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> mm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id11">
+<img alt="位置误差从初始 102.47 mm 降至第六次更新后的 0.00171 mm，低于 0.01 mm 的位置阈值。" decoding="async" height="416" loading="lazy" src="../_images/ik-convergence.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">本例在第 6 次更新后同时满足位置和姿态阈值。纵轴每下降一格，位置误差缩小到原来的十分之一。图中是模型的数值残差，不能用来估计实机定位精度。</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>现在我们已经能够算出“起点关节角 <span class="math notranslate nohighlight">\(q_{\text{start}}\)</span>”和“终点关节角 <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>”了！但是——<strong>如果我们直接把终点角度一次性塞给电机，机械臂就会像炮弹一样猛砸过去。怎样才能让 7 台电机在规定时间内丝滑起步、匀速巡航、零冲击停稳，并在高频实时遥操中彻底消除手部生理抖动？</strong> 让我们进入阶段一的压轴大章——《轨迹与实时控制》！</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/05-forward-inverse-kinematics" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#vs">5.1 关节空间 vs 笛卡尔任务空间</a><a class="h2" href="#forward-kinematics-fk">5.2 正向运动学（Forward Kinematics, FK）</a><a class="h2" href="#inverse-kinematics-ik-7">5.3 逆向运动学（Inverse Kinematics, IK）与 7 轴冗余优势</a><a class="h3" href="#id2">1. 无解（目标不可达）</a><a class="h3" href="#id3">2. 多解（离散构型分支）</a><a class="h3" href="#id4">3. 无穷多解——7 自由度仿人机械臂的“冗余超能力”</a><a class="h3" href="#id5">解析逆解 vs 数值迭代逆解</a><a class="h2" href="#jacobian">5.4 雅可比矩阵（Jacobian）与运动学奇异点</a><a class="h3" href="#id6">1. 雅可比矩阵的物理意义：关节速度到末端速度的桥梁</a><a class="h3" href="#id7">2. 静力学对偶：不用六维力传感器也能做末端柔顺力控</a><a class="h3" href="#singularity">3. 什么是运动学奇异点（Singularity）？</a><a class="h2" href="#openarmx-250-hz-dls-qp">5.5 OpenArmX 250 Hz 冗余逆解实战：DLS、零空间与 QP 规划</a><a class="h3" href="#dls">1. DLS（阻尼最小二乘法）与零空间姿态引导</a><a class="h3" href="#qp-openarmx-fd">2. QP（二次规划求解器 —— OpenArmX 默认首选）与 FD（正向动力学求解）</a><a class="h2" href="#python">5.6 用 Python 验证七轴数值逆解</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

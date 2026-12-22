@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 7 章 · ROS 2 通信 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage2/07-ros2-communication.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage2/07-ros2-communication.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 7 章 · ROS 2 通信
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="ros-2">
+<h1>第 7 章 · ROS 2 通信<a class="headerlink" href="#ros-2" title="Link to this heading">¶</a></h1>
+<p>在阶段一的第 3 章中，我们已经能用一份独立的 Python 脚本调用 <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code> 让双臂平稳运动了。既然纯 Python 脚本就能控制电机，<strong>为什么全世界的机器人工程师还要学习并使用 ROS 2（Robot Operating System 2）呢？</strong></p>
+<p>这一章，我们将用最通俗的语言带你推开现代机器人软件架构的大门，并以 OpenArmX 真实运行时的节点与话题为例，让你在半小时内彻底搞懂 <strong>Node、Topic、Service、Action、QoS 与 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code></strong>。</p>
+<hr class="docutils"/>
+<section id="id1">
+<h2>7.1 为什么复杂机器人离不开 ROS 2？<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>想象一下你要用 OpenArmX 搭建一套“双臂视觉叠衣服”或“VR 沉浸式遥操作采集系统”。你的电脑需要<strong>同时</strong>干好以下五件事：</p>
+<ol class="arabic simple">
+<li><p><strong>硬实时电机环（<span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span>，每 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 绝对不能卡顿）</strong>：收发左右臂 16 台电机的 CAN 帧并计算 Pinocchio 动力学重力补偿；</p></li>
+<li><p><strong>高频传感器采集（<span class="math notranslate nohighlight">\(60 \sim 90\,\text{Hz}\)</span>）</strong>：读取头部与双腕 3 台深度相机的彩色图像，或接收 VR 头显发来的双臂空间位姿流；</p></li>
+<li><p><strong>运动学与防撞规划（C++ 多线程密集计算）</strong>：实时解算 7 轴逆运动学并检查双臂在胸前交叉作业时会不会互相撞上；</p></li>
+<li><p><strong>上层 AI 决策（Python / PyTorch GPU 推理）</strong>：运行视觉检测或 VLA 具身大模型输出动作指令；</p></li>
+<li><p><strong>三维可视化与安全监控</strong>：在屏幕上实时渲染机械臂 3D 姿态、监控电机温度与过载力矩。</p></li>
+</ol>
+<p>如果你试图把这五件事全部塞进<strong>同一个 Python <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True</span></code> 循环</strong>里：只要相机读图卡顿了 <span class="math notranslate nohighlight">\(30\,\text{ms}\)</span> 或大模型推理耗时 <span class="math notranslate nohighlight">\(100\,\text{ms}\)</span>，底层的 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 电机控制环就会立刻断流抖动；而且 C++ 高性能动力学库与 Python 深度学习生态也很难在单进程里优雅解耦。</p>
+<p><strong>ROS 2（OpenArmX 标准运行环境为 Ubuntu 22.04 长期支持版 ROS 2 Humble）</strong> 正是为解决这一痛点而生的<strong>分布式机器人通信中间件</strong>：</p>
+<ul class="simple">
+<li><p>它把庞杂的机器人系统拆分成一个个独立运行的进程（<strong>节点 Node</strong>）；</p></li>
+<li><p>底层采用工业级 <strong>DDS（Data Distribution Service）去中心化通信总线</strong>——没有单点故障的中心服务器，C++ 实时控制节点与 Python AI 节点就像插在同一条高速局域网上的独立设备，随时按标准协议交换数据，互不阻塞！</p></li>
+</ul>
+</section>
+<hr class="docutils"/>
+<section id="node">
+<h2>7.2 节点（Node）：各司其职的“专业工位”<a class="headerlink" href="#node" title="Link to this heading">¶</a></h2>
+<p>在 ROS 2 中，<strong>一个节点（Node）就是一个只专注做好一件事的独立可执行程序</strong>。好比一家现代化餐厅的后厨：有人专门切菜、有人专门掌勺、有人专门传菜，每个人守好自己的工位，通过标准化菜单协同工作。</p>
+<p>当你在终端启动 OpenArmX 四合一仿真控制栈后：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>execution:<span class="o">=</span>unified
+</pre></div>
+</div>
+<p>另开一个新终端，输入 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code>，你就能看到 OpenArmX 正在后台协同运转的核心“工位”清单：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>核心节点名称</p></th>
+<th class="head text-center"><p>编写语言</p></th>
+<th class="head text-left"><p>它的专属职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="核心节点名称"><p><code class="docutils literal notranslate"><span class="pre">/controller_manager</span></code></p></td>
+<td class="text-center" data-label="编写语言"><p>C++</p></td>
+<td class="text-left" data-label="它的专属职责"><p><strong><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 实时总管</strong>：以严格的 <span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span> 节拍驱动底层硬件读写与所有控制器的 <code class="docutils literal notranslate"><span class="pre">update()</span></code> 循环</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="核心节点名称"><p><code class="docutils literal notranslate"><span class="pre">/robot_state_publisher</span></code></p></td>
+<td class="text-center" data-label="编写语言"><p>C++</p></td>
+<td class="text-left" data-label="它的专属职责"><p><strong>空间姿态广播员</strong>：读取 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> 关节角，结合 URDF 实时计算并广播全身 3D 坐标树（TF2）</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="核心节点名称"><p><code class="docutils literal notranslate"><span class="pre">/left_controller_mux</span></code> / <code class="docutils literal notranslate"><span class="pre">/right_controller_mux</span></code></p></td>
+<td class="text-center" data-label="编写语言"><p>C++</p></td>
+<td class="text-left" data-label="它的专属职责"><p><strong>四合一自动仲裁器</strong>：监听用户发往哪个通道的指令，在 <code class="docutils literal notranslate"><span class="pre">6~12</span> <span class="pre">ms</span></code> 内无感切换底层活跃控制器</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="核心节点名称"><p><code class="docutils literal notranslate"><span class="pre">/left_cartesian_controller</span></code> / <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller</span></code></p></td>
+<td class="text-center" data-label="编写语言"><p>C++</p></td>
+<td class="text-left" data-label="它的专属职责"><p><strong>250 Hz 笛卡尔实时控制器</strong>：运行 <code class="docutils literal notranslate"><span class="pre">QP</span> <span class="pre">/</span> <span class="pre">DLS</span> <span class="pre">/</span> <span class="pre">FD</span></code> 冗余逆解与二阶临界阻尼关节整形器</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="核心节点名称"><p><code class="docutils literal notranslate"><span class="pre">/rviz2</span></code></p></td>
+<td class="text-center" data-label="编写语言"><p>C++</p></td>
+<td class="text-left" data-label="它的专属职责"><p><strong>三维可视化终端</strong>：订阅模型与 TF 数据，在界面上渲染双臂实时动作</p></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="align-default" id="id3">
+<img alt="关节状态广播器向 /joint_states 发布消息，状态发布器、录制器和示例节点可以同时订阅。" decoding="async" height="399" loading="lazy" src="../_images/ros-pubsub.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">从左向右追踪一帧关节状态。录制器和 7.6 节的示例节点启动后，各自订阅同一个话题，发布者无需为它们增加新接口。</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>想查看某个工位具体订阅和发布了哪些数据？只需执行：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>/left_cartesian_controller
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="topicservice-action">
+<h2>7.3 三大通信模型：Topic、Service 与 Action 选型指南<a class="headerlink" href="#topicservice-action" title="Link to this heading">¶</a></h2>
+<p>节点之间交换数据只有 <strong>三种核心方式</strong>。初学者只要记住下面这个生活比喻，以后设计机器人系统时就永远不会选错：</p>
+<figure class="align-default" id="id4">
+<img alt="Topic 持续发布消息，Service 一次请求对应一次响应，Action 在目标和结果之间可返回多次反馈" decoding="async" height="532" loading="lazy" src="../_images/ros2-communication.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">箭头表示消息方向。读取关节状态用 Topic，查询控制器列表用 Service，跟踪轨迹执行进度用 Action。</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="topic">
+<h3>1. 话题（Topic）—— “电台广播 / 持续流水线”<a class="headerlink" href="#topic" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>通信模式</strong>：<strong>发布 / 订阅（Publish / Subscribe）</strong>，异步、多对多、持续高频数据流。发布者只管往外广播，不关心有几个人在听（可以是 0 个，也可以同时是 RViz、录制器与 AI 节点 3 个一起听）。</p></li>
+<li><p><strong>OpenArmX 典型实例</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>（<span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span> 持续广播全身 16 个关节的实测位置、速度与力矩）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/right_forward_position_controller/commands</span></code>（持续下发右臂 7 轴关节实时角度）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller/target_pose</span></code>（VR 遥操作持续流式下发末端目标位姿）。</p></li>
+</ul>
+</li>
+<li><p><strong>常用命令行三剑客</strong>：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w">                        </span><span class="c1"># 列出当前所有活跃话题</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/joint_states<span class="w">            </span><span class="c1"># 实测该话题的真实发布频率（应稳定在 ~250 Hz）</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states<span class="w"> </span>--once<span class="w">   </span><span class="c1"># 抓取并打印一帧实时关节数据</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="service">
+<h3>2. 服务（Service）—— “前台一问一答 / 短平快事务”<a class="headerlink" href="#service" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>通信模式</strong>：<strong>客户端 / 服务端（Client / Server）</strong>，同步请求–应答（Request → Response）。你问一句，对方立刻处理并回你一句结果，<strong>必须在几毫秒到几十毫秒内瞬间办完</strong>，不适合耗时几秒钟的机械臂长距离移动。</p></li>
+<li><p><strong>OpenArmX 典型实例</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/controller_manager/list_controllers</span></code>（查询当前加载了哪些控制器、谁处于 <code class="docutils literal notranslate"><span class="pre">active</span></code> 状态）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/openarmx_left_hardware_params/recover_motor</span></code>（人工排障后，请求清除指定电机故障锁存）。</p></li>
+</ul>
+</li>
+<li><p><strong>命令行调用示例</strong>：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>list
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers<span class="w">          </span><span class="c1"># 底层正是调用 list_controllers 服务！</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="action">
+<h3>3. 动作（Action）—— “点外卖订单 / 长周期带反馈可取消任务”<a class="headerlink" href="#action" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>通信模式</strong>：专门为<strong>耗时数秒乃至数十秒的物理运动任务</strong>设计，由三部分组成：</p>
+<ol class="arabic simple">
+<li><p><strong>目标（Goal）</strong>：客户端下单（“请用 4 秒沿平滑曲线移动到抓取位”），服务端立刻回复“接单成功/参数非法拒单”；</p></li>
+<li><p><strong>连续反馈（Feedback）</strong>：运动途中持续汇报进度（“当前已完成第 35/100 个路点，位置跟踪误差 <span class="math notranslate nohighlight">\(0.4\,\text{mm}\)</span>”）；</p></li>
+<li><p><strong>最终结果（Result）与中途取消（Cancel）</strong>：到达终点后汇报 <code class="docutils literal notranslate"><span class="pre">SUCCESS</span></code>；若途中摄像头发现有人手伸入工作区，客户端可随时发送 <strong>Cancel</strong> 立即中止当前动作！</p></li>
+</ol>
+</li>
+<li><p><strong>OpenArmX 典型实例</strong>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">/right_joint_trajectory_controller/follow_joint_trajectory</span></code>（MoveIt 2 与多路点关节轨迹执行）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/right_joint_trajectory_controller/follow_cartesian_trajectory</span></code>（带 <code class="docutils literal notranslate"><span class="pre">strict</span></code> / <code class="docutils literal notranslate"><span class="pre">best_effort</span></code> 预检的笛卡尔直线轨迹执行）；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/right_gripper_controller/gripper_cmd</span></code>（带到位与夹紧堵转检测的夹爪开合动作）。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id2">
+<h3>一表速查：三大通信机制对比<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>维度</p></th>
+<th class="head text-left"><p>话题（Topic）</p></th>
+<th class="head text-left"><p>服务（Service）</p></th>
+<th class="head text-left"><p>动作（Action）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="维度"><p><strong>交互关系</strong></p></td>
+<td class="text-left" data-label="话题（Topic）"><p>多对多单向广播流</p></td>
+<td class="text-left" data-label="服务（Service）"><p>一对一请求与即时应答</p></td>
+<td class="text-left" data-label="动作（Action）"><p>一对一目标 + 周期反馈 + 结果</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="维度"><p><strong>执行耗时</strong></p></td>
+<td class="text-left" data-label="话题（Topic）"><p>持续不断的高频帧（如 <span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span>）</p></td>
+<td class="text-left" data-label="服务（Service）"><p>极短瞬时操作（毫秒级）</p></td>
+<td class="text-left" data-label="动作（Action）"><p>长耗时物理过程（数秒至数十秒）</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="维度"><p><strong>能否中途取消</strong></p></td>
+<td class="text-left" data-label="话题（Topic）"><p>停止发消息或发停止帧</p></td>
+<td class="text-left" data-label="服务（Service）"><p><strong>不支持取消</strong></p></td>
+<td class="text-left" data-label="动作（Action）"><p><strong>原生支持随时 Cancel 抢占中止</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="维度"><p><strong>OpenArmX 场景</strong></p></td>
+<td class="text-left" data-label="话题（Topic）"><p>传感器反馈、VR/VLA 实时控制流</p></td>
+<td class="text-left" data-label="服务（Service）"><p>查状态、切换模式、故障复位</p></td>
+<td class="text-left" data-label="动作（Action）"><p>点到点轨迹规划、笛卡尔直线、夹爪动作</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="interface-qos-launch">
+<h2>7.4 消息接口（Interface）、QoS 服务质量与 Launch 启动编排<a class="headerlink" href="#interface-qos-launch" title="Link to this heading">¶</a></h2>
+<section id="msg-srv-action">
+<h3>1. 强类型消息契约（<code class="docutils literal notranslate"><span class="pre">.msg</span> <span class="pre">/</span> <span class="pre">.srv</span> <span class="pre">/</span> <span class="pre">.action</span></code>）<a class="headerlink" href="#msg-srv-action" title="Link to this heading">¶</a></h3>
+<p>ROS 2 绝不允许往话题里乱塞无格式字符串——每个话题和动作都绑定了严格的数据结构定义（称为 <strong>Interface</strong>）。除了 ROS 2 官方标准消息（如 <code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code>、<code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/PoseStamped</span></code>），OpenArmX 还在 <code class="docutils literal notranslate"><span class="pre">openarmx_interfaces</span></code> 包中定义了专用的高性能实时控制消息。你可以随时在终端查看任意消息的精确字段：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>geometry_msgs/msg/PoseStamped
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>openarmx_interfaces/msg/JointReference7
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>openarmx_interfaces/action/FollowCartesianTrajectory
+</pre></div>
+</div>
+</section>
+<section id="qos-quality-of-service">
+<h3>2. QoS（Quality of Service，服务质量策略）<a class="headerlink" href="#qos-quality-of-service" title="Link to this heading">¶</a></h3>
+<p>初学者自己写 ROS 2 订阅节点时，最常遇到的怪事是：“<strong>明明话题名字一字不差，<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> 也能看见，为什么我的回调函数一帧数据都收不到？</strong>” 九成以上是因为 <strong>QoS 策略不匹配</strong>！</p>
+<p>ROS 2 允许为不同性质的话题定制底层传输可靠性：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Reliable</span></code>（可靠传输，类似 TCP）</strong>：丢包必重传，确保指令万无一失。用于控制指令、Action 状态以及配合 <strong><code class="docutils literal notranslate"><span class="pre">Transient</span> <span class="pre">Local</span></code>（晚加入锁存）</strong> 广播静态机器人模型 <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code>（即使 RViz 晚启动 10 秒，依然能收到启动瞬间发出的那份 URDF 模型）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Best</span> <span class="pre">Effort</span></code>（尽力而为，类似 UDP）</strong>：不重传旧包，只要最新鲜的那一帧，追求极致低延迟。广泛用于高帧率深度相机点云与高频传感器流（<code class="docutils literal notranslate"><span class="pre">SensorDataQoS</span></code>）。</p></li>
+</ul>
+<figure class="align-default" id="id5">
+<img alt="发布者仅提供 Best Effort 而订阅者要求 Reliable 时，两端无法匹配。其他三种可靠性组合可匹配。" decoding="async" height="340" loading="lazy" src="../_images/qos-reliability.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">按行找发布者，按列找订阅者。此表只检查可靠性，还需确认话题名、消息类型及其他 QoS 策略兼容。第 9 章的电机温度订阅用到了左下角这个例子。</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>QoS 兼容铁律</strong>：<code class="docutils literal notranslate"><span class="pre">Reliable</span></code> 发布者可以同时喂给 <code class="docutils literal notranslate"><span class="pre">Reliable</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Best</span> <span class="pre">Effort</span></code> 订阅者；但 <code class="docutils literal notranslate"><span class="pre">Best</span> <span class="pre">Effort</span></code> 发布者发出的消息，<strong><code class="docutils literal notranslate"><span class="pre">Reliable</span></code> 订阅者会拒绝接收</strong>！排查时运行 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">info</span> <span class="pre">/话题名</span> <span class="pre">--verbose</span></code> 即可一眼看清双方的 QoS 配置。</p>
+</div>
+</section>
+<section id="parameter-launch">
+<h3>3. 参数（Parameter）与 Launch 一键编排<a class="headerlink" href="#parameter-launch" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>节点参数（Parameter）</strong>：每个节点内部的可配置开关（如控制频率 <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>、最大规划速度 <code class="docutils literal notranslate"><span class="pre">max_velocity</span></code>）。可通过 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span> <span class="pre">list</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span> <span class="pre">get</span> <span class="pre">/controller_manager</span> <span class="pre">update_rate</span></code> 随时查看。</p></li>
+<li><p><strong>Launch 启动文件（<code class="docutils literal notranslate"><span class="pre">.launch.py</span></code>）</strong>：一整套双臂系统包含十几个节点与上百项 YAML 配置，不可能手工开十几个终端逐个敲命令。ROS 2 使用 Python 编写的 <code class="docutils literal notranslate"><span class="pre">.launch.py</span></code> 文件将“展开 URDF、拉起 <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>、依次激活双臂与夹爪控制器、拉起四合一仲裁器与 RViz”打包成一条 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span></code> 命令。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="ros2-bag">
+<h2>7.5 数据黑匣子：<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> 录制与回放<a class="headerlink" href="#ros2-bag" title="Link to this heading">¶</a></h2>
+<p>在机器人排障以及<strong>具身智能模仿学习（Imitation Learning，如 ACT / Diffusion Policy 数据集采集）</strong> 中，ROS 2 自带的 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code> 是不可或缺的神器。它能将指定话题上的每一帧数据连同纳秒级精确时间戳原封不动录制成数据库文件：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 录制全身关节反馈与右臂实时笛卡尔位姿（按 Ctrl+C 结束保存）</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>my_demo_bag<span class="w"> </span>/joint_states<span class="w"> </span>/right_cartesian_controller/current_pose
+
+<span class="c1"># 查看录制包时长、消息总数与话题类型</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>my_demo_bag
+
+<span class="c1"># 按真实时间流速原样回放</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>my_demo_bag
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="python-openarmx-ros-2">
+<h2>7.6 动手实战：35 行 Python 编写你的第一个 OpenArmX ROS 2 节点<a class="headerlink" href="#python-openarmx-ros-2" title="Link to this heading">¶</a></h2>
+<p>让我们用最标准的 <code class="docutils literal notranslate"><span class="pre">rclpy</span></code> 面向对象写法，写一个既<strong>订阅 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> 实时打印右臂肘关节角度</strong>、又<strong>以 <span class="math notranslate nohighlight">\(50\,\text{Hz}\)</span> 向右臂关节实时控制器发送微幅正弦摆动指令</strong>的完整节点（请先在另一个终端用 <code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=true</span></code> 启动 OpenArmX 仿真控制栈）：</p>
+<figure class="align-default" id="id6">
+<img alt="J4 目标角在 4 秒内从 0.40 rad 增至 0.80 rad 再回落，日志间隔约 0.5 秒。" decoding="async" height="362" loading="lazy" src="../_images/j4-timer.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">蓝线是代码生成的目标角，绿点是理想定时下的日志时刻。定时器每 20 ms 发布一次，每 25 次打印一次。运行时可将日志中的实测角与目标角对照。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""第 7 章动手实验：订阅 /joint_states 并以 50 Hz 驱动仿真右臂 J4 肘关节平滑正弦摆动。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">sensor_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointState</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="11"></span>class</span><span class="w"> </span><span class="nc">RightArmHelloNode</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"right_arm_hello_node"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="c1"># 1. 创建订阅者：监听 250 Hz /joint_states 状态广播</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>            <span class="n">JointState</span><span class="p">,</span> <span class="s2">"/joint_states"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_joint_state</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="c1"># 2. 创建发布者：向四合一关节实时通道发送 7 轴目标角</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>            <span class="n">Float64MultiArray</span><span class="p">,</span> <span class="s2">"/right_forward_position_controller/commands"</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="c1"># 3. 创建 50 Hz (0.02 s) 周期定时器</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_timer</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"节点已启动！正在仿真驱动右臂 J4 肘关节平滑摆动..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_joint_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">JointState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="k">if</span> <span class="s2">"openarmx_right_joint4"</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>            <span class="n">idx</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"openarmx_right_joint4"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">position</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_timer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="n">elapsed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="c1"># 在 0.40 ~ 0.80 rad 舒适区间内做零初速余弦平滑往复运动</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="n">target_j4</span> <span class="o">=</span> <span class="mf">0.60</span> <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">elapsed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="n">cmd</span> <span class="o">=</span> <span class="n">Float64MultiArray</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">target_j4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">+=</span> <span class="mi">1</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">%</span> <span class="mi">25</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># 每 0.5 秒打印一次</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>                <span class="sa">f</span><span class="s2">"下发 J4 目标: </span><span class="si">{</span><span class="n">target_j4</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad | 实测 J4 反馈: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>            <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="51"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">RightArmHelloNode</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="k">pass</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="63"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>看着 RViz2 窗口里的仿真右臂随着你的 35 行代码柔和地屈伸手臂时，你可能会好奇：<strong>RViz2 是怎么知道每节手臂长什么样、有多长、涂着什么颜色的？控制器又是从哪里读到每节连杆的重量来计算重力补偿的？</strong> 下一章《URDF、TF 与机器人模型》，我们一探究竟！</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/07-ros2-communication" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id1">7.1 为什么复杂机器人离不开 ROS 2？</a><a class="h2" href="#node">7.2 节点（Node）：各司其职的“专业工位”</a><a class="h2" href="#topicservice-action">7.3 三大通信模型：Topic、Service 与 Action 选型指南</a><a class="h3" href="#topic">1. 话题（Topic）—— “电台广播 / 持续流水线”</a><a class="h3" href="#service">2. 服务（Service）—— “前台一问一答 / 短平快事务”</a><a class="h3" href="#action">3. 动作（Action）—— “点外卖订单 / 长周期带反馈可取消任务”</a><a class="h3" href="#id2">一表速查：三大通信机制对比</a><a class="h2" href="#interface-qos-launch">7.4 消息接口（Interface）、QoS 服务质量与 Launch 启动编排</a><a class="h3" href="#msg-srv-action">1. 强类型消息契约（ .msg / .srv / .action ）</a><a class="h3" href="#qos-quality-of-service">2. QoS（Quality of Service，服务质量策略）</a><a class="h3" href="#parameter-launch">3. 参数（Parameter）与 Launch 一键编排</a><a class="h2" href="#ros2-bag">7.5 数据黑匣子： ros2 bag 录制与回放</a><a class="h2" href="#python-openarmx-ros-2">7.6 动手实战：35 行 Python 编写你的第一个 OpenArmX ROS 2 节点</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="376" viewBox="0 0 800 376" font-family="system-ui, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Local Z-axis dimensions from J7 flange to custom cube tool</title>
+<defs><marker id="185ccc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#185ccc"/></marker></defs>
+<rect width="800" height="376" fill="#f8fbff"/>
+<text x="42" y="47" text-anchor="start" font-size="22" font-weight="700" fill="#162c49">link7 Local Coordinate Frame</text>
+<rect x="53" y="139" width="365" height="94" rx="14" fill="#d9e6f5" stroke="#819abb" stroke-width="1.5"/>
+<circle cx="119" cy="186" r="61" fill="#fff" stroke="#465e7b" stroke-width="3"/>
+<circle cx="119" cy="186" r="40" fill="#eaf2ff" stroke="#cbd9e9" stroke-width="2"/>
+<rect x="387" y="109" width="33" height="154" rx="5" fill="#a4b8d2" stroke="#465e7b" stroke-width="1.5"/>
+<rect x="420" y="82" width="208" height="208" rx="0" fill="#20324d" stroke="#162c49" stroke-width="1.5"/>
+<path d="M120 186H703" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M120 186H708" stroke="#185ccc" stroke-width="2.7" fill="none" marker-end="url(#185ccc)"/>
+<text x="733" y="193" text-anchor="middle" font-size="23" font-weight="700" fill="#185ccc">+Z</text>
+<text x="524" y="127" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">80 mm</text>
+<text x="524" y="244" text-anchor="middle" font-size="18.5" font-weight="600" fill="#fff">Cube Center</text>
+<text x="316" y="108" text-anchor="end" font-size="19" font-weight="600" fill="#465e7b">J7 Flange Face</text>
+<path d="M324 101H360L420 140" stroke="#465e7b" stroke-width="2" fill="none"/>
+<path d="M119 186V261M119 295V321" stroke="#185ccc" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<circle cx="119" cy="186" r="7" fill="#185ccc" stroke="#fff" stroke-width="2"/>
+<text x="119" y="345" text-anchor="middle" font-size="21" font-weight="700" fill="#185ccc">0</text>
+<path d="M420 186V321" stroke="#185ccc" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<circle cx="420" cy="186" r="7" fill="#185ccc" stroke="#fff" stroke-width="2"/>
+<text x="420" y="345" text-anchor="middle" font-size="21" font-weight="700" fill="#185ccc">115</text>
+<path d="M524 186V218M524 256V321" stroke="#b35d09" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<circle cx="524" cy="186" r="7" fill="#b35d09" stroke="#fff" stroke-width="2"/>
+<text x="524" y="345" text-anchor="middle" font-size="21" font-weight="700" fill="#b35d09">155</text>
+<path d="M628 186V321" stroke="#007968" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+<circle cx="628" cy="186" r="7" fill="#007968" stroke="#fff" stroke-width="2"/>
+<text x="628" y="345" text-anchor="middle" font-size="21" font-weight="700" fill="#007968">195</text>
+<text x="119" y="283" text-anchor="middle" font-size="18" font-weight="600" fill="#162c49">link7 Origin</text>
+<text x="684" y="143" text-anchor="middle" font-size="20" font-weight="700" fill="#007968">TCP</text>
+<path d="M670 150L628 186" stroke="#007968" stroke-width="2" fill="none"/>
+<text x="725" y="345" text-anchor="middle" font-size="18" font-weight="500" fill="#465e7b">mm</text>
+</svg>

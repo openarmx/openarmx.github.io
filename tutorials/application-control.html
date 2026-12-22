@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>ROS 2 话题与动作控制 · OpenArmX Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/tabs.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+
+<script defer src="../_static/tabs.js"></script>
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../index.html" aria-current="page">开发者文档</a>
+    <a href="../course/index.html" >基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../en/tutorials/application-control.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/application-control.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">软件包与组件导览</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ROS 2 话题与动作控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">开发者文档</a>
+      <span>/</span><a href="index.html">开发者教程</a>
+      <span>/</span>ROS 2 话题与动作控制
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="ros-2">
+<h1>ROS 2 话题与动作控制<a class="headerlink" href="#ros-2" title="Link to this heading">¶</a></h1>
+
+<p>在 <a class="reference internal" href="quick-start.html"><span class="std std-doc">快速开始</span></a> 中，你已经通过 Manager 和 VR 手柄驱动了机械臂。进入算法研发与业务集成阶段后，通常需要通过 <strong>ROS 2 终端命令</strong> 快速单步测试，并创建标准的 <strong>ROS 2 Python 功能包</strong> 编写自动化控制脚本。</p>
+<p>本章完整覆盖 OpenArmX 四合一控制栈（<code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code>）下的 <strong>四大核心运动通道（关节实时、关节轨迹、笛卡尔实时、笛卡尔轨迹）+ 平行夹爪</strong>，先演示终端 CLI 直接控制，再手把手带你构建一个包含全部控制器脚本与 Launch 启动器的标准 <code class="docutils literal notranslate"><span class="pre">ament_python</span></code> 功能包，最后介绍 MoveIt 2 与双语 RViz2 面板的联调方法。</p>
+<hr class="docutils"/>
+<section id="id2">
+<h2>前置条件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>先在一个独立终端（或通过 OpenArmX Manager 初级模式）启动默认四合一控制栈。首次测试所有脚本建议先使用 <code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=true</span></code> 仿真环境：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>execution:<span class="o">=</span>unified
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="cli">
+<h2>1. 终端命令行直接控制（CLI 即开即测）<a class="headerlink" href="#cli" title="Link to this heading">¶</a></h2>
+<p>无需编写任何代码，使用 ROS 2 原生 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">pub</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">action</span> <span class="pre">send_goal</span></code> 即可分别触发四合一架构下的四个运动通道（<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code> 会根据你发往的话题或 Action 自动无扰切换活跃控制器）。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>在真机上使用命令行测试时，发送关节或空间位移前务必先通过 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/joint_states</span> <span class="pre">--once</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/right_cartesian_controller/current_pose</span> <span class="pre">--once</span></code> 查看当前真实位姿，每次仅施加小幅增量（例如 <code class="docutils literal notranslate"><span class="pre">0.15</span> <span class="pre">~</span> <span class="pre">0.30</span> <span class="pre">rad</span></code> 或 <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">~</span> <span class="pre">5</span> <span class="pre">cm</span></code>）。</p>
+</div>
+<section id="topic">
+<h3>1.1 关节实时控制与夹爪开合（Topic）<a class="headerlink" href="#topic" title="Link to this heading">¶</a></h3>
+<div class="photo-pair docutils container">
+<figure class="align-default" id="id5">
+<img alt="平行夹爪的两侧指尖分开" decoding="async" height="531" loading="lazy" src="../_images/gripper-open.png?v=6.1.4" width="733"/>
+<figcaption>
+<p><span class="caption-text">张开时，两指之间留有空隙。</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<img alt="平行夹爪的两侧指尖向中心合拢" decoding="async" height="531" loading="lazy" src="../_images/gripper-closed.png?v=6.1.4" width="733"/>
+<figcaption>
+<p><span class="caption-text">闭合时，两指向中间靠拢。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</div>
+<p>关节实时位置话题接收长度为 <strong>7</strong> 的弧度数组 <code class="docutils literal notranslate"><span class="pre">[J1,</span> <span class="pre">J2,</span> <span class="pre">J3,</span> <span class="pre">J4,</span> <span class="pre">J5,</span> <span class="pre">J6,</span> <span class="pre">J7]</span></code>（内部带速度/加速度平滑整形）；夹爪话题接收单元素开口宽度数组 <code class="docutils literal notranslate"><span class="pre">[0.000</span> <span class="pre">~</span> <span class="pre">0.044]</span></code>（单位 <code class="docutils literal notranslate"><span class="pre">m</span></code>）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. 查看当前关节角</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states<span class="w"> </span>--once
+
+<span class="c1"># 2. 驱动右臂肘关节 J4 平滑抬起至 0.30 rad（约 17.2°）</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/right_forward_position_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.0, 0.0, 0.0, 0.30, 0.0, 0.0, 0.0]}"</span>
+
+<span class="c1"># 3. 驱动右夹爪张开至 30 mm（0.030 m），随后闭合至 0 mm</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/right_gripper_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.030]}"</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/right_gripper_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.000]}"</span>
+
+<span class="c1"># 4. 右臂回归全零姿态</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/right_forward_position_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"</span>
+</pre></div>
+</div>
+</section>
+<section id="followjointtrajectory-action">
+<h3>1.2 关节轨迹控制（<code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action）<a class="headerlink" href="#followjointtrajectory-action" title="Link to this heading">¶</a></h3>
+<p>当你需要规定精确的到达时刻（<code class="docutils literal notranslate"><span class="pre">time_from_start</span></code>）或串联多路点平滑插值时，调用统一托管的关节轨迹 Action：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>action<span class="w"> </span>send_goal<span class="w"> </span>/right_joint_trajectory_controller/follow_joint_trajectory<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_msgs/action/FollowJointTrajectory<span class="w"> </span><span class="s2">"{</span>
+<span class="s2">    trajectory: {</span>
+<span class="s2">      joint_names: [</span>
+<span class="s2">        openarmx_right_joint1, openarmx_right_joint2, openarmx_right_joint3,</span>
+<span class="s2">        openarmx_right_joint4, openarmx_right_joint5, openarmx_right_joint6,</span>
+<span class="s2">        openarmx_right_joint7</span>
+<span class="s2">      ],</span>
+<span class="s2">      points: [</span>
+<span class="s2">        {positions: [0.0, 0.15, 0.0, 0.45, 0.0, 0.0, 0.0], time_from_start: {sec: 2, nanosec: 0}},</span>
+<span class="s2">        {positions: [0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0], time_from_start: {sec: 4, nanosec: 0}}</span>
+<span class="s2">      ]</span>
+<span class="s2">    }</span>
+<span class="s2">  }"</span><span class="w"> </span>--feedback
+</pre></div>
+</div>
+</section>
+<section id="hz-target-pose-target-twist-topic">
+<h3>1.3 250 Hz 笛卡尔实时控制（<code class="docutils literal notranslate"><span class="pre">target_pose</span></code> / <code class="docutils literal notranslate"><span class="pre">target_twist</span></code> Topic）<a class="headerlink" href="#hz-target-pose-target-twist-topic" title="Link to this heading">¶</a></h3>
+<p>笛卡尔实时控制器适合高频连续流输入。例如以 <code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">Hz</span></code> 持续 <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">s</span></code> 向右臂发送向 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 上方微移的速度流（视觉伺服典型用法）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. 先查看右臂当前末端位姿（参考系 openarmx_body_link0）</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/right_cartesian_controller/current_pose<span class="w"> </span>--once
+
+<span class="c1"># 2. 发送 30 帧（20 Hz，持续 1.5 s）沿基座 +Z 轴 0.02 m/s 的末端速度指令</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>-r<span class="w"> </span><span class="m">20</span><span class="w"> </span>-t<span class="w"> </span><span class="m">30</span><span class="w"> </span>/right_cartesian_controller/target_twist<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>geometry_msgs/msg/TwistStamped<span class="w"> </span><span class="s2">"{</span>
+<span class="s2">    header: {frame_id: 'openarmx_body_link0'},</span>
+<span class="s2">    twist: {linear: {x: 0.0, y: 0.0, z: 0.02}, angular: {x: 0.0, y: 0.0, z: 0.0}}</span>
+<span class="s2">  }"</span>
+</pre></div>
+</div>
+</section>
+<section id="followcartesiantrajectory-action">
+<h3>1.4 笛卡尔轨迹控制（<code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code> Action）<a class="headerlink" href="#followcartesiantrajectory-action" title="Link to this heading">¶</a></h3>
+<p>先读取 <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller/current_pose</span></code> 的当前坐标，再将其 <code class="docutils literal notranslate"><span class="pre">z</span></code> 坐标加 <code class="docutils literal notranslate"><span class="pre">0.04</span> <span class="pre">m</span></code> 作为空间直线航点提交 Action（默认开启 <code class="docutils literal notranslate"><span class="pre">strict</span></code> 整段逆解/限位预检）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 查看 Action 接口完整字段定义</span>
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>openarmx_interfaces/action/FollowCartesianTrajectory
+</pre></div>
+</div>
+<p>由于笛卡尔航点必须以机械臂当前真实 TF 位姿为起点叠加偏移，推荐使用下一节的 Python 功能包节点自动查询当前 TF 并构造多航点空间轨迹。</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="ros-2-python">
+<h2>2. 构建 ROS 2 Python 功能包实现脚本化控制<a class="headerlink" href="#ros-2-python" title="Link to this heading">¶</a></h2>
+<p>实际二次开发中，所有控制脚本都应封装为标准的 ROS 2 功能包，统一管理依赖、可执行入口与 Launch 参数。下面我们在 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code> 下从零创建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo</span></code> 功能包，一次性囊括全部四大控制器与夹爪的标准范例。</p>
+<section id="id3">
+<h3>2.1 创建功能包与目录结构<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_python<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dependencies<span class="w"> </span>rclpy<span class="w"> </span>std_msgs<span class="w"> </span>sensor_msgs<span class="w"> </span>geometry_msgs<span class="w"> </span>trajectory_msgs<span class="w"> </span><span class="se">\</span>
+<span class="w">                 </span>control_msgs<span class="w"> </span>tf2_ros<span class="w"> </span>openarmx_interfaces
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>openarmx_controllers_demo/launch
+</pre></div>
+</div>
+<p>完成本节配置后，该功能包的完整结构如下：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>openarmx_controllers_demo/
+├── package.xml
+├── setup.cfg
+├── setup.py
+├── resource/
+│   └── openarmx_controllers_demo
+├── launch/
+│   └── run_demo.launch.py
+└── openarmx_controllers_demo/
+    ├── __init__.py
+    ├── joint_wave_demo.py         # ① 基础关节实时位置控制（Float64MultiArray）
+    ├── joint_reference_demo.py    # ② 高阶关节实时控制（位置+速度+加速度 JointReference7）
+    ├── jtc_demo.py                # ③ 关节轨迹多路点控制（FollowJointTrajectory Action）
+    ├── cartesian_rt_demo.py       # ④ 250 Hz 笛卡尔实时位姿跟踪（PoseStamped）
+    ├── ctc_demo.py                # ⑤ 双模式笛卡尔轨迹控制（FollowCartesianTrajectory Action）
+    └── gripper_demo.py            # ⑥ 夹爪 Topic 与 Action 控制
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="id4">
+<h3>2.2 编写关节实时控制脚本（基础位置流与高阶原子参考）<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p><strong>（1）基础关节位置流</strong>：新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/joint_wave_demo.py</span></code>，先订阅 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> 锁定当前真实关节角作为无跳变起点，再以 <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code> 驱动肘关节 <code class="docutils literal notranslate"><span class="pre">J4</span></code> 平滑正弦往返：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""基础关节实时控制：锁定当前 /joint_states 起点后平滑摆动 J4。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">sensor_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointState</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="11"></span>class</span><span class="w"> </span><span class="nc">JointWaveDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s1">'openarmx_joint_wave_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'openarmx_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">JointState</span><span class="p">,</span> <span class="s1">'/joint_states'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_js</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>            <span class="n">Float64MultiArray</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_forward_position_controller/commands'</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_timer</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_js</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">JointState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="o">=</span> <span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">position</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s1">'已锁定起始关节角: </span><span class="si">{</span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">q0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_timer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>        <span class="n">cmd</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="c1"># J4 行程为 [0.0, 1.80] rad，使用 (1 - cos) 保证从 0 速度平滑正向抬起 0.15 rad</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="n">cmd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.75</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">q0</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">t</span> <span class="o">/</span> <span class="mf">4.0</span><span class="p">))))</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">Float64MultiArray</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">cmd</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="41"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">JointWaveDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="k">pass</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="53"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>（2）高阶关节实时参考（<code class="docutils literal notranslate"><span class="pre">JointReference7</span></code>）</strong>：当你的轨迹生成器能够同时给出解析速度与加速度前馈时，新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/joint_reference_demo.py</span></code>，向 <code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_forward_position_controller/joint_reference</span></code> 发布带超时保护的原子参考：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""高阶关节实时控制：以 100 Hz 原子发布 7 轴位置 + 速度 + 加速度参考。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">sensor_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointState</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">openarmx_interfaces.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointReference7</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="11"></span>class</span><span class="w"> </span><span class="nc">JointReferenceDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s1">'openarmx_joint_ref_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'openarmx_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="mi">0</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">JointState</span><span class="p">,</span> <span class="s1">'/joint_states'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_js</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>            <span class="n">JointReference7</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>            <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_forward_position_controller/joint_reference'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="mi">10</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_timer</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_js</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">JointState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="o">=</span> <span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">position</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_timer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">q0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="n">amp</span> <span class="o">=</span> <span class="mf">0.15</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="n">omega</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">4.0</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="n">pos</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">vel</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">7</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">acc</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">7</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="n">pos</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+=</span> <span class="n">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">vel</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">acc</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">omega</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">+=</span> <span class="mi">1</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>        <span class="n">msg</span> <span class="o">=</span> <span class="n">JointReference7</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">joint_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">source_stamp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">to_msg</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">sequence</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">True</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">validity_timeout_s</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">pos</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">vel</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="n">msg</span><span class="o">.</span><span class="n">acceleration</span> <span class="o">=</span> <span class="n">acc</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="60"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">JointReferenceDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>        <span class="k">pass</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="72"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="jtc-action">
+<h3>2.3 编写关节轨迹控制脚本（JTC Action）<a class="headerlink" href="#jtc-action" title="Link to this heading">¶</a></h3>
+<p>新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/jtc_demo.py</span></code>，通过 <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action 执行两段带精确时间约束的平滑关节轨迹并校验 <code class="docutils literal notranslate"><span class="pre">error_code</span></code>：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""关节轨迹控制：通过 FollowJointTrajectory Action 执行多路点关节插值。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">rclpy.duration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Duration</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="9"></span>from</span><span class="w"> </span><span class="nn">control_msgs.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">FollowJointTrajectory</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="10"></span>from</span><span class="w"> </span><span class="nn">sensor_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointState</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="11"></span>from</span><span class="w"> </span><span class="nn">trajectory_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointTrajectoryPoint</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="14"></span>class</span><span class="w"> </span><span class="nc">JointTrajectoryDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s1">'openarmx_jtc_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'openarmx_</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">current_q</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">JointState</span><span class="p">,</span> <span class="s1">'/joint_states'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_js</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>            <span class="bp">self</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>            <span class="n">FollowJointTrajectory</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_joint_trajectory_controller/follow_joint_trajectory'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_js</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">JointState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="n">q</span> <span class="o">=</span> <span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">position</span><span class="p">[</span><span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>            <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">q</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>                <span class="bp">self</span><span class="o">.</span><span class="n">current_q</span> <span class="o">=</span> <span class="n">q</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">(</span><span class="n">timeout_sec</span><span class="o">=</span><span class="mf">5.0</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'FollowJointTrajectory Action 未在线'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>            <span class="k">return</span> <span class="mi">1</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="k">while</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">ok</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_q</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>            <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_once</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="n">q_start</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current_q</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">q_mid</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">q_start</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">q_mid</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.75</span><span class="p">,</span> <span class="n">q_start</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">goal</span> <span class="o">=</span> <span class="n">FollowJointTrajectory</span><span class="o">.</span><span class="n">Goal</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">joint_names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="n">p1</span> <span class="o">=</span> <span class="n">JointTrajectoryPoint</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>            <span class="n">positions</span><span class="o">=</span><span class="n">q_mid</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>            <span class="n">velocities</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">7</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>            <span class="n">time_from_start</span><span class="o">=</span><span class="n">Duration</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span><span class="o">.</span><span class="n">to_msg</span><span class="p">(),</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="n">p2</span> <span class="o">=</span> <span class="n">JointTrajectoryPoint</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>            <span class="n">positions</span><span class="o">=</span><span class="n">q_start</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>            <span class="n">velocities</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">7</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>            <span class="n">time_from_start</span><span class="o">=</span><span class="n">Duration</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span><span class="o">.</span><span class="n">to_msg</span><span class="p">(),</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>        <span class="n">send_future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">send_future</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>        <span class="n">handle</span> <span class="o">=</span> <span class="n">send_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">handle</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">handle</span><span class="o">.</span><span class="n">accepted</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'关节轨迹 Goal 被拒绝'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>            <span class="k">return</span> <span class="mi">2</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>        <span class="n">res_future</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">res_future</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">12.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>        <span class="n">res</span> <span class="o">=</span> <span class="n">res_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>            <span class="sa">f</span><span class="s1">'关节轨迹执行完毕: error_code=</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">error_code</span><span class="si">}</span><span class="s1">, error_string="</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">error_string</span><span class="si">}</span><span class="s1">"'</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>        <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">error_code</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="75"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">JointTrajectoryDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>        <span class="n">node</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="85"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="hz-cartesian-rt">
+<h3>2.4 编写 250 Hz 笛卡尔实时控制脚本（Cartesian RT）<a class="headerlink" href="#hz-cartesian-rt" title="Link to this heading">¶</a></h3>
+<p>新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/cartesian_rt_demo.py</span></code>，先订阅 <code class="docutils literal notranslate"><span class="pre">/&lt;side&gt;_cartesian_controller/current_pose</span></code> 锁定当前末端空间位姿，再连续驱动末端沿基座 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 轴走 <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">mm</span></code> 平滑余弦往返空间直线轨迹且全程保持三维姿态恒定（底层由 QP + 二阶临界阻尼关节整形器实时逆解抑抖）：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""250 Hz 笛卡尔实时控制示例：基于当前末端位姿平滑跟踪空间轨迹。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">geometry_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">PoseStamped</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="10"></span>class</span><span class="w"> </span><span class="nc">CartesianRealtimeDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s1">'openarmx_cartesian_rt_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="kc">None</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>            <span class="n">PoseStamped</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>            <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_cartesian_controller/current_pose'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">on_pose</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>            <span class="mi">10</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="n">PoseStamped</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>            <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_cartesian_controller/target_pose'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>            <span class="mi">10</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_timer</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_pose</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">PoseStamped</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span> <span class="o">=</span> <span class="n">msg</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>            <span class="n">p</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>                <span class="sa">f</span><span class="s1">'已锁定起始末端坐标: x=</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, y=</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, z=</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">z</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>            <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_timer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span><span class="p">)</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="c1"># 沿 Z 轴平滑往返 30 mm，从 0 速度无跳变启动</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">dz</span> <span class="o">=</span> <span class="mf">0.030</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">t</span> <span class="o">/</span> <span class="mf">4.0</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>        <span class="n">cmd</span> <span class="o">=</span> <span class="n">PoseStamped</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">to_msg</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">frame_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">frame_id</span> <span class="ow">or</span> <span class="s1">'openarmx_body_link0'</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">pose</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span><span class="o">.</span><span class="n">pose</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pose</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">dz</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="54"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">CartesianRealtimeDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="k">pass</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="66"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="ctc-action">
+<h3>2.5 编写笛卡尔轨迹控制脚本（CTC Action：严格模式与尽量执行模式）<a class="headerlink" href="#ctc-action" title="Link to this heading">¶</a></h3>
+<p>新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/ctc_demo.py</span></code>。通过参数 <code class="docutils literal notranslate"><span class="pre">allow_partial</span></code> 可灵活切换 <strong><code class="docutils literal notranslate"><span class="pre">strict</span></code>（严格预检拒收）</strong> 与 <strong><code class="docutils literal notranslate"><span class="pre">best_effort</span></code>（执行有效前置航点并返回精确报错）</strong> 两种校验策略：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""笛卡尔轨迹控制：通过 FollowCartesianTrajectory Action 执行空间航点并解析返回码。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.duration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Duration</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">geometry_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transform</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="9"></span>from</span><span class="w"> </span><span class="nn">openarmx_interfaces.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">FollowCartesianTrajectory</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="10"></span>from</span><span class="w"> </span><span class="nn">tf2_ros</span><span class="w"> </span><span class="kn">import</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">TransformException</span><span class="p">,</span> <span class="n">TransformListener</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="11"></span>from</span><span class="w"> </span><span class="nn">trajectory_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiDOFJointTrajectoryPoint</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="14"></span>class</span><span class="w"> </span><span class="nc">CartesianTrajectoryDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s1">'openarmx_ctc_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">allow_partial</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'allow_partial'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">base_frame</span> <span class="o">=</span> <span class="s1">'openarmx_body_link0'</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">tool_frame</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'openarmx_</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="si">}</span><span class="s1">_link7_pico'</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">tf_buffer</span> <span class="o">=</span> <span class="n">Buffer</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">tf_listener</span> <span class="o">=</span> <span class="n">TransformListener</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tf_buffer</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="bp">self</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>            <span class="n">FollowCartesianTrajectory</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>            <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="si">}</span><span class="s1">_joint_trajectory_controller/follow_cartesian_trajectory'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">lookup_current_tf</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="n">deadline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">+</span> <span class="n">Duration</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="k">while</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">ok</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>            <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_once</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>            <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>                <span class="n">tf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tf_buffer</span><span class="o">.</span><span class="n">lookup_transform</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>                    <span class="bp">self</span><span class="o">.</span><span class="n">base_frame</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tool_frame</span><span class="p">,</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Time</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>                <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>                <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">transform</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>            <span class="k">except</span> <span class="n">TransformException</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>                <span class="k">continue</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'无法获取 TF: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_frame</span><span class="si">}</span><span class="s1"> -&gt; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">tool_frame</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">(</span><span class="n">timeout_sec</span><span class="o">=</span><span class="mf">5.0</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'FollowCartesianTrajectory Action 未在线'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>            <span class="k">return</span> <span class="mi">1</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>        <span class="n">origin</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lookup_current_tf</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="k">def</span><span class="w"> </span><span class="nf">make_point</span><span class="p">(</span><span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sec</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MultiDOFJointTrajectoryPoint</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>            <span class="n">pt</span> <span class="o">=</span> <span class="n">MultiDOFJointTrajectoryPoint</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>            <span class="n">tf</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>            <span class="n">tf</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">origin</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">dx</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>            <span class="n">tf</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">origin</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">dy</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>            <span class="n">tf</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">origin</span><span class="o">.</span><span class="n">translation</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">dz</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>            <span class="n">tf</span><span class="o">.</span><span class="n">rotation</span> <span class="o">=</span> <span class="n">origin</span><span class="o">.</span><span class="n">rotation</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>            <span class="n">pt</span><span class="o">.</span><span class="n">transforms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tf</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>            <span class="n">pt</span><span class="o">.</span><span class="n">time_from_start</span> <span class="o">=</span> <span class="n">Duration</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">sec</span><span class="p">)</span><span class="o">.</span><span class="n">to_msg</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>            <span class="k">return</span> <span class="n">pt</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>        <span class="n">goal</span> <span class="o">=</span> <span class="n">FollowCartesianTrajectory</span><span class="o">.</span><span class="n">Goal</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">arm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">base_frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_frame</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">tool_frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tool_frame</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">frame_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_frame</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>            <span class="n">make_point</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>            <span class="n">make_point</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>        <span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">position_tolerance</span> <span class="o">=</span> <span class="mf">0.005</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">orientation_tolerance</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">goal_time_tolerance</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">allow_partial_execution</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_partial</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>        <span class="n">send_future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>            <span class="n">goal</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>            <span class="n">feedback_callback</span><span class="o">=</span><span class="k">lambda</span> <span class="n">fb</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>                <span class="sa">f</span><span class="s1">'航点进度 </span><span class="si">{</span><span class="n">fb</span><span class="o">.</span><span class="n">feedback</span><span class="o">.</span><span class="n">current_point</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">fb</span><span class="o">.</span><span class="n">feedback</span><span class="o">.</span><span class="n">total_points</span><span class="si">}</span><span class="s1">, '</span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>                <span class="sa">f</span><span class="s1">'跟踪误差=</span><span class="si">{</span><span class="n">fb</span><span class="o">.</span><span class="n">feedback</span><span class="o">.</span><span class="n">position_error</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> mm'</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>            <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">send_future</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>        <span class="n">handle</span> <span class="o">=</span> <span class="n">send_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">handle</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">handle</span><span class="o">.</span><span class="n">accepted</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'笛卡尔轨迹 Goal 在预检阶段被拒绝'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="85"></span>            <span class="k">return</span> <span class="mi">2</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>
+<span aria-hidden="true" class="line-number" data-line="87"></span>        <span class="n">res_future</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="88"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">res_future</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">15.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="89"></span>        <span class="n">result</span> <span class="o">=</span> <span class="n">res_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span>
+<span aria-hidden="true" class="line-number" data-line="90"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="91"></span>            <span class="sa">f</span><span class="s1">'执行结果: error_code=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">error_code</span><span class="si">}</span><span class="s1">, '</span>
+<span aria-hidden="true" class="line-number" data-line="92"></span>            <span class="sa">f</span><span class="s1">'completed_points=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">completed_points</span><span class="si">}</span><span class="s1">, message="</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s1">"'</span>
+<span aria-hidden="true" class="line-number" data-line="93"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="94"></span>        <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">error_code</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span>
+<span aria-hidden="true" class="line-number" data-line="95"></span>
+<span aria-hidden="true" class="line-number" data-line="96"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="97"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="98"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="99"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">CartesianTrajectoryDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="100"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="101"></span>        <span class="n">node</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="102"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="103"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="104"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="105"></span>
+<span aria-hidden="true" class="line-number" data-line="106"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="107"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="108"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="gripper-demo-py">
+<h3>2.6 编写夹爪控制脚本（<code class="docutils literal notranslate"><span class="pre">gripper_demo.py</span></code>）<a class="headerlink" href="#gripper-demo-py" title="Link to this heading">¶</a></h3>
+<p>新建 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo/openarmx_controllers_demo/gripper_demo.py</span></code>，演示标准 J8 夹爪（<code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">~</span> <span class="pre">0.044</span> <span class="pre">m</span></code>）的开合循环：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""通过 Topic 驱动解耦 J8 平行夹爪张开至 32 mm 再闭合。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="10"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="s1">'openarmx_gripper_demo'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="n">side</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">declare_parameter</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>    <span class="n">pub</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span><span class="n">Float64MultiArray</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">_gripper_controller/commands'</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="k">for</span> <span class="n">width_m</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.032</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="n">node</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s1">'发送 </span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1"> 夹爪开口宽度: </span><span class="si">{</span><span class="n">width_m</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> mm'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">Float64MultiArray</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="n">width_m</span><span class="p">]))</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="24"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="package-xmlsetup-py-launch">
+<h3>2.7 配置 <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>、<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> 与 Launch 启动器并编译运行<a class="headerlink" href="#package-xmlsetup-py-launch" title="Link to this heading">¶</a></h3>
+<p>将以下三份配置文件写入功能包对应路径：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-cGFja2FnZS54bWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tab" tabindex="0">package.xml</button><button aria-controls="panel-0-c2V0dXAucHk=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-c2V0dXAucHk=" name="c2V0dXAucHk=" role="tab" tabindex="-1">setup.py</button><button aria-controls="panel-0-bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" name="bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" role="tab" tabindex="-1">launch/run_demo.launch.py</button></div><div aria-labelledby="tab-0-cGFja2FnZS54bWw=" class="sphinx-tabs-panel group-tab" id="panel-0-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="cp">&lt;?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?&gt;</span>
+<span class="nt">&lt;package</span><span class="w"> </span><span class="na">format=</span><span class="s">"3"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>openarmx_controllers_demo<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;description&gt;</span>OpenArmX<span class="w"> </span>application<span class="w"> </span>control<span class="w"> </span>Python<span class="w"> </span>(rclpy)<span class="w"> </span>demos.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"openarmrobot@gmail.com"</span><span class="nt">&gt;</span>OpenArmX<span class="w"> </span>Developer<span class="nt">&lt;/maintainer&gt;</span>
+<span class="w">  </span><span class="nt">&lt;license&gt;</span>Apache-2.0<span class="nt">&lt;/license&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>rclpy<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>std_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>sensor_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>geometry_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>trajectory_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>control_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>tf2_ros<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>openarmx_interfaces<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>launch<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>launch_ros<span class="nt">&lt;/exec_depend&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;export&gt;</span>
+<span class="w">    </span><span class="nt">&lt;build_type&gt;</span>ament_python<span class="nt">&lt;/build_type&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/export&gt;</span>
+<span class="nt">&lt;/package&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-c2V0dXAucHk=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-c2V0dXAucHk=" name="c2V0dXAucHk=" role="tabpanel" tabindex="0"><div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="kn"><span aria-hidden="true" class="line-number" data-line="1"></span>from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="2"></span>import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="3"></span>from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_packages</span><span class="p">,</span> <span class="n">setup</span>
+<span aria-hidden="true" class="line-number" data-line="4"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="5"></span>package_name</span> <span class="o">=</span> <span class="s1">'openarmx_controllers_demo'</span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="7"></span>setup</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">name</span><span class="o">=</span><span class="n">package_name</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">version</span><span class="o">=</span><span class="s1">'0.1.0'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">packages</span><span class="o">=</span><span class="n">find_packages</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="s1">'test'</span><span class="p">]),</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">data_files</span><span class="o">=</span><span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>        <span class="p">(</span><span class="s1">'share/ament_index/resource_index/packages'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'resource/'</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">]),</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="p">(</span><span class="s1">'share/'</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">,</span> <span class="p">[</span><span class="s1">'package.xml'</span><span class="p">]),</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'share'</span><span class="p">,</span> <span class="n">package_name</span><span class="p">,</span> <span class="s1">'launch'</span><span class="p">),</span> <span class="n">glob</span><span class="p">(</span><span class="s1">'launch/*.launch.py'</span><span class="p">)),</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="n">install_requires</span><span class="o">=</span><span class="p">[</span><span class="s1">'setuptools'</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>    <span class="n">zip_safe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="n">maintainer</span><span class="o">=</span><span class="s1">'OpenArmX Developer'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="n">maintainer_email</span><span class="o">=</span><span class="s1">'openarmrobot@gmail.com'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="n">description</span><span class="o">=</span><span class="s1">'OpenArmX application control Python demos'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="n">license</span><span class="o">=</span><span class="s1">'Apache-2.0'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>    <span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="s1">'console_scripts'</span><span class="p">:</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>            <span class="s1">'joint_wave_demo = openarmx_controllers_demo.joint_wave_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>            <span class="s1">'joint_reference_demo = openarmx_controllers_demo.joint_reference_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>            <span class="s1">'jtc_demo = openarmx_controllers_demo.jtc_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>            <span class="s1">'cartesian_rt_demo = openarmx_controllers_demo.cartesian_rt_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>            <span class="s1">'ctc_demo = openarmx_controllers_demo.ctc_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="s1">'gripper_demo = openarmx_controllers_demo.gripper_demo:main'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>    <span class="p">},</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="32"></span>)</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" name="bGF1bmNoL3J1bl9kZW1vLmxhdW5jaC5weQ==" role="tabpanel" tabindex="0"><div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="kn"><span aria-hidden="true" class="line-number" data-line="1"></span>from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="2"></span>from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="3"></span>from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchConfiguration</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>from</span><span class="w"> </span><span class="nn">launch_ros.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">LaunchDescription</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">demo_arg</span> <span class="o">=</span> <span class="n">DeclareLaunchArgument</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>        <span class="s1">'demo'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>        <span class="n">default_value</span><span class="o">=</span><span class="s1">'joint_wave_demo'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>            <span class="s1">'joint_wave_demo | joint_reference_demo | jtc_demo | '</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>            <span class="s1">'cartesian_rt_demo | ctc_demo | gripper_demo'</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>    <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="n">side_arg</span> <span class="o">=</span> <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s1">'side'</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="n">demo_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="n">package</span><span class="o">=</span><span class="s1">'openarmx_controllers_demo'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="n">executable</span><span class="o">=</span><span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">'demo'</span><span class="p">),</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="n">output</span><span class="o">=</span><span class="s1">'screen'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">'side'</span><span class="p">:</span> <span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s1">'side'</span><span class="p">)}],</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>    <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span><span class="n">demo_arg</span><span class="p">,</span> <span class="n">side_arg</span><span class="p">,</span> <span class="n">demo_node</span><span class="p">])</span>
+</pre></div>
+</div>
+</div></div>
+<p>单独编译 <code class="docutils literal notranslate"><span class="pre">openarmx_controllers_demo</span></code> 并运行测试：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_controllers_demo
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="c1"># 1. 运行基础关节实时正弦摆动（Ctrl+C 停止）</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span>run_demo.launch.py<span class="w"> </span>demo:<span class="o">=</span>joint_wave_demo<span class="w"> </span>side:<span class="o">=</span>right
+
+<span class="c1"># 2. 运行多路点关节轨迹 Action</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span>run_demo.launch.py<span class="w"> </span>demo:<span class="o">=</span>jtc_demo<span class="w"> </span>side:<span class="o">=</span>right
+
+<span class="c1"># 3. 运行 250 Hz 笛卡尔实时空间轨迹（Ctrl+C 停止）</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span>run_demo.launch.py<span class="w"> </span>demo:<span class="o">=</span>cartesian_rt_demo<span class="w"> </span>side:<span class="o">=</span>right
+
+<span class="c1"># 4. 运行带预检的笛卡尔轨迹 Action</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span>run_demo.launch.py<span class="w"> </span>demo:<span class="o">=</span>ctc_demo<span class="w"> </span>side:<span class="o">=</span>right
+
+<span class="c1"># 5. 运行夹爪开合测试</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_controllers_demo<span class="w"> </span>run_demo.launch.py<span class="w"> </span>demo:<span class="o">=</span>gripper_demo<span class="w"> </span>side:<span class="o">=</span>right
+</pre></div>
+</div>
+<p>下面通过 <strong>OpenArmX 真实双臂 16 自由度 URDF 模型与实时逆解</strong> 直观呈现上述 <strong>1 ~ 5 号脚本启动后的实际三维运动效果</strong>（可在下方交互栏切换 <code class="docutils literal notranslate"><span class="pre">①</span> <span class="pre">~</span> <span class="pre">⑤</span></code> 号脚本与 <code class="docutils literal notranslate"><span class="pre">side:=right</span> <span class="pre">/</span> <span class="pre">left</span></code> 左右臂，观察各控制器通道的关节联动、空间轨迹与夹爪开合）：</p>
+<iframe data-label="2.7 五大控制脚本 · 3D 真实模型运行效果预览" loading="lazy" src="../_static/widgets/controllers_demo_interactive.html?v=6.1.4" title="OpenArmX 2.7 五大控制脚本 3D 真实模型运行效果预览">
+</iframe></section>
+</section>
+<hr class="docutils"/>
+<section id="moveit-2-rviz2">
+<h2>3. 结合 MoveIt 2 与双语 RViz2 面板协同调试<a class="headerlink" href="#moveit-2-rviz2" title="Link to this heading">¶</a></h2>
+<p>在调试上述控制脚本时，你可以随时在已有四合一控制栈上叠加启动 <strong>MoveIt 2 规划节点</strong>，或按需添加 <strong>9 个双语 RViz2 控制/诊断面板</strong> 实时观察力矩、温度与空间坐标：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 在已启动的四合一控制栈上叠加启动 MoveIt 2（真机将 use_fake_hardware 设为 false）</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>move_group_v2.launch.py<span class="w"> </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>在 RViz2 顶部菜单点击 <strong>Panels → Add New Panel</strong> 即可按需添加任意面板（点击面板右上角 <strong><code class="docutils literal notranslate"><span class="pre">CN/EN</span></code></strong> 可一键切换中英文）：</p>
+<ul class="simple">
+<li><p><strong>交互控制类</strong>：<code class="docutils literal notranslate"><span class="pre">JointSliderPanel</span></code>（关节滑块）、<code class="docutils literal notranslate"><span class="pre">GripperPanel</span></code>（夹爪面板）、<code class="docutils literal notranslate"><span class="pre">CartesianJogPanel</span></code>（250 Hz 笛卡尔点动）、<code class="docutils literal notranslate"><span class="pre">CartesianTrajectoryPanel</span></code>（多航点空间轨迹编排）、<code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code>（MoveIt 命名目标与拷机）、<code class="docutils literal notranslate"><span class="pre">KpKdPanel</span></code>（MIT 刚度阻尼在线平滑调节）。</p></li>
+<li><p><strong>状态监控与精度评测类</strong>：<code class="docutils literal notranslate"><span class="pre">MotorLoadPanel</span></code>（16 电机实时负载条、温度与故障恢复）、<code class="docutils literal notranslate"><span class="pre">RepeatabilityPanel</span></code>（点位示教与重复定位精度 CSV 导出）。</p></li>
+</ul>
+<figure class="align-default" id="id7">
+<img alt="RViz2 左侧为双臂关节滑块面板，右侧为夹爪面板" decoding="async" height="845" loading="lazy" src="../_images/rviz_panel_joint_slider_cn.png?v=6.1.4" width="974"/>
+<figcaption>
+<p><span class="caption-text">左侧按手臂和关节编号调整关节角度，右侧以毫米为单位设置夹爪开度。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><img alt="RViz2 电机负载面板中英文对照" decoding="async" height="1282" loading="lazy" src="../_images/rviz_panel_motor_load_bilingual.png?v=6.1.4" width="1124"/></p>
+<p><img alt="RViz2 笛卡尔点动与笛卡尔轨迹面板" decoding="async" height="901" loading="lazy" src="../_images/rviz_panel_cartesian_bilingual.png?v=6.1.4" width="1254"/></p>
+<p>如需在编写业务逻辑时精确核对所有话题字段、Action 错误码与底层遥测数组定义，请继续阅读下一章 <a class="reference internal" href="ros2-interfaces.html"><span class="std std-doc">ROS 2 通信接口规范</span></a>。</p>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id2">前置条件</a><a class="h2" href="#cli">1. 终端命令行直接控制（CLI 即开即测）</a><a class="h3" href="#topic">1.1 关节实时控制与夹爪开合（Topic）</a><a class="h3" href="#followjointtrajectory-action">1.2 关节轨迹控制（ FollowJointTrajectory Action）</a><a class="h3" href="#hz-target-pose-target-twist-topic">1.3 250 Hz 笛卡尔实时控制（ target_pose / target_twist Topic）</a><a class="h3" href="#followcartesiantrajectory-action">1.4 笛卡尔轨迹控制（ FollowCartesianTrajectory Action）</a><a class="h2" href="#ros-2-python">2. 构建 ROS 2 Python 功能包实现脚本化控制</a><a class="h3" href="#id3">2.1 创建功能包与目录结构</a><a class="h3" href="#id4">2.2 编写关节实时控制脚本（基础位置流与高阶原子参考）</a><a class="h3" href="#jtc-action">2.3 编写关节轨迹控制脚本（JTC Action）</a><a class="h3" href="#hz-cartesian-rt">2.4 编写 250 Hz 笛卡尔实时控制脚本（Cartesian RT）</a><a class="h3" href="#ctc-action">2.5 编写笛卡尔轨迹控制脚本（CTC Action：严格模式与尽量执行模式）</a><a class="h3" href="#gripper-demo-py">2.6 编写夹爪控制脚本（ gripper_demo.py ）</a><a class="h3" href="#package-xmlsetup-py-launch">2.7 配置 package.xml 、 setup.py 与 Launch 启动器并编译运行</a><a class="h2" href="#moveit-2-rviz2">3. 结合 MoveIt 2 与双语 RViz2 面板协同调试</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

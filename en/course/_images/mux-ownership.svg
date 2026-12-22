@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="340" viewBox="0 0 900 340" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>Single-arm mux ownership timeline from realtime hold release to trajectory goal execution</title>
+<rect width="900" height="340" fill="#f6f9fd"/>
+<rect x="27" y="134" width="198" height="76" rx="5" fill="#e6f0ff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="127.5" y="179" text-anchor="middle" font-size="21" font-weight="600" fill="#165aca" >forward_rt</text>
+<rect x="228" y="134" width="175" height="76" rx="5" fill="#fff0dc" stroke="#cddbea" stroke-width="1.5"/>
+<text x="317" y="179" text-anchor="middle" font-size="19" font-weight="600" fill="#ae5107" >Hold Timeout</text>
+<rect x="406" y="134" width="95" height="76" rx="5" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="455" y="179" text-anchor="middle" font-size="21" font-weight="600" fill="#455e7b" >idle</text>
+<rect x="504" y="134" width="237" height="76" rx="5" fill="#def5ed" stroke="#cddbea" stroke-width="1.5"/>
+<text x="624" y="179" text-anchor="middle" font-size="21" font-weight="600" fill="#007765" >joint_trajectory</text>
+<rect x="744" y="134" width="119" height="76" rx="5" fill="#fff" stroke="#cddbea" stroke-width="1.5"/>
+<text x="805" y="179" text-anchor="middle" font-size="21" font-weight="600" fill="#455e7b" >idle</text>
+<polyline points="228,119 228,222" fill="none" stroke="#455e7b" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="228" y="104" text-anchor="middle" font-size="17.5" font-weight="600" fill="#455e7b" >Last Frame</text>
+<polyline points="406,119 406,222" fill="none" stroke="#455e7b" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="412" y="104" text-anchor="end" font-size="17.5" font-weight="600" fill="#455e7b" >Released</text>
+<polyline points="504,119 504,222" fill="none" stroke="#455e7b" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="498" y="104" text-anchor="start" font-size="17.5" font-weight="600" fill="#455e7b" >Goal Accepted</text>
+<polyline points="744,119 744,222" fill="none" stroke="#455e7b" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="744" y="104" text-anchor="middle" font-size="17.5" font-weight="600" fill="#455e7b" >Action Done</text>
+<polyline points="228,56 406,56" fill="none" stroke="#ae5107" stroke-width="2" />
+<polyline points="228,49 228,63" fill="none" stroke="#ae5107" stroke-width="2" />
+<polyline points="406,49 406,63" fill="none" stroke="#ae5107" stroke-width="2" />
+<text x="317" y="41" text-anchor="middle" font-size="22" font-weight="600" fill="#ae5107" >0.30 s</text>
+<circle cx="42" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="73" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="104" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="135" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="166" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="197" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<circle cx="228" cy="68" r="6" fill="#165aca" stroke="#fff" stroke-width="2.5"/>
+<text x="115" y="48" text-anchor="middle" font-size="17.5" font-weight="600" fill="#165aca" >Realtime Joint Stream</text>
+<text x="626" y="56" text-anchor="middle" font-size="21" font-weight="600" fill="#007765" >action_busy = true</text>
+<polyline points="317,248 317,220" fill="none" stroke="#bb3847" stroke-width="3" />
+<polyline points="308,220 326,220" fill="none" stroke="#bb3847" stroke-width="4" />
+<text x="317" y="274" text-anchor="middle" font-size="17.5" font-weight="600" fill="#bb3847" >Trajectory Goal Rejected</text>
+<polyline points="626,248 626,220" fill="none" stroke="#bb3847" stroke-width="3" />
+<polyline points="617,220 635,220" fill="none" stroke="#bb3847" stroke-width="4" />
+<text x="626" y="274" text-anchor="middle" font-size="17.5" font-weight="600" fill="#bb3847" >Other Channels Rejected</text>
+<polyline points="32,312 852.88,312" fill="none" stroke="#455e7b" stroke-width="3" />
+<polygon points="862,312 850,306.48 850,317.52" fill="#455e7b"/>
+<text x="850" y="291" text-anchor="middle" font-size="17.5" font-weight="600" fill="#455e7b" >Time</text>
+</svg>

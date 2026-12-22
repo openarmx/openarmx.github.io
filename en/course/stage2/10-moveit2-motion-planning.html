@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 10 · MoveIt 2 Motion Planning Configuration · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage2/10-moveit2-motion-planning.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage2/10-moveit2-motion-planning.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 10 · MoveIt 2 Motion Planning Configuration
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-10-moveit-2-motion-planning-configuration">
+<h1>Chapter 10 · MoveIt 2 Motion Planning Configuration<a class="headerlink" href="#chapter-10-moveit-2-motion-planning-configuration" title="Link to this heading">¶</a></h1>
+<p>A low-level trajectory controller faithfully executes whatever spline you hand it — blindfolded. If a straight path passes through the torso column, the other arm, or a coffee machine on the table, a pure interpolator will collide right into it!</p>
+<p><strong>MoveIt 2</strong> equips OpenArmX with a 3D collision-aware motion-planning brain. Using <strong><code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config</span></code></strong>, this chapter breaks down MoveIt 2’s planning pipeline, <code class="docutils literal notranslate"><span class="pre">SRDF</span></code> and YAML configurations, <strong>zero-code RViz2 interactive planning</strong>, and <strong>Python dynamic obstacle injection &amp; avoidance</strong>.</p>
+<hr class="docutils"/>
+<section id="why-pair-moveit-2-with-ros2-control">
+<h2>10.1 Why Pair MoveIt 2 with <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>?<a class="headerlink" href="#why-pair-moveit-2-with-ros2-control" title="Link to this heading">¶</a></h2>
+<p>When you command <em>“move the right gripper above the coffee mug”</em>, MoveIt 2’s <strong><code class="docutils literal notranslate"><span class="pre">move_group</span></code></strong> node runs a four-stage pipeline in milliseconds:</p>
+<ol class="arabic simple">
+<li><p><strong>Goal IK Sampling (KDL)</strong>: Solves a valid 7-DOF goal configuration <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>;</p></li>
+<li><p><strong>3D Collision Checking (FCL + Planning Scene)</strong>: Evaluates URDF <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> envelopes against the Allowed Collision Matrix (ACM) and scene obstacles;</p></li>
+<li><p><strong>High-Dimensional Path Search (OMPL, e.g., <code class="docutils literal notranslate"><span class="pre">RRTConnect</span></code>)</strong>: Grows bidirectional search trees in 7D joint space to detour cleanly around obstacles and the opposite arm;</p></li>
+<li><p><strong>Time-Optimal Parameterization (TOTG → <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code>)</strong>: Stamps velocity- and acceleration-bounded timing onto the path and dispatches a <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> Action Goal to OpenArmX’s low-level controller!</p></li>
+</ol>
+<figure class="align-default" id="id1">
+<img alt="2D configuration-space slice showing a straight line intersecting an orange collision region while a planned path detours around it and receives timed trajectory samples" decoding="async" height="359" loading="lazy" src="../_images/planning-path.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Configuration-space intuition: OMPL finds a collision-free detour around orange obstacle regions, and TOTG spaces time-stamped waypoints smoothly along the curve.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<hr class="docutils"/>
+<section id="launching-moveit-2-on-openarmx-simulation-real-hardware">
+<h2>10.2 Launching MoveIt 2 on OpenArmX (Simulation &amp; Real Hardware)<a class="headerlink" href="#launching-moveit-2-on-openarmx-simulation-real-hardware" title="Link to this heading">¶</a></h2>
+<section id="simulation-modes">
+<h3>1. Simulation Modes<a class="headerlink" href="#simulation-modes" title="Link to this heading">¶</a></h3>
+<p><strong>Option A — All-in-One Simulation (<code class="docutils literal notranslate"><span class="pre">demo_sim.launch.py</span></code>, quickest for beginners)</strong>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo_sim.launch.py
+</pre></div>
+</div>
+<p><strong>Option B — Layer <code class="docutils literal notranslate"><span class="pre">move_group_v2</span></code> onto the 4-in-1 <code class="docutils literal notranslate"><span class="pre">control_v2</span></code> Stack (Recommended for engineering)</strong>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Terminal 1: Launch the 4-in-1 unified stack (defer RViz to MoveIt)</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>execution:<span class="o">=</span>unified<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>launch_rviz:<span class="o">=</span><span class="nb">false</span>
+
+<span class="c1"># Terminal 2: Attach MoveIt 2 onto the running 4-in-1 stack</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>move_group_v2.launch.py
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Why is Option B (<code class="docutils literal notranslate"><span class="pre">control_v2</span></code> + <code class="docutils literal notranslate"><span class="pre">move_group_v2</span></code>) recommended for real applications?</strong>
+Under the 4-in-1 stack, MoveIt 2 can plan a global obstacle-avoiding approach above a target, and the instant the trajectory completes — <strong>with zero node restarts</strong> — you can stream 250 Hz visual-servoing poses to <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller/target_pose</span></code> for sub-millimeter insertion!</p>
+</div>
+</section>
+<section id="real-hardware-launch">
+<h3>2. Real-Hardware Launch<a class="headerlink" href="#real-hardware-launch" title="Link to this heading">¶</a></h3>
+<p>After bringing up <code class="docutils literal notranslate"><span class="pre">can0</span></code> (right) and <code class="docutils literal notranslate"><span class="pre">can1</span></code> (left) at <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code>, use Option B with <code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=false</span></code> or launch directly with conservative velocity scaling:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>can_fd:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>max_velocity:<span class="o">=</span><span class="m">0</span>.6<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>max_acceleration:<span class="o">=</span><span class="m">0</span>.6
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="inside-openarmx-bimanual-moveit-config-config">
+<h2>10.3 Inside <code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config/config/</span></code><a class="headerlink" href="#inside-openarmx-bimanual-moveit-config-config" title="Link to this heading">¶</a></h2>
+<section id="openarmx-bimanual-srdf-semantic-robot-description">
+<h3>1. <code class="docutils literal notranslate"><span class="pre">openarmx_bimanual.srdf</span></code> — Semantic Robot Description<a class="headerlink" href="#openarmx-bimanual-srdf-semantic-robot-description" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Four Planning Groups</strong>: <code class="docutils literal notranslate"><span class="pre">left_arm</span></code> (<code class="docutils literal notranslate"><span class="pre">joint1..7</span></code>), <code class="docutils literal notranslate"><span class="pre">right_arm</span></code> (<code class="docutils literal notranslate"><span class="pre">joint1..7</span></code>), <code class="docutils literal notranslate"><span class="pre">left_gripper</span></code>, and <code class="docutils literal notranslate"><span class="pre">right_gripper</span></code>.</p></li>
+<li><p><strong>Mirror-Symmetric Named Postures</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">home</span></code> (all <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">rad</span></code> hanging), <code class="docutils literal notranslate"><span class="pre">hands_up</span></code> (<code class="docutils literal notranslate"><span class="pre">J4</span> <span class="pre">=</span> <span class="pre">1.8</span> <span class="pre">rad</span></code> pre-flexed working pose away from singularities), plus <code class="docutils literal notranslate"><span class="pre">hands_up_low</span></code>, <code class="docutils literal notranslate"><span class="pre">forward_raise</span></code>, <code class="docutils literal notranslate"><span class="pre">lateral_raise</span></code>, <code class="docutils literal notranslate"><span class="pre">diagonal_raise</span></code>, <code class="docutils literal notranslate"><span class="pre">forward_curl</span></code>;</p></li>
+<li><p>Gripper states: <code class="docutils literal notranslate"><span class="pre">closed</span> <span class="pre">(0.0</span> <span class="pre">m)</span></code>, <code class="docutils literal notranslate"><span class="pre">half_closed</span> <span class="pre">(0.022</span> <span class="pre">m)</span></code>, <code class="docutils literal notranslate"><span class="pre">open</span> <span class="pre">(0.044</span> <span class="pre">m)</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Allowed Collision Matrix (ACM)</strong>: <code class="docutils literal notranslate"><span class="pre">&lt;disable_collisions&gt;</span></code> entries skip permanently adjacent or never-colliding link pairs.</p></li>
+</ul>
+<figure class="align-default" id="id2">
+<img alt="Three SRDF preset postures for right_arm showing home hanging vertically, hands_up flexed at J4, and forward_raise lifted at J1" decoding="async" height="451" loading="lazy" src="../_images/srdf-poses.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Three named SRDF postures on right_arm: home, hands_up, and forward_raise.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="core-yaml-configuration-files">
+<h3>2. Core YAML Configuration Files<a class="headerlink" href="#core-yaml-configuration-files" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>File</p></th>
+<th class="head text-left"><p>Role in OpenArmX</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="File"><p><strong><code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="Role in OpenArmX"><p>Configures <code class="docutils literal notranslate"><span class="pre">KDLKinematicsPlugin</span></code> for <code class="docutils literal notranslate"><span class="pre">left_arm</span></code> and <code class="docutils literal notranslate"><span class="pre">right_arm</span></code> (<code class="docutils literal notranslate"><span class="pre">0.005</span> <span class="pre">rad</span></code> resolution, <code class="docutils literal notranslate"><span class="pre">0.05</span> <span class="pre">s</span></code> timeout)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="File"><p><strong><code class="docutils literal notranslate"><span class="pre">joint_limits.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="Role in OpenArmX"><p>Velocity and acceleration planning bounds, dynamically scalable via <code class="docutils literal notranslate"><span class="pre">max_velocity</span></code> and <code class="docutils literal notranslate"><span class="pre">max_acceleration</span></code> launch args</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="File"><p><strong><code class="docutils literal notranslate"><span class="pre">moveit_controllers.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="Role in OpenArmX"><p>Binds <code class="docutils literal notranslate"><span class="pre">left/right_joint_trajectory_controller</span></code> (<code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code>) and <code class="docutils literal notranslate"><span class="pre">left/right_gripper_controller</span></code> (<code class="docutils literal notranslate"><span class="pre">GripperCommand</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="File"><p><strong><code class="docutils literal notranslate"><span class="pre">pilz_cartesian_limits.yaml</span></code></strong></p></td>
+<td class="text-left" data-label="Role in OpenArmX"><p>Cartesian linear/angular limits for deterministic Pilz industrial planners (<code class="docutils literal notranslate"><span class="pre">LIN</span> <span class="pre">/</span> <span class="pre">PTP</span> <span class="pre">/</span> <span class="pre">CIRC</span></code>)</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="hands-on-lab-1-zero-code-interactive-planning-in-rviz2">
+<h2>10.4 Hands-On Lab 1: Zero-Code Interactive Planning in RViz2<a class="headerlink" href="#hands-on-lab-1-zero-code-interactive-planning-in-rviz2" title="Link to this heading">¶</a></h2>
+<p>Launch <code class="docutils literal notranslate"><span class="pre">demo_sim.launch.py</span></code>:</p>
+<figure class="align-default" id="id3">
+<img alt="RViz2 MotionPlanning panel on the left with Planning Group selector and 3D interactive marker rings at the end-effector on the right" decoding="async" height="758" loading="lazy" src="../_images/moveit-planning.png?v=6.1.4" width="1381"/>
+<figcaption>
+<p><span class="caption-text">Left: MotionPlanning panel; Right: 3D interactive 6-DOF gizmo for dragging the orange Goal State preview.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">Planning</span> <span class="pre">Group:</span> <span class="pre">right_arm</span></code> under the <strong><code class="docutils literal notranslate"><span class="pre">Planning</span></code></strong> tab in <code class="docutils literal notranslate"><span class="pre">MotionPlanning</span></code>.</p></li>
+<li><p>Pick <code class="docutils literal notranslate"><span class="pre">Goal</span> <span class="pre">State:</span> <span class="pre">hands_up</span></code> or drag the 3D RGB interactive marker arrows/rings to position the orange Goal preview.</p></li>
+<li><p>Click <strong><code class="docutils literal notranslate"><span class="pre">Plan</span></code></strong> first to inspect the animated trajectory preview, then click <strong><code class="docutils literal notranslate"><span class="pre">Execute</span></code></strong>!</p></li>
+<li><p>You can also add OpenArmX’s bilingual <strong><code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code></strong> via <code class="docutils literal notranslate"><span class="pre">Panels</span> <span class="pre">→</span> <span class="pre">Add</span> <span class="pre">New</span> <span class="pre">Panel</span></code> (<code class="docutils literal notranslate"><span class="pre">CN/EN</span></code> toggle in top-right) for one-click symmetric posture testing and velocity scaling.</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="hands-on-lab-2-dynamic-obstacle-injection-avoidance-in-python">
+<h2>10.5 Hands-On Lab 2: Dynamic Obstacle Injection &amp; Avoidance in Python<a class="headerlink" href="#hands-on-lab-2-dynamic-obstacle-injection-avoidance-in-python" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id4">
+<img alt="Orthographic views of a 12x22x28 cm green obstacle box centered at (0.32, -0.22, 0.52) m in openarmx_body_link0" decoding="async" height="469" loading="lazy" src="../_images/obstacle-views.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Obstacle box dimensions (0.12 × 0.22 × 0.28 m) centered at (0.32, −0.22, 0.52) m in front of the right arm.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>With <code class="docutils literal notranslate"><span class="pre">demo_sim.launch.py</span></code> running, save and run <code class="docutils literal notranslate"><span class="pre">moveit_obstacle_avoidance_demo.py</span></code>:</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Chapter 10 Lab: inject a 3D box obstacle into MoveIt 2 Planning Scene and plan a collision-free detour."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>from</span><span class="w"> </span><span class="nn">geometry_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pose</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">moveit_msgs.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoveGroup</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">moveit_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">CollisionObject</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">Constraints</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">JointConstraint</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">MotionPlanRequest</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="n">PlanningOptions</span><span class="p">,</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="13"></span>)</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="14"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="15"></span>from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="16"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="17"></span>from</span><span class="w"> </span><span class="nn">shape_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">SolidPrimitive</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="20"></span>class</span><span class="w"> </span><span class="nc">MoveItObstacleDemo</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"moveit_obstacle_demo"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">scene_pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span><span class="n">CollisionObject</span><span class="p">,</span> <span class="s2">"/collision_object"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">MoveGroup</span><span class="p">,</span> <span class="s2">"/move_action"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">add_front_box_obstacle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>        <span class="n">co</span> <span class="o">=</span> <span class="n">CollisionObject</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="n">co</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">frame_id</span> <span class="o">=</span> <span class="s2">"openarmx_body_link0"</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>        <span class="n">co</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="s2">"demo_obstacle_box"</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="n">box</span> <span class="o">=</span> <span class="n">SolidPrimitive</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>        <span class="n">box</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">SolidPrimitive</span><span class="o">.</span><span class="n">BOX</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>        <span class="n">box</span><span class="o">.</span><span class="n">dimensions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.28</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>        <span class="n">pose</span> <span class="o">=</span> <span class="n">Pose</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">0.32</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.22</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="mf">0.52</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>        <span class="n">pose</span><span class="o">.</span><span class="n">orientation</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">co</span><span class="o">.</span><span class="n">primitives</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="n">co</span><span class="o">.</span><span class="n">primitive_poses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pose</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>        <span class="n">co</span><span class="o">.</span><span class="n">operation</span> <span class="o">=</span> <span class="n">CollisionObject</span><span class="o">.</span><span class="n">ADD</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>            <span class="n">co</span><span class="o">.</span><span class="n">header</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">to_msg</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">scene_pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">co</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Injected demo_obstacle_box into RViz2 Planning Scene!"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">plan_and_execute_right_arm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target_joints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Waiting for MoveIt 2 /move_action server..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">joint_names</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"openarmx_right_joint</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="n">constraints</span> <span class="o">=</span> <span class="n">Constraints</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">joint_names</span><span class="p">,</span> <span class="n">target_joints</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>            <span class="n">jc</span> <span class="o">=</span> <span class="n">JointConstraint</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">joint_name</span> <span class="o">=</span> <span class="n">name</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">tolerance_above</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">tolerance_below</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>            <span class="n">jc</span><span class="o">.</span><span class="n">weight</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>            <span class="n">constraints</span><span class="o">.</span><span class="n">joint_constraints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">jc</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>        <span class="n">req</span> <span class="o">=</span> <span class="n">MotionPlanRequest</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>        <span class="n">req</span><span class="o">.</span><span class="n">group_name</span> <span class="o">=</span> <span class="s2">"right_arm"</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>        <span class="n">req</span><span class="o">.</span><span class="n">num_planning_attempts</span> <span class="o">=</span> <span class="mi">5</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="n">req</span><span class="o">.</span><span class="n">allowed_planning_time</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>        <span class="n">req</span><span class="o">.</span><span class="n">max_velocity_scaling_factor</span> <span class="o">=</span> <span class="mf">0.35</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>        <span class="n">req</span><span class="o">.</span><span class="n">max_acceleration_scaling_factor</span> <span class="o">=</span> <span class="mf">0.35</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>        <span class="n">req</span><span class="o">.</span><span class="n">goal_constraints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>
+<span aria-hidden="true" class="line-number" data-line="74"></span>        <span class="n">goal</span> <span class="o">=</span> <span class="n">MoveGroup</span><span class="o">.</span><span class="n">Goal</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">request</span> <span class="o">=</span> <span class="n">req</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">planning_options</span> <span class="o">=</span> <span class="n">PlanningOptions</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>        <span class="n">goal</span><span class="o">.</span><span class="n">planning_options</span><span class="o">.</span><span class="n">plan_only</span> <span class="o">=</span> <span class="kc">False</span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Requesting collision-free OMPL trajectory &amp; execution..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="80"></span>        <span class="n">future</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">move_client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>        <span class="n">handle</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">handle</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">handle</span><span class="o">.</span><span class="n">accepted</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"MoveGroup Goal rejected!"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="85"></span>            <span class="k">return</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>
+<span aria-hidden="true" class="line-number" data-line="87"></span>        <span class="n">res_future</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="88"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">res_future</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="89"></span>        <span class="n">code</span> <span class="o">=</span> <span class="n">res_future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">error_code</span><span class="o">.</span><span class="n">val</span>
+<span aria-hidden="true" class="line-number" data-line="90"></span>        <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="91"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Collision-free planning &amp; execution SUCCEEDED!"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="92"></span>        <span class="k">else</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="93"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MoveItErrorCodes status: </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="94"></span>
+<span aria-hidden="true" class="line-number" data-line="95"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="96"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="97"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="98"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">MoveItObstacleDemo</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="99"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="100"></span>        <span class="n">node</span><span class="o">.</span><span class="n">add_front_box_obstacle</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="101"></span>        <span class="n">node</span><span class="o">.</span><span class="n">plan_and_execute_right_arm</span><span class="p">([</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">1.55</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="102"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="103"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="104"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="105"></span>
+<span aria-hidden="true" class="line-number" data-line="106"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="107"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="108"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="common-moveit-2-errors-fixes">
+<h2>10.6 Common MoveIt 2 Errors &amp; Fixes<a class="headerlink" href="#common-moveit-2-errors-fixes" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>MoveIt Error</p></th>
+<th class="head text-left"><p>Root Cause</p></th>
+<th class="head text-left"><p>Solution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="MoveIt Error"><p><code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">state</span> <span class="pre">deviates</span> <span class="pre">from</span> <span class="pre">current</span> <span class="pre">robot</span> <span class="pre">state</span> <span class="pre">more</span> <span class="pre">than</span> <span class="pre">0.02</span></code></p></td>
+<td class="text-left" data-label="Root Cause"><p>External force in compliant MIT mode deflected a joint beyond <code class="docutils literal notranslate"><span class="pre">0.02</span> <span class="pre">rad</span></code></p></td>
+<td class="text-left" data-label="Solution"><p>Set <code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">State</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;current&gt;</span></code> in RViz2 or pass <code class="docutils literal notranslate"><span class="pre">allowed_start_tolerance:=0.05</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="MoveIt Error"><p><code class="docutils literal notranslate"><span class="pre">START_STATE_IN_COLLISION</span></code></p></td>
+<td class="text-left" data-label="Root Cause"><p>Current pose already overlaps an injected scene obstacle</p></td>
+<td class="text-left" data-label="Solution"><p>Verify obstacle coordinates or remove stray boxes under <code class="docutils literal notranslate"><span class="pre">Scene</span> <span class="pre">Objects</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="MoveIt Error"><p><code class="docutils literal notranslate"><span class="pre">CONTROL_FAILED</span></code> / <code class="docutils literal notranslate"><span class="pre">Action</span> <span class="pre">client</span> <span class="pre">not</span> <span class="pre">connected</span></code></p></td>
+<td class="text-left" data-label="Root Cause"><p>Control stack is in <code class="docutils literal notranslate"><span class="pre">Speed</span></code> mode or mux is busy</p></td>
+<td class="text-left" data-label="Solution"><p>Ensure <code class="docutils literal notranslate"><span class="pre">control_mode:=mit</span></code> or <code class="docutils literal notranslate"><span class="pre">csp</span></code> and wait for active trajectories to finish</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="MoveIt Error"><p>OMPL path curves instead of moving in a strict straight line</p></td>
+<td class="text-left" data-label="Root Cause"><p><code class="docutils literal notranslate"><span class="pre">RRTConnect</span></code> samples joint space rather than straight Cartesian lines</p></td>
+<td class="text-left" data-label="Solution"><p>Use OpenArmX’s native <strong><code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code> (CTC)</strong> or MoveIt <code class="docutils literal notranslate"><span class="pre">compute_cartesian_path</span></code> / Pilz <code class="docutils literal notranslate"><span class="pre">LIN</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="course-graduation-ready-for-advanced-openarmx-development">
+<h2>Course Graduation: Ready for Advanced OpenArmX Development!<a class="headerlink" href="#course-graduation-ready-for-advanced-openarmx-development" title="Link to this heading">¶</a></h2>
+<p>Congratulations on completing all 10 chapters of the <strong>OpenArmX Robotics &amp; Physical AI Fundamentals Course</strong>! Click <strong>← Back to OpenArmX Developer Docs</strong> in the top-left sidebar anytime to explore:</p>
+<ul class="simple">
+<li><p><strong>Quick Start</strong> — 3D interactive <strong>Pico VR dual-arm teleoperation</strong>;</p></li>
+<li><p><strong>ROS 2 Topic &amp; Action Control</strong> &amp; <strong>ROS 2 Interface Specification</strong> — production multi-controller packages with live 3D URDF previews;</p></li>
+<li><p><strong>URDF Architecture &amp; End-Effector Mounting</strong> &amp; <strong>Hardware Interface &amp; Plugin Guide</strong> — mounting custom dexterous hands, tools, and C++ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> plugins onto OpenArmX!</p></li>
+</ul>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/10-moveit2-motion-planning" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#why-pair-moveit-2-with-ros2-control">10.1 Why Pair MoveIt 2 with ros2_control ?</a><a class="h2" href="#launching-moveit-2-on-openarmx-simulation-real-hardware">10.2 Launching MoveIt 2 on OpenArmX (Simulation &amp; Real Hardware)</a><a class="h3" href="#simulation-modes">1. Simulation Modes</a><a class="h3" href="#real-hardware-launch">2. Real-Hardware Launch</a><a class="h2" href="#inside-openarmx-bimanual-moveit-config-config">10.3 Inside openarmx_bimanual_moveit_config/config/</a><a class="h3" href="#openarmx-bimanual-srdf-semantic-robot-description">1. openarmx_bimanual.srdf — Semantic Robot Description</a><a class="h3" href="#core-yaml-configuration-files">2. Core YAML Configuration Files</a><a class="h2" href="#hands-on-lab-1-zero-code-interactive-planning-in-rviz2">10.4 Hands-On Lab 1: Zero-Code Interactive Planning in RViz2</a><a class="h2" href="#hands-on-lab-2-dynamic-obstacle-injection-avoidance-in-python">10.5 Hands-On Lab 2: Dynamic Obstacle Injection &amp; Avoidance in Python</a><a class="h2" href="#common-moveit-2-errors-fixes">10.6 Common MoveIt 2 Errors &amp; Fixes</a><a class="h2" href="#course-graduation-ready-for-advanced-openarmx-development">Course Graduation: Ready for Advanced OpenArmX Development!</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

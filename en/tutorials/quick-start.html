@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Quick Start · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../tutorials/quick-start.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../tutorials/quick-start.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      <span>/</span><a href="index.html">Developer Tutorials</a>
+      <span>/</span>Quick Start
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="quick-start">
+<h1>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h1>
+
+<p>From creating a robot workspace to teleoperating both arms with Pico VR controllers, every step below first shows the graphical interface workflow and then provides the equivalent terminal commands. <strong>Use either workflow</strong> — there is no need to run both. For your first run, practice in <strong>Simulation (Fake)</strong> mode first.</p>
+<hr class="docutils"/>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Installed <code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code> (<code class="docutils literal notranslate"><span class="pre">.deb</span></code>), PyPI driver <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver&gt;=2.0.0</span></code>, and GUI dependencies, and compiled the workspace following <a class="reference internal" href="../installation/index.html"><span class="std std-doc">Installation &amp; Setup</span></a>;</p></li>
+<li><p>If connecting to physical hardware: base plate securely clamped, emergency-stop mushroom button within arm’s reach, dual-arm workspace completely clear of people and obstacles, and <a class="reference internal" href="../safety/index.html"><span class="std std-doc">Safety Notice</span></a> read in full.</p></li>
+</ul>
+<p>To use the graphical console, start <strong>OpenArmX Manager</strong> in a terminal (adjust <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> if your workspace is elsewhere):</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+python3<span class="w"> </span>src/openarmx_motor_manager/openarmx_manager_gui.py
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="device-connection-can-bus-initialization">
+<h2>1. Device Connection &amp; CAN Bus Initialization<a class="headerlink" href="#device-connection-can-bus-initialization" title="Link to this heading">¶</a></h2>
+<p>On launch, the <strong>Welcome</strong> screen appears. Click <strong>＋ Add Robot</strong> inside the center card (or the matching button in the top-right corner).</p>
+<p><img alt="OpenArmX Manager Welcome page highlighting the Add Robot button" decoding="async" height="1040" loading="lazy" src="../_images/gui_manager_welcome.png?v=6.1.4" width="1240"/></p>
+<ul class="simple">
+<li><p><strong>Simulation</strong>: If fewer than two CAN interfaces are detected, choose <strong>Yes</strong> in the <em>Create Offline Workspace</em> dialog and skip straight to <a class="reference internal" href="#start-stack">3. Start the ROS 2 Control Stack</a>.</p></li>
+<li><p><strong>Real Hardware</strong>: Select auto-detect or bind channels manually. By default, the right arm uses <code class="docutils literal notranslate"><span class="pre">can0</span></code> and the left arm uses <code class="docutils literal notranslate"><span class="pre">can1</span></code> at <strong>1 Mbps</strong>.</p></li>
+</ul>
+<p>Once added, the <strong>Device &amp; Connection</strong> page opens:</p>
+<p><img alt="Annotated OpenArmX Manager Device &amp; Connection page" decoding="async" height="1040" loading="lazy" src="../_images/gui_device_connection_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p>Click <strong>① <code class="docutils literal notranslate"><span class="pre">Device</span> <span class="pre">&amp;</span> <span class="pre">Connection</span></code></strong> in the left sidebar.</p></li>
+<li><p>Click <strong>② <code class="docutils literal notranslate"><span class="pre">Refresh</span> <span class="pre">Status</span></code></strong> to inspect the right/left arm interface cards and all discovered <code class="docutils literal notranslate"><span class="pre">can*</span></code> adapters.</p></li>
+<li><p>On real hardware, if the cards show <code class="docutils literal notranslate"><span class="pre">DOWN</span></code>, click <strong>③ <code class="docutils literal notranslate"><span class="pre">Enable</span> <span class="pre">CAN</span></code></strong> at the bottom to bring up both 1 Mbps channels (use <strong><code class="docutils literal notranslate"><span class="pre">Disable</span> <span class="pre">CAN</span></code></strong> when finished), then click <strong><code class="docutils literal notranslate"><span class="pre">Check</span> <span class="pre">CAN</span> <span class="pre">Status</span></code></strong> to confirm <strong><code class="docutils literal notranslate"><span class="pre">UP</span></code></strong> with <code class="docutils literal notranslate"><span class="pre">0</span></code> bus errors.</p></li>
+</ol>
+<p><strong>Equivalent Terminal Commands</strong></p>
+<p>Bring up both 1 Mbps SocketCAN interfaces and verify link health (skip in simulation mode):</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. Bring up can0 (right arm) and can1 (left arm) at 1 Mbps</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+
+<span class="c1"># 2. Verify both links report UP and ERROR-ACTIVE</span>
+ip<span class="w"> </span>-details<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="read-only-motor-inspection-safe-go-home">
+<h2>2. Read-Only Motor Inspection &amp; Safe Go-Home<a class="headerlink" href="#read-only-motor-inspection-safe-go-home" title="Link to this heading">¶</a></h2>
+<p>Before starting the real-hardware control stack, run a read-only check across all 16 actuators (7 arm joints <code class="docutils literal notranslate"><span class="pre">J1–J7</span></code> + <code class="docutils literal notranslate"><span class="pre">J8</span></code> gripper per side) to verify communication, temperatures, and zero offsets (simulation users can skip directly to Step 3).</p>
+<p><img alt="Annotated OpenArmX Manager Motor Maintenance page highlighting Do Not Click Set Zero" decoding="async" height="1040" loading="lazy" src="../_images/gui_motor_maintenance_annotated.png?v=6.1.4" width="1240"/></p>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p><strong>CRITICAL WARNING: NEVER CLICK “SET ZERO” DURING NORMAL OPERATION!</strong></p>
+<p>Every factory-shipped OpenArmX robot undergoes <strong>precision mechanical zero calibration flashed permanently into motor memory before delivery</strong>. It is ready to run or home right out of the box — <strong>you must NEVER click “Set Zero” during routine use!</strong></p>
+<p>Clicking “Set Zero” while the arms are in a non-jig posture overwrites <code class="docutils literal notranslate"><span class="pre">0°</span></code> with the current hanging angles, shifting every software joint limit, corrupting gravity compensation, and risking structural collision! That button is reserved strictly for post-repair recalibration with factory alignment pins after replacing a motor or gearbox.</p>
+</div>
+<ol class="arabic simple">
+<li><p>Open <strong>Motor Maintenance</strong> in the left sidebar and click <strong>① <code class="docutils literal notranslate"><span class="pre">Check</span> <span class="pre">Motor</span> <span class="pre">Status</span></code></strong> for a single read-only snapshot of angles, temperatures, and fault codes across all 16 motors; click <strong><code class="docutils literal notranslate"><span class="pre">Continuous</span> <span class="pre">Monitor</span></code></strong> on the right for live polling (remember to stop continuous monitoring before launching the ROS 2 control stack).</p></li>
+<li><p>If the arms are away from their natural hanging home posture, verify the return path is clear and click <strong>② <code class="docutils literal notranslate"><span class="pre">Go</span> <span class="pre">Home</span></code></strong> (you can stop motion at any time).</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Optional Settings (<code class="docutils literal notranslate"><span class="pre">⚙</span></code>)</strong>: The gear icon in the top-right corner lets you inspect homing speed limits, degree/radian display units, and internal motor filter parameters. Factory defaults work out-of-the-box for daily operation.</p>
+</div>
+<p><strong>Equivalent Terminal Commands</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager/scripts/</span></code> provides headless CLI maintenance scripts:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src/openarmx_motor_manager
+
+<span class="c1"># 1. Read-only health check across all 16 dual-arm motors (online state, angles, temperatures, fault codes)</span>
+python3<span class="w"> </span>scripts/check_motor_status.py
+
+<span class="c1"># 2. (Optional) Smooth CLI homing after verifying the workspace is unobstructed</span>
+python3<span class="w"> </span>scripts/control_motor_gohome.py
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/set_motor_zero.py</span></code> performs the same flash zero-overwrite as the GUI “Set Zero” button — <strong>never run it during routine operation!</strong></p>
+</div>
+<hr class="docutils"/>
+</section>
+<section id="start-the-ros-2-control-stack-basic-advanced-mode">
+<span id="start-stack"></span><h2>3. Start the ROS 2 Control Stack (Basic / Advanced Mode)<a class="headerlink" href="#start-the-ros-2-control-stack-basic-advanced-mode" title="Link to this heading">¶</a></h2>
+<p>Switch to the <strong>ROS Control Stack</strong> page to launch the hardware interfaces, 4-in-1 controller suite, and RViz2 visualizer in one click.</p>
+<p><img alt="Annotated OpenArmX Manager ROS Control Stack Basic Mode page" decoding="async" height="1040" loading="lazy" src="../_images/gui_ros_control_stack_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p><strong>① Select UI Level</strong>: Defaults to <strong><code class="docutils literal notranslate"><span class="pre">Basic</span> <span class="pre">Mode</span></code></strong> in the top-right corner.</p>
+<ul class="simple">
+<li><p><strong>Basic Mode</strong> streamlines quick start and teleoperation: pick your environment and control mode, while the backend automatically configures <strong>Dual Arm (<code class="docutils literal notranslate"><span class="pre">both</span></code>) · 4-in-1 (<code class="docutils literal notranslate"><span class="pre">unified</span></code>) · QP Solver (<code class="docutils literal notranslate"><span class="pre">qp</span></code>) · Fast Response (<code class="docutils literal notranslate"><span class="pre">fast</span></code>)</strong> (with internal Pinocchio RNEA gravity compensation enabled in MIT mode).</p></li>
+<li><p>Switch to <strong><code class="docutils literal notranslate"><span class="pre">Advanced</span> <span class="pre">Mode</span></code></strong> whenever you need single-arm operation, standalone controller topologies, <code class="docutils literal notranslate"><span class="pre">DLS</span> <span class="pre">/</span> <span class="pre">FD</span></code> solvers, bare-flange mode (<code class="docutils literal notranslate"><span class="pre">hand:=false</span></code>), or custom bus dividers.</p></li>
+</ul>
+</li>
+<li><p><strong>② Select Environment</strong>: Choose <strong><code class="docutils literal notranslate"><span class="pre">Simulation</span> <span class="pre">(Fake)</span></code></strong> for your first run, or <strong><code class="docutils literal notranslate"><span class="pre">Real</span> <span class="pre">Hardware</span> <span class="pre">(CAN)</span></code></strong> when connected to the physical robot.</p></li>
+<li><p><strong>③ Select Control Mode</strong>: Choose <strong><code class="docutils literal notranslate"><span class="pre">MIT</span></code></strong> (compliant impedance + real-time gravity compensation, recommended for VR teleop), <code class="docutils literal notranslate"><span class="pre">CSP</span></code> for high-stiffness trajectory planning, or <code class="docutils literal notranslate"><span class="pre">Speed</span></code> for velocity-stream experiments.</p></li>
+<li><p><strong>④ Visualization Toggle</strong>: Leave <strong><code class="docutils literal notranslate"><span class="pre">Launch</span> <span class="pre">RViz2</span></code></strong> enabled.</p></li>
+<li><p><strong>⑤ Launch Stack</strong>: Once the header badge reads <code class="docutils literal notranslate"><span class="pre">ROS</span> <span class="pre">Connected</span></code>, click <strong><code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">Control</span> <span class="pre">Stack</span></code></strong> (real-hardware mode displays a safety confirmation prompt) and wait for the dual-arm 3D model to appear in RViz2.</p></li>
+</ol>
+<p><strong>Equivalent Terminal Commands</strong></p>
+<p>Basic Mode maps 1:1 to <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> in <code class="docutils literal notranslate"><span class="pre">openarmx_bringup</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+<span class="c1"># [Recommended First Run] Simulation: Dual Arm + MIT + 4-in-1 Unified + QP + Fast + RViz2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_solver:<span class="o">=</span>qp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_response_mode:<span class="o">=</span>fast<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>To run on <strong>real hardware</strong>, set <code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=false</span></code> and specify the CAN interfaces:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Real Hardware: Dual Arm + MIT + 4-in-1 Unified + QP + Fast + RViz2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_solver:<span class="o">=</span>qp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cartesian_response_mode:<span class="o">=</span>fast<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>can_fd:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>Verify active and standby controllers from another terminal at any time:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="start-pico-vr-teleoperation">
+<h2>4. Start Pico VR Teleoperation<a class="headerlink" href="#start-pico-vr-teleoperation" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Repository Note</strong>: The base <code class="docutils literal notranslate"><span class="pre">openarmx.repos</span></code> manifest pulls core tooling and the desktop console. To use Pico VR teleoperation, clone <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_vr</span></code> from the <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub Organization</a> (or import <code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_vr.repos</span></code>) and build it with <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code>.</p>
+</div>
+<p>With the control stack active, you can drive both end-effectors and parallel grippers in real time using <strong>Pico VR controllers</strong>. The VR pipeline consists of two lightweight asynchronous nodes — the <strong>UDP Pose Bridge (<code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr_node</span></code>)</strong> and the <strong>250 Hz Real-Time Cartesian Mapper (<code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code>)</strong>:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>Pico Left/Right VR Controllers ──UDP (Port 5100)──&gt; openarmx_teleop_bridge_vr_node
+                                                           │ /pico_{left,right}_controller/{pose,grip,trigger}
+                                                           ▼
+                                                vr_cartesian_rt_mapper (Clutch Anchor · Soft Start · Jump Latch)
+                                                    │                                    │
+                                                    ▼ /{side}_cartesian_controller/...   ▼ /{side}_gripper_controller/...
+                                           250 Hz Real-Time Cartesian Controller (QP)    Decoupled J8 Parallel Gripper
+</pre></div>
+</div>
+<section id="launch-vr-receiver-mapper">
+<h3>4.1 Launch VR Receiver &amp; Mapper<a class="headerlink" href="#launch-vr-receiver-mapper" title="Link to this heading">¶</a></h3>
+<p><img alt="Annotated OpenArmX Manager VR Receiver page" decoding="async" height="1040" loading="lazy" src="../_images/gui_vr_receiver_annotated.png?v=6.1.4" width="1240"/></p>
+<ol class="arabic simple">
+<li><p>While the ROS 2 control stack remains running, click <strong>① <code class="docutils literal notranslate"><span class="pre">VR</span> <span class="pre">Receiver</span></code></strong> in the left sidebar.</p></li>
+<li><p>Click <strong>② <code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">Receiver</span></code></strong> — Manager launches both the UDP bridge and <code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code> automatically.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Connection Details</strong>:</p>
+<ul class="simple">
+<li><p>Enter your control PC’s detected IPv4 address (shown directly underneath <code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">Receiver</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">192.168.18.91</span></code>) and default UDP port <strong><code class="docutils literal notranslate"><span class="pre">5100</span></code></strong> inside the Pico headset teleop app.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">⚙</span> <span class="pre">Launch</span> <span class="pre">Parameters</span></code></strong> is only needed for advanced tuning (jump-protection thresholds, clutch threshold, or scaling); default settings are ready for bimanual teleoperation.</p></li>
+</ul>
+</div>
+<p><strong>Equivalent Terminal Commands</strong></p>
+<p>Keep the Step 3 control-stack terminal running and launch the UDP bridge and Cartesian mapper in two separate terminals:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Terminal 2: Start Pico UDP receiver bridge (listening on 0.0.0.0:5100)</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teleop_bridge_vr<span class="w"> </span>openarmx_teleop_bridge_vr_node<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>listen_address:<span class="o">=</span><span class="m">0</span>.0.0.0<span class="w"> </span>-p<span class="w"> </span>listen_port:<span class="o">=</span><span class="m">5100</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Terminal 3: Start 250 Hz real-time Cartesian relative pose mapper</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_cartesian_vr_adapter<span class="w"> </span>vr_cartesian_rt_mapper.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_selection:<span class="o">=</span>both
+</pre></div>
+</div>
+<p>Verify live controller packets and mapped Cartesian targets in another sourced terminal (note: <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> publishes once the mapper has received robot <code class="docutils literal notranslate"><span class="pre">current_pose</span></code> and you hold down the right <code class="docutils literal notranslate"><span class="pre">Grip</span></code> button):</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/pico_right_controller/pose<span class="w"> </span>--once
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/right_cartesian_controller/target_pose<span class="w"> </span>--once
+</pre></div>
+</div>
+<hr class="docutils"/>
+</section>
+<section id="controller-operating-workflow">
+<span id="vr-operation"></span><h3>4.2 Controller Operating Workflow<a class="headerlink" href="#controller-operating-workflow" title="Link to this heading">¶</a></h3>
+<p>Practice single-hand operation in simulation first, and move to bimanual coordination once motion directions feel natural in RViz2.</p>
+<figure class="align-default" id="id1">
+<img alt="Inner side of the PICO 4 Ultra right controller showing the index Trigger for gripper control and middle-finger Grip clutch for arm tracking" decoding="async" height="686" loading="lazy" src="../_images/vr-grip-trigger.svg?v=6.1.4" width="1000"/>
+<figcaption>
+<p><span class="caption-text">PICO 4 Ultra right controller (button colors highlighted for illustration). Translucent ghost marks the initial anchor; during step ③ re-centering, the robot arm stays elevated.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p><strong>Verify Tracking</strong>: Keep both <code class="docutils literal notranslate"><span class="pre">Grip</span></code> side buttons released and confirm the receiver is streaming controller poses.</p></li>
+<li><p><strong>Engage Right Arm</strong>: Hold the right controller in a comfortable zone in front of your torso, keep your wrist steady, and press &amp; hold the middle-finger <strong><code class="docutils literal notranslate"><span class="pre">Grip</span></code></strong> button.</p></li>
+<li><p><strong>Move Gently</strong>: Raise the controller slightly and watch the right end-effector follow in RViz2. Release <code class="docutils literal notranslate"><span class="pre">Grip</span></code>, bring your hand back to a comfortable position, and press <code class="docutils literal notranslate"><span class="pre">Grip</span></code> again to continue from the current robot pose.</p></li>
+<li><p><strong>Operate the Gripper</strong>: Gently squeeze and release the index <strong><code class="docutils literal notranslate"><span class="pre">Trigger</span></code></strong> in simulation to confirm jaw opening/closing direction. <strong>The Trigger remains active even while <code class="docutils literal notranslate"><span class="pre">Grip</span></code> is released.</strong></p></li>
+<li><p><strong>Bimanual Coordination</strong>: Repeat with the left controller for the left arm. When finished, release both <code class="docutils literal notranslate"><span class="pre">Grip</span></code> buttons and follow <a class="reference internal" href="#stop-stack">5. Safe Shutdown Sequence</a>.</p></li>
+</ol>
+</section>
+<section id="controller-to-robot-mapping-interactive-3d-demo">
+<span id="vr-3d"></span><h3>4.3 Controller-to-Robot Mapping (Interactive 3D Demo)<a class="headerlink" href="#controller-to-robot-mapping-interactive-3d-demo" title="Link to this heading">¶</a></h3>
+<p>OpenArmX VR teleoperation uses <strong>Clutch-Anchored Relative Vector Mapping</strong>: the instant you press <code class="docutils literal notranslate"><span class="pre">Grip</span></code>, both the controller anchor <span class="math notranslate nohighlight">\(H_0\)</span> and robot TCP anchor <span class="math notranslate nohighlight">\(T_0\)</span> are locked. From then on, <strong>any 3D displacement vector <span class="math notranslate nohighlight">\(\Delta\vec{v}\)</span> moved by the controller produces an equal-length, strictly parallel 3D displacement vector <span class="math notranslate nohighlight">\(\Delta\vec{v}\)</span> at the robot TCP</strong>, while <strong>the controller’s forward pointing ray stays 1:1 aligned with the parallel gripper fingertips</strong>.</p>
+<p>In the interactive scene below, squeezing the trigger closes the simulated jaws (millimeters show jaw width). Always verify actual jaw polarity in simulation before connecting real hardware.</p>
+<p>The interactive WebGL viewer below loads the <strong>real OpenArmX dual-arm URDF and 16-DOF factory CAD meshes</strong> — switch camera views (<strong>3/4 View / Side Δv View / Top Parallel View</strong>), step through acts ①–④, or drag the sliders manually:</p>
+<div style="margin: 14px 0 22px 0;">
+<iframe loading="lazy" src="../../_static/widgets/vr_teleop_interactive.html?lang=en&amp;v=6.1.4" title="OpenArmX Real URDF VR Relative Vector and Fingertip Alignment 3D Demo">
+</iframe>
+</div><section id="vr-button-axis-quick-reference">
+<h4>VR Button &amp; Axis Quick Reference<a class="headerlink" href="#vr-button-axis-quick-reference" title="Link to this heading">¶</a></h4>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>VR Controller Input</p></th>
+<th class="head text-left"><p>Raw ROS 2 Topic</p></th>
+<th class="head text-left"><p>Robot Control Effect</p></th>
+<th class="head text-left"><p>Operating Tip &amp; Safety Mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="VR Controller Input"><p><strong>Left / Right Controller</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">/pico_left_*</span></code> / <code class="docutils literal notranslate"><span class="pre">/pico_right_*</span></code></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Independently drives <strong>Left Arm (<code class="docutils literal notranslate"><span class="pre">left</span></code>)</strong> and <strong>Right Arm (<code class="docutils literal notranslate"><span class="pre">right</span></code>)</strong></p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Left and right clutches are completely independent for single-arm or bimanual tasks</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR Controller Input"><p><strong>Middle-Finger <code class="docutils literal notranslate"><span class="pre">Grip</span></code> (Released <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p><strong>Clutch Disengaged (Hold Pose)</strong>: Stops publishing <code class="docutils literal notranslate"><span class="pre">target_pose</span></code>; arm holds rock-steady in place</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>When your arm reaches an awkward boundary, <strong>release Grip, pull your hand back to your chest comfort zone, and press Grip again</strong> — just like lifting a mouse</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR Controller Input"><p><strong>Middle-Finger <code class="docutils literal notranslate"><span class="pre">Grip</span></code> (Held <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.5</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p><strong>Clutch Engaged (Anchored Tracking)</strong>: Locks <span class="math notranslate nohighlight">\(T_{\text{vr,anchor}}\)</span> and <span class="math notranslate nohighlight">\(T_{\text{robot,anchor}}\)</span>, ramping smoothly into 250 Hz 1:1 tracking over <strong><code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code></strong></p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Eliminates engagement jerks; the 4-in-1 mux automatically activates <code class="docutils literal notranslate"><span class="pre">cartesian_controller</span></code> on <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> arrival</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR Controller Input"><p><strong>Push Forward / Pull Back (<code class="docutils literal notranslate"><span class="pre">±X</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> translation <span class="math notranslate nohighlight">\(\Delta x\)</span></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Moves TCP <strong>Forward (<code class="docutils literal notranslate"><span class="pre">+X</span></code>) / Backward (<code class="docutils literal notranslate"><span class="pre">-X</span></code>)</strong> in base frame</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Default <code class="docutils literal notranslate"><span class="pre">position_scale_xyz</span> <span class="pre">=</span> <span class="pre">[1.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0]</span></code> (1:1 metric motion)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR Controller Input"><p><strong>Move Left / Right (<code class="docutils literal notranslate"><span class="pre">±Y</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> translation <span class="math notranslate nohighlight">\(\Delta y\)</span></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Moves TCP <strong>Left (<code class="docutils literal notranslate"><span class="pre">+Y</span></code>) / Right (<code class="docutils literal notranslate"><span class="pre">-Y</span></code>)</strong> in base frame</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Matches intuitive body-aligned directions when facing the same direction as the robot</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR Controller Input"><p><strong>Raise / Lower (<code class="docutils literal notranslate"><span class="pre">±Z</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> translation <span class="math notranslate nohighlight">\(\Delta z\)</span></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Moves TCP <strong>Up (<code class="docutils literal notranslate"><span class="pre">+Z</span></code>) / Down (<code class="docutils literal notranslate"><span class="pre">-Z</span></code>)</strong> vertically</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Low-level QP solver handles joint limits and nullspace elbow posture automatically</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR Controller Input"><p><strong>Wrist Roll / Pitch / Yaw</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> quaternion <span class="math notranslate nohighlight">\(\Delta R\)</span></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Rotates end-effector flange synchronously in <strong>Roll / Pitch / Yaw</strong></p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Uses spherical linear interpolation <span class="math notranslate nohighlight">\(\mathrm{slerp}(I, \Delta R, \alpha)\)</span> during the 0.30 s soft start</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="VR Controller Input"><p><strong>Index <code class="docutils literal notranslate"><span class="pre">Trigger</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">1.0</span></code>)</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p><code class="docutils literal notranslate"><span class="pre">.../trigger</span></code></p></td>
+<td class="text-left" data-label="Robot Control Effect"><p><strong>Decoupled J8 Parallel Gripper Control</strong>: Linearly maps <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">1.0</span></code> to <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">→</span> <span class="pre">0.04</span> <span class="pre">m</span></code> jaw command</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p><strong>Independent of Grip clutch</strong>: align with an object, release Grip to freeze the arm steady, then squeeze Trigger for precise grasping</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="VR Controller Input"><p><strong>Tracking Occlusion / Jump Guard</strong></p></td>
+<td class="text-left" data-label="Raw ROS 2 Topic"><p>Internal frame-to-frame delta check</p></td>
+<td class="text-left" data-label="Robot Control Effect"><p>Latches and halts output immediately if a single frame jumps <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.12</span> <span class="pre">m</span></code> or <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.60</span> <span class="pre">rad</span></code> after camera occlusion</p></td>
+<td class="text-left" data-label="Operating Tip &amp; Safety Mechanism"><p>Arm freezes safely in place; simply <strong>release Grip and press Grip again</strong> to re-anchor and resume</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils"/>
+</section>
+</section>
+</section>
+<section id="safe-shutdown-sequence">
+<span id="stop-stack"></span><h2>5. Safe Shutdown Sequence<a class="headerlink" href="#safe-shutdown-sequence" title="Link to this heading">¶</a></h2>
+<p>Always shut down the system in <strong>top-down order (stop upper input sources first → stop the low-level control stack last)</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Release both <code class="docutils literal notranslate"><span class="pre">Grip</span></code> side buttons</strong> and ensure both arms are resting in a stable, collision-free posture where gravity drop upon de-energizing is safe.</p></li>
+<li><p><strong>Stop VR Receiver</strong>: Click <strong><code class="docutils literal notranslate"><span class="pre">Stop</span> <span class="pre">Receiver</span></code></strong> on the <strong>VR Receiver</strong> tab in Manager (CLI users press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> in <code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code> and then <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr_node</span></code>).</p></li>
+<li><p><strong>Stop ROS Control Stack</strong>: Return to the <strong>ROS Control Stack</strong> tab and click <strong><code class="docutils literal notranslate"><span class="pre">Stop</span> <span class="pre">Control</span> <span class="pre">Stack</span></code></strong> (CLI users press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> on <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code>). During <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> automatically commands all 16 motors back into <strong><code class="docutils literal notranslate"><span class="pre">Reset</span></code> (de-energized safe mode)</strong>.</p></li>
+</ol>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#prerequisites">Prerequisites</a><a class="h2" href="#device-connection-can-bus-initialization">1. Device Connection &amp; CAN Bus Initialization</a><a class="h2" href="#read-only-motor-inspection-safe-go-home">2. Read-Only Motor Inspection &amp; Safe Go-Home</a><a class="h2" href="#start-the-ros-2-control-stack-basic-advanced-mode">3. Start the ROS 2 Control Stack (Basic / Advanced Mode)</a><a class="h2" href="#start-pico-vr-teleoperation">4. Start Pico VR Teleoperation</a><a class="h3" href="#launch-vr-receiver-mapper">4.1 Launch VR Receiver &amp; Mapper</a><a class="h3" href="#controller-operating-workflow">4.2 Controller Operating Workflow</a><a class="h3" href="#controller-to-robot-mapping-interactive-3d-demo">4.3 Controller-to-Robot Mapping (Interactive 3D Demo)</a><a class="h4" href="#vr-button-axis-quick-reference">VR Button &amp; Axis Quick Reference</a><a class="h2" href="#safe-shutdown-sequence">5. Safe Shutdown Sequence</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

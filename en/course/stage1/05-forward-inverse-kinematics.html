@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 5 · Forward &amp; Inverse Kinematics · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage1/05-forward-inverse-kinematics.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage1/05-forward-inverse-kinematics.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 5 · Forward &amp; Inverse Kinematics
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-5-forward-inverse-kinematics">
+<h1>Chapter 5 · Forward &amp; Inverse Kinematics<a class="headerlink" href="#chapter-5-forward-inverse-kinematics" title="Link to this heading">¶</a></h1>
+<p>At the end of Chapter 4, multiplying seven <span class="math notranslate nohighlight">\(4\times 4\)</span> homogeneous matrices gave us the exact 3D pose of OpenArmX’s right TCP. In this chapter, we unlock the mathematical engine at the heart of robotic manipulation: <strong>Forward Kinematics (FK), Inverse Kinematics (IK), the Geometric Jacobian, and 7-DOF nullspace &amp; Quadratic Programming (QP) redundancy resolution</strong>.</p>
+<hr class="docutils"/>
+<section id="joint-space-vs-cartesian-task-space">
+<h2>5.1 Joint Space vs. Cartesian Task Space<a class="headerlink" href="#joint-space-vs-cartesian-task-space" title="Link to this heading">¶</a></h2>
+<p>Humans and actuators speak two different native languages:</p>
+<ul>
+<li><p><strong>Joint Space</strong>: The 7-vector of motor angles:</p>
+<div class="math notranslate nohighlight">
+\[q = \begin{bmatrix} q_1 &amp; q_2 &amp; q_3 &amp; q_4 &amp; q_5 &amp; q_6 &amp; q_7 \end{bmatrix}^T \in \mathbb{R}^7\]</div>
+</li>
+<li><p><strong>Cartesian Task Space</strong>: The 3D position and orientation perceived by humans, cameras, and VR controllers:</p>
+<div class="math notranslate nohighlight">
+\[x = (p, R) \in SE(3), \qquad p = (x, y, z)^T \in \mathbb{R}^3,\; R \in SO(3)\]</div>
+</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Dimension</p></th>
+<th class="head text-left"><p>Joint Space</p></th>
+<th class="head text-left"><p>Cartesian Task Space</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Variables</strong></p></td>
+<td class="text-left" data-label="Joint Space"><p>7 joint angles <span class="math notranslate nohighlight">\(q_1 \dots q_7\)</span> (<code class="docutils literal notranslate"><span class="pre">rad</span></code>)</p></td>
+<td class="text-left" data-label="Cartesian Task Space"><p>3D TCP position <span class="math notranslate nohighlight">\((x, y, z)\)</span> + 3D orientation (quaternion or RPY)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Intuition</strong></p></td>
+<td class="text-left" data-label="Joint Space"><p>Natural for motors; curved TCP path</p></td>
+<td class="text-left" data-label="Cartesian Task Space"><p>Natural for humans, depth cameras, and VR teleop</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Singularities</strong></p></td>
+<td class="text-left" data-label="Joint Space"><p><strong>Inherently singularity-free</strong> within joint limits</p></td>
+<td class="text-left" data-label="Cartesian Task Space"><p>Contains kinematic singularities (e.g., fully outstretched arm)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Typical Tasks</strong></p></td>
+<td class="text-left" data-label="Joint Space"><p>Safe homing, fast large-angle point-to-point moves</p></td>
+<td class="text-left" data-label="Cartesian Task Space"><p>Straight-line plug insertion, keeping a cup level, VR teleop, visual grasping</p></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FK</strong> and <strong>IK</strong> translate bidirectionally between these two spaces:</p>
+<div class="math notranslate nohighlight">
+\[\text{Joint Space } q \in \mathbb{R}^7 \;\underset{\text{Inverse Kinematics (IK)}}{\overset{\text{Forward Kinematics (FK)}}{\rightleftharpoons}}\; \text{Cartesian Space } {}^{0}T_{\text{ee}} \in SE(3)\]</div>
+</section>
+<hr class="docutils"/>
+<section id="forward-kinematics-fk">
+<h2>5.2 Forward Kinematics (FK)<a class="headerlink" href="#forward-kinematics-fk" title="Link to this heading">¶</a></h2>
+<p><strong>FK</strong> computes the unique end-effector pose given measured encoder angles <span class="math notranslate nohighlight">\(q = [q_1, \dots, q_7]^T\)</span>:</p>
+<figure class="align-default" id="id1">
+<img alt="Right arm diagram marking J1 through J7 and TCP, with blue arrow showing FK from joints to TCP pose and green arrow showing IK from TCP pose to feasible joint vectors" decoding="async" height="463" loading="lazy" src="../_images/fk-ik.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Blue arrow: FK (unique closed-form evaluation). Green arrow: IK (may admit multiple or infinitely many solutions).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[\begin{split}{}^{0}T_{\text{ee}}(q) = {}^{0}T_{1}(q_1)\,{}^{1}T_{2}(q_2)\,{}^{2}T_{3}(q_3)\,{}^{3}T_{4}(q_4)\,{}^{4}T_{5}(q_5)\,{}^{5}T_{6}(q_6)\,{}^{6}T_{7}(q_7)\,{}^{7}T_{\text{ee}} = \begin{bmatrix} R(q) &amp; p(q) \\ \mathbf{0}^T &amp; 1 \end{bmatrix}\end{split}\]</div>
+<p>FK is <strong>always unique</strong> and <strong>executes in microseconds</strong> — both <code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code> and <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code> (via Pinocchio) evaluate FK every <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code> (<code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code>).</p>
+</section>
+<hr class="docutils"/>
+<section id="inverse-kinematics-ik-the-7-dof-redundancy-superpower">
+<h2>5.3 Inverse Kinematics (IK) &amp; the 7-DOF Redundancy Superpower<a class="headerlink" href="#inverse-kinematics-ik-the-7-dof-redundancy-superpower" title="Link to this heading">¶</a></h2>
+<p><strong>IK</strong> asks the inverse question: <em>Given a desired pose <span class="math notranslate nohighlight">\(T_d = (R_d, p_d)\)</span>, find joint angles <span class="math notranslate nohighlight">\(q\)</span> within limits such that <span class="math notranslate nohighlight">\({}^{0}T_{\text{ee}}(q) = T_d\)</span>.</em> Because nested <span class="math notranslate nohighlight">\(\sin(q_i)\)</span> and <span class="math notranslate nohighlight">\(\cos(q_i)\)</span> terms couple nonlinearly across 7 links, IK faces three classic challenges:</p>
+<section id="no-solution-unreachable-target">
+<h3>1. No Solution (Unreachable Target)<a class="headerlink" href="#no-solution-unreachable-target" title="Link to this heading">¶</a></h3>
+<p>Targets outside the <code class="docutils literal notranslate"><span class="pre">~0.65</span> <span class="pre">m</span></code> shoulder-to-flange reach or requiring out-of-limit joint angles have no valid solution.</p>
+</section>
+<section id="multiple-discrete-branches">
+<h3>2. Multiple Discrete Branches<a class="headerlink" href="#multiple-discrete-branches" title="Link to this heading">¶</a></h3>
+<p>Even a 6-DOF arm often has 8–16 discrete branches (<em>elbow-up vs. elbow-down</em>, <em>wrist-flipped</em>). Jumping abruptly between branches mid-motion causes dangerous arm snaps.</p>
+<figure class="align-default" id="id2">
+<img alt="Planar two-link arm reaching the same target point via elbow-up and elbow-down configurations" decoding="async" height="395" loading="lazy" src="../_images/ik-branches.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Same base, link lengths, and target position — illustrating discrete elbow-up and elbow-down IK branches.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="infinitely-many-solutions-7-dof-anthropomorphic-redundancy">
+<h3>3. Infinitely Many Solutions — 7-DOF Anthropomorphic Redundancy<a class="headerlink" href="#infinitely-many-solutions-7-dof-anthropomorphic-redundancy" title="Link to this heading">¶</a></h3>
+<p>A rigid body in 3D space has <strong>6 DOFs</strong>, whereas an OpenArmX arm has <strong>7 revolute joints</strong> (<span class="math notranslate nohighlight">\(7 &gt; 6\)</span>)! Press your right palm flat on your desk without moving it: your elbow can still swivel smoothly along an arc around the shoulder-to-wrist axis (<strong>Self-Motion Manifold</strong>). This extra DOF enables:</p>
+<ul class="simple">
+<li><p><strong>Obstacle avoidance</strong> while keeping a held cup perfectly level;</p></li>
+<li><p><strong>Joint-limit &amp; singularity avoidance</strong> during continuous Cartesian tracking;</p></li>
+<li><p><strong>Natural biomimetic bimanual postures</strong> in tight workspaces in front of the torso.</p></li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Paradigm</p></th>
+<th class="head text-left"><p>Core Idea</p></th>
+<th class="head text-left"><p>Strengths &amp; Role in OpenArmX</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Paradigm"><p><strong>Analytical IK</strong></p></td>
+<td class="text-left" data-label="Core Idea"><p>Closed-form <span class="math notranslate nohighlight">\(\text{atan2}\)</span> geometry</p></td>
+<td class="text-left" data-label="Strengths &amp; Role in OpenArmX"><p>Microsecond speed, lists all branches, but requires manual swivel-angle parameterization on 7-DOF arms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Paradigm"><p><strong>Numerical IK</strong></p></td>
+<td class="text-left" data-label="Core Idea"><p>Linearizes error around live <span class="math notranslate nohighlight">\(q_k\)</span> via the <strong>Jacobian</strong></p></td>
+<td class="text-left" data-label="Strengths &amp; Role in OpenArmX"><p><strong>Naturally continuous from current posture (zero branch-flipping)</strong> and natively incorporates joint limits &amp; nullspace optimization; used across OpenArmX’s 250 Hz RT controllers and KDL planners</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="the-geometric-jacobian-kinematic-singularities">
+<h2>5.4 The Geometric Jacobian &amp; Kinematic Singularities<a class="headerlink" href="#the-geometric-jacobian-kinematic-singularities" title="Link to this heading">¶</a></h2>
+<section id="velocity-mapping">
+<h3>1. Velocity Mapping<a class="headerlink" href="#velocity-mapping" title="Link to this heading">¶</a></h3>
+<p>The <strong><span class="math notranslate nohighlight">\(6 \times 7\)</span> Geometric Jacobian <span class="math notranslate nohighlight">\(J(q)\)</span></strong> maps joint velocities <span class="math notranslate nohighlight">\(\dot{q}\)</span> linearly to 6D end-effector spatial twist <span class="math notranslate nohighlight">\([\dot{p}; \omega]\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix} \dot{p} \\ \omega \end{bmatrix} = J(q)\,\dot{q}, \qquad J_i(q) = \begin{bmatrix} \hat{z}_i(q) \times \big(p_{\text{ee}}(q) - p_i(q)\big) \\ \hat{z}_i(q) \end{bmatrix}\end{split}\]</div>
+</section>
+<section id="static-force-torque-duality">
+<h3>2. Static Force-Torque Duality<a class="headerlink" href="#static-force-torque-duality" title="Link to this heading">¶</a></h3>
+<p>By virtual work, <span class="math notranslate nohighlight">\(J^T(q)\)</span> maps a 6D Cartesian wrench <span class="math notranslate nohighlight">\(F = [f_x, f_y, f_z, m_x, m_y, m_z]^T\)</span> directly to 7 joint torques:</p>
+<div class="math notranslate nohighlight">
+\[\tau = J^T(q)\,F\]</div>
+<p>Combined with OpenArmX’s backdrivable QDD actuators in MIT mode, <span class="math notranslate nohighlight">\(\tau = J^T(q) F\)</span> enables sensorless Cartesian impedance control!</p>
+</section>
+<section id="kinematic-singularities">
+<h3>3. Kinematic Singularities<a class="headerlink" href="#kinematic-singularities" title="Link to this heading">¶</a></h3>
+<p>When joint axes align or links stretch completely straight so <span class="math notranslate nohighlight">\(\text{rank}(J(q)) &lt; 6\)</span>, the arm loses instantaneous mobility along degenerate directions:</p>
+<figure class="align-default" id="id3">
+<img alt="Planar two-link arm bent with independent velocity vectors versus fully outstretched where both joint velocities align and cannot move radially" decoding="async" height="405" loading="lazy" src="../_images/jacobian-directions.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Bent configuration spans 2D velocities; outstretched configuration loses radial velocity mobility along the dashed red line.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Never invert <span class="math notranslate nohighlight">\(J\)</span> without damping near singularities!</strong> As the smallest singular value <span class="math notranslate nohighlight">\(\sigma_{\min} \to 0\)</span>, raw pseudoinverse <span class="math notranslate nohighlight">\(\dot{q} = J^+ \dot{x}\)</span> sends <span class="math notranslate nohighlight">\(\dot{q} \to \infty\)</span>. Always start VR teleop or Cartesian jogging from a pre-bent posture such as <code class="docutils literal notranslate"><span class="pre">hands_up</span></code> (<code class="docutils literal notranslate"><span class="pre">J4</span></code> flexed).</p>
+</div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="openarmx-250-hz-redundant-ik-solvers-dls-nullspace-qp">
+<h2>5.5 OpenArmX 250 Hz Redundant IK Solvers: DLS, Nullspace &amp; QP<a class="headerlink" href="#openarmx-250-hz-redundant-ik-solvers-dls-nullspace-qp" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_controller</span></code> offers three industrial solvers (selectable in Manager Advanced Mode):</p>
+<ol class="arabic">
+<li><p><strong>DLS (Damped Least Squares) + Nullspace Projection</strong>:</p>
+<div class="math notranslate nohighlight">
+\[J^{\#}_{\lambda} = J^T \left(J J^T + \lambda^2 I_6\right)^{-1}, \qquad \Delta q = J^{\#}_{\lambda}\,e + \left(I_7 - J^{\#}_{\lambda} J\right) v_{\text{null}}\]</div>
+<p>Because <span class="math notranslate nohighlight">\(J(I_7 - J^{\#}_{\lambda} J) \approx \mathbf{0}\)</span>, nullspace stabilization stabilizes elbow posture without disturbing the 6D TCP pose!</p>
+</li>
+<li><p><strong>QP (Quadratic Programming — Default Recommended)</strong>: Encodes hard joint position bounds <span class="math notranslate nohighlight">\(q_{\min} \le q + \Delta q \le q_{\max}\)</span> and velocity limits <span class="math notranslate nohighlight">\(|\dot{q}| \le \dot{q}_{\max}\)</span> directly as inequality constraints inside a convex QP, recruiting redundant joints automatically so the TCP stays on a true straight line even when one joint nears a limit!</p></li>
+<li><p><strong>FD (Forward Dynamics Virtual Admittance)</strong>: Drives virtual inertia via virtual Cartesian spring-damper forces for ultra-compliant interaction.</p></li>
+</ol>
+</section>
+<hr class="docutils"/>
+<section id="hands-on-python-7-dof-numerical-ik-solver">
+<h2>5.6 Hands-On Python 7-DOF Numerical IK Solver<a class="headerlink" href="#hands-on-python-7-dof-numerical-ik-solver" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Hands-on 7-DOF OpenArmX numerical IK solver using Geometric Jacobian + Adaptive DLS + Nullspace."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span class="n"><span aria-hidden="true" class="line-number" data-line="6"></span>CHAIN</span> <span class="o">=</span> <span class="p">[</span>
+<span aria-hidden="true" class="line-number" data-line="7"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.05800</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J1 (OB04)</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0205</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.08100</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J2 (OB04)</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="p">(</span> <span class="mf">0.0200</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.09900</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J3 (OB03)</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.031002</span><span class="p">,</span> <span class="mf">0.14181</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J4 (OB03)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="p">(</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.030900</span><span class="p">,</span> <span class="mf">0.12600</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>  <span class="c1"># J5 (OB00)</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="p">(</span> <span class="mf">0.037426</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span>  <span class="mf">0.13100</span><span class="p">,</span> <span class="p">[</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J6 (OB00)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="p">(</span><span class="o">-</span><span class="mf">0.0375</span><span class="p">,</span>  <span class="mf">0.0000</span><span class="p">,</span>   <span class="mf">0.00000</span><span class="p">,</span> <span class="p">[</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>  <span class="c1"># J7 (OB00)</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="14"></span>]</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="17"></span>def</span><span class="w"> </span><span class="nf">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">theta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="n">u</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="n">ux</span><span class="p">,</span> <span class="n">uy</span><span class="p">,</span> <span class="n">uz</span> <span class="o">=</span> <span class="n">u</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>    <span class="n">R</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">uz</span><span class="p">,</span> <span class="n">uy</span><span class="p">],</span> <span class="p">[</span><span class="n">uz</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">ux</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">uy</span><span class="p">,</span> <span class="n">ux</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>    <span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">R</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="30"></span>def</span><span class="w"> </span><span class="nf">trans</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>    <span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>    <span class="k">return</span> <span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="36"></span>def</span><span class="w"> </span><span class="nf">fk_and_jacobian</span><span class="p">(</span><span class="n">q</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w"><span aria-hidden="true" class="line-number" data-line="37"></span>    </span><span class="sd">"""Compute J7 flange pose T_ee and 6x7 geometric Jacobian J(q)."""</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>    <span class="n">origins</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">((</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">axis</span><span class="p">),</span> <span class="n">angle</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">CHAIN</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>            <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">1.5708</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>        <span class="n">origins</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>        <span class="n">axes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">T</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">axis</span><span class="p">)))</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>        <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">rot_axis</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>    <span class="n">T_ee</span> <span class="o">=</span> <span class="n">T</span> <span class="o">@</span> <span class="n">trans</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.115</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>    <span class="n">p_ee</span> <span class="o">=</span> <span class="n">T_ee</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>    <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="n">J</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">p_ee</span> <span class="o">-</span> <span class="n">origins</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="n">J</span><span class="p">[</span><span class="mi">3</span><span class="p">:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>    <span class="k">return</span> <span class="n">T_ee</span><span class="p">,</span> <span class="n">J</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="57"></span>def</span><span class="w"> </span><span class="nf">pose_error_6d</span><span class="p">(</span><span class="n">T_curr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">T_goal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>    <span class="n">dp</span> <span class="o">=</span> <span class="n">T_goal</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">T_curr</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>    <span class="n">R_err</span> <span class="o">=</span> <span class="n">T_goal</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_curr</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>    <span class="n">cos_angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">R_err</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>    <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">cos_angle</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>    <span class="k">if</span> <span class="n">angle</span> <span class="o">&lt;</span> <span class="mf">1e-7</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>        <span class="n">drot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>    <span class="k">else</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="65"></span>        <span class="n">axis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="67"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="68"></span>            <span class="n">R_err</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">R_err</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span aria-hidden="true" class="line-number" data-line="69"></span>        <span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="70"></span>        <span class="n">drot</span> <span class="o">=</span> <span class="n">axis</span> <span class="o">*</span> <span class="n">angle</span>
+<span aria-hidden="true" class="line-number" data-line="71"></span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">dp</span><span class="p">,</span> <span class="n">drot</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="72"></span>
+<span aria-hidden="true" class="line-number" data-line="73"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="74"></span>def</span><span class="w"> </span><span class="nf">solve_ik_dls</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="75"></span>    <span class="n">T_goal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="76"></span>    <span class="n">q_init</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="77"></span>    <span class="n">q_nominal</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="78"></span>    <span class="n">damping</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="79"></span>    <span class="n">max_iters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span>
+<span class="p"><span aria-hidden="true" class="line-number" data-line="80"></span>)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="81"></span>    <span class="n">q</span> <span class="o">=</span> <span class="n">q_init</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="82"></span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iters</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="83"></span>        <span class="n">T_curr</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="84"></span>        <span class="n">err</span> <span class="o">=</span> <span class="n">pose_error_6d</span><span class="p">(</span><span class="n">T_curr</span><span class="p">,</span> <span class="n">T_goal</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="85"></span>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-5</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="86"></span>            <span class="k">break</span>
+<span aria-hidden="true" class="line-number" data-line="87"></span>        <span class="n">lam</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">damping</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">err</span><span class="p">)),</span> <span class="mf">1e-4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="88"></span>        <span class="n">J_pinv</span> <span class="o">=</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">J</span> <span class="o">@</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="p">(</span><span class="n">lam</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="89"></span>        <span class="n">null_proj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="o">-</span> <span class="n">J_pinv</span> <span class="o">@</span> <span class="n">J</span>
+<span aria-hidden="true" class="line-number" data-line="90"></span>        <span class="n">dq</span> <span class="o">=</span> <span class="mf">0.85</span> <span class="o">*</span> <span class="p">(</span><span class="n">J_pinv</span> <span class="o">@</span> <span class="n">err</span><span class="p">)</span> <span class="o">+</span> <span class="n">null_proj</span> <span class="o">@</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.10</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="n">q_nominal</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="91"></span>        <span class="n">q</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="92"></span>    <span class="k">return</span> <span class="n">q</span>
+<span aria-hidden="true" class="line-number" data-line="93"></span>
+<span aria-hidden="true" class="line-number" data-line="94"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="95"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="96"></span>    <span class="n">q_seed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.10</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="97"></span>    <span class="n">T_start</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q_seed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="98"></span>
+<span aria-hidden="true" class="line-number" data-line="99"></span>    <span class="n">T_target</span> <span class="o">=</span> <span class="n">T_start</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="100"></span>    <span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="101"></span>
+<span aria-hidden="true" class="line-number" data-line="102"></span>    <span class="n">q_sol</span> <span class="o">=</span> <span class="n">solve_ik_dls</span><span class="p">(</span><span class="n">T_target</span><span class="p">,</span> <span class="n">q_init</span><span class="o">=</span><span class="n">q_seed</span><span class="p">,</span> <span class="n">q_nominal</span><span class="o">=</span><span class="n">q_seed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="103"></span>    <span class="n">T_check</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fk_and_jacobian</span><span class="p">(</span><span class="n">q_sol</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="104"></span>    <span class="n">pos_err_mm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">T_check</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1000.0</span>
+<span aria-hidden="true" class="line-number" data-line="105"></span>
+<span aria-hidden="true" class="line-number" data-line="106"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Solved 7-DOF angles (rad):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">q_sol</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="107"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Target flange pos (m):    "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">T_target</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="108"></span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Verified FK pos (m):      "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">T_check</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="109"></span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Position residual:         </span><span class="si">{</span><span class="n">pos_err_mm</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> mm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id4">
+<img alt="Log-scale convergence plot showing position residual dropping from 102.47 mm to 0.00171 mm within 6 iterations" decoding="async" height="416" loading="lazy" src="../_images/ik-convergence.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Position residual drops below the 0.01 mm threshold after just 6 damped Newton-Raphson updates.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Now that we can solve <span class="math notranslate nohighlight">\(q_{\text{start}}\)</span> and <span class="math notranslate nohighlight">\(q_{\text{goal}}\)</span>, how do we move smoothly between them without torque snaps or teleop jitter? Let’s move on to <strong>Chapter 6 · Trajectories &amp; Real-Time Control</strong>!</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/05-forward-inverse-kinematics" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#joint-space-vs-cartesian-task-space">5.1 Joint Space vs. Cartesian Task Space</a><a class="h2" href="#forward-kinematics-fk">5.2 Forward Kinematics (FK)</a><a class="h2" href="#inverse-kinematics-ik-the-7-dof-redundancy-superpower">5.3 Inverse Kinematics (IK) &amp; the 7-DOF Redundancy Superpower</a><a class="h3" href="#no-solution-unreachable-target">1. No Solution (Unreachable Target)</a><a class="h3" href="#multiple-discrete-branches">2. Multiple Discrete Branches</a><a class="h3" href="#infinitely-many-solutions-7-dof-anthropomorphic-redundancy">3. Infinitely Many Solutions — 7-DOF Anthropomorphic Redundancy</a><a class="h2" href="#the-geometric-jacobian-kinematic-singularities">5.4 The Geometric Jacobian &amp; Kinematic Singularities</a><a class="h3" href="#velocity-mapping">1. Velocity Mapping</a><a class="h3" href="#static-force-torque-duality">2. Static Force-Torque Duality</a><a class="h3" href="#kinematic-singularities">3. Kinematic Singularities</a><a class="h2" href="#openarmx-250-hz-redundant-ik-solvers-dls-nullspace-qp">5.5 OpenArmX 250 Hz Redundant IK Solvers: DLS, Nullspace &amp; QP</a><a class="h2" href="#hands-on-python-7-dof-numerical-ik-solver">5.6 Hands-On Python 7-DOF Numerical IK Solver</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

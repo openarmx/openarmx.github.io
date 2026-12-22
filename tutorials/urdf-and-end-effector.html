@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>URDF 模型解析与末端接入 · OpenArmX Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/tabs.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+
+<script defer src="../_static/tabs.js"></script>
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../index.html" aria-current="page">开发者文档</a>
+    <a href="../course/index.html" >基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../en/tutorials/urdf-and-end-effector.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/urdf-and-end-effector.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者教程</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html">软件包与组件导览</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">URDF 模型解析与末端接入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">开发者文档</a>
+      <span>/</span><a href="index.html">开发者教程</a>
+      <span>/</span>URDF 模型解析与末端接入
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="urdf">
+<h1>URDF 模型解析与末端接入<a class="headerlink" href="#urdf" title="Link to this heading">¶</a></h1>
+
+<p>二次开发时，经常需要将原厂平行夹爪（第 8 关节 J8）拆下，替换为你自己的定制夹具、多指灵巧手、吸盘、腕部相机或六维力传感器。</p>
+<p>本章分为两部分：<strong>第一部分解析 OpenArmX 三包彻底解耦的模块化 URDF / Xacro 架构与 J7 法兰标准接口</strong>；<strong>第二部分带你从零创建一个独立 ROS 2 描述包，生成一个 8 cm 哑光黑色正方体末端挂载到第 7 关节法兰连接处，并直接拉起四合一控制栈驱动机械臂移动完成运动学与 TF 验证</strong>。</p>
+<hr class="docutils"/>
+<section id="openarmx-urdf">
+<h2>1. OpenArmX 模块化 URDF 架构解析<a class="headerlink" href="#openarmx-urdf" title="Link to this heading">¶</a></h2>
+<p>在 <code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/openarmx_description/</span></code> 中，机械臂本体与末端执行器在 <strong>几何网格、运动学坐标系与 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 硬件声明</strong> 三个维度均已完成彻底拆分，没有任何硬编码耦合。</p>
+<section id="id2">
+<h3>1.1 三包解耦目录分工<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>openarmx_description/
+├── openarmx_arm_description/          # ① 纯 7 轴手臂原子模块（J1~J7，完全不含夹爪连杆与第 8 电机）
+│   ├── urdf/modules/arm_macro.xacro
+│   ├── urdf/ros2_control/arm.ros2_control.xacro
+│   └── config/arm/openarmx/           # joint_limits.yaml / inertials.yaml / kinematics.yaml
+│
+├── openarmx_gripper_description/      # ② 可拆卸 J8 平行夹爪原子模块（第 8 电机壳体 + 左右指）
+│   ├── urdf/modules/gripper_macro.xacro
+│   ├── urdf/ros2_control/gripper.ros2_control.xacro
+│   └── config/hand/openarmx_hand/
+│
+└── openarmx_integrated_description/   # ③ 顶层躯干与整机动态装配层
+    ├── urdf/modules/body_macro.xacro
+    ├── urdf/assemblies/bimanual.urdf.xacro
+    └── urdf/robot/openarmx.urdf.xacro # ← openarmx.control_v2.launch.py 默认加载入口
+</pre></div>
+</div>
+</section>
+<section id="j7">
+<h3>1.2 运动学树与第 7 关节（J7）物理法兰连接面<a class="headerlink" href="#j7" title="Link to this heading">¶</a></h3>
+<p>整机展开后的标准连杆层级如下（<code class="docutils literal notranslate"><span class="pre">&lt;side&gt;</span></code> 为 <code class="docutils literal notranslate"><span class="pre">left</span></code> 或 <code class="docutils literal notranslate"><span class="pre">right</span></code>）：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>world
+ └── openarmx_body_link0                        # 躯干基座（笛卡尔默认 base_frame）
+      └── openarmx_&lt;side&gt;_link0
+           └── ... (joint1 OB04 → ... → joint7 OB00)
+                └── openarmx_&lt;side&gt;_link7       # ★ 第 7 关节标准输出连杆（自定义末端唯一父连杆）
+                     ├── openarmx_&lt;side&gt;_link7_pico   # 手臂自有笛卡尔 / VR 参考系（不随末端卸载消失）
+                     └── [可选] openarmx_&lt;side&gt;_hand  # 原厂 J8 夹爪（沿 link7 局部 +Z 偏移 0.115 m）
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>J7–J8 物理连接面坐标约定</strong>：
+<code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link7</span></code> 的坐标原点位于第 7 关节旋转轴心处；沿 <code class="docutils literal notranslate"><span class="pre">link7</span></code> 局部 <strong><code class="docutils literal notranslate"><span class="pre">+Z</span></code> 轴正向偏移 <code class="docutils literal notranslate"><span class="pre">0.115</span> <span class="pre">m</span></code></strong>（即 <code class="docutils literal notranslate"><span class="pre">xyz="0</span> <span class="pre">0</span> <span class="pre">0.115"</span></code>）即为原厂第 7 关节与第 8 关节的<strong>物理法兰端面</strong>。挂载任意自定义末端时：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;parent</span> <span class="pre">link&gt;</span></code> 始终填写 <code class="docutils literal notranslate"><span class="pre">openarmx_left_link7</span></code> 或 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code>；</p></li>
+<li><p>安装偏移基准从 <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0.115</span> <span class="pre">m</span></code> 起算（若你的自定义三维网格原点本身就在工具安装底面上，直接设 <code class="docutils literal notranslate"><span class="pre">xyz="0</span> <span class="pre">0</span> <span class="pre">0.115"</span></code> 即可严丝合缝贴合法兰）。</p></li>
+</ol>
+</div>
+</section>
+<section id="ros2-control">
+<h3>1.3 四块独立 <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 硬件块与一键卸载夹爪<a class="headerlink" href="#ros2-control" title="Link to this heading">¶</a></h3>
+<p>当顶层 <code class="docutils literal notranslate"><span class="pre">openarmx.urdf.xacro</span></code> 启用 <code class="docutils literal notranslate"><span class="pre">ros2_control:=true</span></code> 时，最多按需生成 <strong>4 个完全独立</strong> 的硬件接口块：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">openarmx_left_arm_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/ArmHardware</span></code>（左臂 J1–J7）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openarmx_right_arm_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/ArmHardware</span></code>（右臂 J1–J7）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openarmx_left_gripper_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/GripperHardware</span></code>（仅启用左原厂夹爪时生成）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openarmx_right_gripper_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/GripperHardware</span></code>（仅启用右原厂夹爪时生成）</p></li>
+</ol>
+<p>因此，只要在启动或包含顶层 Xacro 时传入 <strong><code class="docutils literal notranslate"><span class="pre">hand:=false</span></code></strong>（或单独指定 <code class="docutils literal notranslate"><span class="pre">left_ee_type:=none</span></code> / <code class="docutils literal notranslate"><span class="pre">right_ee_type:=none</span></code>），原厂 J8 夹爪的连杆与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 硬件块就会同时干净剥离，<strong>无需改动官方源码中的任何一行文件</strong>。</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="id3">
+<h2>2. 实战：构建黑色正方体末端包并接入控制栈移动验证<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>下面我们不修改任何官方包，直接在 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code> 下新建独立描述包 <code class="docutils literal notranslate"><span class="pre">my_custom_ee_description</span></code>，生成一个 <strong><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span></code> 哑光黑色正方体</strong> 接在左右臂第 7 关节连接面上，随后拉起四合一控制栈并发指令让机械臂带着黑色正方体运动。</p>
+<section id="id4">
+<h3>2.1 步骤 1：创建独立末端描述功能包<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>注意顶层组合文件放置在 <code class="docutils literal notranslate"><span class="pre">urdf/robot/</span></code> 子目录下，这样可以直接通过 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">description_package</span></code> 与 <code class="docutils literal notranslate"><span class="pre">description_file</span></code> 参数原生加载：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+ros2<span class="w"> </span>pkg<span class="w"> </span>create<span class="w"> </span>--build-type<span class="w"> </span>ament_cmake<span class="w"> </span>my_custom_ee_description
+mkdir<span class="w"> </span>-p<span class="w"> </span>my_custom_ee_description/urdf/robot
+</pre></div>
+</div>
+<p>目录结构如下：</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>my_custom_ee_description/
+├── CMakeLists.txt
+├── package.xml
+└── urdf/
+    ├── black_cube_macro.xacro              # 8 cm 黑色正方体末端宏（含碰撞体、惯量与 TCP）
+    └── robot/
+        └── openarmx_with_cube.urdf.xacro   # 卸载 J8 夹爪并挂载双侧黑色正方体的整机入口
+</pre></div>
+</div>
+</section>
+<section id="cm-xacro">
+<h3>2.2 步骤 2：编写 8 cm 黑色正方体末端 Xacro 宏<a class="headerlink" href="#cm-xacro" title="Link to this heading">¶</a></h3>
+<figure class="align-default" id="id8">
+<img alt="从 link7 原点沿局部正 Z 轴，到法兰面、立方体中心和前端 TCP 分别为 115、155 和 195 毫米" decoding="async" height="376" loading="lazy" src="../_images/tool-offset.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">沿 link7 局部 +Z 轴量取安装偏移。图中单位为毫米，Xacro 中对应 0.115、0.155 和 0.195 米。</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>新建 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/my_custom_ee_description/urdf/black_cube_macro.xacro</span></code>。由于 ROS <code class="docutils literal notranslate"><span class="pre">&lt;box&gt;</span></code> 几何体的原点在正方体几何中心，为了让正方体底面刚好贴合在 <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0.115</span> <span class="pre">m</span></code> 的 J7 法兰端面上，固定关节的 Z 偏移设为 <code class="docutils literal notranslate"><span class="pre">0.115</span> <span class="pre">+</span> <span class="pre">0.08</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">0.155</span> <span class="pre">m</span></code>，并在正方体最前端中心导出工具坐标系 <code class="docutils literal notranslate"><span class="pre">${prefix}cube_tcp</span></code>：</p>
+<div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;robot</span><span class="w"> </span><span class="na">xmlns:xacro=</span><span class="s">"http://www.ros.org/wiki/xacro"</span><span class="nt">&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;xacro:macro</span><span class="w"> </span><span class="na">name=</span><span class="s">"my_black_cube_ee"</span>
+<span class="w">    </span><span class="na">params=</span><span class="s">"connected_to</span>
+<span class="s">            prefix:='openarmx_right_'</span>
+<span class="s">            flange_offset_z:=0.115</span>
+<span class="s">            cube_size:=0.08</span>
+<span class="s">            mass:=0.35"</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 1. 哑光黑色正方体连杆（视觉 + 碰撞 + 真实惯量） --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}black_cube_link"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;visual</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}black_cube_visual"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">          </span><span class="nt">&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">"${cube_size} ${cube_size} ${cube_size}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">        </span><span class="nt">&lt;material</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}matte_black"</span><span class="nt">&gt;</span>
+<span class="w">          </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">rgba=</span><span class="s">"0.10 0.10 0.10 1.0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/material&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/visual&gt;</span>
+
+<span class="w">      </span><span class="nt">&lt;collision</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}black_cube_collision"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;geometry&gt;</span>
+<span class="w">          </span><span class="nt">&lt;box</span><span class="w"> </span><span class="na">size=</span><span class="s">"${cube_size} ${cube_size} ${cube_size}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/geometry&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/collision&gt;</span>
+
+<span class="w">      </span><span class="nt">&lt;inertial&gt;</span>
+<span class="w">        </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;mass</span><span class="w"> </span><span class="na">value=</span><span class="s">"${mass}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;inertia</span>
+<span class="w">          </span><span class="na">ixx=</span><span class="s">"${mass * cube_size * cube_size / 6.0}"</span><span class="w"> </span><span class="na">ixy=</span><span class="s">"0.0"</span><span class="w"> </span><span class="na">ixz=</span><span class="s">"0.0"</span>
+<span class="w">          </span><span class="na">iyy=</span><span class="s">"${mass * cube_size * cube_size / 6.0}"</span><span class="w"> </span><span class="na">iyz=</span><span class="s">"0.0"</span>
+<span class="w">          </span><span class="na">izz=</span><span class="s">"${mass * cube_size * cube_size / 6.0}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/inertial&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/link&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 2. 固定挂载至第 7 关节与第 8 关节的法兰连接面（z = 0.115 m） --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}black_cube_mount_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"fixed"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">"${connected_to}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">"${prefix}black_cube_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 ${flange_offset_z + cube_size / 2.0}"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/joint&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- 3. 导出正方体前端中心 TCP（距 link7 原点 0.115 + 0.08 = 0.195 m） --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}cube_tcp"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"${prefix}cube_tcp_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"fixed"</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;parent</span><span class="w"> </span><span class="na">link=</span><span class="s">"${prefix}black_cube_link"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;child</span><span class="w"> </span><span class="na">link=</span><span class="s">"${prefix}cube_tcp"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 ${cube_size / 2.0}"</span><span class="w"> </span><span class="na">rpy=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/joint&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;/xacro:macro&gt;</span>
+<span class="nt">&lt;/robot&gt;</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>自动动力学重力补偿</strong>：在真机 <strong>MIT 模式</strong> 下，OpenArmX 内部的 Pinocchio RNEA 动力学求解器会自动解析 <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> 中的全部固定末端连杆质量。只要你在自定义末端的 <code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code> 标签里填入了真实质量与质心偏移，手臂无需重新调参即可自动补偿新末端的重力矩！</p>
+</div>
+</section>
+<section id="id5">
+<h3>2.3 步骤 3：编写整机组合入口与编译配置<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>分别写入 <code class="docutils literal notranslate"><span class="pre">urdf/robot/openarmx_with_cube.urdf.xacro</span></code>、<code class="docutils literal notranslate"><span class="pre">package.xml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" name="dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" role="tab" tabindex="0">urdf/robot/openarmx_with_cube.urdf.xacro</button><button aria-controls="panel-0-cGFja2FnZS54bWw=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tab" tabindex="-1">package.xml</button><button aria-controls="panel-0-Q01ha2VMaXN0cy50eHQ=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Q01ha2VMaXN0cy50eHQ=" name="Q01ha2VMaXN0cy50eHQ=" role="tab" tabindex="-1">CMakeLists.txt</button></div><div aria-labelledby="tab-0-dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" class="sphinx-tabs-panel group-tab" id="panel-0-dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" name="dXJkZi9yb2JvdC9vcGVuYXJteF93aXRoX2N1YmUudXJkZi54YWNybw==" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;robot</span><span class="w"> </span><span class="na">xmlns:xacro=</span><span class="s">"http://www.ros.org/wiki/xacro"</span><span class="w"> </span><span class="na">name=</span><span class="s">"openarmx_with_black_cube"</span><span class="nt">&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 1. 默认关闭原厂 J8 夹爪并复用官方顶层双臂装配（自动继承全部 ros2_control 参数） --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;xacro:arg</span><span class="w"> </span><span class="na">name=</span><span class="s">"hand"</span><span class="w"> </span><span class="na">default=</span><span class="s">"false"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;xacro:arg</span><span class="w"> </span><span class="na">name=</span><span class="s">"bimanual"</span><span class="w"> </span><span class="na">default=</span><span class="s">"true"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;xacro:include</span><span class="w"> </span><span class="na">filename=</span><span class="s">"$(find openarmx_integrated_description)/urdf/robot/openarmx.urdf.xacro"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="cm">&lt;!-- 2. 引入黑色正方体末端宏，挂载到左右臂第 7 关节连接面 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;xacro:include</span><span class="w"> </span><span class="na">filename=</span><span class="s">"$(find my_custom_ee_description)/urdf/black_cube_macro.xacro"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;xacro:my_black_cube_ee</span>
+<span class="w">    </span><span class="na">connected_to=</span><span class="s">"openarmx_left_link7"</span>
+<span class="w">    </span><span class="na">prefix=</span><span class="s">"openarmx_left_"</span>
+<span class="w">    </span><span class="na">flange_offset_z=</span><span class="s">"0.115"</span>
+<span class="w">    </span><span class="na">cube_size=</span><span class="s">"0.08"</span>
+<span class="w">    </span><span class="na">mass=</span><span class="s">"0.35"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;xacro:my_black_cube_ee</span>
+<span class="w">    </span><span class="na">connected_to=</span><span class="s">"openarmx_right_link7"</span>
+<span class="w">    </span><span class="na">prefix=</span><span class="s">"openarmx_right_"</span>
+<span class="w">    </span><span class="na">flange_offset_z=</span><span class="s">"0.115"</span>
+<span class="w">    </span><span class="na">cube_size=</span><span class="s">"0.08"</span>
+<span class="w">    </span><span class="na">mass=</span><span class="s">"0.35"</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="nt">&lt;/robot&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-cGFja2FnZS54bWw=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-cGFja2FnZS54bWw=" name="cGFja2FnZS54bWw=" role="tabpanel" tabindex="0"><div class="highlight-xml notranslate" data-language="xml"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="cp">&lt;?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?&gt;</span>
+<span class="nt">&lt;package</span><span class="w"> </span><span class="na">format=</span><span class="s">"3"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>my_custom_ee_description<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
+<span class="w">  </span><span class="nt">&lt;description&gt;</span>Custom<span class="w"> </span>8cm<span class="w"> </span>matte-black<span class="w"> </span>cube<span class="w"> </span>end-effector<span class="w"> </span>mounted<span class="w"> </span>on<span class="w"> </span>OpenArmX<span class="w"> </span>J7<span class="w"> </span>flange.<span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"openarmrobot@gmail.com"</span><span class="nt">&gt;</span>OpenArmX<span class="w"> </span>Developer<span class="nt">&lt;/maintainer&gt;</span>
+<span class="w">  </span><span class="nt">&lt;license&gt;</span>Apache-2.0<span class="nt">&lt;/license&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;buildtool_depend&gt;</span>ament_cmake<span class="nt">&lt;/buildtool_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>openarmx_integrated_description<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>openarmx_arm_description<span class="nt">&lt;/exec_depend&gt;</span>
+<span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>xacro<span class="nt">&lt;/exec_depend&gt;</span>
+
+<span class="w">  </span><span class="nt">&lt;export&gt;</span>
+<span class="w">    </span><span class="nt">&lt;build_type&gt;</span>ament_cmake<span class="nt">&lt;/build_type&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/export&gt;</span>
+<span class="nt">&lt;/package&gt;</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-Q01ha2VMaXN0cy50eHQ=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-Q01ha2VMaXN0cy50eHQ=" name="Q01ha2VMaXN0cy50eHQ=" role="tabpanel" tabindex="0"><div class="highlight-cmake notranslate" data-language="cmake"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.8</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">my_custom_ee_description</span><span class="p">)</span>
+
+<span class="nb">find_package</span><span class="p">(</span><span class="s">ament_cmake</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">urdf</span>
+<span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
+<span class="p">)</span>
+
+<span class="nb">ament_package</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="id6">
+<h3>2.4 步骤 4：单包编译与 URDF 树静态校验<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="c1"># 1. 单独编译自定义末端描述包</span>
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--parallel-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>my_custom_ee_description
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="c1"># 2. 展开 Xacro 并使用 check_urdf 验证连杆树与惯量合法性</span>
+xacro<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>my_custom_ee_description<span class="k">)</span>/share/my_custom_ee_description/urdf/robot/openarmx_with_cube.urdf.xacro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hand:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>bimanual:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/openarmx_with_cube.urdf
+check_urdf<span class="w"> </span>/tmp/openarmx_with_cube.urdf
+</pre></div>
+</div>
+<p>终端输出出现 <code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">Parsed</span> <span class="pre">XML</span></code> 且在 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code> 下看到子节点 <code class="docutils literal notranslate"><span class="pre">openarmx_right_black_cube_link</span> <span class="pre">→</span> <span class="pre">openarmx_right_cube_tcp</span></code>（同时原有的 <code class="docutils literal notranslate"><span class="pre">openarmx_right_hand</span></code> 已被干净移除），说明静态模型挂载成功。</p>
+</section>
+<section id="id7">
+<h3>2.5 步骤 5：启动四合一控制栈并驱动黑色正方体移动验证<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>现在直接使用 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> 加载我们的新模型（传入 <code class="docutils literal notranslate"><span class="pre">hand:=false</span></code>、<code class="docutils literal notranslate"><span class="pre">description_package:=my_custom_ee_description</span></code>、<code class="docutils literal notranslate"><span class="pre">description_file:=openarmx_with_cube.urdf.xacro</span></code>）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 终端 1：启动挂载了黑色正方体末端的双臂四合一控制栈与 RViz2</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hand:<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>description_package:<span class="o">=</span>my_custom_ee_description<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>description_file:<span class="o">=</span>openarmx_with_cube.urdf.xacro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>RViz2 打开后，你将直接看到左右臂第 7 关节末端各挂载了一个哑光黑色正方体。接下来打开 <strong>终端 2</strong>，先查询运动前黑色正方体前端面 <code class="docutils literal notranslate"><span class="pre">openarmx_right_cube_tcp</span></code> 相对躯干基座的空间坐标，再发送关节指令让右臂肘部抬起 <code class="docutils literal notranslate"><span class="pre">0.35</span> <span class="pre">rad</span></code>，再次核验 TF 位移：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+
+<span class="c1"># 1. 查看移动前右臂黑色正方体 TCP 在基座系下的空间坐标</span>
+<span class="c1"># 实测初始值约为: Translation: [-0.001, -0.170, 0.042]</span>
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_body_link0<span class="w"> </span>openarmx_right_cube_tcp
+
+<span class="c1"># 2. 发送关节控制指令，驱动右臂第 4 关节抬起 0.35 rad（约 20°）</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/right_forward_position_controller/commands<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [0.0, 0.0, 0.0, 0.35, 0.0, 0.0, 0.0]}"</span>
+
+<span class="c1"># 3. 再次查看移动后黑色正方体 TCP 坐标</span>
+<span class="c1"># 实测移动后约为: Translation: [0.154, -0.170, 0.070]（随第 7 关节向前上方平滑移动约 157.4 mm）</span>
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_body_link0<span class="w"> </span>openarmx_right_cube_tcp
+</pre></div>
+</div>
+<p>如果替换上去的自定义末端不只是一个被动刚体（如相机支架），而是带有电机/气阀的主动执行机构（如自研电动夹爪或灵巧手），还需要为其接入底层硬件通信驱动——请继续阅读最后一章 <a class="reference internal" href="hardware-interface.html"><span class="std std-doc">硬件接口解析与接入</span></a>。</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#openarmx-urdf">1. OpenArmX 模块化 URDF 架构解析</a><a class="h3" href="#id2">1.1 三包解耦目录分工</a><a class="h3" href="#j7">1.2 运动学树与第 7 关节（J7）物理法兰连接面</a><a class="h3" href="#ros2-control">1.3 四块独立 &lt;ros2_control&gt; 硬件块与一键卸载夹爪</a><a class="h2" href="#id3">2. 实战：构建黑色正方体末端包并接入控制栈移动验证</a><a class="h3" href="#id4">2.1 步骤 1：创建独立末端描述功能包</a><a class="h3" href="#cm-xacro">2.2 步骤 2：编写 8 cm 黑色正方体末端 Xacro 宏</a><a class="h3" href="#id5">2.3 步骤 3：编写整机组合入口与编译配置</a><a class="h3" href="#id6">2.4 步骤 4：单包编译与 URDF 树静态校验</a><a class="h3" href="#id7">2.5 步骤 5：启动四合一控制栈并驱动黑色正方体移动验证</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

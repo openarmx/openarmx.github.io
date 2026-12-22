@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Package &amp; Component Guide · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../tutorials/package-guide.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../tutorials/package-guide.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      <span>/</span><a href="index.html">Developer Tutorials</a>
+      <span>/</span>Package &amp; Component Guide
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="package-component-guide">
+<h1>Package &amp; Component Guide<a class="headerlink" href="#package-component-guide" title="Link to this heading">¶</a></h1>
+
+<p>The OpenArmX software ecosystem consists of three cooperating layers: <strong>prebuilt low-level driver packages</strong>, <strong>core ROS 2 control and tooling packages</strong>, and a <strong>standalone desktop control console</strong>. Understanding each package’s boundary and build order makes it easy to locate configuration files, interface definitions, and extension points before writing custom code.</p>
+<hr class="docutils"/>
+<section id="global-workspace-overview">
+<h2>1. Global Workspace Overview<a class="headerlink" href="#global-workspace-overview" title="Link to this heading">¶</a></h2>
+<p>The standard workspace root is <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code>, with all open-source repositories located under <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code>:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>openarmx_ws/
+└── src/
+    ├── openarmx_ros2/             # Core ROS 2 stack (interfaces, dynamics, hardware plugins, controllers, URDF, bringup, MoveIt 2)
+    ├── openarmx_tools/            # 9 bilingual RViz2 panels, Cartesian trajectory gateway, and CLI teach tools
+    ├── openarmx_teleop_vr/        # Pico VR UDP receiver bridge &amp; 250 Hz zero-external-IK real-time Cartesian mapper
+    ├── openarmx_teleop_bimanual/  # Leader–Follower bimanual teleoperation (with Pinocchio gravity compensation)
+    ├── openarmx_teleop_ker/       # Exoskeleton / external joint-input teleoperation package
+    └── openarmx_motor_manager/    # Standalone PySide6 desktop control console (has COLCON_IGNORE; launched directly with Python)
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code> contains a <code class="docutils literal notranslate"><span class="pre">COLCON_IGNORE</span></code> marker file. It is <strong>not</strong> a ROS 2 node and does not participate in <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code>. Instead, it acts as a standalone desktop operations console: it talks directly to SocketCAN via the PyPI <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver</span></code> (<code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0</span></code>) SDK for motor maintenance, and orchestrates the ROS 2 control stack via managed subprocesses.</p>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="core-ros-2-control-stack-src-openarmx-ros2">
+<h2>2. Core ROS 2 Control Stack (<code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/</span></code>)<a class="headerlink" href="#core-ros-2-control-stack-src-openarmx-ros2" title="Link to this heading">¶</a></h2>
+<section id="core-dynamics-hardware-interfaces-openarmx-core">
+<h3>2.1 Core Dynamics &amp; Hardware Interfaces (<code class="docutils literal notranslate"><span class="pre">openarmx_core/</span></code>)<a class="headerlink" href="#core-dynamics-hardware-interfaces-openarmx-core" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package</p></th>
+<th class="head text-left"><p>Source Path</p></th>
+<th class="head text-left"><p>Responsibilities &amp; Key Mechanisms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Core stack metapackage aggregating top-level dependencies</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_interfaces</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_core/openarmx_interfaces</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Defines custom <code class="docutils literal notranslate"><span class="pre">.msg</span></code>, <code class="docutils literal notranslate"><span class="pre">.srv</span></code>, and <code class="docutils literal notranslate"><span class="pre">.action</span></code> interfaces (<code class="docutils literal notranslate"><span class="pre">JointReference7</span></code>, <code class="docutils literal notranslate"><span class="pre">MitFullCommand7</span></code>, <code class="docutils literal notranslate"><span class="pre">TorqueGuardStatus</span></code>, <code class="docutils literal notranslate"><span class="pre">RecoverMotor</span></code>, <code class="docutils literal notranslate"><span class="pre">FollowCartesianTrajectory</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_core/openarmx_control_core</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Fixed-dimension Pinocchio rigid-body dynamics library providing real-time RNEA gravity/Coriolis compensation, joint/torque safety clamping, and critically damped 2nd-order command shaping</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_core/openarmx_hardware</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Decoupled <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> plugins: <code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> (7-DOF arm) and <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> (independent J8 gripper), implementing 250 Hz SocketCAN scheduling, <code class="docutils literal notranslate"><span class="pre">ReceiveEpoch</span></code> freshness checks, temperature/torque/health telemetry, and single-axis fault recovery</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="real-time-controllers-kinematics-plugins-openarmx-controller">
+<h3>2.2 Real-Time Controllers &amp; Kinematics Plugins (<code class="docutils literal notranslate"><span class="pre">openarmx_controller/</span></code>)<a class="headerlink" href="#real-time-controllers-kinematics-plugins-openarmx-controller" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package</p></th>
+<th class="head text-left"><p>Source Path</p></th>
+<th class="head text-left"><p>Responsibilities &amp; Key Mechanisms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_forward_controller</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/openarmx_forward_controller</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Real-time joint forward controller supporting position, atomic position+velocity+acceleration, full 5-term MIT commands, live smooth <code class="docutils literal notranslate"><span class="pre">Kp/Kd</span></code> scaling, and MIT joint/Cartesian trajectory adapters</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_controller</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/openarmx_cartesian_controller</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>In-process 250 Hz real-time Cartesian controller supporting <code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> / <code class="docutils literal notranslate"><span class="pre">TwistStamped</span></code> / <code class="docutils literal notranslate"><span class="pre">WrenchStamped</span></code>, <strong>QP / DLS / FD</strong> solvers, orthogonal nullspace posture damping, and overshoot-free 2nd-order joint shaping</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_trajectory_controller</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/openarmx_cartesian_trajectory_controller</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Multi-waypoint Cartesian trajectory controller supporting <code class="docutils literal notranslate"><span class="pre">strict</span></code> (reject whole goal on any IK/limit violation) and <code class="docutils literal notranslate"><span class="pre">best_effort</span></code> (execute valid prefix with exact diagnostics) validation modes</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/openarmx_controller_mux</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>4-in-1 (<code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code>) automatic controller arbiter switching active controllers within <code class="docutils literal notranslate"><span class="pre">~6–12</span> <span class="pre">ms</span></code> upon incoming commands while locking active trajectory goals against preemption</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_torque_guard</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/openarmx_torque_guard</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Runtime overload torque protection coordinator, trajectory admission gate, and safe-pause recovery module</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">kinematics_interface*</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_controller/third_party/</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Vendored <code class="docutils literal notranslate"><span class="pre">kinematics_interface</span></code>, <code class="docutils literal notranslate"><span class="pre">kinematics_interface_kdl</span></code>, and <code class="docutils literal notranslate"><span class="pre">kinematics_interface_pinocchio</span></code> kinematics plugin libraries</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="modular-robot-description-bringup-motion-planning">
+<h3>2.3 Modular Robot Description, Bringup &amp; Motion Planning<a class="headerlink" href="#modular-robot-description-bringup-motion-planning" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package</p></th>
+<th class="head text-left"><p>Source Path</p></th>
+<th class="head text-left"><p>Responsibilities &amp; Key Mechanisms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_arm_description</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_description/openarmx_arm_description</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Pure 7-DOF arm CAD meshes, inertials, joint limits, and <code class="docutils literal notranslate"><span class="pre">arm.ros2_control.xacro</span></code> (zero gripper links; terminates cleanly at <code class="docutils literal notranslate"><span class="pre">link7</span></code> flange)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_gripper_description</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_description/openarmx_gripper_description</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Pluggable J8 parallel gripper model and <code class="docutils literal notranslate"><span class="pre">gripper.ros2_control.xacro</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_description/openarmx_integrated_description</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Torso base (<code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code>), dynamic single/bimanual &amp; with/without-gripper Xacro assemblies, and clean default RViz config</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_bringup</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_bringup</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Unified entry point <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code>, atomic left/right arm &amp; gripper YAML synthesizer, and staged controller activation</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config</span></code></p></td>
+<td class="text-left" data-label="Source Path"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2/openarmx_bimanual_moveit_config</span></code></p></td>
+<td class="text-left" data-label="Responsibilities &amp; Key Mechanisms"><p>Dual-arm MoveIt 2 planning configuration (SRDF, OMPL, mirror-symmetric named postures, and <code class="docutils literal notranslate"><span class="pre">move_group_v2.launch.py</span></code>)</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="bilingual-rviz2-panels-tooling-suite-src-openarmx-tools">
+<h2>3. Bilingual RViz2 Panels &amp; Tooling Suite (<code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code>)<a class="headerlink" href="#bilingual-rviz2-panels-tooling-suite-src-openarmx-tools" title="Link to this heading">¶</a></h2>
+<p>To keep the default RViz2 workspace uncluttered, none of the <strong>9 custom RViz2 panels</strong> load automatically at startup. Add any panel on demand via <strong>Panels → Add New Panel</strong> in RViz2; every panel features a live <strong><code class="docutils literal notranslate"><span class="pre">CN</span> <span class="pre">/</span> <span class="pre">EN</span></code></strong> toggle in its header:</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package</p></th>
+<th class="head text-left"><p>Type</p></th>
+<th class="head text-left"><p>Core Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_joint_slider_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Dual-arm 7-DOF + gripper sliders, real-time KDL ghost preview, and <code class="docutils literal notranslate"><span class="pre">Hands</span> <span class="pre">Up</span></code> / <code class="docutils literal notranslate"><span class="pre">Home</span></code> preset postures</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_gripper_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Left / Right / Dual synchronized gripper width control (<code class="docutils literal notranslate"><span class="pre">0–44</span> <span class="pre">mm</span></code>), compatible with both Topic and Action backends</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_jog_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>250 Hz <code class="docutils literal notranslate"><span class="pre">XYZ</span> <span class="pre">/</span> <span class="pre">RPY</span></code> Cartesian jogging with Base / Tool frame selection and 3D interactive axis highlighting</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_trajectory_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Visual multi-waypoint Cartesian trajectory editor, single/dual-arm execution, and JSON waypoint import/export</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_moveit_goal_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>MoveIt 2 named posture execution, velocity scaling, and automated burn-in soak testing</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_kp_kd_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Smooth online <code class="docutils literal notranslate"><span class="pre">Kp</span> <span class="pre">/</span> <span class="pre">Kd</span></code> stiffness/damping slider tuning in MIT mode with mode safety gating</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_motor_load_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Live torque load bars, temperatures, fault decoding, and single-axis recovery buttons across all 16 motors</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_repeatability_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Waypoint teaching, multi-cycle automated repeatability runs, and CSV error report export</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_ik_control_panel</span></code></p></td>
+<td class="text-left" data-label="Type"><p>RViz2 Panel</p></td>
+<td class="text-left" data-label="Core Function"><p>Latched VR teleoperation enable override switch (defaults safely to <code class="docutils literal notranslate"><span class="pre">OFF</span></code> on startup)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_trajectory_adapter</span></code> / <code class="docutils literal notranslate"><span class="pre">_action</span></code></p></td>
+<td class="text-left" data-label="Type"><p>Background Gateway</p></td>
+<td class="text-left" data-label="Core Function"><p>3-tier Cartesian trajectory validation and execution gateway (launched automatically in unified and trajectory modes)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_teach</span></code></p></td>
+<td class="text-left" data-label="Type"><p>CLI Tool</p></td>
+<td class="text-left" data-label="Core Function"><p>Terminal-based joint trajectory recording and playback scripts</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="teleoperation-desktop-console-low-level-drivers">
+<h2>4. Teleoperation, Desktop Console &amp; Low-Level Drivers<a class="headerlink" href="#teleoperation-desktop-console-low-level-drivers" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Module / Package</p></th>
+<th class="head text-left"><p>Location / Distribution</p></th>
+<th class="head text-left"><p>Core Function</p></th>
+<th class="head text-left"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_vr/</span></code></p></td>
+<td class="text-left" data-label="Core Function"><p>Listens on UDP port <code class="docutils literal notranslate"><span class="pre">5100</span></code> for Pico VR controller pose/trigger/grip packets, validates monotonic timestamps, and publishes ROS 2 topics</p></td>
+<td class="text-left" data-label="Reference"><p><a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start (VR Teleop)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_vr_adapter</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_vr/</span></code></p></td>
+<td class="text-left" data-label="Core Function"><p><code class="docutils literal notranslate"><span class="pre">vr_cartesian_rt_mapper</span></code> node: Grip clutch anchoring, 0.3 s soft-start ramp, single-frame tracking-jump latch, mapping relative motion to 250 Hz Cartesian controller &amp; grippers</p></td>
+<td class="text-left" data-label="Reference"><p><a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start (VR Teleop)</span></a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bimanual</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_bimanual/</span></code></p></td>
+<td class="text-left" data-label="Core Function"><p>Direct Leader–Follower bimanual teleoperation with Pinocchio gravity compensation</p></td>
+<td class="text-left" data-label="Reference"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_bimanual/README.md</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_teleop_ker</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_ker/</span></code></p></td>
+<td class="text-left" data-label="Core Function"><p>Exoskeleton (USB / Wi-Fi) joint-space teleoperation mapper</p></td>
+<td class="text-left" data-label="Reference"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_teleop_ker/README.md</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p><code class="docutils literal notranslate"><span class="pre">src/openarmx_motor_manager/</span></code></p></td>
+<td class="text-left" data-label="Core Function"><p>PySide6 multi-robot desktop console (CAN status, read-only motor check &amp; live monitor, safe go-home, internal motor parameter tuning, Basic/Advanced ROS stack &amp; VR launcher)</p></td>
+<td class="text-left" data-label="Reference"><p><a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx-can</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p>System <code class="docutils literal notranslate"><span class="pre">.deb</span></code> package</p></td>
+<td class="text-left" data-label="Core Function"><p>Prebuilt C++17 SocketCAN &amp; motor protocol shared libraries (<code class="docutils literal notranslate"><span class="pre">libopenarmx_can.so</span></code> / <code class="docutils literal notranslate"><span class="pre">liboribot_motor.so</span></code>) linked by <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code></p></td>
+<td class="text-left" data-label="Reference"><p><a class="reference internal" href="../installation/index.html"><span class="std std-doc">Installation &amp; Setup</span></a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Module / Package"><p><code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver</span></code></p></td>
+<td class="text-left" data-label="Location / Distribution"><p>PyPI package (<code class="docutils literal notranslate"><span class="pre">&gt;=2.0.0</span></code>)</p></td>
+<td class="text-left" data-label="Core Function"><p>Python motor communication &amp; parameter SDK installed via <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">"openarmx-arm-driver&gt;=2.0.0"</span></code>, used by <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/</span></code></p></td>
+<td class="text-left" data-label="Reference"><p><a class="reference internal" href="../installation/index.html"><span class="std std-doc">Installation &amp; Setup</span></a></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="layered-build-dependencies-throttled-rebuild-tips">
+<h2>5. Layered Build Dependencies &amp; Throttled Rebuild Tips<a class="headerlink" href="#layered-build-dependencies-throttled-rebuild-tips" title="Link to this heading">¶</a></h2>
+<p>During secondary development, <strong>avoid rebuilding the entire workspace with unconstrained parallelism</strong> (compiling heavy C++ templates and Pinocchio headers across all cores simultaneously can saturate CPU and RAM). Instead, rebuild individual packages with <code class="docutils literal notranslate"><span class="pre">--packages-select</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>Foundation Layers (build in order on a clean workspace)</strong>:</p>
+<ul class="simple">
+<li><p>Layer 1: <code class="docutils literal notranslate"><span class="pre">openarmx_interfaces</span></code>, <code class="docutils literal notranslate"><span class="pre">kinematics_interface</span></code></p></li>
+<li><p>Layer 2: <code class="docutils literal notranslate"><span class="pre">openarmx_control_core</span></code>, <code class="docutils literal notranslate"><span class="pre">kinematics_interface_kdl</span></code>, <code class="docutils literal notranslate"><span class="pre">kinematics_interface_pinocchio</span></code></p></li>
+<li><p>Layer 3: <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> and controller packages (<code class="docutils literal notranslate"><span class="pre">openarmx_forward_controller</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_controller</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_trajectory_controller</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_torque_guard</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Leaf Packages (fast single-package rebuild anytime)</strong>:</p>
+<ul class="simple">
+<li><p>Descriptions &amp; configs: <code class="docutils literal notranslate"><span class="pre">openarmx_arm_description</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_gripper_description</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_bringup</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_bimanual_moveit_config</span></code></p></li>
+<li><p>Tools &amp; teleop: any single RViz2 panel under <code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bridge_vr</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_vr_adapter</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_bimanual</span></code>, <code class="docutils literal notranslate"><span class="pre">openarmx_teleop_ker</span></code></p></li>
+</ul>
+</li>
+</ol>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Recommended 2-thread single-package rebuild command (fast and responsive)</span>
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--parallel-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>&lt;your_package_name&gt;<span class="w"> </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#global-workspace-overview">1. Global Workspace Overview</a><a class="h2" href="#core-ros-2-control-stack-src-openarmx-ros2">2. Core ROS 2 Control Stack ( src/openarmx_ros2/ )</a><a class="h3" href="#core-dynamics-hardware-interfaces-openarmx-core">2.1 Core Dynamics &amp; Hardware Interfaces ( openarmx_core/ )</a><a class="h3" href="#real-time-controllers-kinematics-plugins-openarmx-controller">2.2 Real-Time Controllers &amp; Kinematics Plugins ( openarmx_controller/ )</a><a class="h3" href="#modular-robot-description-bringup-motion-planning">2.3 Modular Robot Description, Bringup &amp; Motion Planning</a><a class="h2" href="#bilingual-rviz2-panels-tooling-suite-src-openarmx-tools">3. Bilingual RViz2 Panels &amp; Tooling Suite ( src/openarmx_tools/ )</a><a class="h2" href="#teleoperation-desktop-console-low-level-drivers">4. Teleoperation, Desktop Console &amp; Low-Level Drivers</a><a class="h2" href="#layered-build-dependencies-throttled-rebuild-tips">5. Layered Build Dependencies &amp; Throttled Rebuild Tips</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

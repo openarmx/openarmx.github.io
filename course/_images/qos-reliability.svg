@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="340" viewBox="0 0 900 340" font-family="system-ui,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title>QoS 可靠性策略的发布与订阅匹配关系</title>
+<rect width="900" height="340" fill="#f6f9fd"/>
+<text x="567" y="45" text-anchor="middle" font-size="22" font-weight="600" fill="#142e4e" >订阅者请求的可靠性</text>
+<text x="139" y="107" text-anchor="middle" font-size="21" font-weight="600" fill="#142e4e" >发布者提供</text>
+<text x="405" y="107" text-anchor="middle" font-size="22" font-weight="600" fill="#165aca" >Reliable</text>
+<text x="139" y="184" text-anchor="middle" font-size="22" font-weight="600" fill="#165aca" >Reliable</text>
+<rect x="254" y="136" width="302" height="82" rx="10" fill="#def5ed" stroke="none" stroke-width="1.5"/>
+<circle cx="343" cy="177" r="14" fill="#007765" stroke="#007765" stroke-width="0"/>
+<polyline points="336,177 341,182 350,172" fill="none" stroke="#fff" stroke-width="3" />
+<text x="429" y="185" text-anchor="middle" font-size="23" font-weight="600" fill="#007765" >可匹配</text>
+<rect x="570" y="136" width="302" height="82" rx="10" fill="#def5ed" stroke="none" stroke-width="1.5"/>
+<circle cx="659" cy="177" r="14" fill="#007765" stroke="#007765" stroke-width="0"/>
+<polyline points="652,177 657,182 666,172" fill="none" stroke="#fff" stroke-width="3" />
+<text x="745" y="185" text-anchor="middle" font-size="23" font-weight="600" fill="#007765" >可匹配</text>
+<text x="721" y="107" text-anchor="middle" font-size="22" font-weight="600" fill="#165aca" >Best Effort</text>
+<text x="139" y="278" text-anchor="middle" font-size="22" font-weight="600" fill="#165aca" >Best Effort</text>
+<rect x="254" y="230" width="302" height="82" rx="10" fill="#ffe7e8" stroke="none" stroke-width="1.5"/>
+<circle cx="343" cy="271" r="14" fill="#bb3847" stroke="#bb3847" stroke-width="0"/>
+<polyline points="338,266 348,276" fill="none" stroke="#fff" stroke-width="3" />
+<polyline points="338,276 348,266" fill="none" stroke="#fff" stroke-width="3" />
+<text x="429" y="279" text-anchor="middle" font-size="23" font-weight="600" fill="#bb3847" >不兼容</text>
+<rect x="570" y="230" width="302" height="82" rx="10" fill="#def5ed" stroke="none" stroke-width="1.5"/>
+<circle cx="659" cy="271" r="14" fill="#007765" stroke="#007765" stroke-width="0"/>
+<polyline points="652,271 657,276 666,266" fill="none" stroke="#fff" stroke-width="3" />
+<text x="745" y="279" text-anchor="middle" font-size="23" font-weight="600" fill="#007765" >可匹配</text>
+</svg>

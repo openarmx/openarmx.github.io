@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Installation &amp; Setup · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../installation/index.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../installation/index.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation &amp; Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      
+      <span>/</span>Installation &amp; Setup
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="installation-setup">
+<h1>Installation &amp; Setup<a class="headerlink" href="#installation-setup" title="Link to this heading">¶</a></h1>
+
+<section id="user-prepared-items">
+<h2>📦 User-Prepared Items<a class="headerlink" href="#user-prepared-items" title="Link to this heading">¶</a></h2>
+<p>Prepare the following items before unboxing OpenArmX.</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>#</p></th>
+<th class="head text-center"><p>Item</p></th>
+<th class="head text-center"><p>Photo</p></th>
+<th class="head text-center"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center" data-label="#"><p>1</p></td>
+<td class="text-center" data-label="Item"><p><strong>Heavy-Duty C-Clamps</strong></p></td>
+<td class="text-center" data-label="Photo"><p><img alt="C-clamp" decoding="async" height="497" loading="lazy" src="../_images/hw_g_clamp.webp?v=6.1.4" width="720"/></p></td>
+<td class="text-center" data-label="Notes"><p><strong>At least 2</strong>, to clamp the robot base plate firmly to a workbench</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="#"><p>2</p></td>
+<td class="text-center" data-label="Item"><p><strong>Monitor</strong></p></td>
+<td class="text-center" data-label="Photo"><p><img alt="Monitor" decoding="async" height="701" loading="lazy" src="../_images/hw_monitor.webp?v=6.1.4" width="720"/></p></td>
+<td class="text-center" data-label="Notes"><p>For RViz2 visualization and commissioning</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="#"><p>3</p></td>
+<td class="text-center" data-label="Item"><p><strong>HDMI Cable</strong></p></td>
+<td class="text-center" data-label="Photo"><p><img alt="HDMI cable" decoding="async" height="480" loading="lazy" src="../_images/hw_hdmi.webp?v=6.1.4" width="720"/></p></td>
+<td class="text-center" data-label="Notes"><p>Connects the host PC to the monitor</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="#"><p>4</p></td>
+<td class="text-center" data-label="Item"><p><strong>Keyboard &amp; Mouse</strong></p></td>
+<td class="text-center" data-label="Photo"><p><img alt="Keyboard and mouse" decoding="async" height="278" loading="lazy" src="../_images/hw_keyboard_mouse.webp?v=6.1.4" width="720"/></p></td>
+<td class="text-center" data-label="Notes"><p>For operating the Ubuntu control PC</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<hr class="docutils"/>
+<section id="unboxing-visual-inspection-guide">
+<h2>🎯 Unboxing &amp; Visual Inspection Guide<a class="headerlink" href="#unboxing-visual-inspection-guide" title="Link to this heading">¶</a></h2>
+<p>Follow these steps systematically from unboxing to initial verification before applying power.</p>
+<section id="preparation-principles">
+<h3>⚠️ Preparation Principles<a class="headerlink" href="#preparation-principles" title="Link to this heading">¶</a></h3>
+<p><strong>Rule</strong>: Inspect first, power on last; static checks before motion.</p>
+<ul class="simple">
+<li><p><strong>Workbench</strong>: Clean, dry, level, and rigid table capable of supporting dynamic loads</p></li>
+<li><p><strong>Lifting</strong>: Always lift by the central torso column and base structure — <strong>never lift by cables or individual arm links</strong></p></li>
+<li><p><strong>Power</strong>: Keep the 48 V power supply disconnected until mechanical mounting and inspection are complete</p></li>
+</ul>
+</section>
+<section id="packing-list-visual-check">
+<h3>📝 Packing List &amp; Visual Check<a class="headerlink" href="#packing-list-visual-check" title="Link to this heading">¶</a></h3>
+<p>Unpack and inspect each item against the checklist below.</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>#</p></th>
+<th class="head text-center"><p>Component</p></th>
+<th class="head text-center"><p>Photo</p></th>
+<th class="head text-center"><p>Qty</p></th>
+<th class="head text-left"><p>Inspection Points</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center" data-label="#"><p>1</p></td>
+<td class="text-center" data-label="Component"><p>Shipping Case</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="Shipping case" decoding="async" height="433" loading="lazy" src="../_images/hw_box.webp?v=6.1.4" width="577"/></p></td>
+<td class="text-center" data-label="Qty"><p>1</p></td>
+<td class="text-left" data-label="Inspection Points"><p>No severe exterior punctures, moisture, or crushing</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="#"><p>2</p></td>
+<td class="text-center" data-label="Component"><p>OpenArmX Robot Body</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="Robot body" decoding="async" height="577" loading="lazy" src="../_images/hw_robot_body.webp?v=6.1.4" width="433"/></p></td>
+<td class="text-center" data-label="Qty"><p>1</p></td>
+<td class="text-left" data-label="Inspection Points"><p>No structural deformation, cracks, or deep scratches</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="#"><p>3</p></td>
+<td class="text-center" data-label="Component"><p>48 V Power Supply</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="48V power supply" decoding="async" height="577" loading="lazy" src="../_images/hw_power_48v.webp?v=6.1.4" width="433"/></p></td>
+<td class="text-center" data-label="Qty"><p>1</p></td>
+<td class="text-left" data-label="Inspection Points"><p>Voltage rating matches label; AC/DC cords intact</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="#"><p>4</p></td>
+<td class="text-center" data-label="Component"><p>PCAN-USB Adapters</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="PCAN-USB" decoding="async" height="577" loading="lazy" src="../_images/hw_pcan_usb.webp?v=6.1.4" width="433"/></p></td>
+<td class="text-center" data-label="Qty"><p>2 / 1</p></td>
+<td class="text-left" data-label="Inspection Points"><p>USB contacts clean, straight, and free of corrosion</p></td>
+</tr>
+<tr class="row-even"><td class="text-center" data-label="#"><p>5</p></td>
+<td class="text-center" data-label="Component"><p>CAN Communication Cables</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="CAN cables" decoding="async" height="433" loading="lazy" src="../_images/hw_can_cables.webp?v=6.1.4" width="577"/></p></td>
+<td class="text-center" data-label="Qty"><p>2</p></td>
+<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Pre-installed on the robot body!</span> ⚠️ <strong>Unpack carefully to avoid tangling</strong>; connectors latched and jackets unpinched</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center" data-label="#"><p>6</p></td>
+<td class="text-center" data-label="Component"><p>Main Power Harness</p></td>
+<td class="text-center" data-label="Photo"><p><img alt="Power harness" decoding="async" height="577" loading="lazy" src="../_images/hw_power_cable.webp?v=6.1.4" width="433"/></p></td>
+<td class="text-center" data-label="Qty"><p>1</p></td>
+<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Pre-installed on the robot body!</span> Check plugs for bent pins, scorching, or jacket wear</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="unboxing-video">
+<h3>📦 Unboxing Video<a class="headerlink" href="#unboxing-video" title="Link to this heading">¶</a></h3>
+<div style="margin: 14px 0 22px 0;">
+<iframe allowfullscreen="true" loading="lazy" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116244665602469&amp;bvid=BV182wRz4EHr&amp;cid=36769497523&amp;p=1&amp;autoplay=0" style="width: 100%; height: 500px; border: 0; border-radius: 10px;" title="OpenArmX Unboxing Video">
+</iframe>
+</div></section>
+<section id="hardware-wiring-video">
+<h3>Hardware Wiring Video<a class="headerlink" href="#hardware-wiring-video" title="Link to this heading">¶</a></h3>
+<div style="margin: 14px 0 22px 0;">
+<iframe allowfullscreen="true" loading="lazy" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247886895798&amp;bvid=BV1T8wYzfEDa&amp;cid=36779855070&amp;p=1&amp;autoplay=0" style="width: 100%; height: 500px; border: 0; border-radius: 10px;" title="OpenArmX Hardware Wiring Video">
+</iframe>
+</div><p>ℹ️ Notice any shipping damage? Stop immediately and <strong>do not power on</strong>. Photograph the affected area, shipping case, and serial-number label, keep everything as-is, and contact <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">Technical Support</span></a>.</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="system-requirements">
+<h2>System Requirements<a class="headerlink" href="#system-requirements" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Item</p></th>
+<th class="head text-left"><p>Recommended Configuration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Item"><p>Operating System</p></td>
+<td class="text-left" data-label="Recommended Configuration"><p>Ubuntu 22.04 LTS (<code class="docutils literal notranslate"><span class="pre">x86_64</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Item"><p>ROS 2 Distribution</p></td>
+<td class="text-left" data-label="Recommended Configuration"><p>ROS 2 Humble Hawksbill (<code class="docutils literal notranslate"><span class="pre">ros-humble-desktop</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Item"><p>Communication Bus</p></td>
+<td class="text-left" data-label="Recommended Configuration"><p>Linux SocketCAN (CAN 2.0 at <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">Mbps</span></code>; bimanual setup uses 2 channels: <code class="docutils literal notranslate"><span class="pre">can1</span></code> for left arm, <code class="docutils literal notranslate"><span class="pre">can0</span></code> for right arm by default)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Item"><p>Python Runtime</p></td>
+<td class="text-left" data-label="Recommended Configuration"><p>Python 3.10+ (<code class="docutils literal notranslate"><span class="pre">PySide6</span></code> and PyPI driver package <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver&gt;=2.0.0</span></code> for the desktop console)</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="workspace-directory-layout">
+<h2>Workspace Directory Layout<a class="headerlink" href="#workspace-directory-layout" title="Link to this heading">¶</a></h2>
+<p>The standard workspace root is <code class="docutils literal notranslate"><span class="pre">openarmx_ws</span></code>, with all open-source repositories cloned inside <code class="docutils literal notranslate"><span class="pre">openarmx_ws/src/</span></code>:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>openarmx_ws/
+└── src/
+    ├── openarmx_ros2/             # Core ROS 2 stack (includes openarmx-can_2.0.0_amd64.deb at repo root)
+    │   ├── openarmx_core/         # openarmx_interfaces / openarmx_control_core / openarmx_hardware
+    │   ├── openarmx_description/  # Decoupled arm / gripper / integrated URDFs and CAD meshes
+    │   ├── openarmx_controller/   # 4-in-1 mux, joint RT, 250 Hz Cartesian RT, and Cartesian trajectory controllers
+    │   ├── openarmx_bringup/      # Simulation &amp; real-hardware launch orchestration and controller YAMLs
+    │   └── openarmx_bimanual_moveit_config/  # MoveIt 2 dual-arm motion planning configuration
+    ├── openarmx_tools/            # Bilingual RViz2 panels, Cartesian trajectory gateway, jog interlock, and teach CLI
+    ├── openarmx_motor_manager/    # PySide6 desktop control console (contains COLCON_IGNORE)
+    ├── openarmx_teleop_bimanual/  # Leader–Follower bimanual teleoperation (with gravity compensation)
+    ├── openarmx_teleop_vr/        # Pico VR UDP receiver bridge &amp; 250 Hz Cartesian mapper
+    └── openarmx_teleop_ker/       # Exoskeleton / external input teleoperation package
+</pre></div>
+</div>
+</section>
+<section id="clone-source-repositories">
+<h2>Clone Source Repositories<a class="headerlink" href="#clone-source-repositories" title="Link to this heading">¶</a></h2>
+<p>Create the workspace, clone <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> on branch <strong><code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code></strong>, and import the companion repositories (<code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> and <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code>) with <code class="docutils literal notranslate"><span class="pre">vcs</span> <span class="pre">import</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
+
+<span class="c1"># 1. Clone the core ROS 2 control stack (includes openarmx-can_2.0.0_amd64.deb and openarmx.repos)</span>
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span><span class="m">6</span>.1_basic<span class="w"> </span>https://github.com/openarmx/openarmx_ros2.git
+
+<span class="c1"># 2. Import companion base repositories (openarmx_tools, openarmx_motor_manager)</span>
+<span class="c1"># Install vcstool first if needed: sudo apt install -y python3-vcstool</span>
+vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default GitHub branch of <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> is <code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>, so always keep <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">6.1_basic</span></code> when cloning <strong>OpenArmX V6.1</strong>. Optional teleoperation repositories (bimanual leader–follower, Pico VR teleop, exoskeleton teleop) can be cloned on demand from the <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub Organization</a>.</p>
+</div>
+</section>
+<section id="install-low-level-driver-packages">
+<h2>Install Low-Level Driver Packages<a class="headerlink" href="#install-low-level-driver-packages" title="Link to this heading">¶</a></h2>
+<p>Before building the ROS 2 workspace or launching the desktop console, install both the C++ <code class="docutils literal notranslate"><span class="pre">.deb</span></code> driver library and the Python SDK package:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 1. Install the prebuilt C++ SocketCAN &amp; motor protocol library shipped inside openarmx_ros2</span>
+sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>~/openarmx_ws/src/openarmx_ros2/openarmx-can_2.0.0_amd64.deb
+
+<span class="c1"># 2. Install the Python motor driver SDK from PyPI (v2.0.0+ pulls in python-can and PyYAML automatically)</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"openarmx-arm-driver&gt;=2.0.0"</span>
+</pre></div>
+</div>
+</section>
+<section id="install-ros-2-dependencies-build-the-workspace">
+<h2>Install ROS 2 Dependencies &amp; Build the Workspace<a class="headerlink" href="#install-ros-2-dependencies-build-the-workspace" title="Link to this heading">¶</a></h2>
+<p>Install system ROS 2 dependencies with <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> and build the workspace with <code class="docutils literal notranslate"><span class="pre">colcon</span></code>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+<span class="c1"># Install ROS 2 dependencies (skip openarmx_can, which is provided by the local .deb package)</span>
+rosdep<span class="w"> </span>update
+rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>--skip-keys<span class="w"> </span>openarmx_can<span class="w"> </span>-r<span class="w"> </span>-y
+
+<span class="c1"># Build ROS 2 packages (throttling concurrency prevents CPU/RAM exhaustion on template-heavy C++ targets)</span>
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--parallel-workers<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cmake-args<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>-DBUILD_TESTING<span class="o">=</span>OFF
+
+<span class="c1"># Source the built workspace overlay</span>
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+<p>To run the <strong>OpenArmX Manager</strong> desktop control console, install its Python UI requirements (no virtual environment or <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> needed):</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src/openarmx_motor_manager
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>Read the <a class="reference internal" href="../safety/index.html"><span class="std std-doc">Safety Notice</span></a> before powering on real hardware, or head straight to <a class="reference internal" href="../tutorials/quick-start.html"><span class="std std-doc">Quick Start</span></a> to try OpenArmX in simulation first.</p>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#user-prepared-items">📦 User-Prepared Items</a><a class="h2" href="#unboxing-visual-inspection-guide">🎯 Unboxing &amp; Visual Inspection Guide</a><a class="h3" href="#preparation-principles">⚠️ Preparation Principles</a><a class="h3" href="#packing-list-visual-check">📝 Packing List &amp; Visual Check</a><a class="h3" href="#unboxing-video">📦 Unboxing Video</a><a class="h3" href="#hardware-wiring-video">Hardware Wiring Video</a><a class="h2" href="#system-requirements">System Requirements</a><a class="h2" href="#workspace-directory-layout">Workspace Directory Layout</a><a class="h2" href="#clone-source-repositories">Clone Source Repositories</a><a class="h2" href="#install-low-level-driver-packages">Install Low-Level Driver Packages</a><a class="h2" href="#install-ros-2-dependencies-build-the-workspace">Install ROS 2 Dependencies &amp; Build the Workspace</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

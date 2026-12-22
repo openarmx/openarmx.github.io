@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Chapter 7 · ROS 2 Communication · OpenArmX Fundamentals Course</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="Site">
+    <a href="../../index.html" >Developer Docs</a>
+    <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../../course/stage2/07-ros2-communication.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage2/07-ros2-communication.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
+    <a class="back" href="../../course/index.html">Course Overview</a>
+    <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">Chapter 2 · CAN Bus &amp; SocketCAN Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">Chapter 3 · Python SDK Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">Chapter 4 · Arm Fundamentals &amp; Coordinate Frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">Chapter 5 · Forward &amp; Inverse Kinematics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">Chapter 6 · Trajectories &amp; Real-Time Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Stage 2: ROS 2 &amp; Arm Integration</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Chapter 7 · ROS 2 Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-urdf-tf-robot-model.html">Chapter 8 · URDF, TF &amp; Robot Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-ros2-openarmx-integration.html">Chapter 9 · ROS 2 &amp; OpenArmX Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../course/index.html">Fundamentals Course</a>
+      
+      <span>/</span>Chapter 7 · ROS 2 Communication
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-7-ros-2-communication">
+<h1>Chapter 7 · ROS 2 Communication<a class="headerlink" href="#chapter-7-ros-2-communication" title="Link to this heading">¶</a></h1>
+<p>In Chapter 3, a single standalone Python script using <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code> moved our actuators smoothly. If pure Python can talk to motors directly, <strong>why do robotics teams worldwide build on ROS 2 (Robot Operating System 2)?</strong></p>
+<p>Using live OpenArmX nodes and topics as concrete examples, this chapter demystifies <strong>Nodes, Topics, Services, Actions, QoS, and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code></strong>.</p>
+<hr class="docutils"/>
+<section id="why-complex-robots-require-ros-2">
+<h2>7.1 Why Complex Robots Require ROS 2<a class="headerlink" href="#why-complex-robots-require-ros-2" title="Link to this heading">¶</a></h2>
+<p>Suppose you are building a bimanual laundry-folding robot or an immersive VR data-collection rig on OpenArmX. Your computer must run five workloads <strong>simultaneously</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Hard Real-Time Motor Loop (<code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code>, strict <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code> deadline)</strong>: Exchange CAN frames for 16 actuators and evaluate Pinocchio RNEA gravity compensation;</p></li>
+<li><p><strong>High-Rate Sensors (<code class="docutils literal notranslate"><span class="pre">60–90</span> <span class="pre">Hz</span></code>)</strong>: Capture RGB-D streams from head and dual-wrist cameras or UDP pose packets from a Pico VR headset;</p></li>
+<li><p><strong>Kinematics &amp; Self-Collision Checking (Multi-threaded C++)</strong>: Solve 7-DOF IK and verify that left and right forearms never collide in front of the chest;</p></li>
+<li><p><strong>AI Policy Inference (Python / PyTorch on GPU)</strong>: Run object detection or a Vision-Language-Action (VLA) policy;</p></li>
+<li><p><strong>3D Visualization &amp; Safety Telemetry</strong>: Render real-time 3D robot poses and monitor winding temperatures and overload torques.</p></li>
+</ol>
+<p>Stuffing all five tasks into <strong>one single Python <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True</span></code> loop</strong> is disastrous: a <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">ms</span></code> camera frame stall or <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ms</span></code> neural-network pass immediately starves the <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code> motor loop!</p>
+<p><strong>ROS 2 (OpenArmX runs on Ubuntu 22.04 LTS + ROS 2 Humble)</strong> solves this as a <strong>distributed robotics middleware</strong> built over decentralized <strong>DDS (Data Distribution Service)</strong>: each workload runs as an isolated OS process (<strong>Node</strong>), allowing C++ real-time controllers and Python AI policies to exchange typed data asynchronously without blocking one another.</p>
+</section>
+<hr class="docutils"/>
+<section id="nodes-specialized-workstations">
+<h2>7.2 Nodes: Specialized Workstations<a class="headerlink" href="#nodes-specialized-workstations" title="Link to this heading">¶</a></h2>
+<p>In ROS 2, <strong>a Node is an independent executable focused on doing one job well</strong>. Launch the OpenArmX 4-in-1 simulation stack:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/openarmx_ws/install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>execution:<span class="o">=</span>unified
+</pre></div>
+</div>
+<p>In a second terminal, run <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> to see the active workstations:</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Core Node</p></th>
+<th class="head text-center"><p>Language</p></th>
+<th class="head text-left"><p>Dedicated Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Core Node"><p><code class="docutils literal notranslate"><span class="pre">/controller_manager</span></code></p></td>
+<td class="text-center" data-label="Language"><p>C++</p></td>
+<td class="text-left" data-label="Dedicated Role"><p><strong><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> real-time supervisor</strong> driving <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> hardware read/write and controller <code class="docutils literal notranslate"><span class="pre">update()</span></code> ticks</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Core Node"><p><code class="docutils literal notranslate"><span class="pre">/robot_state_publisher</span></code></p></td>
+<td class="text-center" data-label="Language"><p>C++</p></td>
+<td class="text-left" data-label="Dedicated Role"><p><strong>Spatial TF broadcaster</strong> combining <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> with URDF to publish the 3D TF2 coordinate tree</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Core Node"><p><code class="docutils literal notranslate"><span class="pre">/left_controller_mux</span></code> / <code class="docutils literal notranslate"><span class="pre">/right_controller_mux</span></code></p></td>
+<td class="text-center" data-label="Language"><p>C++</p></td>
+<td class="text-left" data-label="Dedicated Role"><p><strong>4-in-1 automatic arbiter</strong> switching active controllers in <code class="docutils literal notranslate"><span class="pre">~6–12</span> <span class="pre">ms</span></code> based on incoming command channels</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Core Node"><p><code class="docutils literal notranslate"><span class="pre">/left_cartesian_controller</span></code> / <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller</span></code></p></td>
+<td class="text-center" data-label="Language"><p>C++</p></td>
+<td class="text-left" data-label="Dedicated Role"><p><strong>250 Hz Cartesian RT controller</strong> running <code class="docutils literal notranslate"><span class="pre">QP</span> <span class="pre">/</span> <span class="pre">DLS</span> <span class="pre">/</span> <span class="pre">FD</span></code> redundant IK and 2nd-order critically damped shaping</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Core Node"><p><code class="docutils literal notranslate"><span class="pre">/rviz2</span></code></p></td>
+<td class="text-center" data-label="Language"><p>C++</p></td>
+<td class="text-left" data-label="Dedicated Role"><p><strong>3D visualizer</strong> rendering live robot links and coordinate frames</p></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="align-default" id="id1">
+<img alt="Diagram showing joint_state_broadcaster publishing /joint_states while robot_state_publisher, ros2 bag, and user scripts subscribe concurrently" decoding="async" height="399" loading="lazy" src="../_images/ros-pubsub.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">One publisher (/joint_states) fans out seamlessly to multiple independent subscribers without coupling.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Inspect any node’s publishers, subscribers, services, and actions via:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>info<span class="w"> </span>/left_cartesian_controller
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="choosing-between-topics-services-and-actions">
+<h2>7.3 Choosing Between Topics, Services, and Actions<a class="headerlink" href="#choosing-between-topics-services-and-actions" title="Link to this heading">¶</a></h2>
+<p>Nodes communicate using three core patterns:</p>
+<figure class="align-default" id="id2">
+<img alt="Comparison diagram showing continuous Topic streams, synchronous request-response Services, and long-running Actions with periodic feedback" decoding="async" height="532" loading="lazy" src="../_images/ros2-communication.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">Topics stream continuous data; Services handle quick request/reply queries; Actions manage multi-second physical motions with live feedback and cancellation.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="topic-continuous-broadcast-stream-publish-subscribe">
+<h3>1. Topic — Continuous Broadcast Stream (Publish / Subscribe)<a class="headerlink" href="#topic-continuous-broadcast-stream-publish-subscribe" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Pattern</strong>: Asynchronous, many-to-many high-rate data stream.</p></li>
+<li><p><strong>OpenArmX Examples</strong>: <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> (<code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> feedback), <code class="docutils literal notranslate"><span class="pre">/right_forward_position_controller/commands</span></code>, <code class="docutils literal notranslate"><span class="pre">/right_cartesian_controller/target_pose</span></code>.</p></li>
+<li><p><strong>CLI Essentials</strong>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>list
+ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/joint_states
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states<span class="w"> </span>--once
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="service-quick-request-reply-client-server">
+<h3>2. Service — Quick Request / Reply (Client / Server)<a class="headerlink" href="#service-quick-request-reply-client-server" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><strong>Pattern</strong>: Synchronous one-shot query/configuration completing in milliseconds (never use for multi-second arm travel).</p></li>
+<li><p><strong>OpenArmX Examples</strong>: <code class="docutils literal notranslate"><span class="pre">/controller_manager/list_controllers</span></code>, <code class="docutils literal notranslate"><span class="pre">/openarmx_left_hardware_params/recover_motor</span></code>.</p></li>
+<li><p><strong>CLI Essentials</strong>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>list
+ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="action-cancelable-long-running-physical-task-goal-feedback-result">
+<h3>3. Action — Cancelable Long-Running Physical Task (Goal / Feedback / Result)<a class="headerlink" href="#action-cancelable-long-running-physical-task-goal-feedback-result" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Pattern</strong>: Built for multi-second trajectories: sends a <strong>Goal</strong> (immediately accepted or rejected), streams periodic <strong>Feedback</strong> (waypoint progress &amp; tracking error), returns a final <strong>Result</strong>, and supports mid-motion <strong>Cancel</strong> preemption at any instant.</p></li>
+<li><p><strong>OpenArmX Examples</strong>: <code class="docutils literal notranslate"><span class="pre">/right_joint_trajectory_controller/follow_joint_trajectory</span></code>, <code class="docutils literal notranslate"><span class="pre">/right_joint_trajectory_controller/follow_cartesian_trajectory</span></code>, <code class="docutils literal notranslate"><span class="pre">/right_gripper_controller/gripper_cmd</span></code>.</p></li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Dimension</p></th>
+<th class="head text-left"><p>Topic</p></th>
+<th class="head text-left"><p>Service</p></th>
+<th class="head text-left"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Topology</strong></p></td>
+<td class="text-left" data-label="Topic"><p>Many-to-many unidirectional stream</p></td>
+<td class="text-left" data-label="Service"><p>1-to-1 request &amp; immediate reply</p></td>
+<td class="text-left" data-label="Action"><p>1-to-1 Goal + periodic Feedback + Result</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>Duration</strong></p></td>
+<td class="text-left" data-label="Topic"><p>Continuous high-rate frames (<code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code>)</p></td>
+<td class="text-left" data-label="Service"><p>Millisecond atomic transaction</p></td>
+<td class="text-left" data-label="Action"><p>Multi-second physical motion</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="Dimension"><p><strong>Cancelable?</strong></p></td>
+<td class="text-left" data-label="Topic"><p>Stop publishing / send hold frame</p></td>
+<td class="text-left" data-label="Service"><p><strong>No</strong></p></td>
+<td class="text-left" data-label="Action"><p><strong>Native mid-motion Cancel preemption</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Dimension"><p><strong>OpenArmX Use Case</strong></p></td>
+<td class="text-left" data-label="Topic"><p>Telemetry, VR / VLA real-time streaming</p></td>
+<td class="text-left" data-label="Service"><p>Query state, mode switch, fault reset</p></td>
+<td class="text-left" data-label="Action"><p>Multi-waypoint joint/Cartesian trajectories &amp; gripper moves</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="typed-interfaces-qos-compatibility-launch-files">
+<h2>7.4 Typed Interfaces, QoS Compatibility &amp; Launch Files<a class="headerlink" href="#typed-interfaces-qos-compatibility-launch-files" title="Link to this heading">¶</a></h2>
+<section id="strongly-typed-interfaces-msg-srv-action">
+<h3>1. Strongly Typed Interfaces (<code class="docutils literal notranslate"><span class="pre">.msg</span> <span class="pre">/</span> <span class="pre">.srv</span> <span class="pre">/</span> <span class="pre">.action</span></code>)<a class="headerlink" href="#strongly-typed-interfaces-msg-srv-action" title="Link to this heading">¶</a></h3>
+<p>Inspect exact field definitions of any standard or OpenArmX interface in your terminal:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>geometry_msgs/msg/PoseStamped
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>openarmx_interfaces/msg/JointReference7
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>openarmx_interfaces/action/FollowCartesianTrajectory
+</pre></div>
+</div>
+</section>
+<section id="quality-of-service-qos-compatibility">
+<h3>2. Quality of Service (QoS) Compatibility<a class="headerlink" href="#quality-of-service-qos-compatibility" title="Link to this heading">¶</a></h3>
+<p>If a topic shows up in <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> yet your subscriber callback never fires, <strong>90% of the time it is a QoS mismatch</strong>:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Reliable</span></code> (TCP-like)</strong>: Guarantees delivery (used for commands, Actions, and <code class="docutils literal notranslate"><span class="pre">Transient</span> <span class="pre">Local</span></code> latched <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Best</span> <span class="pre">Effort</span></code> (UDP-like / <code class="docutils literal notranslate"><span class="pre">SensorDataQoS</span></code>)</strong>: Drops stale packets in favor of minimum latency for high-rate telemetry and cameras.</p></li>
+</ul>
+<figure class="align-default" id="id3">
+<img alt="2x2 QoS reliability matrix showing that a Best Effort publisher cannot match a Reliable subscriber while the other three combinations succeed" decoding="async" height="340" loading="lazy" src="../_images/qos-reliability.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">QoS Reliability Matrix: a Reliable subscriber rejects a Best Effort publisher! Inspect live endpoints anytime with ros2 topic info /topic_name –verbose.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="parameters-python-launch-files-launch-py">
+<h3>3. Parameters &amp; Python Launch Files (<code class="docutils literal notranslate"><span class="pre">.launch.py</span></code>)<a class="headerlink" href="#parameters-python-launch-files-launch-py" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> orchestrates Xacro expansion, <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>, dual-arm &amp; gripper controller spawning, 4-in-1 mux arbitration, and RViz2 in a single command.</p>
+</section>
+</section>
+<hr class="docutils"/>
+<section id="recording-replaying-datasets-with-ros2-bag">
+<h2>7.5 Recording &amp; Replaying Datasets with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">bag</span></code><a class="headerlink" href="#recording-replaying-datasets-with-ros2-bag" title="Link to this heading">¶</a></h2>
+<p>Essential for both debugging and <strong>imitation-learning dataset collection (ACT / Diffusion Policy)</strong>:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Record full-body joint states and right Cartesian pose (Ctrl+C to finish)</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>record<span class="w"> </span>-o<span class="w"> </span>my_demo_bag<span class="w"> </span>/joint_states<span class="w"> </span>/right_cartesian_controller/current_pose
+
+<span class="c1"># Inspect duration, message counts, and topic types</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>my_demo_bag
+
+<span class="c1"># Replay at real-time speed</span>
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>my_demo_bag
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="hands-on-write-your-first-35-line-openarmx-ros-2-node">
+<h2>7.6 Hands-On: Write Your First 35-Line OpenArmX ROS 2 Node<a class="headerlink" href="#hands-on-write-your-first-35-line-openarmx-ros-2-node" title="Link to this heading">¶</a></h2>
+<p>With simulation running (<code class="docutils literal notranslate"><span class="pre">use_fake_hardware:=true</span></code>), run this clean <code class="docutils literal notranslate"><span class="pre">rclpy</span></code> node that subscribes to <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> and drives right elbow <code class="docutils literal notranslate"><span class="pre">J4</span></code> at <code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">Hz</span></code>:</p>
+<figure class="align-default" id="id4">
+<img alt="Plot of J4 target angle oscillating smoothly between 0.40 and 0.80 rad over 4 seconds with green dots every 0.5 seconds marking log printouts" decoding="async" height="362" loading="lazy" src="../_images/j4-timer.svg?v=6.1.4" width="900"/>
+<figcaption>
+<p><span class="caption-text">Blue curve: 50 Hz (20 ms) J4 command profile; green markers: console log snapshots printed every 25 ticks (0.5 s).</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""Chapter 7 Hands-On: subscribe to /joint_states and oscillate simulated right J4 at 50 Hz."""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="7"></span>from</span><span class="w"> </span><span class="nn">sensor_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointState</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="8"></span>from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="11"></span>class</span><span class="w"> </span><span class="nc">RightArmHelloNode</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"right_arm_hello_node"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">sub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>            <span class="n">JointState</span><span class="p">,</span> <span class="s2">"/joint_states"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_joint_state</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_publisher</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>            <span class="n">Float64MultiArray</span><span class="p">,</span> <span class="s2">"/right_forward_position_controller/commands"</span><span class="p">,</span> <span class="mi">10</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_timer</span><span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_timer</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Node started! Driving simulated right J4 smoothly..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_joint_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">:</span> <span class="n">JointState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="k">if</span> <span class="s2">"openarmx_right_joint4"</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>            <span class="n">idx</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"openarmx_right_joint4"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">position</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_timer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>        <span class="n">elapsed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_clock</span><span class="p">()</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">nanoseconds</span> <span class="o">*</span> <span class="mf">1e-9</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="n">target_j4</span> <span class="o">=</span> <span class="mf">0.60</span> <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">elapsed</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>        <span class="n">cmd</span> <span class="o">=</span> <span class="n">Float64MultiArray</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>        <span class="n">cmd</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">target_j4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">pub</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>        <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">+=</span> <span class="mi">1</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">%</span> <span class="mi">25</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>                <span class="sa">f</span><span class="s2">"Target J4: </span><span class="si">{</span><span class="n">target_j4</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad | Measured J4: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latest_j4</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>            <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="47"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>    <span class="n">node</span> <span class="o">=</span> <span class="n">RightArmHelloNode</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="k">pass</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>        <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="59"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>How does RViz2 know the exact shape and color of every link, and where does Pinocchio read link masses for gravity compensation? Let’s find out in <strong>Chapter 8 · URDF, TF &amp; Robot Models</strong>!</p>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage2/07-ros2-communication" aria-pressed="false">Mark chapter as completed</button>
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#why-complex-robots-require-ros-2">7.1 Why Complex Robots Require ROS 2</a><a class="h2" href="#nodes-specialized-workstations">7.2 Nodes: Specialized Workstations</a><a class="h2" href="#choosing-between-topics-services-and-actions">7.3 Choosing Between Topics, Services, and Actions</a><a class="h3" href="#topic-continuous-broadcast-stream-publish-subscribe">1. Topic — Continuous Broadcast Stream (Publish / Subscribe)</a><a class="h3" href="#service-quick-request-reply-client-server">2. Service — Quick Request / Reply (Client / Server)</a><a class="h3" href="#action-cancelable-long-running-physical-task-goal-feedback-result">3. Action — Cancelable Long-Running Physical Task (Goal / Feedback / Result)</a><a class="h2" href="#typed-interfaces-qos-compatibility-launch-files">7.4 Typed Interfaces, QoS Compatibility &amp; Launch Files</a><a class="h3" href="#strongly-typed-interfaces-msg-srv-action">1. Strongly Typed Interfaces ( .msg / .srv / .action )</a><a class="h3" href="#quality-of-service-qos-compatibility">2. Quality of Service (QoS) Compatibility</a><a class="h3" href="#parameters-python-launch-files-launch-py">3. Parameters &amp; Python Launch Files ( .launch.py )</a><a class="h2" href="#recording-replaying-datasets-with-ros2-bag">7.5 Recording &amp; Replaying Datasets with ros2 bag</a><a class="h2" href="#hands-on-write-your-first-35-line-openarmx-ros-2-node">7.6 Hands-On: Write Your First 35-Line OpenArmX ROS 2 Node</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

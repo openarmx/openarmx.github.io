@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenArmX 真实 URDF 模型 · VR 相对位移向量与指尖朝向同步 3D 演示</title>
+<style>
+  :root {
+    --bg-dark: #0b1120;
+    --panel-bg: #f8fafc;
+    --border: #dbe3ef;
+    --text: #0f172a;
+    --muted: #64748b;
+    --blue: #2563eb;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+    --emerald: #10b981;
+    --rose: #ef4444;
+  }
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  /* Top Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .topbar-title {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+  }
+  .tag-urdf {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(6, 182, 212, 0.18);
+    color: #67e8f9;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+  }
+  .status-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-engaged { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+  .badge-idle { background: rgba(100, 116, 139, 0.28); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+  /* Docked Info Deck (Outside 3D Canvas — Zero Overlap with 3D Robot or Legend!) */
+  .info-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+    gap: 10px 14px;
+    align-items: stretch;
+    padding: 8px 14px;
+    background: #111b2e;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .stage-banner {
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-left: 3.5px solid #38bdf8;
+    border-radius: 8px;
+    padding: 7px 11px;
+    color: #f1f5f9;
+  }
+  .stage-kicker {
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+  }
+  .stage-desc {
+    font-size: 12.2px;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
+  .legend-box {
+    min-width: 0;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #e2e8f0;
+    font-size: 11.1px;
+    line-height: 1.58;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .leg-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .swatch { flex: none; display: inline-block; width: 14px; height: 3.5px; border-radius: 2px; }
+
+  /* 3D Viewport */
+  .viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 365px;
+    background: radial-gradient(circle at 50% 42%, #17253d 0%, #090f1d 100%);
+    overflow: hidden;
+    user-select: none;
+  }
+  #webgl-canvas {
+    touch-action: pan-y;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  #webgl-canvas:active { cursor: grabbing; }
+
+  /* Loading Mask */
+  .loading-mask {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(9, 15, 29, 0.92);
+    color: #e2e8f0;
+    font-size: 13.5px;
+    font-weight: 600;
+    z-index: 20;
+    transition: opacity 0.25s ease;
+  }
+  .loading-mask.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid rgba(56, 189, 248, 0.25);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Compact Camera Switcher Pill (Top-Right Corner Only) */
+  .cam-pills {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    z-index: 6;
+    display: flex;
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .cam-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .cam-btn:hover, .cam-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Floating 3D HTML Labels */
+  .label-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .lbl3d {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.15s ease;
+  }
+  .lbl-vec {
+    background: rgba(15, 23, 42, 0.86);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.85);
+  }
+  .lbl-dir {
+    background: rgba(8, 47, 73, 0.86);
+    color: #67e8f9;
+    border: 1px solid rgba(34, 211, 238, 0.8);
+  }
+  .lbl-node {
+    background: rgba(15, 23, 42, 0.82);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    font-weight: 600;
+  }
+
+  /* Docked Telemetry Bar Below 3D Canvas (Never overlaps 3D floating labels!) */
+  .telemetry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 6px 14px;
+    background: #0f172a;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .hint-text {
+    color: #cbd5e1;
+    font-size: 11.1px;
+  }
+  .math-readout {
+    background: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 6px;
+    padding: 3px 10px;
+    color: #e2e8f0;
+    font-size: 11.3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .math-readout strong { color: #fbbf24; }
+  .math-readout em { color: #22d3ee; font-style: normal; font-weight: 700; }
+
+  /* Controls Section (Zero Overlap Grid!) */
+  .controls {
+    padding: 10px 14px 12px;
+    background: var(--panel-bg);
+    border-top: 1px solid var(--border);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  button.ctrl-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  button.ctrl-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  button.btn-clutch {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    color: #1d4ed8;
+  }
+  button.btn-clutch.engaged {
+    background: #059669;
+    border-color: #047857;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+  button.btn-auto.playing {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  .stage-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .stage-tab {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11.3px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .stage-tab.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #38bdf8;
+  }
+
+  /* Clean 4-column Slider Grid — Labels NEVER overlap values! */
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  @media (max-width: 760px) {
+    .slider-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .slider-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 5px 9px 6px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+    gap: 4px;
+  }
+  .slider-label {
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slider-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  input[type="range"] {
+    width: 100%;
+    margin: 0;
+    height: 16px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    display: block;
+  }
+  /* Keep the controls reachable on short displays and narrow embeds. */
+  html, body { overflow: auto; }
+  .wrap { height: auto; min-height: 100vh; }
+  .viewport { flex: 1 0 365px; }
+  @media (max-width: 780px) {
+    .info-deck { grid-template-columns: 1fr; }
+  }
+  @media(max-width: 670px) {
+    .legend-box, .tag-urdf, .hint-text { display:none; }
+    .lbl3d { font-size: 10px; padding: 2px 4px; }
+    #lbl-ctrl { display: none; }
+    .cam-pills { flex-wrap: wrap; justify-content: center; }
+    .viewport { flex-basis: 400px; }
+    .slider-head { flex-wrap: wrap; }
+    .controls { padding: 9px; }
+    .stage-desc, .math-readout { font-size: 11px; }
+    .topbar-title { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-title">
+      <span>🎮 VR 手柄 ↔ OpenArmX 真实双臂模型 · 相对向量与指尖朝向映射</span>
+      <span class="tag-urdf">真实 URDF + CAD 网格实时逆解</span>
+    </div>
+    <div class="status-group">
+      <span id="status-badge" class="badge badge-engaged">● 按住接管中：1:1 相对向量跟随</span>
+    </div>
+  </div>
+
+  <!-- Docked Storyboard Banner & Visual Legend (Never overlaps 3D model or each other!) -->
+  <div class="info-deck">
+    <div class="stage-banner">
+      <div class="stage-kicker" id="stage-kicker">核心概念 ① · 1:1 相对位移向量移动 (Δv_手柄 = Δv_机械臂)</div>
+      <div class="stage-desc" id="stage-desc">
+        按下手柄接管键瞬间锁定双端起点锚点（H₀ 与 T₀）。此后手柄在空间中移出多长的三维向量 <b>Δv</b>，机械臂末端夹爪就从 T₀ 同步移出<b>方向相同、长度相等</b>的三维向量 <b>Δv</b>！
+      </div>
+    </div>
+    <div class="legend-box">
+      <div class="leg-row"><span class="swatch" style="background:#f59e0b;"></span><b>金色双箭头 Δv</b>：手柄与末端 1:1 相对位移向量</div>
+      <div class="leg-row"><span class="swatch" style="background:#06b6d4;"></span><b>青色双射线 n̂</b>：手柄指尖朝向 ∥ 夹爪指尖朝向</div>
+      <div class="leg-row"><span class="swatch" style="background:#94a3b8; border-top:1px dashed #e2e8f0;"></span><b>半透明虚影 H₀/T₀</b>：按下瞬间建立的相对起点锚点</div>
+    </div>
+  </div>
+
+  <!-- 3D WebGL Viewport -->
+  <div class="viewport" id="viewport">
+    <canvas id="webgl-canvas"></canvas>
+
+    <div class="loading-mask" id="loading-mask">
+      <div class="spinner"></div>
+      <div>正在加载 OpenArmX 双臂真实 URDF 与 16 自由度三维 CAD 网格...</div>
+    </div>
+
+    <!-- Camera Presets -->
+    <div class="cam-pills">
+      <button class="cam-btn active" data-cam="iso">全景斜视</button>
+      <button class="cam-btn" data-cam="side">侧视看位移向量</button>
+      <button class="cam-btn" data-cam="top">俯视看指尖平行</button>
+    </div>
+
+    <!-- Projected 3D Labels -->
+    <div class="label-layer" id="label-layer">
+      <div class="lbl3d lbl-node" id="lbl-ctrl">VR 右手柄 (操作者手持区)</div>
+      <div class="lbl3d lbl-vec" id="lbl-vec-ctrl">手柄 Δv</div>
+      <div class="lbl3d lbl-vec" id="lbl-vec-tcp">机械臂 Δv (1:1 等同)</div>
+      <div class="lbl3d lbl-dir" id="lbl-dir-ctrl">手柄指尖朝向</div>
+      <div class="lbl3d lbl-dir" id="lbl-dir-tcp">夹爪指尖朝向</div>
+    </div>
+  </div>
+
+  <!-- Docked Live Vector & Orientation Readout (Outside 3D Canvas — Zero Label Overlap!) -->
+  <div class="telemetry-bar">
+    <div class="hint-text">🖱️ 左键拖拽 360° 旋转 · 滚轮缩放 · 右键平移 · 拖动滑块切换手动操控</div>
+    <div class="math-readout" id="math-readout">
+      位移向量 <strong>Δv = (+0.0, +0.0, +0.0) cm</strong> &nbsp;|&nbsp; <em>指尖朝向偏差: 0.0° (严格一致)</em> &nbsp;|&nbsp; 夹爪开合: 40 mm
+    </div>
+  </div>
+
+  <!-- Interactive Controls -->
+  <div class="controls">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button id="btn-clutch" class="ctrl-btn btn-clutch engaged">🟢 接管键 (按住跟随中)</button>
+        <button id="btn-auto" class="ctrl-btn btn-auto playing">⏸ 暂停分幕演示</button>
+        <button id="btn-reset" class="ctrl-btn">↺ 复位初始姿态</button>
+      </div>
+      <div class="stage-tabs">
+        <button class="stage-tab active" data-stage="0">① 1:1 向量平移</button>
+        <button class="stage-tab" data-stage="1">② 指尖朝向同步</button>
+        <button class="stage-tab" data-stage="2">③ 扳机夹爪开合</button>
+        <button class="stage-tab" data-stage="3">④ 松开倒手归位</button>
+      </div>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">手柄前后移动 ΔX</span><span class="slider-val" id="val-dx">+0.0 cm</span></div>
+        <input type="range" id="sl-dx" min="-10" max="14" step="0.5" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">手柄左右移动 ΔY</span><span class="slider-val" id="val-dy">+0.0 cm</span></div>
+        <input type="range" id="sl-dy" min="-14" max="10" step="0.5" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">手柄上下移动 ΔZ</span><span class="slider-val" id="val-dz">+0.0 cm</span></div>
+        <input type="range" id="sl-dz" min="-11" max="13" step="0.5" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">食指扳机 (夹爪)</span><span class="slider-val" id="val-trig">0% (40mm)</span></div>
+        <input type="range" id="sl-trig" min="0" max="100" step="1" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">指尖俯仰 Pitch (上下仰俯)</span><span class="slider-val" id="val-pitch">0°</span></div>
+        <input type="range" id="sl-pitch" min="-28" max="28" step="1" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">指尖偏航 Yaw (左右转向)</span><span class="slider-val" id="val-yaw">0°</span></div>
+        <input type="range" id="sl-yaw" min="-30" max="30" step="1" value="0" />
+      </div>
+      <div class="slider-card">
+        <div class="slider-head"><span class="slider-label">手腕翻滚 Roll (绕指尖旋拧)</span><span class="slider-val" id="val-roll">0°</span></div>
+        <input type="range" id="sl-roll" min="-42" max="42" step="1" value="0" />
+      </div>
+      <div class="slider-card" style="background:#f1f5f9; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:11px; color:#475569; line-height:1.45;">
+          <b>当前向量模长 |Δv|：</b><span id="val-norm" style="color:#d97706; font-weight:700; font-family:monospace;">0.0 cm</span><br/>
+          <b>右臂 7 轴逆解残差：</b><span id="val-ik" style="color:#059669; font-weight:700; font-family:monospace;">0.02 mm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+const _urlLang = new URLSearchParams(location.search).get("lang");
+let _parentLang = "";
+try { _parentLang = window.parent?.document?.documentElement?.lang || ""; } catch {}
+const IS_EN = (_urlLang || _parentLang || "").toLowerCase().startsWith("en");
+if (IS_EN) {
+  document.documentElement.lang = "en";
+  document.title = "OpenArmX Real URDF Model · VR Relative Vector & Fingertip Orientation 3D Demo";
+  document.querySelector(".topbar-title span:first-child").textContent = "🎮 VR Controller ↔ OpenArmX Dual-Arm URDF · Relative Vector & Fingertip Alignment";
+  document.querySelector(".tag-urdf").textContent = "Real URDF + CAD Meshes Live IK";
+  document.querySelector("#loading-mask div:last-child").textContent = "Loading real OpenArmX dual-arm URDF and 16-DOF 3D CAD meshes...";
+  const camBtns = document.querySelectorAll(".cam-btn");
+  if (camBtns[0]) camBtns[0].textContent = "3/4 View";
+  if (camBtns[1]) camBtns[1].textContent = "Side Δv View";
+  if (camBtns[2]) camBtns[2].textContent = "Top Parallel View";
+  document.querySelector(".legend-box").innerHTML = `
+    <div class="leg-row"><span class="swatch" style="background:#f59e0b;"></span><b>Twin Amber Arrows Δv</b>: 1:1 controller-to-TCP relative displacement</div>
+    <div class="leg-row"><span class="swatch" style="background:#06b6d4;"></span><b>Twin Cyan Rays n̂</b>: Controller nose direction ∥ Gripper fingertip direction</div>
+    <div class="leg-row"><span class="swatch" style="background:#94a3b8; border-top:1px dashed #e2e8f0;"></span><b>Translucent Ghosts H₀/T₀</b>: Relative start anchors locked on clutch press</div>
+  `;
+  document.getElementById("lbl-ctrl").textContent = "Right VR Controller (Operator Zone)";
+  document.getElementById("lbl-dir-ctrl").textContent = "Controller Nose Direction";
+  document.getElementById("lbl-dir-tcp").textContent = "Gripper Fingertip Direction";
+  document.querySelector(".hint-text").textContent = "🖱️ Left-drag to orbit · Scroll to zoom · Right-drag to pan · Drag sliders below to switch to manual control";
+  document.getElementById("btn-reset").textContent = "↺ Reset Posture";
+  const sTabs = document.querySelectorAll(".stage-tab");
+  ["① 1:1 Vector Move", "② Fingertip Orientation", "③ Trigger Gripper", "④ Release & Re-Center"].forEach((t, i) => { if (sTabs[i]) sTabs[i].textContent = t; });
+  const sLabels = document.querySelectorAll(".slider-label");
+  ["Forward/Back ΔX", "Left/Right ΔY", "Up/Down ΔZ", "Trigger (Gripper)", "Pitch (Tilt Up/Down)", "Yaw (Turn Left/Right)", "Roll (Wrist Twist)"].forEach((t, i) => { if (sLabels[i]) sLabels[i].textContent = t; });
+  const normCard = document.querySelector(".slider-grid .slider-card:last-child div");
+  if (normCard) normCard.innerHTML = `<b>Vector Length |Δv|: </b><span id="val-norm" style="color:#d97706; font-weight:700; font-family:monospace;">0.0 cm</span><br/><b>7-DOF IK Residual: </b><span id="val-ik" style="color:#059669; font-weight:700; font-family:monospace;">0.02 mm</span>`;
+  document.getElementById("status-badge").textContent = "● Clutch Engaged: 1:1 Vector + Fingertip Sync";
+  document.getElementById("stage-kicker").textContent = "Core Concept ① · 1:1 Relative Vector Translation (Δv_controller = Δv_robot)";
+  document.getElementById("stage-desc").innerHTML = "Holding the clutch button locks dual start anchors (H₀ and T₀). Whatever 3D vector <b>Δv</b> (amber arrow) your controller moves from H₀, the robot TCP moves by the <b>exact same length and strictly parallel</b> 3D vector <b>Δv</b> from T₀!";
+  document.getElementById("btn-clutch").textContent = "🟢 Clutch (Held: Following)";
+  document.getElementById("btn-auto").textContent = "⏸ Pause Storyboard";
+  document.getElementById("math-readout").innerHTML = `Vector <strong>Δv = (+0.0, +0.0, +0.0) cm</strong> &nbsp;|&nbsp; <em>Tip Alignment Diff: 0.0° (Synced)</em> &nbsp;|&nbsp; Gripper: 40 mm`;
+  document.getElementById("lbl-vec-ctrl").textContent = "Controller Δv";
+  document.getElementById("lbl-vec-tcp").textContent = "Robot TCP Δv (1:1)";
+}
+
+// Wait for the embedded scene to enter the viewport before fetching Three.js.
+await new Promise(resolve => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { observer.disconnect(); resolve(); }
+  });
+  observer.observe(document.getElementById("viewport"));
+});
+const THREE = await import("./vendor/three.module.min.js");
+
+// Use native ROS Z-up right-handed coordinate frame (+X forward, +Y left, +Z up) everywhere!
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+
+const canvas = document.getElementById("webgl-canvas");
+const viewport = document.getElementById("viewport");
+const compact = innerWidth < 580 || navigator.hardwareConcurrency <= 4;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !compact, alpha: true });
+} catch (error) {
+  document.getElementById("loading-mask").textContent = "无法初始化 WebGL 2，请检查浏览器硬件加速设置。手柄功能可查阅下方速查表。";
+  throw error;
+}
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+
+const scene = new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xe2e8f0, 0.55));
+
+const camera = new THREE.PerspectiveCamera(40, 1.6, 0.05, 15.0);
+camera.up.set(0, 0, 1);
+
+// Simple smooth Z-up spherical orbit / pan / zoom controller (zero external dependency)
+const orbit = {
+  target: new THREE.Vector3(0.16, -0.22, 0.54),
+  theta: -0.82,   // azimuth around Z (radians from +X)
+  phi: 1.18,      // polar angle from +Z
+  radius: 1.72,
+  dragging: false,
+  button: 0,
+  lastX: 0,
+  lastY: 0,
+  goalTarget: new THREE.Vector3(0.16, -0.22, 0.54),
+  goalTheta: -0.82,
+  goalPhi: 1.18,
+  goalRadius: 1.72,
+};
+
+function applyCameraPreset(name) {
+  document.querySelectorAll(".cam-btn").forEach((b) => b.classList.toggle("active", b.dataset.cam === name));
+  if (name === "side") {
+    // Pure side elevation from right (-Y looking toward +Y): shows forward/up 1:1 parallel Δv vectors clearly
+    orbit.goalTarget.set(0.24, -0.32, 0.50);
+    orbit.goalTheta = -Math.PI / 2;
+    orbit.goalPhi = 1.44;
+    orbit.goalRadius = 1.62;
+  } else if (name === "top") {
+    // Top-down view: clearly shows parallel fingertip pointing arrows & yaw alignment
+    orbit.goalTarget.set(0.26, -0.32, 0.45);
+    orbit.goalTheta = -0.35;
+    orbit.goalPhi = 0.28;
+    orbit.goalRadius = 1.68;
+  } else {
+    // Default hero 3/4 front-right isometric view showing full bimanual robot below banner + VR controller + both vectors
+    orbit.goalTarget.set(0.16, -0.22, 0.54);
+    orbit.goalTheta = -0.82;
+    orbit.goalPhi = 1.18;
+    orbit.goalRadius = 1.72;
+  }
+}
+
+document.querySelectorAll(".cam-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyCameraPreset(btn.dataset.cam));
+});
+
+canvas.addEventListener("pointerdown", (e) => {
+  orbit.dragging = true;
+  orbit.button = e.button;
+  orbit.lastX = e.clientX;
+  orbit.lastY = e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!orbit.dragging) return;
+  const dx = e.clientX - orbit.lastX;
+  const dy = e.clientY - orbit.lastY;
+  orbit.lastX = e.clientX;
+  orbit.lastY = e.clientY;
+  if (orbit.button === 2 || e.shiftKey) {
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+    const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+    const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+    orbit.goalTarget.addScaledVector(right, -dx * 0.0014 * orbit.goalRadius);
+    orbit.goalTarget.addScaledVector(up, dy * 0.0014 * orbit.goalRadius);
+  } else {
+    orbit.goalTheta -= dx * 0.0065;
+    orbit.goalPhi = Math.max(0.12, Math.min(Math.PI - 0.15, orbit.goalPhi - dy * 0.0065));
+  }
+});
+canvas.addEventListener("pointerup", (e) => {
+  orbit.dragging = false;
+  try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+});
+canvas.addEventListener("lostpointercapture", () => { orbit.dragging = false; });
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  orbit.goalRadius = Math.max(0.65, Math.min(2.8, orbit.goalRadius * (1 + e.deltaY * 0.0009)));
+}, { passive: false });
+
+function updateCamera() {
+  orbit.theta += (orbit.goalTheta - orbit.theta) * 0.14;
+  orbit.phi += (orbit.goalPhi - orbit.phi) * 0.14;
+  orbit.radius += (orbit.goalRadius - orbit.radius) * 0.14;
+  orbit.target.lerp(orbit.goalTarget, 0.14);
+
+  const sinPhi = Math.sin(orbit.phi);
+  camera.position.set(
+    orbit.target.x + orbit.radius * sinPhi * Math.cos(orbit.theta),
+    orbit.target.y + orbit.radius * sinPhi * Math.sin(orbit.theta),
+    orbit.target.z + orbit.radius * Math.cos(orbit.phi)
+  );
+  camera.lookAt(orbit.target);
+}
+
+// Studio Three-Point + Hemisphere Lighting
+const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.25);
+hemiLight.position.set(0, 0, 2.5);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+keyLight.position.set(1.8, -1.6, 2.4);
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.05);
+fillLight.position.set(-1.5, 1.8, 1.4);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+rimLight.position.set(-1.2, -1.5, 0.9);
+scene.add(rimLight);
+
+// Ground Grid (in Z=0 XY plane!) & Base Coordinate Axes (+X Red, +Y Green, +Z Blue)
+const grid = new THREE.GridHelper(1.8, 18, 0x334155, 0x1e293b);
+grid.rotation.x = Math.PI / 2; // Rotate Three.js XZ grid onto ROS XY (Z=0) floor!
+scene.add(grid);
+
+function createThickArrow(colorHex, opacity = 1.0) {
+  const group = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color: colorHex,
+    emissive: colorHex,
+    emissiveIntensity: 0.38,
+    roughness: 0.25,
+    metalness: 0.1,
+    transparent: opacity < 1.0,
+    opacity,
+  });
+  // Cylinder along +Z (Three.js cylinder is along +Y by default -> rotate X +90deg)
+  const shaftGeo = new THREE.CylinderGeometry(1, 1, 1, 16);
+  shaftGeo.rotateX(Math.PI / 2);
+  shaftGeo.translate(0, 0, 0.5);
+  const shaft = new THREE.Mesh(shaftGeo, mat);
+
+  const headGeo = new THREE.ConeGeometry(1, 1, 20);
+  headGeo.rotateX(Math.PI / 2);
+  headGeo.translate(0, 0, 0.5);
+  const head = new THREE.Mesh(headGeo, mat);
+
+  group.add(shaft, head);
+  group.userData = { shaft, head, mat };
+  return group;
+}
+
+function setThickArrow(arrowGroup, startVec, endVec, shaftRadius = 0.0055, headRadius = 0.014, headLen = 0.032) {
+  const dir = new THREE.Vector3().subVectors(endVec, startVec);
+  const len = dir.length();
+  if (len < 0.004) {
+    arrowGroup.visible = false;
+    return;
+  }
+  arrowGroup.visible = true;
+  arrowGroup.position.copy(startVec);
+  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
+  arrowGroup.quaternion.copy(quat);
+
+  const actualHead = Math.min(headLen, len * 0.45);
+  const shaftLen = Math.max(0.001, len - actualHead);
+  const { shaft, head } = arrowGroup.userData;
+  shaft.scale.set(shaftRadius, shaftRadius, shaftLen);
+  head.position.set(0, 0, shaftLen);
+  head.scale.set(headRadius, headRadius, actualHead);
+}
+
+// Base Frame Axes at openarmx_body_link0 origin (0,0,0)
+const axX = createThickArrow(0xef4444);
+setThickArrow(axX, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0.18, 0, 0.002), 0.003, 0.008, 0.022);
+const axY = createThickArrow(0x22c55e);
+setThickArrow(axY, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0, 0.18, 0.002), 0.003, 0.008, 0.022);
+const axZ = createThickArrow(0x3b82f6);
+setThickArrow(axZ, new THREE.Vector3(0, 0, 0.002), new THREE.Vector3(0, 0, 0.18), 0.003, 0.008, 0.022);
+scene.add(axX, axY, axZ);
+
+// Build a sculpted, realistic 3D Ringless Pico 4 Ultra Right Controller matching the real hardware photo:
+// Side profile geometry:
+//   - Rear ergonomic grip barrel extends backward nearly horizontally (tilted only ~10° downward toward rear -X)
+//   - Front circular thumbdeck disc slopes forward-downward so the angle between grip barrel & front disc plane is ~30° (obtuse ~150° streamline profile, NOT 90° L-shape, NO halo ring!)
+// Local frame convention matching gripper fingertip frame:
+//   +X_local = controller forward fingertip pointing direction!
+//   +Y_local = controller left (inner thumb/grip button side for right hand!)
+//   +Z_local = controller up
+function buildPicoControllerMesh(isGhost = false) {
+  const root = new THREE.Group();
+  const opacity = isGhost ? 0.26 : 1.0;
+  const transparent = isGhost;
+
+  const whiteMat = new THREE.MeshStandardMaterial({
+    color: isGhost ? 0x94a3b8 : 0xeef2f6,
+    roughness: 0.30,
+    metalness: 0.06,
+    transparent,
+    opacity,
+  });
+  const darkMat = new THREE.MeshStandardMaterial({
+    color: isGhost ? 0x64748b : 0x1e293b,
+    roughness: 0.42,
+    metalness: 0.16,
+    transparent,
+    opacity,
+  });
+  const bezelMat = new THREE.MeshStandardMaterial({
+    color: isGhost ? 0x475569 : 0x0f172a,
+    roughness: 0.5,
+    transparent,
+    opacity,
+  });
+  const clutchMat = new THREE.MeshStandardMaterial({
+    color: isGhost ? 0x64748b : 0x10b981,
+    emissive: isGhost ? 0x000000 : 0x059669,
+    emissiveIntensity: isGhost ? 0 : 0.45,
+    roughness: 0.26,
+    transparent,
+    opacity,
+  });
+  const trigMat = new THREE.MeshStandardMaterial({
+    color: isGhost ? 0x64748b : 0xbae6fd,
+    emissive: isGhost ? 0x000000 : 0x0284c7,
+    emissiveIntensity: isGhost ? 0 : 0.28,
+    roughness: 0.28,
+    transparent,
+    opacity,
+  });
+
+  // 1. Rear Ergonomic Grip Barrel (smooth rounded cylinder/capsule with subtle palm swell, nearly horizontal -4°)
+  const gripGroup = new THREE.Group();
+  gripGroup.position.set(-0.038, 0, 0.001);
+  gripGroup.rotation.y = THREE.MathUtils.degToRad(-4);
+
+  const barrelGeo = new THREE.CapsuleGeometry(0.0165, 0.066, 14, 24);
+  barrelGeo.rotateZ(Math.PI / 2);
+  const barrelMesh = new THREE.Mesh(barrelGeo, whiteMat);
+  barrelMesh.scale.set(1.0, 0.90, 1.05);
+  gripGroup.add(barrelMesh);
+
+  // Subtle lower palm belly curve + dark top tracking window strip (matching photo!)
+  const bellyGeo = new THREE.SphereGeometry(0.0175, 20, 16);
+  const bellyMesh = new THREE.Mesh(bellyGeo, whiteMat);
+  bellyMesh.scale.set(1.85, 0.86, 0.98);
+  bellyMesh.position.set(-0.002, 0, -0.0035);
+  gripGroup.add(bellyMesh);
+
+  if (!isGhost) {
+    const sensorBandGeo = new THREE.BoxGeometry(0.036, 0.018, 0.003);
+    const sensorBand = new THREE.Mesh(sensorBandGeo, darkMat);
+    sensorBand.position.set(-0.004, 0, 0.0162);
+    gripGroup.add(sensorBand);
+  }
+  root.add(gripGroup);
+
+  // 2. Smooth Curved Crest / Neck Transition between horizontal grip and 30°-sloped front disc
+  const crestGeo = new THREE.SphereGeometry(0.0188, 22, 18);
+  const crestMesh = new THREE.Mesh(crestGeo, whiteMat);
+  crestMesh.scale.set(1.35, 0.92, 1.04);
+  crestMesh.position.set(0.004, 0, 0.003);
+  root.add(crestMesh);
+
+  // 3. Front Circular Thumbdeck Disc & Trigger Housing tilted at an exact 30° angle to the grip barrel!
+  const discPitchY = THREE.MathUtils.degToRad(28); // -4° rear handle to +28° front disc = ~32° (~30°) unmistakable ergonomic angle!
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0.033, 0, -0.006);
+  headGroup.rotation.y = discPitchY;
+
+  // Upper circular face flange + sculpted downward wedge housing leading to the lower-front trigger guard (exact photo silhouette!)
+  const cupGeo = new THREE.CylinderGeometry(0.0285, 0.0165, 0.026, 32);
+  cupGeo.rotateX(Math.PI / 2);
+  const cupMesh = new THREE.Mesh(cupGeo, whiteMat);
+  cupMesh.scale.set(1.14, 1.02, 1.0);
+  cupMesh.position.set(0.0, 0, -0.004);
+  headGroup.add(cupMesh);
+
+  // Prominent lower trigger-guard wedge chin under the rear half of the 30° front disc (matching photo!)
+  const guardGeo = new THREE.CylinderGeometry(0.0175, 0.0105, 0.024, 24);
+  guardGeo.rotateX(Math.PI / 2);
+  const guardMesh = new THREE.Mesh(guardGeo, whiteMat);
+  guardMesh.scale.set(1.05, 0.85, 1.0);
+  guardMesh.position.set(-0.006, 0, -0.020);
+  headGroup.add(guardMesh);
+
+  // Sleek dark circular/oval top thumbpad disc
+  const faceGeo = new THREE.CylinderGeometry(0.0265, 0.027, 0.0032, 32);
+  faceGeo.rotateX(Math.PI / 2);
+  const faceMesh = new THREE.Mesh(faceGeo, darkMat);
+  faceMesh.scale.set(1.13, 1.0, 1.0);
+  faceMesh.position.set(0.001, 0, 0.009);
+  headGroup.add(faceMesh);
+
+  // 4. Prominent Mushroom Thumbstick & Tactile A/B Buttons perpendicular to the 30° front disc
+  if (!isGhost) {
+    const stemGeo = new THREE.CylinderGeometry(0.0028, 0.0032, 0.0085, 14);
+    stemGeo.rotateX(Math.PI / 2);
+    const stem = new THREE.Mesh(stemGeo, bezelMat);
+    stem.position.set(0.006, 0.006, 0.013);
+    headGroup.add(stem);
+
+    const capGeo = new THREE.CylinderGeometry(0.0082, 0.0070, 0.0035, 22);
+    capGeo.rotateX(Math.PI / 2);
+    const cap = new THREE.Mesh(capGeo, bezelMat);
+    cap.position.set(0.006, 0.006, 0.0178);
+    headGroup.add(cap);
+
+    const btnGeo = new THREE.CylinderGeometry(0.0048, 0.0048, 0.0032, 18);
+    btnGeo.rotateX(Math.PI / 2);
+    const btnA = new THREE.Mesh(btnGeo, bezelMat);
+    btnA.position.set(-0.009, -0.006, 0.0112);
+    const btnB = new THREE.Mesh(btnGeo, bezelMat);
+    btnB.position.set(0.004, -0.009, 0.0112);
+    headGroup.add(btnA, btnB);
+  }
+
+  // 5. Front-Bottom Index Trigger Lever protruding underneath the front overhang of the 30° disc (lower-left in photo!)
+  const trigPivot = new THREE.Group();
+  trigPivot.position.set(0.008, 0, -0.017);
+  const trigGeo = new THREE.BoxGeometry(0.015, 0.013, 0.019);
+  const trigMesh = new THREE.Mesh(trigGeo, trigMat);
+  trigMesh.rotation.y = 0.28;
+  trigMesh.position.set(0.004, 0, -0.008);
+  trigPivot.add(trigMesh);
+  headGroup.add(trigPivot);
+
+  root.add(headGroup);
+
+  // 6. Distinctive Tilted Oval Side Grip Pill Button at the neck junction (visible from both inner & outer camera angles!)
+  const clutchButtons = [];
+  for (const sideSign of [1, -1]) {
+    const clutchHolder = new THREE.Group();
+    clutchHolder.position.set(0.001, sideSign * 0.0162, -0.004);
+    clutchHolder.rotation.y = THREE.MathUtils.degToRad(32); // tilted oval pill matching the photo!
+
+    const rimGeo = new THREE.CapsuleGeometry(0.0078, 0.010, 8, 16);
+    rimGeo.rotateX(Math.PI / 2);
+    const rimMesh = new THREE.Mesh(rimGeo, bezelMat);
+    rimMesh.scale.set(1.0, 0.28, 1.0);
+    clutchHolder.add(rimMesh);
+
+    const pillGeo = new THREE.CapsuleGeometry(0.0068, 0.009, 8, 16);
+    pillGeo.rotateX(Math.PI / 2);
+    const clutchBtn = new THREE.Mesh(pillGeo, clutchMat);
+    clutchBtn.scale.set(1.0, 0.34, 1.0);
+    clutchBtn.position.set(0, sideSign * 0.0012, 0);
+    clutchHolder.add(clutchBtn);
+    root.add(clutchHolder);
+    clutchButtons.push(clutchHolder);
+  }
+
+  // Slightly enlarge visual presentation scale (1.35x) so controller ergonomics & 30° disc angle read clearly at full-robot zoom
+  root.scale.setScalar(1.35);
+
+  root.userData = { clutchButtons, clutchMat, trigBtn: trigPivot, trigMat };
+  return root;
+}
+
+const vrController = buildPicoControllerMesh(false);
+const vrAnchorGhost = buildPicoControllerMesh(true);
+scene.add(vrController, vrAnchorGhost);
+
+// Gripper Anchor Ghost Sphere/Ring at T0
+const tcpAnchorGhost = new THREE.Group();
+{
+  const gMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.35, roughness: 0.3 });
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.013, 18, 18), gMat);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.0025, 10, 28), gMat);
+  ring.rotation.y = Math.PI / 2;
+  tcpAnchorGhost.add(sp, ring);
+}
+scene.add(tcpAnchorGhost);
+
+const ctrlAnchorDot = new THREE.Mesh(
+  new THREE.SphereGeometry(0.011, 16, 16),
+  new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.4 })
+);
+scene.add(ctrlAnchorDot);
+
+// Twin 1:1 Displacement Vector Arrows (Golden Amber #f59e0b): H0 -> H(t) and T0 -> T(t)
+const arrowDeltaCtrl = createThickArrow(0xf59e0b);
+const arrowDeltaTcp = createThickArrow(0xf59e0b);
+scene.add(arrowDeltaCtrl, arrowDeltaTcp);
+
+// Subtle Dashed Equivalence Parallelogram Lines (H0...T0 and H(t)...T(t)) showing vector translation equivalence!
+function createDashedLine(colorHex) {
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0.1, 0, 0)]);
+  const mat = new THREE.LineDashedMaterial({ color: colorHex, dashSize: 0.018, gapSize: 0.014, transparent: true, opacity: 0.55 });
+  const line = new THREE.Line(geo, mat);
+  return line;
+}
+const bridgeLineAnchor = createDashedLine(0x94a3b8);
+const bridgeLineLive = createDashedLine(0xfbbf24);
+scene.add(bridgeLineAnchor, bridgeLineLive);
+
+function updateDashedLine(line, pA, pB) {
+  const arr = line.geometry.attributes.position.array;
+  arr[0] = pA.x; arr[1] = pA.y; arr[2] = pA.z;
+  arr[3] = pB.x; arr[4] = pB.y; arr[5] = pB.z;
+  line.geometry.attributes.position.needsUpdate = true;
+  line.geometry.computeBoundingSphere();
+  line.computeLineDistances();
+}
+
+// Twin Synchronized Fingertip Pointing Direction Rays (Cyan #06b6d4) + Transverse Roll Fin!
+function createFingertipRay() {
+  const grp = new THREE.Group();
+  const ray = createThickArrow(0x06b6d4);
+  setThickArrow(ray, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.145, 0, 0), 0.004, 0.011, 0.026);
+  // Transverse wrist-roll / finger-opening plane indicator bar along local Y
+  const finMat = new THREE.MeshStandardMaterial({
+    color: 0x22d3ee,
+    emissive: 0x0891b2,
+    emissiveIntensity: 0.4,
+    transparent: true,
+    opacity: 0.78,
+  });
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.072, 0.004), finMat);
+  fin.position.set(0.045, 0, 0);
+  grp.add(ray, fin);
+  return grp;
+}
+const rayCtrlTip = createFingertipRay();
+const rayTcpTip = createFingertipRay();
+scene.add(rayCtrlTip, rayTcpTip);
+
+// Target floating demo cube in front of gripper during Stage 3 (Trigger grasp demo)
+const targetCube = new THREE.Mesh(
+  new THREE.BoxGeometry(0.026, 0.024, 0.055),
+  new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.15, transparent: true, opacity: 0.85 })
+);
+targetCube.visible = false;
+scene.add(targetCube);
+
+// ---------------- Load Real OpenArmX URDF & Binary Multi-Material CAD Meshes ----------------
+let urdfReady = false;
+const linkObjects = {};
+const jointMap = {};
+const rightJointNodes = [];
+const rightChainSpecs = []; // exact FK/Jacobian chain from openarmx_body_link0 -> openarmx_right_hand_tcp
+const rightLowers = new Float64Array(7);
+const rightUppers = new Float64Array(7);
+
+async function loadRealOpenArmXRobot() {
+  const [urdfResp, binResp] = await Promise.all([
+    fetch("./meshes/openarmx_urdf.json"),
+    fetch("./meshes/openarmx_meshes.bin"),
+  ]);
+  const urdf = await urdfResp.json();
+  const binBuf = await binResp.arrayBuffer();
+
+  // Reconstruct Three.js BufferGeometries + Materials for each unique CAD part
+  // Also cache flipped-winding geometries for negative-scale mirrored left-arm links so normals & lighting are 100% crisp!
+  const partCache = {};
+  const materialCache = {};
+
+  function getMat(rgb) {
+    const key = rgb.join(",");
+    if (!materialCache[key]) {
+      const c = new THREE.Color(rgb[0], rgb[1], rgb[2]);
+      // Give metallic parts slightly higher metalness and white/teal parts satin finish
+      const isTeal = rgb[2] > 0.65 && rgb[0] < 0.35;
+      const isMetal = Math.abs(rgb[0] - 0.5) < 0.08 && Math.abs(rgb[1] - 0.5) < 0.08;
+      const isDark = rgb[0] < 0.36 && rgb[2] < 0.4;
+      materialCache[key] = new THREE.MeshStandardMaterial({
+        color: c,
+        roughness: isMetal ? 0.34 : isTeal ? 0.32 : isDark ? 0.48 : 0.38,
+        metalness: isMetal ? 0.45 : isDark ? 0.22 : 0.10,
+      });
+    }
+    return materialCache[key];
+  }
+
+  function getSubGeometries(meshName, mirrored) {
+    const cacheKey = meshName + (mirrored ? "_mir" : "_std");
+    if (partCache[cacheKey]) return partCache[cacheKey];
+
+    const subs = urdf.meshes[meshName] || [];
+    const built = subs.map((s) => {
+      const vCount = s.vertexCount;
+      const tCount = s.triCount;
+      const qPos = new Uint16Array(binBuf, s.posOffset, vCount * 3);
+      const qNrm = new Int8Array(binBuf, s.nrmOffset, vCount * 3);
+      const qIdx = new Uint16Array(binBuf, s.idxOffset, tCount * 3);
+
+      const pos = new Float32Array(vCount * 3);
+      const nrm = new Float32Array(vCount * 3);
+      const [bx, by, bz] = s.bmin;
+      const [sx, sy, sz] = s.span;
+      for (let i = 0; i < vCount; i++) {
+        const i3 = i * 3;
+        pos[i3]     = bx + (qPos[i3]     / 65535.0) * sx;
+        pos[i3 + 1] = by + (qPos[i3 + 1] / 65535.0) * sy;
+        pos[i3 + 2] = bz + (qPos[i3 + 2] / 65535.0) * sz;
+
+        let nx = qNrm[i3] / 127.0;
+        let ny = qNrm[i3 + 1] / 127.0;
+        let nz = qNrm[i3 + 2] / 127.0;
+        const nl = Math.hypot(nx, ny, nz) || 1.0;
+        nrm[i3] = nx / nl;
+        nrm[i3 + 1] = ny / nl;
+        nrm[i3 + 2] = nz / nl;
+      }
+
+      let idx;
+      if (mirrored) {
+        idx = new Uint16Array(tCount * 3);
+        for (let t = 0; t < tCount; t++) {
+          const t3 = t * 3;
+          idx[t3] = qIdx[t3];
+          idx[t3 + 1] = qIdx[t3 + 2];
+          idx[t3 + 2] = qIdx[t3 + 1];
+        }
+      } else {
+        idx = new Uint16Array(qIdx);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("normal", new THREE.BufferAttribute(nrm, 3));
+      geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      return { geo, mat: getMat(s.color) };
+    });
+
+    partCache[cacheKey] = built;
+    return built;
+  }
+
+  // Create all Link Object3Ds (keep "world" attached to scene so child joints render!)
+  const worldRoot = new THREE.Group();
+  worldRoot.name = "world";
+  scene.add(worldRoot);
+  linkObjects["world"] = worldRoot;
+
+  for (const [lname, linfo] of Object.entries(urdf.links)) {
+    const linkGrp = lname === "world" ? worldRoot : new THREE.Group();
+    linkGrp.name = lname;
+    for (const vis of linfo.visuals) {
+      const det = vis.scale[0] * vis.scale[1] * vis.scale[2];
+      // Note: Three.js WebGLRenderer automatically flips gl.frontFace(CW) when matrixWorld.determinant() < 0,
+      // so keeping standard winding (`mirrored = false`) works natively with Three.js's automatic flipSided!
+      const subList = getSubGeometries(vis.mesh, false);
+      const visHolder = new THREE.Group();
+      visHolder.position.set(vis.xyz[0], vis.xyz[1], vis.xyz[2]);
+      visHolder.rotation.set(vis.rpy[0], vis.rpy[1], vis.rpy[2], "ZYX");
+      visHolder.scale.set(vis.scale[0], vis.scale[1], vis.scale[2]);
+      for (const { geo, mat } of subList) {
+        visHolder.add(new THREE.Mesh(geo, mat));
+      }
+      linkGrp.add(visHolder);
+    }
+    linkObjects[lname] = linkGrp;
+  }
+
+  // Connect all URDF Joints (originFrame -> motionFrame -> childLink)
+  for (const j of urdf.joints) {
+    const parentObj = linkObjects[j.parent];
+    const childObj = linkObjects[j.child];
+    if (!parentObj || !childObj) continue;
+
+    const originGrp = new THREE.Group();
+    originGrp.position.set(j.xyz[0], j.xyz[1], j.xyz[2]);
+    originGrp.rotation.set(j.rpy[0], j.rpy[1], j.rpy[2], "ZYX");
+
+    const motionGrp = new THREE.Group();
+    originGrp.add(motionGrp);
+    motionGrp.add(childObj);
+    parentObj.add(originGrp);
+
+    const axisVec = new THREE.Vector3(j.axis[0], j.axis[1], j.axis[2]);
+    if (axisVec.lengthSq() > 1e-9) axisVec.normalize();
+    jointMap[j.name] = { spec: j, motionGrp, axisVec };
+  }
+
+  // Set Left Arm to a natural, graceful resting bent-elbow posture
+  const leftRest = [-0.12, -0.18, 0.0, 1.35, 0.0, 0.10, 0.0];
+  for (let i = 0; i < 7; i++) {
+    setJointValue(`openarmx_left_joint${i + 1}`, leftRest[i]);
+  }
+  setGripperOpening("left", 0.022);
+
+  // Build exact mathematical kinematic chain for Right Arm 7-DOF IK (body_link0 -> right_hand_tcp)
+  const byChild = {};
+  for (const j of urdf.joints) byChild[j.child] = j;
+  const rLinks = [
+    "openarmx_right_link0",
+    "openarmx_right_link1",
+    "openarmx_right_link2",
+    "openarmx_right_link3",
+    "openarmx_right_link4",
+    "openarmx_right_link5",
+    "openarmx_right_link6",
+    "openarmx_right_link7",
+    "openarmx_right_hand",
+    "openarmx_right_hand_tcp",
+  ];
+  let rIdx = 0;
+  for (const lnk of rLinks) {
+    const j = byChild[lnk];
+    const T_orig = new THREE.Matrix4().compose(
+      new THREE.Vector3(j.xyz[0], j.xyz[1], j.xyz[2]),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(j.rpy[0], j.rpy[1], j.rpy[2], "ZYX")),
+      new THREE.Vector3(1, 1, 1)
+    );
+    const axis = new THREE.Vector3(j.axis[0], j.axis[1], j.axis[2]);
+    if (axis.lengthSq() > 1e-9) axis.normalize();
+    const isRev = j.type === "revolute";
+    rightChainSpecs.push({ T_orig, isRev, axis, qIndex: isRev ? rIdx : -1 });
+    if (isRev) {
+      rightLowers[rIdx] = j.lower ?? -3.14;
+      rightUppers[rIdx] = j.upper ?? 3.14;
+      rightJointNodes.push(jointMap[j.name]);
+      rIdx++;
+    }
+  }
+
+  // Initialize Right Arm at sweet-spot horizontal forward-pointing ready posture!
+  solveRightArmIK(robotBaseAnchorPos, robotBaseOrientation, true);
+  applyRightArmJoints(qCurrent);
+  setGripperOpening("right", 0.040);
+
+  urdfReady = true;
+  document.getElementById("loading-mask").classList.add("hidden");
+}
+
+function setJointValue(jointName, val) {
+  const jn = jointMap[jointName];
+  if (!jn) return;
+  if (jn.spec.type === "revolute") {
+    jn.motionGrp.quaternion.setFromAxisAngle(jn.axisVec, val);
+  } else if (jn.spec.type === "prismatic") {
+    jn.motionGrp.position.copy(jn.axisVec).multiplyScalar(val);
+  }
+}
+
+function setGripperOpening(side, totalOpeningMeters) {
+  // URDF prismatic finger_joint1 & finger_joint2 each travel 0.000 (closed) .. 0.044 m (wide open)
+  // Map 0..0.040 m display opening cleanly across finger travel 0.000..0.036 m
+  const slide = Math.max(0.0, Math.min(0.042, totalOpeningMeters * 0.85));
+  setJointValue(`openarmx_${side}_finger_joint1`, slide);
+  setJointValue(`openarmx_${side}_finger_joint2`, slide);
+}
+
+function applyRightArmJoints(q7) {
+  for (let i = 0; i < 7; i++) {
+    setJointValue(`openarmx_right_joint${i + 1}`, q7[i]);
+  }
+}
+
+// ---------------- Fast 7-DOF Damped Least Squares + Null-Space IK in JS ----------------
+const qNominal = new Float64Array([0.05, 0.25, -0.05, 1.38, 0.0, 0.0, 0.0]);
+const qCurrent = new Float64Array(qNominal);
+
+// In openarmx_right_hand_tcp frame:
+//   +Z_hand = gripper fingertip pointing direction!
+//   +Y_hand = finger opening axis (-Y_world = right, +Y_world = left)!
+//   +X_hand = +Z_world (up)!
+// So when controller points along +X_world [1,0,0] with left=+Y_world [0,1,0] and up=+Z_world [0,0,1],
+// the matching hand_tcp rotation matrix R_base has columns:
+//   col0 (+X_hand) = [0, 0, 1]^T
+//   col1 (+Y_hand) = [0, -1, 0]^T
+//   col2 (+Z_hand = fingertip direction!) = [1, 0, 0]^T
+const R_HAND_FROM_CTRL = new THREE.Matrix4().set(
+  0,  0, 1, 0,
+  0, -1, 0, 0,
+  1,  0, 0, 0,
+  0,  0, 0, 1
+);
+
+const robotBaseAnchorPos = new THREE.Vector3(0.39, -0.25, 0.46);
+const robotBaseOrientation = new THREE.Quaternion().setFromRotationMatrix(R_HAND_FROM_CTRL);
+
+const _tmpM = new THREE.Matrix4();
+const _tmpRot = new THREE.Matrix4();
+const _origins = Array.from({ length: 7 }, () => new THREE.Vector3());
+const _axes = Array.from({ length: 7 }, () => new THREE.Vector3());
+
+function computeRightFKAndJacobian(q7, outPos, outRotMat3, J6x7) {
+  _tmpM.identity();
+  for (let s = 0; s < rightChainSpecs.length; s++) {
+    const sp = rightChainSpecs[s];
+    _tmpM.multiply(sp.T_orig);
+    if (sp.isRev) {
+      const qi = sp.qIndex;
+      const e = _tmpM.elements;
+      _origins[qi].set(e[12], e[13], e[14]);
+      // Transform local joint axis by current upper-left 3x3 rotation
+      const ax = sp.axis;
+      _axes[qi].set(
+        e[0] * ax.x + e[4] * ax.y + e[8] * ax.z,
+        e[1] * ax.x + e[5] * ax.y + e[9] * ax.z,
+        e[2] * ax.x + e[6] * ax.y + e[10] * ax.z
+      ).normalize();
+      _tmpRot.makeRotationAxis(ax, q7[qi]);
+      _tmpM.multiply(_tmpRot);
+    }
+  }
+  const me = _tmpM.elements;
+  outPos.set(me[12], me[13], me[14]);
+  if (outRotMat3) {
+    outRotMat3[0] = me[0]; outRotMat3[1] = me[4]; outRotMat3[2] = me[8];
+    outRotMat3[3] = me[1]; outRotMat3[4] = me[5]; outRotMat3[5] = me[9];
+    outRotMat3[6] = me[2]; outRotMat3[7] = me[6]; outRotMat3[8] = me[10];
+  }
+  if (J6x7) {
+    for (let i = 0; i < 7; i++) {
+      const rx = outPos.x - _origins[i].x;
+      const ry = outPos.y - _origins[i].y;
+      const rz = outPos.z - _origins[i].z;
+      const wx = _axes[i].x, wy = _axes[i].y, wz = _axes[i].z;
+      // v = w x r
+      J6x7[0 * 7 + i] = wy * rz - wz * ry;
+      J6x7[1 * 7 + i] = wz * rx - wx * rz;
+      J6x7[2 * 7 + i] = wx * ry - wy * rx;
+      J6x7[3 * 7 + i] = wx;
+      J6x7[4 * 7 + i] = wy;
+      J6x7[5 * 7 + i] = wz;
+    }
+  }
+}
+
+// Solve 6x6 symmetric positive-definite linear system A * x = b via Gaussian elimination with partial pivoting
+function solve6x6(A, b, xOut) {
+  const M = new Float64Array(42);
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) M[r * 7 + c] = A[r * 6 + c];
+    M[r * 7 + 6] = b[r];
+  }
+  for (let k = 0; k < 6; k++) {
+    let piv = k, maxVal = Math.abs(M[k * 7 + k]);
+    for (let r = k + 1; r < 6; r++) {
+      const v = Math.abs(M[r * 7 + k]);
+      if (v > maxVal) { maxVal = v; piv = r; }
+    }
+    if (piv !== k) {
+      for (let c = k; c < 7; c++) {
+        const tmp = M[k * 7 + c]; M[k * 7 + c] = M[piv * 7 + c]; M[piv * 7 + c] = tmp;
+      }
+    }
+    const diag = M[k * 7 + k] || 1e-9;
+    for (let r = k + 1; r < 6; r++) {
+      const f = M[r * 7 + k] / diag;
+      for (let c = k; c < 7; c++) M[r * 7 + c] -= f * M[k * 7 + c];
+    }
+  }
+  for (let r = 5; r >= 0; r--) {
+    let s = M[r * 7 + 6];
+    for (let c = r + 1; c < 6; c++) s -= M[r * 7 + c] * xOut[c];
+    xOut[r] = s / (M[r * 7 + r] || 1e-9);
+  }
+}
+
+const _fkPos = new THREE.Vector3();
+const _fkR = new Float64Array(9);
+const _goalR = new Float64Array(9);
+const _J = new Float64Array(42);
+const _JJT = new Float64Array(36);
+const _err6 = new Float64Array(6);
+const _y6 = new Float64Array(6);
+const _goalMat4 = new THREE.Matrix4();
+let latestIkErrMm = 0.02;
+
+function solveRightArmIK(goalPos, goalHandQuat, fullConverge = false) {
+  _goalMat4.makeRotationFromQuaternion(goalHandQuat);
+  const ge = _goalMat4.elements;
+  _goalR[0] = ge[0]; _goalR[1] = ge[4]; _goalR[2] = ge[8];
+  _goalR[3] = ge[1]; _goalR[4] = ge[5]; _goalR[5] = ge[9];
+  _goalR[6] = ge[2]; _goalR[7] = ge[6]; _goalR[8] = ge[10];
+
+  const iters = fullConverge ? 50 : 32;
+  for (let it = 0; it < iters; it++) {
+    computeRightFKAndJacobian(qCurrent, _fkPos, _fkR, _J);
+    const dx = goalPos.x - _fkPos.x;
+    const dy = goalPos.y - _fkPos.y;
+    const dz = goalPos.z - _fkPos.z;
+
+    // R_err = R_goal * R_curr^T
+    const r00 = _goalR[0]*_fkR[0] + _goalR[1]*_fkR[1] + _goalR[2]*_fkR[2];
+    const r01 = _goalR[0]*_fkR[3] + _goalR[1]*_fkR[4] + _goalR[2]*_fkR[5];
+    const r02 = _goalR[0]*_fkR[6] + _goalR[1]*_fkR[7] + _goalR[2]*_fkR[8];
+    const r10 = _goalR[3]*_fkR[0] + _goalR[4]*_fkR[1] + _goalR[5]*_fkR[2];
+    const r11 = _goalR[3]*_fkR[3] + _goalR[4]*_fkR[4] + _goalR[5]*_fkR[5];
+    const r12 = _goalR[3]*_fkR[6] + _goalR[4]*_fkR[7] + _goalR[5]*_fkR[8];
+    const r20 = _goalR[6]*_fkR[0] + _goalR[7]*_fkR[1] + _goalR[8]*_fkR[2];
+    const r21 = _goalR[6]*_fkR[3] + _goalR[7]*_fkR[4] + _goalR[8]*_fkR[5];
+    const r22 = _goalR[6]*_fkR[6] + _goalR[7]*_fkR[7] + _goalR[8]*_fkR[8];
+
+    const cosA = Math.max(-1.0, Math.min(1.0, (r00 + r11 + r22 - 1.0) * 0.5));
+    const ang = Math.acos(cosA);
+    let wx = 0, wy = 0, wz = 0;
+    if (ang > 1e-6) {
+      const k = ang / (2.0 * Math.sin(ang));
+      wx = (r21 - r12) * k;
+      wy = (r02 - r20) * k;
+      wz = (r10 - r01) * k;
+    }
+
+    const posNorm = Math.hypot(dx, dy, dz);
+    const rotNorm = Math.hypot(wx, wy, wz);
+    latestIkErrMm = posNorm * 1000.0;
+    if (posNorm < 3e-5 && rotNorm < 3e-4) break;
+
+    _err6[0] = dx; _err6[1] = dy; _err6[2] = dz;
+    _err6[3] = wx; _err6[4] = wy; _err6[5] = wz;
+
+    const lam = Math.min(0.045, Math.max(posNorm + 0.2 * rotNorm, 1.5e-3));
+    const lam2 = lam * lam;
+
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        let s = (r === c) ? lam2 : 0.0;
+        for (let j = 0; j < 7; j++) s += _J[r * 7 + j] * _J[c * 7 + j];
+        _JJT[r * 6 + c] = s;
+      }
+    }
+    solve6x6(_JJT, _err6, _y6);
+
+    // Exact null-space projection: v_null_proj = v_null - J^T * (J*J^T + lam^2 I)^-1 * (J * v_null)
+    const vNull = new Float64Array(7);
+    for (let j = 0; j < 7; j++) vNull[j] = -0.10 * (qCurrent[j] - qNominal[j]);
+    const jv6 = new Float64Array(6);
+    const w6 = new Float64Array(6);
+    for (let r = 0; r < 6; r++) {
+      let s = 0.0;
+      for (let j = 0; j < 7; j++) s += _J[r * 7 + j] * vNull[j];
+      jv6[r] = s;
+    }
+    solve6x6(_JJT, jv6, w6);
+
+    for (let j = 0; j < 7; j++) {
+      let dqTask = 0.0;
+      let dqNullSub = 0.0;
+      for (let r = 0; r < 6; r++) {
+        dqTask += _J[r * 7 + j] * _y6[r];
+        dqNullSub += _J[r * 7 + j] * w6[r];
+      }
+      let dq = 0.85 * dqTask + (vNull[j] - dqNullSub);
+      dq = Math.max(-0.18, Math.min(0.18, dq));
+      qCurrent[j] = Math.max(rightLowers[j] + 0.008, Math.min(rightUppers[j] - 0.008, qCurrent[j] + dq));
+    }
+  }
+}
+
+// ---------------- VR Relative Vector & Fingertip Alignment State Machine ----------------
+const ctrlOriginBase = new THREE.Vector3(0.24, -0.58, 0.42); // Operator's right hand comfort zone
+const state = {
+  engaged: true,
+  autoPlay: true,
+  activeStage: 0, // 0: 1:1 vector translation, 1: fingertip orientation sync, 2: trigger gripper, 3: clutch release & re-center
+  stageTime: 0,
+  // Live VR controller pose relative to ctrlOriginBase (cm & deg)
+  dxCm: 0, dyCm: 0, dzCm: 0,
+  rollDeg: 0, pitchDeg: 0, yawDeg: 0,
+  triggerPct: 0,
+  // Anchors locked on clutch press
+  ctrlAnchorPos: ctrlOriginBase.clone(),
+  ctrlAnchorQuat: new THREE.Quaternion(), // identity = pointing +X forward
+  tcpAnchorPos: robotBaseAnchorPos.clone(),
+  tcpAnchorCtrlQuat: new THREE.Quaternion(), // robot gripper expressed in controller-aligned frame!
+  // Current robot target
+  tcpTargetPos: robotBaseAnchorPos.clone(),
+  tcpTargetCtrlQuat: new THREE.Quaternion(),
+};
+
+const STAGES = IS_EN ? [
+  {
+    kicker: "Core Concept ① · 1:1 Relative Vector Translation (Δv_controller = Δv_robot)",
+    desc: "Holding the clutch button locks dual start anchors (H₀ and T₀). Whatever 3D vector <b>Δv</b> (amber arrow) your controller moves from H₀, the robot TCP moves by the <b>exact same length and strictly parallel</b> 3D vector <b>Δv</b> from T₀!",
+    duration: 6.4,
+  },
+  {
+    kicker: "Core Concept ② · Strict 3D Fingertip Orientation Sync (Controller Nose ∥ Gripper Tips)",
+    desc: "Rotate your wrist to tilt Pitch, turn Yaw, or twist Roll — all 7 arm joints solve IK in real time so <b>the parallel gripper fingertip ray (cyan arrow) stays 1:1 parallel and roll-aligned with the controller nose</b>!",
+    duration: 6.6,
+  },
+  {
+    kicker: "Core Concept ③ · Index Trigger Linearly Controls Parallel Gripper Width",
+    desc: "Once aligned with the target position and orientation, squeeze the index <b>Trigger (0% → 100%)</b>: the physical trigger pivots inward and both parallel gripper fingers close smoothly to grasp the object; release to reopen.",
+    duration: 4.8,
+  },
+  {
+    kicker: "Core Concept ④ · Release Clutch to Re-Center Your Hand — Why Relative Control?",
+    desc: "Releasing the clutch decouples both ends: <b>bring your controller back to your comfortable chest zone while the robot arm holds rock-steady in place</b>! Press again to stack new vectors from the fresh anchor without over-reaching.",
+    duration: 5.6,
+  },
+] : [
+  {
+    kicker: "核心概念 ① · 1:1 相对位移向量移动 (Δv_手柄 = Δv_机械臂)",
+    desc: "按住手柄接管键建立双端起点锚点（H₀ 与 T₀）。手柄从 H₀ 移出多长、什么方向的三维向量 <b>Δv</b>（金色箭头），机械臂末端就从 T₀ 同步移出<b>完全等长、严格平行</b>的三维向量 <b>Δv</b>！",
+    duration: 6.4,
+  },
+  {
+    kicker: "核心概念 ② · 指尖朝向与三维姿态严格一致 (手柄指尖 ∥ 夹爪指尖)",
+    desc: "转动手腕改变手柄前端指尖朝向（上仰 Pitch、左右转向 Yaw、绕指尖翻滚 Roll），机械臂 7 轴实时逆解联动，<b>末端夹爪的指尖朝向（青色箭头）始终与手柄指尖朝向保持 1:1 平行同步</b>！",
+    duration: 6.6,
+  },
+  {
+    kicker: "核心概念 ③ · 食指扳机线性控制平行夹爪开合",
+    desc: "对准目标位置与指尖朝向后，扣动食指扳机 <b>Trigger (0% → 100%)</b>，手柄食指扳机物理按下，机械臂末端两根平行夹爪手指同步闭合精准抓取目标物，松开扳机即同步张开。",
+    duration: 4.8,
+  },
+  {
+    kicker: "核心概念 ④ · 松开按键“倒手归位”——为什么叫相对位置控制？",
+    desc: "松开接管键后双端连接断开：此时<b>把你的手柄单独退回胸前舒适区，机械臂稳稳停在原处纹丝不动</b>！再次按下即可从新锚点继续叠加向量，无需手臂够得老远。",
+    duration: 5.6,
+  },
+];
+
+// UI Elements
+const slDx = document.getElementById("sl-dx");
+const slDy = document.getElementById("sl-dy");
+const slDz = document.getElementById("sl-dz");
+const slRoll = document.getElementById("sl-roll");
+const slPitch = document.getElementById("sl-pitch");
+const slYaw = document.getElementById("sl-yaw");
+const slTrig = document.getElementById("sl-trig");
+const btnClutch = document.getElementById("btn-clutch");
+const btnAuto = document.getElementById("btn-auto");
+const btnReset = document.getElementById("btn-reset");
+const statusBadge = document.getElementById("status-badge");
+const stageKicker = document.getElementById("stage-kicker");
+const stageDesc = document.getElementById("stage-desc");
+
+function getLiveCtrlWorldPos() {
+  return new THREE.Vector3(
+    ctrlOriginBase.x + state.dxCm * 0.01,
+    ctrlOriginBase.y + state.dyCm * 0.01,
+    ctrlOriginBase.z + state.dzCm * 0.01
+  );
+}
+
+function getLiveCtrlWorldQuat() {
+  // Intrinsic ZYX (Yaw around world Z, Pitch around Y, Roll around pointing axis X)
+  // Note: negative pitch tilts +X nose UP (+Z)!
+  const e = new THREE.Euler(
+    THREE.MathUtils.degToRad(state.rollDeg),
+    THREE.MathUtils.degToRad(-state.pitchDeg),
+    THREE.MathUtils.degToRad(state.yawDeg),
+    "ZYX"
+  );
+  return new THREE.Quaternion().setFromEuler(e);
+}
+
+function setClutchEngaged(engage) {
+  if (engage && !state.engaged) {
+    // Lock fresh anchors at current controller pose & current robot TCP pose!
+    state.ctrlAnchorPos.copy(getLiveCtrlWorldPos());
+    state.ctrlAnchorQuat.copy(getLiveCtrlWorldQuat());
+    state.tcpAnchorPos.copy(state.tcpTargetPos);
+    state.tcpAnchorCtrlQuat.copy(state.tcpTargetCtrlQuat);
+  }
+  state.engaged = engage;
+  btnClutch.classList.toggle("engaged", engage);
+  if (IS_EN) {
+    btnClutch.textContent = engage ? "🟢 Clutch (Held: Following)" : "⚪ Clutch Released (Re-Center Hand)";
+    statusBadge.className = "badge " + (engage ? "badge-engaged" : "badge-idle");
+    statusBadge.textContent = engage
+      ? "● Clutch Engaged: 1:1 Vector + Fingertip Sync"
+      : "○ Clutch Released: Hand Re-Centering, Arm Locked";
+  } else {
+    btnClutch.textContent = engage ? "🟢 接管键 (按住跟随中)" : "⚪ 接管键已松开 (倒手不带动机械臂)";
+    statusBadge.className = "badge " + (engage ? "badge-engaged" : "badge-idle");
+    statusBadge.textContent = engage
+      ? "● 按住接管中：1:1 相对向量跟随 + 指尖朝向同步"
+      : "○ 已松开离合：手柄自由移动归位，机械臂保持原地静止";
+  }
+}
+
+function setStageBanner(idx) {
+  state.activeStage = idx;
+  stageKicker.textContent = STAGES[idx].kicker;
+  stageDesc.innerHTML = STAGES[idx].desc;
+  document.querySelectorAll(".stage-tab").forEach((t) => {
+    t.classList.toggle("active", Number(t.dataset.stage) === idx);
+  });
+}
+
+function resetAllToHome() {
+  state.dxCm = 0; state.dyCm = 0; state.dzCm = 0;
+  state.rollDeg = 0; state.pitchDeg = 0; state.yawDeg = 0;
+  state.triggerPct = 0;
+  state.tcpTargetPos.copy(robotBaseAnchorPos);
+  state.tcpTargetCtrlQuat.identity();
+  state.ctrlAnchorPos.copy(ctrlOriginBase);
+  state.ctrlAnchorQuat.identity();
+  state.tcpAnchorPos.copy(robotBaseAnchorPos);
+  state.tcpAnchorCtrlQuat.identity();
+  state.engaged = false;
+  setClutchEngaged(true);
+  syncSlidersFromState();
+}
+
+function syncSlidersFromState() {
+  slDx.value = state.dxCm;
+  slDy.value = state.dyCm;
+  slDz.value = state.dzCm;
+  slRoll.value = state.rollDeg;
+  slPitch.value = state.pitchDeg;
+  slYaw.value = state.yawDeg;
+  slTrig.value = state.triggerPct;
+  updateSliderLabels();
+}
+
+function fmtSigned(v) {
+  return (v >= 0 ? "+" : "") + v.toFixed(1);
+}
+
+function updateSliderLabels() {
+  document.getElementById("val-dx").textContent = `${fmtSigned(state.dxCm)} cm`;
+  document.getElementById("val-dy").textContent = `${fmtSigned(state.dyCm)} cm`;
+  document.getElementById("val-dz").textContent = `${fmtSigned(state.dzCm)} cm`;
+  document.getElementById("val-roll").textContent = `${Math.round(state.rollDeg)}°`;
+  document.getElementById("val-pitch").textContent = `${Math.round(state.pitchDeg)}°`;
+  document.getElementById("val-yaw").textContent = `${Math.round(state.yawDeg)}°`;
+  const openMm = Math.round(40 * (1 - state.triggerPct / 100));
+  document.getElementById("val-trig").textContent = `${Math.round(state.triggerPct)}% (${openMm}mm)`;
+}
+
+function stopAutoPlayForManual() {
+  if (state.autoPlay) {
+    state.autoPlay = false;
+    btnAuto.classList.remove("playing");
+    btnAuto.textContent = IS_EN ? "▶ Resume Storyboard" : "▶ 继续分幕自动演示";
+    targetCube.visible = false;
+    stageKicker.textContent = IS_EN
+      ? "Manual Interactive Mode · Drag Sliders for 1:1 Vector & Orientation Sync"
+      : "手动交互模式 · 实时拖动滑块体验 1:1 向量平移与指尖朝向同步";
+    stageDesc.innerHTML = IS_EN
+      ? "Manual control active: keep <b>Clutch</b> engaged and drag position/angle sliders to watch parallel twin vectors & fingertip sync; click <b>Clutch</b> to release and re-center your controller without moving the robot."
+      : "当前为手动控制：保持「接管键」开启时拖动位移/角度滑块观察双端平行向量与夹爪朝向；点击「接管键」松开后拖动滑块可体验“倒手归位不带动机械臂”。";
+  }
+}
+
+for (const [el, prop] of [
+  [slDx, "dxCm"], [slDy, "dyCm"], [slDz, "dzCm"],
+  [slRoll, "rollDeg"], [slPitch, "pitchDeg"], [slYaw, "yawDeg"], [slTrig, "triggerPct"]
+]) {
+  el.addEventListener("input", () => {
+    stopAutoPlayForManual();
+    state[prop] = parseFloat(el.value);
+    updateSliderLabels();
+  });
+}
+
+btnClutch.addEventListener("click", () => {
+  stopAutoPlayForManual();
+  setClutchEngaged(!state.engaged);
+});
+
+btnAuto.textContent = state.autoPlay ? (IS_EN ? "⏸ Pause Storyboard" : "⏸ 暂停分幕演示") : (IS_EN ? "▶ Resume Storyboard" : "▶ 继续分幕自动演示");
+setStageBanner(0);
+setClutchEngaged(true);
+updateSliderLabels();
+btnAuto.addEventListener("click", () => {
+  state.autoPlay = !state.autoPlay;
+  btnAuto.classList.toggle("playing", state.autoPlay);
+  btnAuto.textContent = state.autoPlay ? (IS_EN ? "⏸ Pause Storyboard" : "⏸ 暂停分幕演示") : (IS_EN ? "▶ Resume Storyboard" : "▶ 继续分幕自动演示");
+  if (state.autoPlay) {
+    resetAllToHome();
+    state.stageTime = 0;
+    setStageBanner(0);
+  }
+});
+
+btnReset.addEventListener("click", () => {
+  stopAutoPlayForManual();
+  resetAllToHome();
+});
+
+document.querySelectorAll(".stage-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const idx = Number(tab.dataset.stage);
+    state.autoPlay = true;
+    btnAuto.classList.add("playing");
+    btnAuto.textContent = IS_EN ? "⏸ Pause Storyboard" : "⏸ 暂停分幕演示";
+    resetAllToHome();
+    state.stageTime = 0;
+    setStageBanner(idx);
+    if (idx === 3) {
+      // Pre-position arm forward so Stage 4 immediately demonstrates releasing clutch & pulling hand back!
+      state.dxCm = 11.5; state.dyCm = -5.5; state.dzCm = 8.5;
+      state.tcpTargetPos.set(
+        robotBaseAnchorPos.x + 0.115,
+        robotBaseAnchorPos.y - 0.055,
+        robotBaseAnchorPos.z + 0.085
+      );
+      syncSlidersFromState();
+    }
+  });
+});
+
+// Smooth quintic ease 0..1
+function smooth01(u) {
+  const x = Math.max(0, Math.min(1, u));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+}
+
+function stepStoryboard(dt) {
+  state.stageTime += dt;
+  const st = STAGES[state.activeStage];
+  if (state.stageTime >= st.duration) {
+    state.stageTime = 0;
+    const nextIdx = (state.activeStage + 1) % STAGES.length;
+    if (nextIdx === 0) {
+      resetAllToHome();
+    }
+    setStageBanner(nextIdx);
+  }
+
+  const u = state.stageTime / STAGES[state.activeStage].duration;
+
+  if (state.activeStage === 0) {
+    // Act 1: Pure 1:1 3D Vector Translation! Move out along clear 3D diagonal vector, pause to admire, move to 2nd vector!
+    targetCube.visible = false;
+    if (!state.engaged) setClutchEngaged(true);
+    if (u < 0.42) {
+      const s = smooth01(u / 0.35);
+      state.dxCm = 12.0 * s;
+      state.dyCm = -7.0 * s;
+      state.dzCm = 9.5 * s;
+    } else if (u < 0.80) {
+      const s = smooth01((u - 0.42) / 0.32);
+      state.dxCm = 12.0 + (7.0 - 12.0) * s;
+      state.dyCm = -7.0 + (6.5 - (-7.0)) * s;
+      state.dzCm = 9.5 + (-5.5 - 9.5) * s;
+    } else {
+      const s = smooth01((u - 0.80) / 0.20);
+      state.dxCm = 7.0 * (1 - s);
+      state.dyCm = 6.5 * (1 - s);
+      state.dzCm = -5.5 * (1 - s);
+    }
+    state.rollDeg = 0; state.pitchDeg = 0; state.yawDeg = 0; state.triggerPct = 0;
+  } else if (state.activeStage === 1) {
+    // Act 2: Fingertip Pointing Direction Alignment! Pitch up/down, Yaw left/right, Roll wrist while holding comfortable forward offset
+    targetCube.visible = false;
+    if (!state.engaged) setClutchEngaged(true);
+    const intro = smooth01(Math.min(1, u / 0.12));
+    state.dxCm = 6.0 * intro;
+    state.dyCm = -3.0 * intro;
+    state.dzCm = 4.0 * intro;
+    if (u < 0.36) {
+      // Pitch up & down
+      state.pitchDeg = 25 * Math.sin((u / 0.36) * Math.PI * 2);
+      state.yawDeg = 0;
+      state.rollDeg = 0;
+    } else if (u < 0.70) {
+      // Yaw left & right
+      state.pitchDeg = 0;
+      state.yawDeg = 27 * Math.sin(((u - 0.36) / 0.34) * Math.PI * 2);
+      state.rollDeg = 0;
+    } else {
+      // Roll wrist + gentle return
+      state.pitchDeg = 0;
+      state.yawDeg = 0;
+      state.rollDeg = 38 * Math.sin(((u - 0.70) / 0.30) * Math.PI * 2);
+    }
+    state.triggerPct = 0;
+  } else if (state.activeStage === 2) {
+    // Act 3: Trigger squeezes parallel gripper jaws on floating target cube!
+    if (!state.engaged) setClutchEngaged(true);
+    const reach = smooth01(Math.min(1, u / 0.22));
+    state.dxCm = 9.5 * reach;
+    state.dyCm = -4.0 * reach;
+    state.dzCm = 4.5 * reach;
+    state.pitchDeg = 0; state.yawDeg = 0; state.rollDeg = 0;
+
+    targetCube.visible = true;
+    targetCube.position.set(
+      robotBaseAnchorPos.x + 0.098,
+      robotBaseAnchorPos.y - 0.040,
+      robotBaseAnchorPos.z + 0.045
+    );
+
+    if (u < 0.25) {
+      state.triggerPct = 0;
+    } else if (u < 0.55) {
+      state.triggerPct = 82 * smooth01((u - 0.25) / 0.25);
+    } else if (u < 0.78) {
+      state.triggerPct = 82;
+    } else {
+      state.triggerPct = 82 * (1 - smooth01((u - 0.78) / 0.20));
+    }
+  } else if (state.activeStage === 3) {
+    // Act 4: Release clutch -> pull controller back to origin while robot arm holds rock-steady -> re-engage at new comfort spot!
+    targetCube.visible = false;
+    state.triggerPct = 0;
+    state.pitchDeg = 0; state.yawDeg = 0; state.rollDeg = 0;
+    if (u < 0.16) {
+      // Still engaged at extended vector (+9.5, -4.0, +4.5) cm
+      if (!state.engaged) setClutchEngaged(true);
+      state.dxCm = 9.5; state.dyCm = -4.0; state.dzCm = 4.5;
+    } else if (u < 0.62) {
+      // Release button! Pull VR controller all the way back to (-4, -2, -3) cm while robot stays motionless at (+9.5, -4, +4.5)!
+      if (state.engaged) setClutchEngaged(false);
+      const s = smooth01((u - 0.16) / 0.38);
+      state.dxCm = 9.5 + (-3.0 - 9.5) * s;
+      state.dyCm = -4.0 + (2.0 - (-4.0)) * s;
+      state.dzCm = 4.5 + (-2.0 - 4.5) * s;
+    } else {
+      // Re-engage from new comfortable spot and smoothly return robot toward home
+      if (!state.engaged) setClutchEngaged(true);
+      const s = smooth01((u - 0.62) / 0.34);
+      state.dxCm = -3.0 + (-9.5) * s * 0.65;
+      state.dyCm = 2.0 + (4.0) * s * 0.65;
+      state.dzCm = -2.0 + (-4.5) * s * 0.65;
+    }
+  }
+
+  syncSlidersFromState();
+}
+
+// ---------------- Project 3D Coordinates to Floating HTML Teaching Labels ----------------
+const lblCtrl = document.getElementById("lbl-ctrl");
+const lblVecCtrl = document.getElementById("lbl-vec-ctrl");
+const lblVecTcp = document.getElementById("lbl-vec-tcp");
+const lblDirCtrl = document.getElementById("lbl-dir-ctrl");
+const lblDirTcp = document.getElementById("lbl-dir-tcp");
+const _projV = new THREE.Vector3();
+
+function placeLabel(el, worldVec, show = true, offsetY = 0) {
+  if (!show) {
+    el.style.opacity = "0";
+    el.dataset.visible = "0";
+    return;
+  }
+  _projV.copy(worldVec).project(camera);
+  if (_projV.z > 1.0 || _projV.z < -1.0) {
+    el.style.opacity = "0";
+    el.dataset.visible = "0";
+    return;
+  }
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  const sx = (_projV.x * 0.5 + 0.5) * w;
+  const sy = (-_projV.y * 0.5 + 0.5) * h + offsetY;
+  el.dataset.sx = sx;
+  el.dataset.sy = sy;
+  el.dataset.visible = "1";
+  el.style.left = `${sx.toFixed(1)}px`;
+  el.style.top = `${sy.toFixed(1)}px`;
+  el.style.opacity = "1";
+}
+
+function separateLabels(labels) {
+  const narrow = viewport.clientWidth <= 670;
+  const active = labels.filter((el) => el.dataset.visible === "1" && !(narrow && el === lblCtrl));
+  const boxes = active.map((el) => ({
+    el,
+    x: parseFloat(el.dataset.sx),
+    y: parseFloat(el.dataset.sy),
+    w: el.offsetWidth || 110,
+    h: el.offsetHeight || 22,
+  }));
+  const minY = 38;
+  const maxY = viewport.clientHeight - 20;
+  for (const b of boxes) {
+    const edge = b.w / 2 + 8;
+    b.x = Math.max(edge, Math.min(viewport.clientWidth - edge, b.x));
+  }
+  for (let pass = 0; pass < 6; pass++) {
+    for (const b of boxes) {
+      b.y = Math.max(minY, Math.min(maxY, b.y));
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const minW = (a.w + b.w) * 0.5 + 10;
+        const minH = (a.h + b.h) * 0.5 + 8;
+        if (Math.abs(dx) < minW && Math.abs(dy) < minH) {
+          const pushY = (minH - Math.abs(dy)) * 0.6 * (dy >= 0 ? 1 : -1);
+          a.y -= pushY;
+          b.y += pushY;
+        }
+      }
+    }
+  }
+  for (const b of boxes) {
+    b.y = Math.max(minY, Math.min(maxY, b.y));
+    b.el.style.left = `${b.x.toFixed(1)}px`;
+    b.el.style.top = `${b.y.toFixed(1)}px`;
+  }
+}
+
+function handleResize() {
+  const w = viewport.clientWidth || 800;
+  const h = viewport.clientHeight || 400;
+  camera.aspect = w / h;
+  camera.zoom = Math.min(1, camera.aspect / 1.04);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+window.addEventListener("resize", handleResize);
+handleResize();
+
+// ---------------- Main 60 FPS Render & Real-Time 7-DOF IK Loop ----------------
+let lastTs = performance.now();
+const _deltaVec = new THREE.Vector3();
+const _qInvAnchor = new THREE.Quaternion();
+const _qDelta = new THREE.Quaternion();
+const _goalHandMat = new THREE.Matrix4();
+const _goalHandQuat = new THREE.Quaternion();
+const _actualTcpPos = new THREE.Vector3();
+const _actualTcpR = new Float64Array(9);
+const _ctrlTipDir = new THREE.Vector3();
+const _tcpTipDir = new THREE.Vector3();
+
+// Allow the damped camera and iterative IK to settle after manual changes.
+let visible = false, frame = 0, settleUntil = 0;
+function schedule() {
+  if (!frame && visible && !document.hidden) frame = requestAnimationFrame(animate);
+}
+function invalidate() {
+  settleUntil = performance.now() + 650;
+  schedule();
+}
+function syncVisibility() {
+  if (!visible || document.hidden) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  } else {
+    lastTs = performance.now();
+    invalidate();
+  }
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncVisibility();
+}).observe(viewport);
+document.addEventListener("visibilitychange", syncVisibility);
+for (const event of ["input", "wheel", "click", "resize"]) {
+  window.addEventListener(event, invalidate, { passive: true });
+}
+canvas.addEventListener("pointermove", () => { if (orbit.dragging) invalidate(); });
+new ResizeObserver(() => { handleResize(); invalidate(); }).observe(viewport);
+
+function animate(now) {
+  frame = 0;
+  if (compact && now - lastTs < 31) { schedule(); return; }
+  if ((urdfReady && state.autoPlay) || now < settleUntil) schedule();
+  const dt = Math.min(0.05, (now - lastTs) * 0.001);
+  lastTs = now;
+
+  if (urdfReady && state.autoPlay) {
+    stepStoryboard(dt);
+  }
+
+  updateCamera();
+
+  // 1. Compute live VR controller pose
+  const ctrlPos = getLiveCtrlWorldPos();
+  const ctrlQuat = getLiveCtrlWorldQuat();
+  vrController.position.copy(ctrlPos);
+  vrController.quaternion.copy(ctrlQuat);
+
+  // Animate physical buttons on the 3D VR controller!
+  const { clutchButtons, clutchMat, trigBtn } = vrController.userData;
+  const sideDepth = state.engaged ? 0.0148 : 0.0164;
+  if (clutchButtons) {
+    clutchButtons[0].position.y = sideDepth;
+    clutchButtons[1].position.y = -sideDepth;
+  }
+  clutchMat.color.setHex(state.engaged ? 0x10b981 : 0xdbe2ea);
+  clutchMat.emissive.setHex(state.engaged ? 0x059669 : 0x000000);
+  trigBtn.rotation.y = THREE.MathUtils.degToRad((state.triggerPct / 100) * 28);
+
+  // 2. Relative Vector Mapping: Δv = H(t) - H0  ===>  T_target(t) = T0 + Δv
+  //    Fingertip Orientation Alignment: R_delta = R_ctrl * R_ctrl_anchor^-1 ===> R_tcp_ctrl = R_delta * R_tcp_anchor
+  if (state.engaged) {
+    _deltaVec.subVectors(ctrlPos, state.ctrlAnchorPos);
+    state.tcpTargetPos.addVectors(state.tcpAnchorPos, _deltaVec);
+
+    _qInvAnchor.copy(state.ctrlAnchorQuat).invert();
+    _qDelta.multiplyQuaternions(ctrlQuat, _qInvAnchor);
+    state.tcpTargetCtrlQuat.multiplyQuaternions(_qDelta, state.tcpAnchorCtrlQuat);
+  } else {
+    _deltaVec.set(0, 0, 0);
+  }
+
+  // Convert controller-aligned target frame to URDF openarmx_right_hand_tcp frame (+Z_hand = +X_ctrl fingertip!)
+  _goalHandMat.makeRotationFromQuaternion(state.tcpTargetCtrlQuat).multiply(R_HAND_FROM_CTRL);
+  _goalHandQuat.setFromRotationMatrix(_goalHandMat);
+
+  // 3. Solve real-time 7-DOF IK on actual OpenArmX right arm & update URDF meshes!
+  if (urdfReady) {
+    solveRightArmIK(state.tcpTargetPos, _goalHandQuat, false);
+    applyRightArmJoints(qCurrent);
+    setGripperOpening("right", 0.040 * (1 - state.triggerPct / 100));
+    computeRightFKAndJacobian(qCurrent, _actualTcpPos, _actualTcpR, null);
+  } else {
+    _actualTcpPos.copy(state.tcpTargetPos);
+  }
+
+  // 4. Update 3D Teaching Visuals: Anchors, Twin 1:1 Δv Vectors, Parallelogram Guides, & Twin Fingertip Rays!
+  const vecLenCm = _deltaVec.length() * 100.0;
+  const showVectors = state.engaged && vecLenCm > 0.6;
+
+  vrAnchorGhost.visible = state.engaged;
+  vrAnchorGhost.position.copy(state.ctrlAnchorPos);
+  vrAnchorGhost.quaternion.copy(state.ctrlAnchorQuat);
+
+  ctrlAnchorDot.visible = state.engaged;
+  ctrlAnchorDot.position.copy(state.ctrlAnchorPos);
+
+  tcpAnchorGhost.visible = state.engaged;
+  tcpAnchorGhost.position.copy(state.tcpAnchorPos);
+
+  if (showVectors) {
+    setThickArrow(arrowDeltaCtrl, state.ctrlAnchorPos, ctrlPos, 0.0055, 0.014, 0.030);
+    setThickArrow(arrowDeltaTcp, state.tcpAnchorPos, _actualTcpPos, 0.0055, 0.014, 0.030);
+    bridgeLineAnchor.visible = true;
+    bridgeLineLive.visible = true;
+    updateDashedLine(bridgeLineAnchor, state.ctrlAnchorPos, state.tcpAnchorPos);
+    updateDashedLine(bridgeLineLive, ctrlPos, _actualTcpPos);
+  } else {
+    arrowDeltaCtrl.visible = false;
+    arrowDeltaTcp.visible = false;
+    bridgeLineAnchor.visible = state.engaged;
+    bridgeLineLive.visible = false;
+    if (state.engaged) updateDashedLine(bridgeLineAnchor, state.ctrlAnchorPos, state.tcpAnchorPos);
+  }
+
+  // Place Fingertip Pointing Ray on VR Controller 30°-disc front rim (+X of ctrlQuat, accounting for 1.35x display scale)
+  const ctrlNosePos = new THREE.Vector3(0.082, 0, -0.012).applyQuaternion(ctrlQuat).add(ctrlPos);
+  rayCtrlTip.position.copy(ctrlNosePos);
+  rayCtrlTip.quaternion.copy(ctrlQuat);
+
+  // Place Gripper Fingertip Pointing Ray on actual URDF hand_tcp!
+  // Reconstruct hand_tcp orientation in controller-equivalent basis: (+X = +Z_hand, +Y = -Y_hand, +Z = +X_hand)
+  if (urdfReady) {
+    const mTcp = new THREE.Matrix4().set(
+      _actualTcpR[2], -_actualTcpR[1], _actualTcpR[0], 0,
+      _actualTcpR[5], -_actualTcpR[4], _actualTcpR[3], 0,
+      _actualTcpR[8], -_actualTcpR[7], _actualTcpR[6], 0,
+      0, 0, 0, 1
+    );
+    rayTcpTip.position.copy(_actualTcpPos);
+    rayTcpTip.quaternion.setFromRotationMatrix(mTcp);
+
+    _ctrlTipDir.set(1, 0, 0).applyQuaternion(ctrlQuat).normalize();
+    _tcpTipDir.set(_actualTcpR[2], _actualTcpR[5], _actualTcpR[8]).normalize();
+  }
+
+  // Compute exact fingertip angular alignment difference in degrees
+  const cosAlign = Math.max(-1, Math.min(1, _ctrlTipDir.dot(_tcpTipDir)));
+  const alignErrDeg = urdfReady ? THREE.MathUtils.radToDeg(Math.acos(cosAlign)) : 0.0;
+
+  // Update telemetry readouts
+  document.getElementById("val-norm").textContent = `${vecLenCm.toFixed(1)} cm`;
+  document.getElementById("val-ik").textContent = `${latestIkErrMm.toFixed(2)} mm`;
+  const openMm = Math.round(40 * (1 - state.triggerPct / 100));
+  document.getElementById("math-readout").innerHTML = IS_EN
+    ? (state.engaged
+      ? `Vector <strong>Δv = (${fmtSigned(_deltaVec.x * 100)}, ${fmtSigned(_deltaVec.y * 100)}, ${fmtSigned(_deltaVec.z * 100)}) cm</strong> &nbsp;|&nbsp; <em>Tip Alignment Diff: ${alignErrDeg.toFixed(1)}° (Synced)</em> &nbsp;|&nbsp; Gripper: ${openMm} mm`
+      : `<strong>Clutch Released (Δv = 0)</strong>: Hand re-centering freely while arm holds locked pose &nbsp;|&nbsp; Gripper: ${openMm} mm`)
+    : (state.engaged
+      ? `位移向量 <strong>Δv = (${fmtSigned(_deltaVec.x * 100)}, ${fmtSigned(_deltaVec.y * 100)}, ${fmtSigned(_deltaVec.z * 100)}) cm</strong> &nbsp;|&nbsp; <em>指尖朝向偏差: ${alignErrDeg.toFixed(1)}° (同步一致)</em> &nbsp;|&nbsp; 夹爪开合: ${openMm} mm`
+      : `<strong>离合已松开 (Δv = 0)</strong>：手柄单独移动归位中，机械臂锁定在当前空间点 &nbsp;|&nbsp; 夹爪开合: ${openMm} mm`);
+
+  // Update 3D Projected Floating Labels (offset clear of controller & 3D arrow shafts + automatic collision separation!)
+  placeLabel(lblCtrl, ctrlPos.clone().add(new THREE.Vector3(-0.04, 0, -0.125)), true, 14);
+  if (showVectors) {
+    const midCtrl = state.ctrlAnchorPos.clone().lerp(ctrlPos, 0.35);
+    const midTcp = state.tcpAnchorPos.clone().lerp(_actualTcpPos, 0.42);
+    lblVecCtrl.textContent = IS_EN ? `Controller Δv (${vecLenCm.toFixed(1)} cm)` : `手柄位移 Δv (${vecLenCm.toFixed(1)} cm)`;
+    lblVecTcp.textContent = IS_EN ? `Robot TCP Δv (${vecLenCm.toFixed(1)} cm · 1:1)` : `末端位移 Δv (${vecLenCm.toFixed(1)} cm · 1:1)`;
+    placeLabel(lblVecCtrl, midCtrl, true, 30);
+    placeLabel(lblVecTcp, midTcp, true, -24);
+  } else {
+    placeLabel(lblVecCtrl, ctrlPos, false);
+    placeLabel(lblVecTcp, _actualTcpPos, false);
+  }
+
+  const tipEndCtrl = ctrlNosePos.clone().addScaledVector(_ctrlTipDir, 0.175);
+  const tipEndTcp = _actualTcpPos.clone().addScaledVector(_tcpTipDir, 0.175);
+  placeLabel(lblDirCtrl, tipEndCtrl, true, -12);
+  placeLabel(lblDirTcp, tipEndTcp, urdfReady, -12);
+  separateLabels([lblCtrl, lblVecCtrl, lblVecTcp, lblDirCtrl, lblDirTcp]);
+
+  renderer.render(scene, camera);
+}
+
+loadRealOpenArmXRobot().then(invalidate).catch((err) => {
+  console.error("Failed to load OpenArmX URDF meshes:", err);
+  document.getElementById("loading-mask").innerHTML = `<div style="color:#fca5a5;">模型加载失败: ${err.message}</div>`;
+});
+</script>
+</body>
+</html>

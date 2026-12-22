@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 3 章 · Python SDK 控制 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version">V6.1</span>
+  <nav aria-label="站点">
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage1/03-python-sdk-control.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage1/03-python-sdk-control.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 3 章 · Python SDK 控制
+    </nav>
+    
+    <article class="rst-content" data-mathjax="../../_static/mathjax/tex-svg.js">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="python-sdk">
+<h1>第 3 章 · Python SDK 控制<a class="headerlink" href="#python-sdk" title="Link to this heading">¶</a></h1>
+<p>对于刚入门机械臂的同学来说，如果一上来就要同时面对 C++、CMake 和复杂的 ROS 2 多节点架构，往往容易顾此失彼。</p>
+<p>为此，OpenArmX 提供了完全<strong>不依赖 ROS 2、开箱即用的纯 Python 底层驱动包 <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver</span></code></strong>（可直接通过 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">"openarmx-arm-driver&gt;=2.0.0"</span></code> 从 PyPI 安装，导入模块名为 <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code>）。只需十几行直观的 Python 代码，你就能直接通过 SocketCAN 读取全部 16 台关节电机的实时状态，理解电机使能/失能生命周期，并让机械臂完成第一次平滑可控的运动！</p>
+<hr class="docutils"/>
+<section id="openarmx-arm-driver">
+<h2>3.1 <code class="docutils literal notranslate"><span class="pre">openarmx_arm_driver</span></code> 的核心分层与坐标系方向镜像<a class="headerlink" href="#openarmx-arm-driver" title="Link to this heading">¶</a></h2>
+<p>通过 PyPI 安装好 <code class="docutils literal notranslate"><span class="pre">openarmx-arm-driver&gt;=2.0.0</span></code> 后，SDK 对外主要暴露三个层次清晰的高级对象：</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Arm(can_channel,</span> <span class="pre">side)</span></code>（单臂控制类）</strong>：绑定单路 CAN 接口（例如右臂 <code class="docutils literal notranslate"><span class="pre">Arm('can0',</span> <span class="pre">side='right')</span></code> 或左臂 <code class="docutils literal notranslate"><span class="pre">Arm('can1',</span> <span class="pre">side='left')</span></code>），管理该臂上的 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">~</span> <span class="pre">8</span></code> 号电机（<code class="docutils literal notranslate"><span class="pre">1~7</span></code> 为关节，<code class="docutils literal notranslate"><span class="pre">8</span></code> 为夹爪）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Robot(right_can_channel='can0',</span> <span class="pre">left_can_channel='can1')</span></code>（双臂总控类）</strong>：同时聚合 <code class="docutils literal notranslate"><span class="pre">robot.right_arm</span></code> 与 <code class="docutils literal notranslate"><span class="pre">robot.left_arm</span></code>，适合双臂同步点检与协同控制。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MotorParameterClient(bus)</span></code>（电机语义参数客户端）</strong>：在维护状态下按语义参数名（如 <code class="docutils literal notranslate"><span class="pre">'limit_cur'</span></code>、<code class="docutils literal notranslate"><span class="pre">'spd_kp'</span></code>、<code class="docutils literal notranslate"><span class="pre">'acc_rad'</span></code>）安全读取或校验电机内部控制环参数，无需记忆任何底层寄存器地址。</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p><strong>为什么创建 <code class="docutils literal notranslate"><span class="pre">Arm</span></code> 时要传 <code class="docutils literal notranslate"><span class="pre">side='right'</span></code> 或 <code class="docutils literal notranslate"><span class="pre">side='left'</span></code>？</strong>
+因为电机本身只认识顺时针/逆时针转，而左右两条手臂对称安装在躯干两侧，物理安装朝向与我们定义的机器人标准关节坐标系存在固定的镜像与正反向关系。指定 <code class="docutils literal notranslate"><span class="pre">side</span></code> 后，SDK 会自动从内置配置表中加载方向系数（<code class="docutils literal notranslate"><span class="pre">±1</span></code>），保证你在代码里发送的正负弧度与后续 URDF / ROS 2 标准关节正方向严格一致！</p>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="id1">
+<h2>3.2 只读连接与获取 16 台电机实时状态<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>向机械臂发任何动作指令前，养成“<strong>先只读连接、读取当前真实姿态与温度故障</strong>”的习惯。下面这段脚本不使能任何电机，100% 安全，你可以直接保存为 <code class="docutils literal notranslate"><span class="pre">read_status_demo.py</span></code> 并运行：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""示例 1：只读读取 OpenArmX 双臂全部 16 台关节与夹爪电机的实时状态。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sdk</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="c1"># 分别连接右臂 (can0) 与左臂 (can1)</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="n">right_arm</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">Arm</span><span class="p">(</span><span class="s2">"can0"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">left_arm</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">Arm</span><span class="p">(</span><span class="s2">"can1"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>        <span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">arm</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"右臂 (can0)"</span><span class="p">,</span> <span class="n">right_arm</span><span class="p">),</span> <span class="p">(</span><span class="s2">"左臂 (can1)"</span><span class="p">,</span> <span class="n">left_arm</span><span class="p">)]:</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>            <span class="k">for</span> <span class="n">motor_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>                <span class="n">st</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>                <span class="n">role</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"关节 J</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">motor_id</span> <span class="o">&lt;=</span> <span class="mi">7</span> <span class="k">else</span> <span class="s2">"夹爪 J8"</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>                <span class="nb">print</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>                    <span class="sa">f</span><span class="s2">"  ID </span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">): "</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>                    <span class="sa">f</span><span class="s2">"位置=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> rad | "</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>                    <span class="sa">f</span><span class="s2">"速度=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'velocity'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> rad/s | "</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>                    <span class="sa">f</span><span class="s2">"力矩=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'torque'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> N·m | "</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>                    <span class="sa">f</span><span class="s2">"温度=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C | "</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>                    <span class="sa">f</span><span class="s2">"模式=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'mode_status'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | "</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>                    <span class="sa">f</span><span class="s2">"故障=</span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'fault_status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>                <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="c1"># 无论程序正常结束还是抛异常，都在 finally 中安全关闭 SocketCAN 句柄</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="n">left_arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="33"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="homing-set-zero">
+<h2>3.3 区分“回零（Homing）”与“设置零点（Set Zero）”<a class="headerlink" href="#homing-set-zero" title="Link to this heading">¶</a></h2>
+<figure class="align-default" id="id2">
+<img alt="回零时关节回到已有零位，设置零点则把当前位置记为新零点" decoding="async" height="366" loading="lazy" src="../_images/home-and-zero.svg?v=6.1.4" width="800"/>
+<figcaption>
+<p><span class="caption-text">回零会产生运动。设置零点会改写标定基准，日常操作严禁使用。</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>这是初学者<strong>最容易混淆、也最危险</strong>的一对概念，请务必彻底分清：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>概念名称</p></th>
+<th class="head text-left"><p>它到底在干什么？</p></th>
+<th class="head text-left"><p>日常开发中能不能用？</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="概念名称"><p><strong>回零（Go Home / Homing）</strong></p></td>
+<td class="text-left" data-label="它到底在干什么？"><p>电机零点保持不变，规划一条五次多项式平滑轨迹，<strong>驱动机械臂从当前悬停位置慢慢运动回 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">rad</span></code> 自然下垂姿态</strong></p></td>
+<td class="text-left" data-label="日常开发中能不能用？"><p><strong>可以常用</strong>（确认运动路径无障碍物后即可执行）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="概念名称"><p><strong>设置零点（Set Zero）</strong></p></td>
+<td class="text-left" data-label="它到底在干什么？"><p>机械臂不动，直接强制命令电机编码器：“<strong>把你现在停着的这个角度永久改写成新的 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">rad</span></code> 原点！</strong>”</p></td>
+<td class="text-left" data-label="日常开发中能不能用？"><p><strong>日常严禁使用！</strong> 出厂已完成精密工装标定，乱设零点会彻底搞乱关节限位与重力模型！</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">危险</p>
+<p>在 SDK 中，<code class="docutils literal notranslate"><span class="pre">set_motor_zero</span></code> 等零点标定接口仅供工厂或拆换减速器/电机后的工装标定流程使用。日常编写 Python 控制脚本时<strong>切勿调用任何设零函数</strong>！</p>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="mit">
+<h2>3.4 黄金安全三步法：用 MIT 模式驱动关节平滑微动<a class="headerlink" href="#mit" title="Link to this heading">¶</a></h2>
+<p>很多新手第一次写电机控制代码时，直接写一句 <code class="docutils literal notranslate"><span class="pre">move_joint_mit(motor_id=4,</span> <span class="pre">position=0.5,</span> <span class="pre">kp=40,</span> <span class="pre">kd=2)</span></code>——如果此时第 4 关节实际停在 <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">rad</span></code>，电机突然收到相差 <code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">rad</span></code>（近 <code class="docutils literal notranslate"><span class="pre">29°</span></code>）的阶跃目标，就会产生高达 <span class="math notranslate nohighlight">\(40 \times 0.5 = 20\,\text{N\cdot m}\)</span> 的瞬时冲击力矩，导致机械臂剧烈“猛甩”！</p>
+<p>正确的<strong>工业级安全控制黄金三步法</strong>永远是：</p>
+<ol class="arabic simple">
+<li><p><strong>先读起点 <span class="math notranslate nohighlight">\(q_0\)</span></strong>：在失能态先调用 <code class="docutils literal notranslate"><span class="pre">get_status()</span></code> 读出电机当前真实角度 <span class="math notranslate nohighlight">\(q_0\)</span>；</p></li>
+<li><p><strong>连续平滑插值</strong>：使能并切入 <code class="docutils literal notranslate"><span class="pre">mit</span></code> 模式后，从 <span class="math notranslate nohighlight">\(q_0\)</span> 开始用余弦曲线 <span class="math notranslate nohighlight">\(\frac{1 - \cos(2\pi t / T)}{2}\)</span> 平滑过渡（起点速度为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，顶点速度为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，回到起点速度仍为 <code class="docutils literal notranslate"><span class="pre">0</span></code>）；</p></li>
+<li><p><strong>退出必失能</strong>：在 <code class="docutils literal notranslate"><span class="pre">finally:</span></code> 块中调用 <code class="docutils literal notranslate"><span class="pre">disable_all()</span></code> 将电机退回 <code class="docutils literal notranslate"><span class="pre">Reset</span></code> 安全失能态并关闭总线。</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>运行下方运动脚本前，请确认 ROS 2 控制栈处于关闭状态（不要两个程序同时抢占真机 CAN 口），机械臂自然下垂且前方无遮挡，左手放在急停开关旁！</p>
+</div>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""示例 2：使用 MIT 柔顺模式驱动右臂肘关节 J4 (ID=4) 平滑往返抬起约 5.7° (0.10 rad)。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="5"></span>import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="6"></span>import</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sdk</span>
+<span aria-hidden="true" class="line-number" data-line="7"></span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="9"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>    <span class="n">right_arm</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">Arm</span><span class="p">(</span><span class="s2">"can0"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>    <span class="n">motor_id</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># J4 肘部屈伸关节 (OB03 电机，合法行程 [0.0, 1.80] rad)</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>        <span class="c1"># 第一步：先读取当前真实关节角 q0，绝不盲目跳变！</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>        <span class="n">st0</span> <span class="o">=</span> <span class="n">right_arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>        <span class="k">if</span> <span class="n">st0</span><span class="p">[</span><span class="s2">"fault_code"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机 J</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2"> 存在故障: </span><span class="si">{</span><span class="n">st0</span><span class="p">[</span><span class="s1">'fault_status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>        <span class="n">q0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">st0</span><span class="p">[</span><span class="s2">"angle"</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[1/3] 已读取右臂 J</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2"> 当前起始角 q0 = </span><span class="si">{</span><span class="n">q0</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="c1"># 切换到 MIT 控制模式并仅使能 J4 单台电机做小幅实验</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s2">"mit"</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="p">[</span><span class="n">motor_id</span><span class="p">])</span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="24"></span>        <span class="c1"># 首帧先发送当前位置 q0 原地柔顺锁定</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">q0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="26"></span>        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="27"></span>
+<span aria-hidden="true" class="line-number" data-line="28"></span>        <span class="c1"># 第二步：以 100 Hz 执行 3.0 秒零冲击余弦微动 (+0.10 rad 往返回原位)</span>
+<span aria-hidden="true" class="line-number" data-line="29"></span>        <span class="n">amp</span> <span class="o">=</span> <span class="mf">0.10</span>
+<span aria-hidden="true" class="line-number" data-line="30"></span>        <span class="n">duration</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span aria-hidden="true" class="line-number" data-line="31"></span>        <span class="n">omega</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">duration</span>
+<span aria-hidden="true" class="line-number" data-line="32"></span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[2/3] 开始执行 </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s 平滑余弦往返运动 (+</span><span class="si">{</span><span class="n">amp</span><span class="si">}</span><span class="s2"> rad)..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="33"></span>        <span class="n">t_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="34"></span>        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="35"></span>            <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">t_start</span>
+<span aria-hidden="true" class="line-number" data-line="36"></span>            <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">duration</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="37"></span>                <span class="k">break</span>
+<span aria-hidden="true" class="line-number" data-line="38"></span>            <span class="n">q_cmd</span> <span class="o">=</span> <span class="n">q0</span> <span class="o">+</span> <span class="n">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">))</span>
+<span aria-hidden="true" class="line-number" data-line="39"></span>            <span class="n">dq_cmd</span> <span class="o">=</span> <span class="n">amp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">omega</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="40"></span>            <span class="n">right_arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="41"></span>                <span class="n">motor_id</span><span class="o">=</span><span class="n">motor_id</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="42"></span>                <span class="n">position</span><span class="o">=</span><span class="n">q_cmd</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="43"></span>                <span class="n">velocity</span><span class="o">=</span><span class="n">dq_cmd</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="44"></span>                <span class="n">kp</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="45"></span>                <span class="n">kd</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="46"></span>                <span class="n">torque</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="47"></span>            <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="48"></span>            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="49"></span>
+<span aria-hidden="true" class="line-number" data-line="50"></span>        <span class="c1"># 原位保持 0.3s 稳停</span>
+<span aria-hidden="true" class="line-number" data-line="51"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">q0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="52"></span>        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="53"></span>        <span class="n">st_end</span> <span class="o">=</span> <span class="n">right_arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="54"></span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[3/3] 运动完成，最终读回角度 = </span><span class="si">{</span><span class="n">st_end</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="55"></span>
+<span aria-hidden="true" class="line-number" data-line="56"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="57"></span>        <span class="c1"># 第三步：无论是否发生 Ctrl+C 中断，确保安全失能全部电机并释放 CAN 口</span>
+<span aria-hidden="true" class="line-number" data-line="58"></span>        <span class="nb">print</span><span class="p">(</span><span class="s2">"正在安全失能电机并关闭 CAN 连接..."</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="59"></span>        <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="60"></span>            <span class="n">right_arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="61"></span>        <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="62"></span>            <span class="n">right_arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="63"></span>
+<span aria-hidden="true" class="line-number" data-line="64"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="65"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="66"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils"/>
+<section id="motorparameterclient">
+<h2>3.5 读取电机内部语义参数（<code class="docutils literal notranslate"><span class="pre">MotorParameterClient</span></code>）<a class="headerlink" href="#motorparameterclient" title="Link to this heading">¶</a></h2>
+<p>除了实时运动控制，SDK 还封装了类型与上下界严格受控的 <code class="docutils literal notranslate"><span class="pre">MotorParameterClient</span></code>，供你在失能维护状态下核查电机内部的电流限幅、速度环增益或加速度上限：</p>
+<div class="highlight-python notranslate" data-language="python"><div class="highlight"><pre><span></span><span class="ch"><span aria-hidden="true" class="line-number" data-line="1"></span>#!/usr/bin/env python3</span>
+<span class="sd"><span aria-hidden="true" class="line-number" data-line="2"></span>"""示例 3：通过语义参数名只读查询电机内部配置（无需接触底层寄存器地址）。"""</span>
+<span aria-hidden="true" class="line-number" data-line="3"></span>
+<span class="kn"><span aria-hidden="true" class="line-number" data-line="4"></span>import</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sdk</span>
+<span aria-hidden="true" class="line-number" data-line="5"></span>
+<span aria-hidden="true" class="line-number" data-line="6"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="7"></span>def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="8"></span>    <span class="n">right_arm</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">Arm</span><span class="p">(</span><span class="s2">"can0"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="9"></span>    <span class="k">try</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="10"></span>        <span class="n">client</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">MotorParameterClient</span><span class="p">(</span><span class="n">right_arm</span><span class="o">.</span><span class="n">bus</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="11"></span>        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+<span aria-hidden="true" class="line-number" data-line="12"></span>            <span class="n">model</span> <span class="o">=</span> <span class="n">sdk</span><span class="o">.</span><span class="n">motor_model_for_joint</span><span class="p">(</span><span class="n">jid</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="13"></span>            <span class="n">lim_cur</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">read_by_name</span><span class="p">(</span><span class="n">jid</span><span class="p">,</span> <span class="s2">"limit_cur"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="14"></span>            <span class="n">acc_rad</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">read_by_name</span><span class="p">(</span><span class="n">jid</span><span class="p">,</span> <span class="s2">"acc_rad"</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="15"></span>            <span class="n">mech_pos</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">read_mechanical_position</span><span class="p">(</span><span class="n">jid</span><span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="16"></span>            <span class="nb">print</span><span class="p">(</span>
+<span aria-hidden="true" class="line-number" data-line="17"></span>                <span class="sa">f</span><span class="s2">"J</span><span class="si">{</span><span class="n">jid</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">): 峰值电流上限=</span><span class="si">{</span><span class="n">lim_cur</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> A, "</span>
+<span aria-hidden="true" class="line-number" data-line="18"></span>                <span class="sa">f</span><span class="s2">"加速度上限=</span><span class="si">{</span><span class="n">acc_rad</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> rad/s^2, 机械位置=</span><span class="si">{</span><span class="n">mech_pos</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> rad"</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>            <span class="p">)</span>
+<span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="k">finally</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="21"></span>        <span class="n">right_arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span aria-hidden="true" class="line-number" data-line="22"></span>
+<span aria-hidden="true" class="line-number" data-line="23"></span>
+<span class="k"><span aria-hidden="true" class="line-number" data-line="24"></span>if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<span aria-hidden="true" class="line-number" data-line="25"></span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在上面的代码中，你一定注意到了 <code class="docutils literal notranslate"><span class="pre">move_joint_mit()</span></code> 里出现的五个参数：<code class="docutils literal notranslate"><span class="pre">position</span></code>、<code class="docutils literal notranslate"><span class="pre">velocity</span></code>、<code class="docutils literal notranslate"><span class="pre">kp</span></code>、<code class="docutils literal notranslate"><span class="pre">kd</span></code>、<code class="docutils literal notranslate"><span class="pre">torque</span></code>。<strong>为什么给一台电机同时发位置、速度和力矩不会互相打架？电机驱动板内部究竟是怎么把这些数字变成电磁转矩的？而我们又该如何把 7 个关节的角度换算成夹爪在三维空间里的 <span class="math notranslate nohighlight">\((x, y, z)\)</span> 坐标？</strong></p>
+<p>下一章 <strong>《机械臂基础与坐标系》</strong>，我们将深入浅出地补齐关节控制原理与 D-H 运动学建模这两块最核心的拼图！</p>
+</div>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage1/03-python-sdk-control" aria-pressed="false">标记本章已完成</button>
+    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#openarmx-arm-driver">3.1 openarmx_arm_driver 的核心分层与坐标系方向镜像</a><a class="h2" href="#id1">3.2 只读连接与获取 16 台电机实时状态</a><a class="h2" href="#homing-set-zero">3.3 区分“回零（Homing）”与“设置零点（Set Zero）”</a><a class="h2" href="#mit">3.4 黄金安全三步法：用 MIT 模式驱动关节平滑微动</a><a class="h2" href="#motorparameterclient">3.5 读取电机内部语义参数（ MotorParameterClient ）</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="返回顶部" hidden>↑</button>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>
