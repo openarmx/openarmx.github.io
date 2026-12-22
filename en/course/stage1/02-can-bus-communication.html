@@ -12,9 +12,9 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
 
 <link rel="stylesheet" href="../../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.5">
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.6">
 
-<script defer src="../../../_static/doc_enhancements.js?v=6.1.5"></script>
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.6"></script>
 
 </head>
 <body class="reader course">
@@ -22,7 +22,22 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
 <header class="top">
   <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.1 · Rolling</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Current</span></span>
+        <small>Active rolling release</small>
+      </button>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="http://docs.openarmx.com/en/">
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-ext" aria-hidden="true">↗</span></span>
+        <small>Previous release (docs.openarmx.com)</small>
+      </a>
+    </div>
+  </div>
   <nav aria-label="Site">
     <a href="../../index.html" >Developer Docs</a>
     <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>

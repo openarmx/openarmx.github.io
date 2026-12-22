@@ -62,6 +62,26 @@
     });
   }
 
+  const verTrigger = $('#ver-trigger');
+  const verMenu = $('#ver-menu');
+  function closeVerMenu() {
+    if (!verTrigger || !verMenu) return;
+    verMenu.hidden = true;
+    verTrigger.setAttribute('aria-expanded', 'false');
+  }
+  if (verTrigger && verMenu) {
+    verTrigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const opening = verMenu.hidden;
+      verMenu.hidden = !opening;
+      verTrigger.setAttribute('aria-expanded', String(opening));
+    });
+    verMenu.querySelector('[data-ver-current]')?.addEventListener('click', closeVerMenu);
+    document.addEventListener('click', e => {
+      if (!verMenu.hidden && !e.target.closest('.ver-switcher')) closeVerMenu();
+    });
+  }
+
   // Restore exact section reading offset after clicking the CN/EN language toggle button.
   try {
     const rawSync = sessionStorage.getItem('oa-lang-pos');
@@ -272,7 +292,7 @@
     openFinder();
   }
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeNav();
+    if (e.key === 'Escape') { closeNav(); closeVerMenu(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !$('dialog[open]')) {
       e.preventDefault();
       openFinder();
