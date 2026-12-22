@@ -7,13 +7,14 @@
 <title>Installation &amp; Setup · OpenArmX Documentation</title>
 <link rel="icon" href="../../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
 
-<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
   <nav aria-label="Site">
     <a href="../index.html" aria-current="page">Developer Docs</a>
     <a href="../course/index.html" >Fundamentals Course</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="Chapter navigation">
     <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../installation/index.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="Close navigation" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling Release</strong>: OpenArmX V6.1 packages and documentation are under active rolling iteration; features and interfaces may evolve. Please monitor repository updates. <a href="../index.html#release-status">Release policy →</a></span>
+      <button type="button" class="rolling-close" aria-label="Dismiss notice" title="Dismiss for this session">×</button>
+    </div>
     
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="../index.html">Developer Docs</a>
@@ -158,13 +167,13 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <td class="text-center" data-label="Component"><p>CAN Communication Cables</p></td>
 <td class="text-center" data-label="Photo"><p><img alt="CAN cables" decoding="async" height="433" loading="lazy" src="../_images/hw_can_cables.webp?v=6.1.4" width="577"/></p></td>
 <td class="text-center" data-label="Qty"><p>2</p></td>
-<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Pre-installed on the robot body!</span> ⚠️ <strong>Unpack carefully to avoid tangling</strong>; connectors latched and jackets unpinched</p></td>
+<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Factory pre-installed on the robot body.</span> Route harnesses carefully during unpacking to prevent tangling; verify connector latches and cable jackets</p></td>
 </tr>
 <tr class="row-odd"><td class="text-center" data-label="#"><p>6</p></td>
 <td class="text-center" data-label="Component"><p>Main Power Harness</p></td>
 <td class="text-center" data-label="Photo"><p><img alt="Power harness" decoding="async" height="577" loading="lazy" src="../_images/hw_power_cable.webp?v=6.1.4" width="433"/></p></td>
 <td class="text-center" data-label="Qty"><p>1</p></td>
-<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Pre-installed on the robot body!</span> Check plugs for bent pins, scorching, or jacket wear</p></td>
+<td class="text-left" data-label="Inspection Points"><p><span style="color: #dc2626; font-weight: bold;">Factory pre-installed on the robot body.</span> Inspect connectors for deformation or scorching and verify cable insulation integrity</p></td>
 </tr>
 </tbody>
 </table></div>
@@ -180,7 +189,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div style="margin: 14px 0 22px 0;">
 <iframe allowfullscreen="true" loading="lazy" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247886895798&amp;bvid=BV1T8wYzfEDa&amp;cid=36779855070&amp;p=1&amp;autoplay=0" style="width: 100%; height: 500px; border: 0; border-radius: 10px;" title="OpenArmX Hardware Wiring Video">
 </iframe>
-</div><p>ℹ️ Notice any shipping damage? Stop immediately and <strong>do not power on</strong>. Photograph the affected area, shipping case, and serial-number label, keep everything as-is, and contact <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">Technical Support</span></a>.</p>
+</div><p>ℹ️ If any shipping damage or component discrepancy is observed, discontinue installation immediately and <strong>do not apply power</strong>. Photograph the affected area, shipping case, and serial-number label, preserve the original condition, and contact <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">Technical Support</span></a>.</p>
 </section>
 </section>
 <hr class="docutils"/>
@@ -208,6 +217,35 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </tbody>
 </table></div>
 </section>
+<section id="install-can-driver">
+<h2>Install CAN Driver<a class="headerlink" href="#install-can-driver" title="Link to this heading">¶</a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Driver Selection Notice (Mutually Exclusive — Do Not Install Both)</strong>: The factory-supplied host IPC comes pre-configured with the required CAN driver; skip this section if already installed. When deploying on a user-supplied host PC or after an OS reinstallation, install <strong>only one</strong> of the following drivers according to your hardware configuration:</p>
+<ul class="simple">
+<li><p>Homologous leader–follower teleoperation setup (or PCAN-USB adapter): install the <strong>PCAN driver</strong>;</p></li>
+<li><p>Non-homologous teleoperation setup (KCAN adapter): install the <strong>KCAN driver</strong>.</p></li>
+</ul>
+</div>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Driver Package (Choose One)</p></th>
+<th class="head text-left"><p>Applicable Hardware &amp; Configuration</p></th>
+<th class="head text-left"><p>Setup Guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="Driver Package (Choose One)"><p><strong>PCAN Driver</strong> (<code class="docutils literal notranslate"><span class="pre">peak_usb</span></code>)</p></td>
+<td class="text-left" data-label="Applicable Hardware &amp; Configuration"><p>Homologous leader–follower teleoperation / PCAN-USB adapter</p></td>
+<td class="text-left" data-label="Setup Guide"><p><a class="reference internal" href="pcan.html"><span class="std std-doc">Install PCAN Driver</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="Driver Package (Choose One)"><p><strong>KCAN Driver</strong> (<code class="docutils literal notranslate"><span class="pre">kcan</span></code>)</p></td>
+<td class="text-left" data-label="Applicable Hardware &amp; Configuration"><p>Non-homologous setup / KCAN adapter</p></td>
+<td class="text-left" data-label="Setup Guide"><p><a class="reference internal" href="kcan.html"><span class="std std-doc">Install KCAN Driver</span></a></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="workspace-directory-layout">
 <h2>Workspace Directory Layout<a class="headerlink" href="#workspace-directory-layout" title="Link to this heading">¶</a></h2>
 <p>The standard workspace root is <code class="docutils literal notranslate"><span class="pre">openarmx_ws</span></code>, with all open-source repositories cloned inside <code class="docutils literal notranslate"><span class="pre">openarmx_ws/src/</span></code>:</p>
@@ -228,8 +266,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </div>
 </section>
 <section id="clone-source-repositories">
-<h2>Clone Source Repositories<a class="headerlink" href="#clone-source-repositories" title="Link to this heading">¶</a></h2>
-<p>Create the workspace, clone <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> on branch <strong><code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code></strong>, and import the companion repositories (<code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> and <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code>) with <code class="docutils literal notranslate"><span class="pre">vcs</span> <span class="pre">import</span></code>:</p>
+<span id="clone-source"></span><h2>Clone Source Repositories<a class="headerlink" href="#clone-source-repositories" title="Link to this heading">¶</a></h2>
+<p><strong>Standard Clean Installation</strong>: On a host machine without a prior OpenArmX installation, create the default workspace <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src</span></code>, clone <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> on branch <strong><code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code></strong>, and import the companion repositories (<code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> and <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code>) with <code class="docutils literal notranslate"><span class="pre">vcs</span> <span class="pre">import</span></code>:</p>
 <div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_ws/src
 <span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
 
@@ -241,9 +279,26 @@ git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </spa
 vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
 </pre></div>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Version Upgrade Notice for Users of Previous Releases (Systems with an Existing <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> Workspace)</strong></p>
+<p>If an earlier OpenArmX release (such as V6.0) is already deployed on the host machine, the default <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> directory will already be present. To preserve your existing setup and avoid conflicts across source trees, build artifacts (<code class="docutils literal notranslate"><span class="pre">build/</span></code>, <code class="docutils literal notranslate"><span class="pre">install/</span></code>), and ROS 2 environment variables, <strong>do not overwrite or mix V6.1 repositories inside the existing <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> directory</strong>.</p>
+<p>When upgrading to <strong>V6.1</strong>, create a dedicated, isolated workspace at <code class="docutils literal notranslate"><span class="pre">~/openarmx_6_1_ws</span></code> and clone the V6.1 repositories under its <code class="docutils literal notranslate"><span class="pre">src/</span></code> directory:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_6_1_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_6_1_ws/src
+
+<span class="c1"># 1. Clone the V6.1 core ROS 2 control stack</span>
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span><span class="m">6</span>.1_basic<span class="w"> </span>https://github.com/openarmx/openarmx_ros2.git
+
+<span class="c1"># 2. Import the V6.1 companion base repositories</span>
+vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
+</pre></div>
+</div>
+<p>When using an isolated workspace, replace <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> with <code class="docutils literal notranslate"><span class="pre">~/openarmx_6_1_ws</span></code> in all subsequent commands (installing the <code class="docutils literal notranslate"><span class="pre">.deb</span></code> driver package, running <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code>, sourcing <code class="docutils literal notranslate"><span class="pre">install/setup.bash</span></code>, and launching <code class="docutils literal notranslate"><span class="pre">OpenArmX</span> <span class="pre">Manager</span></code>). If <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> automatically sources <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/install/setup.bash</span></code>, comment out or update that entry before building and running V6.1 to ensure clean environment isolation.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The default GitHub branch of <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> is <code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>, so always keep <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">6.1_basic</span></code> when cloning <strong>OpenArmX V6.1</strong>. Optional teleoperation repositories (bimanual leader–follower, Pico VR teleop, exoskeleton teleop) can be cloned on demand from the <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub Organization</a>.</p>
+<p>The default GitHub branch of <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> is <code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>, so always keep <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">6.1_basic</span></code> when cloning <strong>OpenArmX V6.1</strong>. <strong>All V6.1 repositories are currently maintained as a Rolling release</strong>, meaning features and interfaces may continue to evolve; run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> inside the relevant repositories and rebuild affected packages whenever you need the latest updates or fixes. Optional teleoperation repositories (bimanual leader–follower, Pico VR teleop, exoskeleton teleop) can be cloned on demand from the <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub Organization</a>.</p>
 </div>
 </section>
 <section id="install-low-level-driver-packages">
@@ -291,7 +346,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
   </main>
   
   <aside id="outline" aria-label="On this page">
-    <a class="h2" href="#user-prepared-items">📦 User-Prepared Items</a><a class="h2" href="#unboxing-visual-inspection-guide">🎯 Unboxing &amp; Visual Inspection Guide</a><a class="h3" href="#preparation-principles">⚠️ Preparation Principles</a><a class="h3" href="#packing-list-visual-check">📝 Packing List &amp; Visual Check</a><a class="h3" href="#unboxing-video">📦 Unboxing Video</a><a class="h3" href="#hardware-wiring-video">Hardware Wiring Video</a><a class="h2" href="#system-requirements">System Requirements</a><a class="h2" href="#workspace-directory-layout">Workspace Directory Layout</a><a class="h2" href="#clone-source-repositories">Clone Source Repositories</a><a class="h2" href="#install-low-level-driver-packages">Install Low-Level Driver Packages</a><a class="h2" href="#install-ros-2-dependencies-build-the-workspace">Install ROS 2 Dependencies &amp; Build the Workspace</a>
+    <a class="h2" href="#user-prepared-items">📦 User-Prepared Items</a><a class="h2" href="#unboxing-visual-inspection-guide">🎯 Unboxing &amp; Visual Inspection Guide</a><a class="h3" href="#preparation-principles">⚠️ Preparation Principles</a><a class="h3" href="#packing-list-visual-check">📝 Packing List &amp; Visual Check</a><a class="h3" href="#unboxing-video">📦 Unboxing Video</a><a class="h3" href="#hardware-wiring-video">Hardware Wiring Video</a><a class="h2" href="#system-requirements">System Requirements</a><a class="h2" href="#install-can-driver">Install CAN Driver</a><a class="h2" href="#workspace-directory-layout">Workspace Directory Layout</a><a class="h2" href="#clone-source-repositories">Clone Source Repositories</a><a class="h2" href="#install-low-level-driver-packages">Install Low-Level Driver Packages</a><a class="h2" href="#install-ros-2-dependencies-build-the-workspace">Install ROS 2 Dependencies &amp; Build the Workspace</a>
   </aside>
   
 </div>

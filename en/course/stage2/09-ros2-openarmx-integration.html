@@ -7,13 +7,14 @@
 <title>Chapter 9 · ROS 2 &amp; OpenArmX Integration · OpenArmX Fundamentals Course</title>
 <link rel="icon" href="../../../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.5">
 
-<script defer src="../../../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader course">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
   <nav aria-label="Site">
     <a href="../../index.html" >Developer Docs</a>
     <a href="../../course/index.html" aria-current="page">Fundamentals Course</a>
@@ -38,6 +39,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
     <div class="mobile-links"><a href="../../index.html">Developer Docs</a><a href="../../course/index.html">Fundamentals Course</a><a href="../../../course/stage2/09-ros2-openarmx-integration.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
     <a class="back" href="../../index.html">← Back to OpenArmX Developer Docs</a>
     <a class="back" href="../../course/index.html">Course Overview</a>
+    
+    
     <p class="caption" role="heading"><span class="caption-text">Stage 1: Robot Mechanics &amp; Control</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">Chapter 1 · Assembly &amp; First Power-On</a></li>
@@ -55,9 +58,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">Chapter 10 · MoveIt 2 Motion Planning Configuration</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="Close navigation" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling Release</strong>: OpenArmX V6.1 packages and documentation are under active rolling iteration; features and interfaces may evolve. Please monitor repository updates. <a href="../../index.html#release-status">Release policy →</a></span>
+      <button type="button" class="rolling-close" aria-label="Dismiss notice" title="Dismiss for this session">×</button>
+    </div>
     
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="../../course/index.html">Fundamentals Course</a>

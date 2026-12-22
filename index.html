@@ -7,13 +7,14 @@
 <title>OpenArmX 开发者文档 · OpenArmX Documentation</title>
 <link rel="icon" href="./_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="./_static/pygments.css">
 
-<link rel="stylesheet" href="./_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="./_static/custom.css?v=6.1.5">
 
-<script defer src="./_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="./_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="landing ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="./index.html"><img src="./_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="./index.html" aria-current="page">开发者文档</a>
     <a href="./course/index.html" >基础课程</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="./index.html">开发者文档</a><a href="./course/index.html">基础课程</a><a href="./en/index.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul>
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="./index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <article class="rst-content">
       
@@ -67,13 +76,22 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <a href="course/index.html">基础课程</a>
 <a href="tutorials/ros2-interfaces.html">接口参考</a>
 </div>
-<div class="platform">ROS 2 Humble　/　Ubuntu 22.04</div>
+<div class="platform">ROS 2 Humble　/　Ubuntu 22.04　/　V6.1 Rolling</div>
 <img alt="OpenArmX 双臂机械臂 CAD 模型" class="robot" fetchpriority="high" height="900" src="./_static/dual-arm.webp" width="1060"/>
 </div>
 
 <div class="admonition warning">
 <p class="admonition-title">警告</p>
 <p>在首次上电或操作实体 OpenArmX 机械臂之前，请务必完整阅读 <a class="reference internal" href="safety/index.html"><span class="std std-doc">安全声明</span></a>，确认急停按钮可用、负载与作业空间符合安全要求。</p>
+</div>
+<div class="admonition important" id="release-status">
+<p class="admonition-title">重要</p>
+<p><strong>版本状态说明（OpenArmX V6.1 Rolling 滚动版本）</strong></p>
+<p>当前 <strong>OpenArmX V6.1</strong> 全套代码仓库（含控制栈、工具套件、遥操作模块与底层驱动）及配套文档均以 <strong>Rolling（滚动更新）</strong> 方式持续发布与维护。该版本集成最新的控制架构与功能特性，在持续演进过程中可能存在阶段性的接口调整、功能迭代或局部不稳定性：</p>
+<ul class="simple">
+<li><p>建议开发者持续关注 <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub 组织主页</a> 与本文档的变更记录，并按需拉取最新更新与修复；</p></li>
+<li><p>若当前项目对软件环境冻结与既有版本稳定性有严格要求，仍可在代码仓库默认分支（<code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>）下继续使用 V6.0 版本。</p></li>
+</ul>
 </div>
 <section id="id1">
 <h2>文档导览<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>

@@ -3,6 +3,7 @@
   color-scheme: light;
   --paper: #fff; --tint: #f6f8fc; --line: #dfe6ef; --ink: #101e36;
   --text: #2d3f56; --muted: #576a83; --blue: #155ad2; --wash: #eaf2ff;
+  --amber-bg: #fffbeb; --amber-line: #f59e0b5c; --amber-ink: #92400e; --amber-dot: #d97706;
   --top: 66px; --gap: clamp(22px, 2.7vw, 48px);
   --left: clamp(222px, 18vw, 282px);
   font: 16px/1.8 Inter, system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -12,6 +13,7 @@
   color-scheme: dark;
   --paper: #0e1521; --tint: #151f30; --line: #2b394d; --ink: #f0f6ff;
   --text: #d1deee; --muted: #a4b6cf; --blue: #87bcff; --wash: #182e4d;
+  --amber-bg: #2a2011; --amber-line: #f59e0b52; --amber-ink: #fcd34d; --amber-dot: #fbbf24;
 }
 * { box-sizing: border-box }
 body, p, ul, ol, pre { margin: 0 }
@@ -38,9 +40,28 @@ article p a:hover, article li a:hover { text-decoration: underline; text-underli
 }
 .brand { font-size: 21px; font-weight: 780; color: var(--ink); letter-spacing: -.8px }
 .doc-version {
-  padding: 2px 7px; border-radius: 6px; background: var(--wash); color: var(--blue);
+  padding: 2px 8px; border-radius: 6px; background: var(--amber-bg); color: var(--amber-ink);
+  border: 1px solid var(--amber-line);
   font-size: 12px; line-height: 1.5; font-weight: 650; white-space: nowrap;
 }
+.rolling-banner {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 18px; padding: 9px 14px; border-radius: 10px;
+  background: var(--amber-bg); border: 1px solid var(--amber-line);
+  color: var(--amber-ink); font-size: 13.5px; line-height: 1.55;
+}
+.rolling-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--amber-dot); box-shadow: 0 0 0 3px var(--amber-line);
+}
+.rolling-text { flex: 1; min-width: 0 }
+.rolling-text a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-left: 4px }
+.rolling-close {
+  border: 0; background: transparent; color: inherit; padding: 2px 7px; border-radius: 6px;
+  font-size: 17px; line-height: 1; opacity: .72; flex: none;
+}
+.rolling-close:hover { opacity: 1; background: var(--amber-line); color: inherit }
+:root[data-rolling-dismissed="1"] #rolling-banner { display: none }
 .top nav { height: 100%; margin-left: 3vw; gap: 2vw }
 .top nav a { display: flex; align-items: center; height: 100%; font-weight: 550; font-size: 14px; color: var(--text) }
 .top nav a:hover, .top nav a[aria-current] { color: var(--blue) }

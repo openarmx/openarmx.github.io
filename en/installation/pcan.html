@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Install PCAN Driver · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../installation/pcan.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../installation/pcan.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="current reference internal" href="index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling Release</strong>: OpenArmX V6.1 packages and documentation are under active rolling iteration; features and interfaces may evolve. Please monitor repository updates. <a href="../index.html#release-status">Release policy →</a></span>
+      <button type="button" class="rolling-close" aria-label="Dismiss notice" title="Dismiss for this session">×</button>
+    </div>
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      <span>/</span><a href="index.html">Installation & Setup</a>
+      <span>/</span>Install PCAN Driver
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="install-pcan-driver">
+<h1>Install PCAN Driver<a class="headerlink" href="#install-pcan-driver" title="Link to this heading">¶</a></h1>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Driver Selection Notice (Mutually Exclusive — Do Not Install Both)</strong>: The factory-supplied host IPC comes pre-configured with the required CAN driver; skip this page if already installed.</p>
+<ul class="simple">
+<li><p>Homologous leader–follower teleoperation setup (or PCAN-USB adapter): install the <strong>PCAN driver</strong> on this page;</p></li>
+<li><p>Non-homologous teleoperation setup (KCAN adapter): see <a class="reference internal" href="kcan.html"><span class="std std-doc">Install KCAN Driver</span></a>.</p></li>
+</ul>
+</div>
+<section id="pcan-driver-installation">
+<h2>PCAN Driver Installation<a class="headerlink" href="#pcan-driver-installation" title="Link to this heading">¶</a></h2>
+<p>Download the <a download="peak-linux-driver-8.20.0.tar.gz" href="../../_static/files/peak-linux-driver-8.20.0.tar.gz">PCAN driver archive (peak-linux-driver-8.20.0.tar.gz)</a> first, then execute the following commands to build and load the kernel module:</p><div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Extract the driver archive</span>
+tar<span class="w"> </span>-xzvf<span class="w"> </span>peak-linux-driver-8.20.0.tar.gz<span class="w"> </span>-C<span class="w"> </span>~
+
+<span class="c1"># Build and install the PCAN driver</span>
+<span class="nb">cd</span><span class="w"> </span>~/peak-linux-driver-8.20.0
+sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>libpopt-dev
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>gcc-12<span class="w"> </span>g++-12<span class="w"> </span>-y
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-ftrivial-auto-var-init=zero//g'</span><span class="w"> </span>/lib/modules/<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>/build/Makefile
+make<span class="w"> </span>clean
+make<span class="w"> </span>all
+sudo<span class="w"> </span>make<span class="w"> </span>install
+
+<span class="c1"># Load the PCAN kernel module</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>peak_usb
+</pre></div>
+</div>
+<p>Connect the PCAN-USB adapter and run <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">show</span></code> to verify that <code class="docutils literal notranslate"><span class="pre">can0</span></code>, <code class="docutils literal notranslate"><span class="pre">can1</span></code>, and related interfaces appear. Next, configure the module to load automatically on system startup:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># Enable PCAN module auto-loading on boot</span>
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/^blacklist peak_usb$/#blacklist peak_usb/'</span><span class="w"> </span>/etc/modprobe.d/blacklist-peak.conf
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"peak_usb"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/etc/modules
+sudo<span class="w"> </span>depmod<span class="w"> </span>-a
+</pre></div>
+</div>
+<hr class="docutils"/>
+<p>Once the CAN driver is active, return to <a class="reference internal" href="index.html#clone-source"><span class="std std-ref">Installation &amp; Setup — Clone Source Repositories</span></a> to continue setting up the workspace.</p>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#pcan-driver-installation">PCAN Driver Installation</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

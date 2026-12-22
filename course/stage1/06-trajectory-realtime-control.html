@@ -7,13 +7,14 @@
 <title>第 6 章 · 轨迹与实时控制 · OpenArmX 基础课程</title>
 <link rel="icon" href="../../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
 
-<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader course">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../../index.html" >开发者文档</a>
     <a href="../../course/index.html" aria-current="page">基础课程</a>
@@ -38,6 +39,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
     <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage1/06-trajectory-realtime-control.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
     <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
     <a class="back" href="../../course/index.html">课程总览</a>
+    
+    
     <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
@@ -55,9 +58,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../../course/index.html">基础课程</a>
@@ -180,7 +189,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li><p>底层 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 与电机驱动环运行在严格的 <strong><span class="math notranslate nohighlight">\(250\,\text{Hz}\)</span>（每 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 一次）</strong>；</p></li>
 <li><p>上层 VR 网络包或视觉目标只有 <span class="math notranslate nohighlight">\(60 \sim 90\,\text{Hz}\)</span>，且混杂着<strong>人手 <span class="math notranslate nohighlight">\(3 \sim 8\,\text{Hz}\)</span> 的生理微颤</strong>与 <strong>Wi-Fi 传输抖动</strong>。</p></li>
 </ul>
-<p>如果把上游阶梯状跳变的目标直接喂给高响应的 QDD 电机，每来一帧新数据电机就猛冲一下，等下一帧之间的几个 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 周期又突然急刹，表现在机械臂末端就是<strong>肉眼可见的连续高频抖动</strong>！</p>
+<p>若将上游阶梯状跳变的目标直接输入高响应的 QDD 电机，每当收到新数据帧时电机便会产生阶跃加速冲击，而在相邻帧之间的若干 <span class="math notranslate nohighlight">\(4\,\text{ms}\)</span> 周期内又会急剧制动，反映在机械臂末端即为<strong>明显的连续高频抖动</strong>。</p>
 <section id="id4">
 <h3>为什么一阶低通滤波不够，必须用“二阶临界阻尼关节整形器”？<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>普通的一阶低通滤波器（指数平滑 <span class="math notranslate nohighlight">\(y_k = \alpha u_k + (1-\alpha) y_{k-1}\)</span>）虽然能削弱幅值毛刺，但当输入发生阶跃时，它的<strong>输出速度 <span class="math notranslate nohighlight">\(\dot{y}\)</span> 依然存在瞬时折角跳变</strong>（加速度不连续）。</p>

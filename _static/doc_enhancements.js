@@ -54,6 +54,14 @@
     markChapter: '标记本章已完成',
   };
 
+  const rollingClose = $('.rolling-close');
+  if (rollingClose) {
+    rollingClose.addEventListener('click', () => {
+      html.dataset.rollingDismissed = '1';
+      try { sessionStorage.setItem('oa-rolling-dismissed', '1'); } catch { /* ignore */ }
+    });
+  }
+
   // Restore exact section reading offset after clicking the CN/EN language toggle button.
   try {
     const rawSync = sessionStorage.getItem('oa-lang-pos');

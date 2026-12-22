@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Install KCAN Driver · OpenArmX Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try { const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
+  <nav aria-label="Site">
+    <a href="../index.html" aria-current="page">Developer Docs</a>
+    <a href="../course/index.html" >Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <a id="lang-switch" class="lang-switch" href="../../installation/kcan.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../installation/kcan.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
+<li class="toctree-l1"><a class="current reference internal" href="index.html">Installation &amp; Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Developer Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/quick-start.html">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/package-guide.html">Package &amp; Component Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/application-control.html">ROS 2 Topic &amp; Action Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/ros2-interfaces.html">ROS 2 Interface Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+</ul>
+
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling Release</strong>: OpenArmX V6.1 packages and documentation are under active rolling iteration; features and interfaces may evolve. Please monitor repository updates. <a href="../index.html#release-status">Release policy →</a></span>
+      <button type="button" class="rolling-close" aria-label="Dismiss notice" title="Dismiss for this session">×</button>
+    </div>
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Developer Docs</a>
+      <span>/</span><a href="index.html">Installation & Setup</a>
+      <span>/</span>Install KCAN Driver
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="install-kcan-driver">
+<h1>Install KCAN Driver<a class="headerlink" href="#install-kcan-driver" title="Link to this heading">¶</a></h1>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Driver Selection Notice (Mutually Exclusive — Do Not Install Both)</strong>: The factory-supplied host IPC comes pre-configured with the required CAN driver; skip this page if already installed.</p>
+<ul class="simple">
+<li><p>Non-homologous teleoperation setup (KCAN adapter): install the <strong>KCAN driver</strong> on this page;</p></li>
+<li><p>Homologous leader–follower teleoperation setup (or PCAN-USB adapter): see <a class="reference internal" href="pcan.html"><span class="std std-doc">Install PCAN Driver</span></a>.</p></li>
+</ul>
+</div>
+<section id="id1">
+<h2>Install KCAN Driver<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<section id="uninstall-pcan-driver-skip-if-not-installed">
+<h3>1. Uninstall PCAN Driver (Skip if Not Installed)<a class="headerlink" href="#uninstall-pcan-driver-skip-if-not-installed" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>peak-linux-driver-8.20.0
+sudo<span class="w"> </span>modprobe<span class="w"> </span>-r<span class="w"> </span>pcan
+sudo<span class="w"> </span>make<span class="w"> </span>uninstall
+<span class="nb">cd</span>
+</pre></div>
+</div>
+</section>
+<section id="install-build-dependencies">
+<h3>2. Install Build Dependencies<a class="headerlink" href="#install-build-dependencies" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>g++<span class="w"> </span>dkms<span class="w"> </span>wget<span class="w"> </span>unzip<span class="w"> </span>libpopt-dev<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+</pre></div>
+</div>
+</section>
+<section id="verify-gcc-version-must-match-kernel-build-compiler">
+<h3>3. Verify GCC Version (Must Match Kernel Build Compiler)<a class="headerlink" href="#verify-gcc-version-must-match-kernel-build-compiler" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/boot/config-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"gcc_version"</span>
+</pre></div>
+</div>
+<p>If the output shows <code class="docutils literal notranslate"><span class="pre">CONFIG_GCC_VERSION=120300</span></code> (indicating <code class="docutils literal notranslate"><span class="pre">gcc-12</span></code> is required), install <code class="docutils literal notranslate"><span class="pre">gcc-12</span></code> as follows; skip this step if already matched:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc-12
+</pre></div>
+</div>
+</section>
+<section id="download-and-extract-kcan-sdk">
+<h3>4. Download and Extract KCAN SDK<a class="headerlink" href="#download-and-extract-kcan-sdk" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://gitee.com/ChengDu-KunHong/KH-UCANFD_Linux_SDK/releases/download/v1.2.2/KH-UCANFD_Linux_SDK.zip
+unzip<span class="w"> </span>KH-UCANFD_Linux_SDK.zip
+</pre></div>
+</div>
+</section>
+<section id="build-kcan-driver">
+<h3>5. Build KCAN Driver<a class="headerlink" href="#build-kcan-driver" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>KH-UCANFD_LinuxSDK-v1.2.2/
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-ftrivial-auto-var-init=zero//g'</span><span class="w"> </span>/usr/src/linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>/Makefile
+sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>./build.sh
+./build.sh
+</pre></div>
+</div>
+</section>
+<section id="configure-kernel-module-build-metadata">
+<h3>6. Configure Kernel Module Build Metadata<a class="headerlink" href="#configure-kernel-module-build-metadata" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/src/kcan-8.20.0/
+
+cat<span class="w"> </span><span class="s">&lt;&lt; 'EOF2' | sudo tee /usr/src/kcan-8.20.0/dkms.conf</span>
+<span class="s">PACKAGE_NAME="kunhong-linux-driver"</span>
+<span class="s">PACKAGE_VERSION="8.20.0"</span>
+<span class="s">CLEAN="make clean"</span>
+<span class="s">MAKE[0]="sed -i 's/-ftrivial-auto-var-init=zero//g' /usr/src/linux-headers-${kernelver}/Makefile 2&gt;/dev/null || true; make DKMS_KERNEL_DIR=$kernel_source_dir MOD=MODVERSIONS PAR=NO_PARPORT_SUBSYSTEM USB=USB_SUPPORT PCI=PCI_SUPPORT PCIEC=PCIEC_SUPPORT ISA=ISA_SUPPORT DNG=NO_DONGLE_SUPPORT PCC=NO_PCCARD_SUPPORT NET=NETDEV_SUPPORT RT=NO_RT"</span>
+<span class="s">BUILT_MODULE_NAME[0]="kcan"</span>
+<span class="s">BUILT_MODULE_LOCATION[0]="."</span>
+<span class="s">DEST_MODULE_LOCATION[0]="/updates"</span>
+<span class="s">AUTOINSTALL="yes"</span>
+<span class="s">EOF2</span>
+</pre></div>
+</div>
+</section>
+<section id="verify-kcan-module-loading">
+<h3>7. Verify KCAN Module Loading<a class="headerlink" href="#verify-kcan-module-loading" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>modprobe<span class="w"> </span>kcan
+lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>kcan
+</pre></div>
+</div>
+<p><img alt="KCAN Kernel Module Verification" decoding="async" height="51" loading="lazy" src="../_images/kcan_yanzheng.png?v=6.1.4" width="358"/></p>
+<p>Reconnect the CAN adapter, then verify that the network interfaces are enumerated:</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ip<span class="w"> </span>link<span class="w"> </span>show
+</pre></div>
+</div>
+<p><img alt="KCAN Network Interface Verification" decoding="async" height="319" loading="lazy" src="../_images/kcan_iplinkshow.jpeg?v=6.1.4" width="1280"/></p>
+</section>
+<section id="register-kernel-update-support-via-dkms">
+<h3>8. Register Kernel Update Support via DKMS<a class="headerlink" href="#register-kernel-update-support-via-dkms" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>~/KH-UCANFD_LinuxSDK-v1.2.2/driver/*<span class="w"> </span>/usr/src/kcan-8.20.0/
+</pre></div>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s">&lt;&lt; 'EOF2' | sudo tee /usr/src/kcan-8.20.0/dkms.conf</span>
+<span class="s">PACKAGE_NAME="kunhong-linux-driver"</span>
+<span class="s">PACKAGE_VERSION="8.20.0"</span>
+<span class="s">CLEAN="make clean"</span>
+<span class="s">MAKE[0]="cd ${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/source; sed -i 's/-ftrivial-auto-var-init=zero//g' /usr/src/linux-headers-${kernelver}/Makefile 2&gt;/dev/null || true; make DKMS_KERNEL_DIR=${kernel_source_dir} MOD=MODVERSIONS PAR=NO_PARPORT_SUBSYSTEM USB=USB_SUPPORT PCI=PCI_SUPPORT PCIEC=PCIEC_SUPPORT ISA=ISA_SUPPORT DNG=NO_DONGLE_SUPPORT PCC=NO_PCCARD_SUPPORT NET=NETDEV_SUPPORT RT=NO_RT"</span>
+<span class="s">BUILT_MODULE_NAME[0]="kcan"</span>
+<span class="s">BUILT_MODULE_LOCATION[0]="."</span>
+<span class="s">DEST_MODULE_LOCATION[0]="/updates"</span>
+<span class="s">AUTOINSTALL="yes"</span>
+<span class="s">EOF2</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dkms<span class="w"> </span>add<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+sudo<span class="w"> </span>dkms<span class="w"> </span>build<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+sudo<span class="w"> </span>dkms<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+dkms<span class="w"> </span>status
+</pre></div>
+</div>
+</section>
+<section id="configure-automatic-loading-on-boot">
+<h3>9. Configure Automatic Loading on Boot<a class="headerlink" href="#configure-automatic-loading-on-boot" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"kcan"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/modules-load.d/kcan.conf
+cat<span class="w"> </span>/etc/modules-load.d/kcan.conf
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>kcan
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">kcan</span></code> module does not load automatically after a system reboot, load it manually with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">modprobe</span> <span class="pre">kcan</span></code> (or <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">modprobe</span> <span class="pre">peak_usb</span></code> depending on your adapter hardware).</p>
+</div>
+<hr class="docutils"/>
+<p>Once the CAN driver is active, return to <a class="reference internal" href="index.html#clone-source"><span class="std std-ref">Installation &amp; Setup — Clone Source Repositories</span></a> to continue setting up the workspace.</p>
+</section>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#id1">Install KCAN Driver</a><a class="h3" href="#uninstall-pcan-driver-skip-if-not-installed">1. Uninstall PCAN Driver (Skip if Not Installed)</a><a class="h3" href="#install-build-dependencies">2. Install Build Dependencies</a><a class="h3" href="#verify-gcc-version-must-match-kernel-build-compiler">3. Verify GCC Version (Must Match Kernel Build Compiler)</a><a class="h3" href="#download-and-extract-kcan-sdk">4. Download and Extract KCAN SDK</a><a class="h3" href="#build-kcan-driver">5. Build KCAN Driver</a><a class="h3" href="#configure-kernel-module-build-metadata">6. Configure Kernel Module Build Metadata</a><a class="h3" href="#verify-kcan-module-loading">7. Verify KCAN Module Loading</a><a class="h3" href="#register-kernel-update-support-via-dkms">8. Register Kernel Update Support via DKMS</a><a class="h3" href="#configure-automatic-loading-on-boot">9. Configure Automatic Loading on Boot</a>
+  </aside>
+  
+</div>
+<button id="up" aria-label="Back to top" hidden>↑</button>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

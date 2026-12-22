@@ -7,13 +7,14 @@
 <title>安装部署 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/installation/index.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -158,13 +167,13 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <td class="text-center" data-label="物品名称"><p>CAN 通信线缆</p></td>
 <td class="text-center" data-label="图片"><p><img alt="CAN线缆" decoding="async" height="433" loading="lazy" src="../_images/hw_can_cables.webp?v=6.1.4" width="577"/></p></td>
 <td class="text-center" data-label="数量"><p>2根</p></td>
-<td class="text-left" data-label="检查要点"><p><span style="color: #dc2626; font-weight: bold;">已安装在机器人机身上！！</span> ⚠️ <strong>拆时小心，线缆易缠绕</strong>；两端接口卡扣完好，线身无挤压</p></td>
+<td class="text-left" data-label="检查要点"><p><span style="color: #dc2626; font-weight: bold;">出厂已预装于机器人本体。</span>拆箱时请注意理顺线束防止缠绕，确认两端接口卡扣完好、线身无挤压</p></td>
 </tr>
 <tr class="row-odd"><td class="text-center" data-label="序号"><p>6</p></td>
 <td class="text-center" data-label="物品名称"><p>电源线</p></td>
 <td class="text-center" data-label="图片"><p><img alt="电源线" decoding="async" height="577" loading="lazy" src="../_images/hw_power_cable.webp?v=6.1.4" width="433"/></p></td>
 <td class="text-center" data-label="数量"><p>1根</p></td>
-<td class="text-left" data-label="检查要点"><p><span style="color: #dc2626; font-weight: bold;">已安装在机器人机身上！！</span> 请查看插头有无烧蚀，线皮有无破损</p></td>
+<td class="text-left" data-label="检查要点"><p><span style="color: #dc2626; font-weight: bold;">出厂已预装于机器人本体。</span>请检查插头无烧蚀变形，线缆外皮无破损</p></td>
 </tr>
 </tbody>
 </table></div>
@@ -180,7 +189,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div style="margin: 14px 0 22px 0;">
 <iframe allowfullscreen="true" loading="lazy" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247886895798&amp;bvid=BV1T8wYzfEDa&amp;cid=36779855070&amp;p=1&amp;autoplay=0" style="width: 100%; height: 500px; border: 0; border-radius: 10px;" title="OpenArmX 硬件连接视频">
 </iframe>
-</div><p>ℹ️ 发现问题？立刻停下，不要通电。拍摄问题部位、外包装箱、序列号标签照片，保持原状，并联系 <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">技术支持</span></a>。</p>
+</div><p>ℹ️ 若在开箱检查中发现外观损伤或配件异常，请立即中止安装并切勿通电。拍摄异常部位、外包装箱及序列号标签照片，保留现场原状，并联系 <a class="reference internal" href="../index.html#technical-support"><span class="std std-ref">技术支持</span></a>。</p>
 </section>
 </section>
 <hr class="docutils"/>
@@ -208,6 +217,35 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </tbody>
 </table></div>
 </section>
+<section id="can">
+<h2>安装 CAN 驱动<a class="headerlink" href="#can" title="Link to this heading">¶</a></h2>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>驱动选型说明（二选一，请勿同时安装）</strong>：随机交付的主控计算机出厂已完成驱动预装，若已安装可直接跳过本节。在自行准备的上位机或重装操作系统后配置环境时，请根据实际硬件配置与控制方案<strong>任选其一</strong>进入对应页面完成安装（两套内核驱动不可共存）：</p>
+<ul class="simple">
+<li><p>使用同构主从遥操作方案（或配备 PCAN-USB 适配器）：请安装 <strong>PCAN 驱动</strong>；</p></li>
+<li><p>非同构主从遥操作方案（配备 KCAN 适配器）：请安装 <strong>KCAN 驱动</strong>。</p></li>
+</ul>
+</div>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>驱动组件（二选一）</p></th>
+<th class="head text-left"><p>适用硬件与方案</p></th>
+<th class="head text-left"><p>安装指南</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="驱动组件（二选一）"><p><strong>PCAN 驱动</strong>（<code class="docutils literal notranslate"><span class="pre">peak_usb</span></code>）</p></td>
+<td class="text-left" data-label="适用硬件与方案"><p>同构主从遥操作方案 / PCAN-USB 适配器</p></td>
+<td class="text-left" data-label="安装指南"><p><a class="reference internal" href="pcan.html"><span class="std std-doc">安装 PCAN 驱动</span></a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="驱动组件（二选一）"><p><strong>KCAN 驱动</strong>（<code class="docutils literal notranslate"><span class="pre">kcan</span></code>）</p></td>
+<td class="text-left" data-label="适用硬件与方案"><p>非同构遥操作方案 / KCAN 适配器</p></td>
+<td class="text-left" data-label="安装指南"><p><a class="reference internal" href="kcan.html"><span class="std std-doc">安装 KCAN 驱动</span></a></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
 <section id="id10">
 <h2>工作空间目录布局<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <p>标准工作空间根目录为 <code class="docutils literal notranslate"><span class="pre">openarmx_ws</span></code>，全部开源功能包放置在 <code class="docutils literal notranslate"><span class="pre">openarmx_ws/src/</span></code> 目录下：</p>
@@ -227,23 +265,40 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </pre></div>
 </div>
 </section>
-<section id="id11">
-<h2>获取源码<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
-<p>创建工作空间后，先拉取核心控制栈 <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code>（<strong><code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code></strong> 分支），再通过仓内自带的 <code class="docutils literal notranslate"><span class="pre">openarmx.repos</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">vcs</span> <span class="pre">import</span></code> 一键拉取基础配套仓库（<code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> 与 <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code>）：</p>
+<section id="clone-source">
+<span id="id11"></span><h2>获取源码<a class="headerlink" href="#clone-source" title="Link to this heading">¶</a></h2>
+<p><strong>全新环境部署</strong>：在首次配置 OpenArmX 的上位机上，创建默认工作空间 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src</span></code>，先拉取核心控制栈 <code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code>（<strong><code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code></strong> 分支），再通过仓库内置的 <code class="docutils literal notranslate"><span class="pre">openarmx.repos</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">vcs</span> <span class="pre">import</span></code> 导入基础配套仓库（<code class="docutils literal notranslate"><span class="pre">openarmx_tools</span></code> 与 <code class="docutils literal notranslate"><span class="pre">openarmx_motor_manager</span></code>）：</p>
 <div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_ws/src
 <span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
 
 <span class="c1"># 1. 拉取核心 ROS 2 控制栈（内含 openarmx-can_2.0.0_amd64.deb 与 openarmx.repos）</span>
 git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span><span class="m">6</span>.1_basic<span class="w"> </span>https://github.com/openarmx/openarmx_ros2.git
 
-<span class="c1"># 2. 通过 openarmx.repos 一键拉取基础配套仓库（openarmx_tools、openarmx_motor_manager）</span>
+<span class="c1"># 2. 通过 openarmx.repos 导入基础配套仓库（openarmx_tools、openarmx_motor_manager）</span>
 <span class="c1"># 若尚未安装 vcstool，可先执行：sudo apt install -y python3-vcstool</span>
 vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
 </pre></div>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>使用旧版本用户的升级注意事项（系统中已存在 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> 工作空间）</strong></p>
+<p>若当前上位机已部署过旧版本（如 V6.0），系统中通常已存在默认命名的 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> 工作空间。为保留原有开发环境，并避免不同版本间的源码、编译产物（<code class="docutils literal notranslate"><span class="pre">build/</span></code>、<code class="docutils literal notranslate"><span class="pre">install/</span></code>）及环境变量发生冲突，<strong>请勿在原有的 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> 目录内直接覆盖更新或混合编译</strong>。</p>
+<p>升级至 <strong>V6.1</strong> 时，请新建独立的 <code class="docutils literal notranslate"><span class="pre">~/openarmx_6_1_ws</span></code> 工作空间，并在其 <code class="docutils literal notranslate"><span class="pre">src/</span></code> 目录下获取源码：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_6_1_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_6_1_ws/src
+
+<span class="c1"># 1. 拉取 V6.1 核心 ROS 2 控制栈</span>
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span><span class="m">6</span>.1_basic<span class="w"> </span>https://github.com/openarmx/openarmx_ros2.git
+
+<span class="c1"># 2. 导入 V6.1 基础配套仓库</span>
+vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
+</pre></div>
+</div>
+<p>采用独立工作空间部署时，执行后续安装 <code class="docutils literal notranslate"><span class="pre">.deb</span></code> 驱动包、<code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> 编译及启动桌面总控台等步骤，请将命令中的路径 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws</span></code> 统一替换为 <code class="docutils literal notranslate"><span class="pre">~/openarmx_6_1_ws</span></code>。若 <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> 中曾配置自动加载旧版本 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/install/setup.bash</span></code>，请在编译与运行 V6.1 前将其注释或更新为新路径，确保 ROS 2 运行环境隔离。</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
-<p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> 当前默认分支为 <code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>，拉取 <strong>V6.1</strong> 版本时请务必保留 <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">6.1_basic</span></code>。如需其他扩展仓库（如主从遥操作、Pico VR 遥操作、外骨骼遥操作等），请前往 <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub 组织主页</a> 按需获取。</p>
+<p><code class="docutils literal notranslate"><span class="pre">openarmx_ros2</span></code> 当前默认分支为 <code class="docutils literal notranslate"><span class="pre">6.0_basic</span></code>，拉取 <strong>V6.1</strong> 版本时请务必保留 <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">6.1_basic</span></code>。<strong>V6.1 全套代码仓库目前处于 Rolling（滚动更新）维护阶段</strong>，部分功能与接口可能随迭代调整；后续如需同步最新改进或问题修复，可在工作空间对应仓库执行 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> 并按需重新编译。如需其他扩展仓库（如主从遥操作、Pico VR 遥操作、外骨骼遥操作等），请前往 <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub 组织主页</a> 按需获取。</p>
 </div>
 </section>
 <section id="id12">
@@ -291,7 +346,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
   </main>
   
   <aside id="outline" aria-label="本页目录">
-    <a class="h2" href="#id3">📦 用户自备</a><a class="h2" href="#id4">🎯 开箱自检指南</a><a class="h3" href="#id5">⚠️ 安全准备与开箱</a><a class="h3" href="#id6">📝 清点配件与目视检查</a><a class="h3" href="#id7">📦 开箱</a><a class="h3" href="#id8">硬件连接</a><a class="h2" href="#id9">系统环境要求</a><a class="h2" href="#id10">工作空间目录布局</a><a class="h2" href="#id11">获取源码</a><a class="h2" href="#id12">安装底层驱动包</a><a class="h2" href="#id13">依赖安装与工作空间编译</a>
+    <a class="h2" href="#id3">📦 用户自备</a><a class="h2" href="#id4">🎯 开箱自检指南</a><a class="h3" href="#id5">⚠️ 安全准备与开箱</a><a class="h3" href="#id6">📝 清点配件与目视检查</a><a class="h3" href="#id7">📦 开箱</a><a class="h3" href="#id8">硬件连接</a><a class="h2" href="#id9">系统环境要求</a><a class="h2" href="#can">安装 CAN 驱动</a><a class="h2" href="#id10">工作空间目录布局</a><a class="h2" href="#clone-source">获取源码</a><a class="h2" href="#id12">安装底层驱动包</a><a class="h2" href="#id13">依赖安装与工作空间编译</a>
   </aside>
   
 </div>

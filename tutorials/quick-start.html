@@ -7,13 +7,14 @@
 <title>快速开始 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/quick-start.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -121,7 +130,7 @@ ip<span class="w"> </span>-details<span class="w"> </span>link<span class="w"> <
 <div class="admonition danger">
 <p class="admonition-title">危险</p>
 <p><strong>【重要警告：日常严禁点击「设置零点」！】</strong></p>
-<p>每台出厂交付的 OpenArmX 机械臂在出厂前<strong>均已完成高精度机械零点标定并固化至电机 Flash</strong>，开箱即可直接运行或执行回零，<strong>绝对不需要、也严禁在日常使用中点击「设置零点」</strong>！</p>
+<p>每台出厂交付的 OpenArmX 机械臂在出厂前<strong>均已完成高精度机械零点标定并固化至电机 Flash</strong>，开箱即可直接运行或执行回零，<strong>日常使用中无需、亦严禁点击「设置零点」</strong>。</p>
 <p>一旦在非标准工装对齐姿态下误点「设置零点」，系统会将机械臂当前的悬停角度覆盖写入为新的 <code class="docutils literal notranslate"><span class="pre">0°</span></code> 原点，导致全部关节软件限位偏移、重力补偿失准乃至引发结构碰撞！该按钮仅在更换电机或拆装减速器后、配合专用标定销钉执行售后标定时使用。</p>
 </div>
 <ol class="arabic simple">
@@ -302,12 +311,12 @@ ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</
 <tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>中指侧键 <code class="docutils literal notranslate"><span class="pre">Grip</span></code>（松开 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5</span></code>）</strong></p></td>
 <td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
 <td class="text-left" data-label="对机械臂的实际控制效果"><p><strong>离合脱开（保持不动）</strong>：停止发送 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code>，机械臂稳停在当前位置</p></td>
-<td class="text-left" data-label="操作技巧与安全机制"><p>当手伸到不舒服的边界时，<strong>松开 Grip 把手收回胸前舒适区，再重新按住 Grip</strong> 即可像挪鼠标一样分段扩大行程</p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>当手臂伸展接近舒适操作边界时，<strong>松开 Grip 将手柄移回舒适作业区后重新按住 Grip</strong>，即可通过分段离合扩展操作行程</p></td>
 </tr>
 <tr class="row-even"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>中指侧键 <code class="docutils literal notranslate"><span class="pre">Grip</span></code>（按住 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.5</span></code>）</strong></p></td>
 <td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../grip</span></code></p></td>
 <td class="text-left" data-label="对机械臂的实际控制效果"><p><strong>离合啮合（锚定跟随）</strong>：锁存当前手柄位姿 <span class="math notranslate nohighlight">\(T_{\text{vr,anchor}}\)</span> 与机械臂末端位姿 <span class="math notranslate nohighlight">\(T_{\text{robot,anchor}}\)</span>，经 <strong><code class="docutils literal notranslate"><span class="pre">0.30</span> <span class="pre">s</span></code> 软启动</strong>平滑进入 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 1:1 跟随</p></td>
-<td class="text-left" data-label="操作技巧与安全机制"><p>彻底消除接管瞬间的阶跃猛冲；四合一调度器检测到 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> 后自动切入 <code class="docutils literal notranslate"><span class="pre">cartesian_controller</span></code></p></td>
+<td class="text-left" data-label="操作技巧与安全机制"><p>消除接管瞬间的位姿阶跃冲击；四合一调度器检测到 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> 后自动切入 <code class="docutils literal notranslate"><span class="pre">cartesian_controller</span></code></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left" data-label="VR 手柄操作输入"><p><strong>手柄推前 / 拉后（<code class="docutils literal notranslate"><span class="pre">±X</span></code>）</strong></p></td>
 <td class="text-left" data-label="ROS 2 原始话题"><p><code class="docutils literal notranslate"><span class="pre">.../pose</span></code> 平移 <span class="math notranslate nohighlight">\(\Delta x\)</span></p></td>

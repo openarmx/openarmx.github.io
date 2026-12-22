@@ -7,13 +7,14 @@
 <title>第 8 章 · URDF、TF 与机器人模型 · OpenArmX 基础课程</title>
 <link rel="icon" href="../../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
 
-<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader course">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../../index.html" >开发者文档</a>
     <a href="../../course/index.html" aria-current="page">基础课程</a>
@@ -38,6 +39,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
     <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><a href="../../en/course/stage2/08-urdf-tf-robot-model.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
     <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
     <a class="back" href="../../course/index.html">课程总览</a>
+    
+    
     <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
@@ -55,9 +58,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../../course/index.html">基础课程</a>

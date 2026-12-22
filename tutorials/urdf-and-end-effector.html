@@ -7,17 +7,18 @@
 <title>URDF 模型解析与末端接入 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
 <link rel="stylesheet" href="../_static/tabs.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
 <script defer src="../_static/tabs.js"></script>
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -25,7 +26,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -40,6 +41,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/urdf-and-end-effector.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -58,9 +61,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -74,7 +83,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <h1>URDF 模型解析与末端接入<a class="headerlink" href="#urdf" title="Link to this heading">¶</a></h1>
 
 <p>二次开发时，经常需要将原厂平行夹爪（第 8 关节 J8）拆下，替换为你自己的定制夹具、多指灵巧手、吸盘、腕部相机或六维力传感器。</p>
-<p>本章分为两部分：<strong>第一部分解析 OpenArmX 三包彻底解耦的模块化 URDF / Xacro 架构与 J7 法兰标准接口</strong>；<strong>第二部分带你从零创建一个独立 ROS 2 描述包，生成一个 8 cm 哑光黑色正方体末端挂载到第 7 关节法兰连接处，并直接拉起四合一控制栈驱动机械臂移动完成运动学与 TF 验证</strong>。</p>
+<p>本章分为两部分：<strong>第一部分解析 OpenArmX 三包解耦的模块化 URDF / Xacro 架构与 J7 法兰标准接口</strong>；<strong>第二部分完整演示如何创建独立的 ROS 2 描述功能包，将 8 cm 哑光黑色正方体末端挂载至第 7 关节法兰连接面，并启动四合一控制栈驱动机械臂完成运动学与 TF 验证</strong>。</p>
 <hr class="docutils"/>
 <section id="openarmx-urdf">
 <h2>1. OpenArmX 模块化 URDF 架构解析<a class="headerlink" href="#openarmx-urdf" title="Link to this heading">¶</a></h2>
@@ -117,7 +126,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;side&gt;_link7</span></code> 的坐标原点位于第 7 关节旋转轴心处；沿 <code class="docutils literal notranslate"><span class="pre">link7</span></code> 局部 <strong><code class="docutils literal notranslate"><span class="pre">+Z</span></code> 轴正向偏移 <code class="docutils literal notranslate"><span class="pre">0.115</span> <span class="pre">m</span></code></strong>（即 <code class="docutils literal notranslate"><span class="pre">xyz="0</span> <span class="pre">0</span> <span class="pre">0.115"</span></code>）即为原厂第 7 关节与第 8 关节的<strong>物理法兰端面</strong>。挂载任意自定义末端时：</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;parent</span> <span class="pre">link&gt;</span></code> 始终填写 <code class="docutils literal notranslate"><span class="pre">openarmx_left_link7</span></code> 或 <code class="docutils literal notranslate"><span class="pre">openarmx_right_link7</span></code>；</p></li>
-<li><p>安装偏移基准从 <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0.115</span> <span class="pre">m</span></code> 起算（若你的自定义三维网格原点本身就在工具安装底面上，直接设 <code class="docutils literal notranslate"><span class="pre">xyz="0</span> <span class="pre">0</span> <span class="pre">0.115"</span></code> 即可严丝合缝贴合法兰）。</p></li>
+<li><p>安装偏移基准从 <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0.115</span> <span class="pre">m</span></code> 起算（若自定义三维网格的局部原点已位于工具安装底面，设置 <code class="docutils literal notranslate"><span class="pre">xyz="0</span> <span class="pre">0</span> <span class="pre">0.115"</span></code> 即可精确贴合法兰端面）。</p></li>
 </ol>
 </div>
 </section>
@@ -130,13 +139,13 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li><p><code class="docutils literal notranslate"><span class="pre">openarmx_left_gripper_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/GripperHardware</span></code>（仅启用左原厂夹爪时生成）</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">openarmx_right_gripper_hardware_interface</span></code> → <code class="docutils literal notranslate"><span class="pre">openarmx_hardware/GripperHardware</span></code>（仅启用右原厂夹爪时生成）</p></li>
 </ol>
-<p>因此，只要在启动或包含顶层 Xacro 时传入 <strong><code class="docutils literal notranslate"><span class="pre">hand:=false</span></code></strong>（或单独指定 <code class="docutils literal notranslate"><span class="pre">left_ee_type:=none</span></code> / <code class="docutils literal notranslate"><span class="pre">right_ee_type:=none</span></code>），原厂 J8 夹爪的连杆与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 硬件块就会同时干净剥离，<strong>无需改动官方源码中的任何一行文件</strong>。</p>
+<p>因此，只要在启动或包含顶层 Xacro 时传入 <strong><code class="docutils literal notranslate"><span class="pre">hand:=false</span></code></strong>（或单独指定 <code class="docutils literal notranslate"><span class="pre">left_ee_type:=none</span></code> / <code class="docutils literal notranslate"><span class="pre">right_ee_type:=none</span></code>），原厂 J8 夹爪的连杆与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 硬件块即会同步移除，<strong>无需修改官方源码中的任何文件</strong>。</p>
 </section>
 </section>
 <hr class="docutils"/>
 <section id="id3">
 <h2>2. 实战：构建黑色正方体末端包并接入控制栈移动验证<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>下面我们不修改任何官方包，直接在 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code> 下新建独立描述包 <code class="docutils literal notranslate"><span class="pre">my_custom_ee_description</span></code>，生成一个 <strong><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span></code> 哑光黑色正方体</strong> 接在左右臂第 7 关节连接面上，随后拉起四合一控制栈并发指令让机械臂带着黑色正方体运动。</p>
+<p>以下在不修改任何官方功能包的前提下，于 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code> 下新建独立描述包 <code class="docutils literal notranslate"><span class="pre">my_custom_ee_description</span></code>，生成一个 <strong><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span> <span class="pre">×</span> <span class="pre">8</span> <span class="pre">cm</span></code> 哑光黑色正方体</strong> 挂载于左右臂第 7 关节法兰连接面，随后启动四合一控制栈并下发运动指令完成模型与 TF 验证。</p>
 <section id="id4">
 <h3>2.1 步骤 1：创建独立末端描述功能包<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>注意顶层组合文件放置在 <code class="docutils literal notranslate"><span class="pre">urdf/robot/</span></code> 子目录下，这样可以直接通过 <code class="docutils literal notranslate"><span class="pre">openarmx.control_v2.launch.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">description_package</span></code> 与 <code class="docutils literal notranslate"><span class="pre">description_file</span></code> 参数原生加载：</p>

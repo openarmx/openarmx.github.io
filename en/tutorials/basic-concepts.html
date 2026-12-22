@@ -7,13 +7,14 @@
 <title>Basic Concepts · OpenArmX Documentation</title>
 <link rel="icon" href="../../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../../_static/pygments.css">
 
-<link rel="stylesheet" href="../../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.5">
 
-<script defer src="../../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling release: packages and documentation are actively updated">V6.1 · Rolling</span>
   <nav aria-label="Site">
     <a href="../index.html" aria-current="page">Developer Docs</a>
     <a href="../course/index.html" >Fundamentals Course</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="Chapter navigation">
     <div class="mobile-links"><a href="../index.html">Developer Docs</a><a href="../course/index.html">Fundamentals Course</a><a href="../../tutorials/basic-concepts.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="Close navigation" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling Release</strong>: OpenArmX V6.1 packages and documentation are under active rolling iteration; features and interfaces may evolve. Please monitor repository updates. <a href="../index.html#release-status">Release policy →</a></span>
+      <button type="button" class="rolling-close" aria-label="Dismiss notice" title="Dismiss for this session">×</button>
+    </div>
     
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="../index.html">Developer Docs</a>

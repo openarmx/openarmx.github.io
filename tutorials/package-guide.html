@@ -7,13 +7,14 @@
 <title>软件包与组件导览 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -36,6 +37,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/package-guide.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -54,9 +57,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -69,7 +78,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>软件包与组件导览<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 
-<p>OpenArmX 软件体系由 <strong>预编译底层驱动包</strong>、<strong>ROS 2 核心控制与工具功能包</strong> 以及 <strong>独立桌面总控台</strong> 三部分协同组成。在动手编写代码前，先理清各功能包的职责边界与编译依赖关系，能够帮助你快速定位配置文件、接口定义与二次开发入口。</p>
+<p>OpenArmX 软件体系由 <strong>预编译底层驱动包</strong>、<strong>ROS 2 核心控制与工具功能包</strong> 以及 <strong>独立桌面总控台</strong> 三部分协同组成。在进行二次开发前，了解各功能包的职责边界与编译依赖关系，有助于快速定位配置文件、接口定义与开发入口。</p>
 <hr class="docutils"/>
 <section id="id3">
 <h2>1. 工作空间全局视图<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
@@ -195,7 +204,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <hr class="docutils"/>
 <section id="rviz2-src-openarmx-tools">
 <h2>3. RViz2 双语工具面板与辅助套件（<code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code>）<a class="headerlink" href="#rviz2-src-openarmx-tools" title="Link to this heading">¶</a></h2>
-<p>为保持 RViz2 启动界面清爽，以下 <strong>9 个自定义 RViz2 面板</strong>默认均不自动加载，可在 RViz2 菜单 <strong>Panels → Add New Panel</strong> 中按需添加，且每个面板均内置 <strong><code class="docutils literal notranslate"><span class="pre">CN</span> <span class="pre">/</span> <span class="pre">EN</span></code></strong> 中英文实时切换按钮：</p>
+<p>为保持 RViz2 默认工作区简洁，以下 <strong>9 个自定义 RViz2 面板</strong>默认均不自动加载，可在 RViz2 菜单 <strong>Panels → Add New Panel</strong> 中按需添加，且每个面板均内置 <strong><code class="docutils literal notranslate"><span class="pre">CN</span> <span class="pre">/</span> <span class="pre">EN</span></code></strong> 中英文实时切换按钮：</p>
 <div class="table-scroll" tabindex="0"><table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>功能包</p></th>
@@ -304,7 +313,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <hr class="docutils"/>
 <section id="id6">
 <h2>5. 编译依赖分层与防过载编译建议<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>二次开发修改代码时，<strong>不建议每次都全仓统编</strong>（全仓高并发编译 C++ 模板与 Pinocchio 容易导致多核 CPU 与内存过载）。请按以下依赖关系采用 <code class="docutils literal notranslate"><span class="pre">--packages-select</span></code> 限流编译：</p>
+<p>二次开发修改代码时，<strong>不建议每次执行全工作空间完整重编</strong>（全工作空间高并发编译 C++ 模板与 Pinocchio 库易导致多核 CPU 与系统内存过载）。建议按以下依赖层级采用 <code class="docutils literal notranslate"><span class="pre">--packages-select</span></code> 进行限流编译：</p>
 <ol class="arabic simple">
 <li><p><strong>基础前置包（有下游依赖，首次编译需按序构建）</strong>：</p>
 <ul class="simple">
@@ -320,7 +329,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </ul>
 </li>
 </ol>
-<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 单包限流重编标准命令示例（推荐 2 线程，稳定不卡机）</span>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="c1"># 单包限流重编译命令示例（建议限制并发线程数以保障系统响应稳定）</span>
 <span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
 <span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
 <span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span>--base-paths<span class="w"> </span>src<span class="w"> </span>--parallel-workers<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>

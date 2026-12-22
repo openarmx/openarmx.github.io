@@ -7,17 +7,18 @@
 <title>ROS 2 话题与动作控制 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
 <link rel="stylesheet" href="../_static/tabs.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
 <script defer src="../_static/tabs.js"></script>
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -25,7 +26,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -40,6 +41,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/application-control.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -58,9 +61,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -74,7 +83,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <h1>ROS 2 话题与动作控制<a class="headerlink" href="#ros-2" title="Link to this heading">¶</a></h1>
 
 <p>在 <a class="reference internal" href="quick-start.html"><span class="std std-doc">快速开始</span></a> 中，你已经通过 Manager 和 VR 手柄驱动了机械臂。进入算法研发与业务集成阶段后，通常需要通过 <strong>ROS 2 终端命令</strong> 快速单步测试，并创建标准的 <strong>ROS 2 Python 功能包</strong> 编写自动化控制脚本。</p>
-<p>本章完整覆盖 OpenArmX 四合一控制栈（<code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code>）下的 <strong>四大核心运动通道（关节实时、关节轨迹、笛卡尔实时、笛卡尔轨迹）+ 平行夹爪</strong>，先演示终端 CLI 直接控制，再手把手带你构建一个包含全部控制器脚本与 Launch 启动器的标准 <code class="docutils literal notranslate"><span class="pre">ament_python</span></code> 功能包，最后介绍 MoveIt 2 与双语 RViz2 面板的联调方法。</p>
+<p>本章完整覆盖 OpenArmX 四合一控制栈（<code class="docutils literal notranslate"><span class="pre">execution:=unified</span></code>）下的 <strong>四大核心运动通道（关节实时、关节轨迹、笛卡尔实时、笛卡尔轨迹）+ 平行夹爪</strong>，首先演示终端 CLI 直接控制，随后分步说明如何构建一个包含全部控制器脚本与 Launch 启动器的标准 <code class="docutils literal notranslate"><span class="pre">ament_python</span></code> 功能包，最后介绍 MoveIt 2 与双语 RViz2 面板的协同调试方法。</p>
 <hr class="docutils"/>
 <section id="id2">
 <h2>前置条件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
@@ -90,7 +99,7 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span 
 </section>
 <hr class="docutils"/>
 <section id="cli">
-<h2>1. 终端命令行直接控制（CLI 即开即测）<a class="headerlink" href="#cli" title="Link to this heading">¶</a></h2>
+<h2>1. 终端命令行直接控制（CLI 快速验证）<a class="headerlink" href="#cli" title="Link to this heading">¶</a></h2>
 <p>无需编写任何代码，使用 ROS 2 原生 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">pub</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">action</span> <span class="pre">send_goal</span></code> 即可分别触发四合一架构下的四个运动通道（<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code> 会根据你发往的话题或 Action 自动无扰切换活跃控制器）。</p>
 <div class="admonition warning">
 <p class="admonition-title">警告</p>
@@ -795,7 +804,7 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_move
 </div>
 <p>在 RViz2 顶部菜单点击 <strong>Panels → Add New Panel</strong> 即可按需添加任意面板（点击面板右上角 <strong><code class="docutils literal notranslate"><span class="pre">CN/EN</span></code></strong> 可一键切换中英文）：</p>
 <ul class="simple">
-<li><p><strong>交互控制类</strong>：<code class="docutils literal notranslate"><span class="pre">JointSliderPanel</span></code>（关节滑块）、<code class="docutils literal notranslate"><span class="pre">GripperPanel</span></code>（夹爪面板）、<code class="docutils literal notranslate"><span class="pre">CartesianJogPanel</span></code>（250 Hz 笛卡尔点动）、<code class="docutils literal notranslate"><span class="pre">CartesianTrajectoryPanel</span></code>（多航点空间轨迹编排）、<code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code>（MoveIt 命名目标与拷机）、<code class="docutils literal notranslate"><span class="pre">KpKdPanel</span></code>（MIT 刚度阻尼在线平滑调节）。</p></li>
+<li><p><strong>交互控制类</strong>：<code class="docutils literal notranslate"><span class="pre">JointSliderPanel</span></code>（关节滑块）、<code class="docutils literal notranslate"><span class="pre">GripperPanel</span></code>（夹爪面板）、<code class="docutils literal notranslate"><span class="pre">CartesianJogPanel</span></code>（250 Hz 笛卡尔点动）、<code class="docutils literal notranslate"><span class="pre">CartesianTrajectoryPanel</span></code>（多航点空间轨迹编排）、<code class="docutils literal notranslate"><span class="pre">GoalPanel</span></code>（MoveIt 命名目标与连续稳定性测试）、<code class="docutils literal notranslate"><span class="pre">KpKdPanel</span></code>（MIT 刚度阻尼在线平滑调节）。</p></li>
 <li><p><strong>状态监控与精度评测类</strong>：<code class="docutils literal notranslate"><span class="pre">MotorLoadPanel</span></code>（16 电机实时负载条、温度与故障恢复）、<code class="docutils literal notranslate"><span class="pre">RepeatabilityPanel</span></code>（点位示教与重复定位精度 CSV 导出）。</p></li>
 </ul>
 <figure class="align-default" id="id7">
@@ -817,7 +826,7 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_move
   </main>
   
   <aside id="outline" aria-label="本页目录">
-    <a class="h2" href="#id2">前置条件</a><a class="h2" href="#cli">1. 终端命令行直接控制（CLI 即开即测）</a><a class="h3" href="#topic">1.1 关节实时控制与夹爪开合（Topic）</a><a class="h3" href="#followjointtrajectory-action">1.2 关节轨迹控制（ FollowJointTrajectory Action）</a><a class="h3" href="#hz-target-pose-target-twist-topic">1.3 250 Hz 笛卡尔实时控制（ target_pose / target_twist Topic）</a><a class="h3" href="#followcartesiantrajectory-action">1.4 笛卡尔轨迹控制（ FollowCartesianTrajectory Action）</a><a class="h2" href="#ros-2-python">2. 构建 ROS 2 Python 功能包实现脚本化控制</a><a class="h3" href="#id3">2.1 创建功能包与目录结构</a><a class="h3" href="#id4">2.2 编写关节实时控制脚本（基础位置流与高阶原子参考）</a><a class="h3" href="#jtc-action">2.3 编写关节轨迹控制脚本（JTC Action）</a><a class="h3" href="#hz-cartesian-rt">2.4 编写 250 Hz 笛卡尔实时控制脚本（Cartesian RT）</a><a class="h3" href="#ctc-action">2.5 编写笛卡尔轨迹控制脚本（CTC Action：严格模式与尽量执行模式）</a><a class="h3" href="#gripper-demo-py">2.6 编写夹爪控制脚本（ gripper_demo.py ）</a><a class="h3" href="#package-xmlsetup-py-launch">2.7 配置 package.xml 、 setup.py 与 Launch 启动器并编译运行</a><a class="h2" href="#moveit-2-rviz2">3. 结合 MoveIt 2 与双语 RViz2 面板协同调试</a>
+    <a class="h2" href="#id2">前置条件</a><a class="h2" href="#cli">1. 终端命令行直接控制（CLI 快速验证）</a><a class="h3" href="#topic">1.1 关节实时控制与夹爪开合（Topic）</a><a class="h3" href="#followjointtrajectory-action">1.2 关节轨迹控制（ FollowJointTrajectory Action）</a><a class="h3" href="#hz-target-pose-target-twist-topic">1.3 250 Hz 笛卡尔实时控制（ target_pose / target_twist Topic）</a><a class="h3" href="#followcartesiantrajectory-action">1.4 笛卡尔轨迹控制（ FollowCartesianTrajectory Action）</a><a class="h2" href="#ros-2-python">2. 构建 ROS 2 Python 功能包实现脚本化控制</a><a class="h3" href="#id3">2.1 创建功能包与目录结构</a><a class="h3" href="#id4">2.2 编写关节实时控制脚本（基础位置流与高阶原子参考）</a><a class="h3" href="#jtc-action">2.3 编写关节轨迹控制脚本（JTC Action）</a><a class="h3" href="#hz-cartesian-rt">2.4 编写 250 Hz 笛卡尔实时控制脚本（Cartesian RT）</a><a class="h3" href="#ctc-action">2.5 编写笛卡尔轨迹控制脚本（CTC Action：严格模式与尽量执行模式）</a><a class="h3" href="#gripper-demo-py">2.6 编写夹爪控制脚本（ gripper_demo.py ）</a><a class="h3" href="#package-xmlsetup-py-launch">2.7 配置 package.xml 、 setup.py 与 Launch 启动器并编译运行</a><a class="h2" href="#moveit-2-rviz2">3. 结合 MoveIt 2 与双语 RViz2 面板协同调试</a>
   </aside>
   
 </div>

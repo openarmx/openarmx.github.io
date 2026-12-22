@@ -7,17 +7,18 @@
 <title>硬件接口解析与接入 · OpenArmX Documentation</title>
 <link rel="icon" href="../_static/mark.svg?v=2">
 <script>try { const theme = localStorage.getItem("oa-theme");
-document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme } catch {}</script>
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
 <link rel="stylesheet" href="../_static/tabs.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.4">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.5">
 
 <script defer src="../_static/tabs.js"></script>
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.4"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.5"></script>
 
 </head>
 <body class="reader ">
@@ -25,7 +26,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <header class="top">
   <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
   <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
-  <span class="doc-version">V6.1</span>
+  <span class="doc-version" title="OpenArmX V6.1 Rolling 滚动版本：全部代码包与文档持续迭代更新">V6.1 · Rolling</span>
   <nav aria-label="站点">
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
@@ -40,6 +41,8 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><a href="../en/tutorials/hardware-interface.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
@@ -58,9 +61,15 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
 </ul>
 
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">查看版本说明 →</a></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
@@ -74,7 +83,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 <h1>硬件接口解析与接入<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 
 <p>当你在机械臂第 7 关节法兰上安装了带主动自由度的自定义末端（如自研电动夹爪、多指灵巧手或旋转电主轴）时，需要在 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 层把它的电机状态与控制指令接入 ROS 2 控制栈。</p>
-<p>本章分为两部分：<strong>第一部分深度解析 OpenArmX 官方 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 的双插件解耦架构、生命周期安全状态机与 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 双层 CAN 调度机制</strong>；<strong>第二部分手把手带你从零编写、编译并运行验证一个标准的 C++ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 自定义末端硬件插件</strong>。</p>
+<p>本章分为两部分：<strong>第一部分深度解析 OpenArmX 官方 <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code> 的双插件解耦架构、生命周期安全状态机与 <code class="docutils literal notranslate"><span class="pre">250</span> <span class="pre">Hz</span></code> 双层 CAN 调度机制</strong>；<strong>第二部分分步演示如何从零编写、编译并闭环验证一个标准的 C++ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 自定义末端硬件插件</strong>。</p>
 <hr class="docutils"/>
 <section id="openarmx-ros2-control">
 <h2>1. OpenArmX <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 硬件层深度解析<a class="headerlink" href="#openarmx-ros2-control" title="Link to this heading">¶</a></h2>
@@ -96,14 +105,14 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </section>
 <section id="id4">
 <h3>1.2 硬件生命周期与防跳变安全机制<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 严格遵循 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 托管生命周期，内置多重硬件级防呆保护：</p>
+<p><code class="docutils literal notranslate"><span class="pre">ArmHardware</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GripperHardware</span></code> 严格遵循 <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 托管生命周期，内置多重硬件级安全联锁保护：</p>
 <ol class="arabic simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">on_init()</span></code></strong>：解析 URDF <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> 传入的 <code class="docutils literal notranslate"><span class="pre">can_interface</span></code>、<code class="docutils literal notranslate"><span class="pre">control_mode</span></code>（<code class="docutils literal notranslate"><span class="pre">mit</span></code> / <code class="docutils literal notranslate"><span class="pre">csp</span></code> / <code class="docutils literal notranslate"><span class="pre">speed</span></code>）、电机方向系数与限位参数，预分配零动态内存实时缓冲区。</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">on_activate()</span></code>（防上电猛甩核心阶段）</strong>：</p>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">on_activate()</span></code>（上电无扰对齐阶段）</strong>：</p>
 <ul class="simple">
 <li><p>获取对应 CAN 接口的进程级 <code class="docutils literal notranslate"><span class="pre">flock</span></code> 独占文件锁（<code class="docutils literal notranslate"><span class="pre">/tmp/openarmx_can_&lt;iface&gt;.lock</span></code>），防止外部脚本双主抢占总线；</p></li>
-<li><p>发送只读握手并基于 <strong><code class="docutils literal notranslate"><span class="pre">ReceiveEpoch</span></code>（接收纪元号）</strong> 排空内核缓存中的历史陈旧帧，确保拿到<strong>激活当刻的真实物理关节角 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span></strong>；</p></li>
-<li><p>将初始目标位置 <span class="math notranslate nohighlight">\(q_{\text{cmd}}\)</span> 强制对齐为 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span>，随后才切入 <code class="docutils literal notranslate"><span class="pre">MIT</span> <span class="pre">/</span> <span class="pre">CSP</span> <span class="pre">/</span> <span class="pre">Speed</span></code> 使能态，彻底杜绝上电瞬间向 <code class="docutils literal notranslate"><span class="pre">0</span></code> 位猛甩。</p></li>
+<li><p>发送只读握手并基于 <strong><code class="docutils literal notranslate"><span class="pre">ReceiveEpoch</span></code>（接收纪元号）</strong> 排空内核缓存中的历史陈旧帧，确保获取<strong>激活时刻的真实物理关节角 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span></strong>；</p></li>
+<li><p>将初始目标位置 <span class="math notranslate nohighlight">\(q_{\text{cmd}}\)</span> 强制对齐为 <span class="math notranslate nohighlight">\(q_{\text{actual}}\)</span>，随后切入 <code class="docutils literal notranslate"><span class="pre">MIT</span> <span class="pre">/</span> <span class="pre">CSP</span> <span class="pre">/</span> <span class="pre">Speed</span></code> 使能态，防止使能瞬间产生向零位的阶跃运动。</p></li>
 </ul>
 </li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">read(time,</span> <span class="pre">period)</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">write(time,</span> <span class="pre">period)</span></code>（250 Hz 实时拍）</strong>：</p>
@@ -143,7 +152,7 @@ document.documentElement.dataset.theme = (!theme || theme === "system") ? (match
 </thead>
 <tbody>
 <tr class="row-even"><td class="text-left" data-label="对比维度"><p><strong>适用硬件</strong></p></td>
-<td class="text-left" data-label="路线 A：独立通信端口（推荐，最通用）"><p>USB 转串口 / RS-485（<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB*</span></code>）、EtherCAT / 以太网，或接在<strong>第 2 个独立 USB-CAN 盒</strong>（如 <code class="docutils literal notranslate"><span class="pre">can2</span></code>）上的末端</p></td>
+<td class="text-left" data-label="路线 A：独立通信端口（推荐，最通用）"><p>USB 转串口 / RS-485（<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB*</span></code>）、EtherCAT / 以太网，或接在<strong>第 2 个独立 USB-CAN 适配器</strong>（如 <code class="docutils literal notranslate"><span class="pre">can2</span></code>）上的末端</p></td>
 <td class="text-left" data-label="路线 B：共享手臂物理 CAN 总线（ shared_can ）"><p>与手臂 J1–J7 串接在同一根 <code class="docutils literal notranslate"><span class="pre">can0</span></code> / <code class="docutils literal notranslate"><span class="pre">can1</span></code> 物理线束上的末端电机</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left" data-label="对比维度"><p><strong>耦合程度</strong></p></td>
