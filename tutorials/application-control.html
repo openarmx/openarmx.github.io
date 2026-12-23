@@ -17,11 +17,11 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="../_static/tabs.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.9">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.10">
 
 <script defer src="../_static/tabs.js"></script>
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.9"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.10"></script>
 
 </head>
 <body class="reader ">
@@ -841,7 +841,15 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_move
 
     </article>
     
-    <footer>© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</footer>
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>加入 OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
   </main>
   
   <aside id="outline" aria-label="本页目录">
@@ -852,7 +860,7 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_move
 <div class="fab-stack" aria-label="快捷操作">
   <div class="fab-wrap">
     <span class="fab-tip" aria-hidden="true">加入我们</span>
-    <button type="button" id="join-btn" class="fab-btn" aria-label="加入我们 — 扫码加入技术交流群" title="加入我们">
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="加入我们 — 扫码加入技术交流群" title="加入我们">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="3" width="7" height="7" rx="1.2"/>
         <rect x="14" y="3" width="7" height="7" rx="1.2"/>
@@ -879,33 +887,33 @@ ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_move
     <div class="rn-grid">
       <div class="rn-card">
         <div class="rn-tag">控制架构</div>
-        <h3>四合一统一控制栈与 250 Hz 笛卡尔</h3>
-        <p>新增四合一调度器（execution:=unified），无缝切换关节实时、关节轨迹、250 Hz 进程内笛卡尔实时（QP/DLS/FD）与双模式笛卡尔轨迹（strict / best_effort），轨迹期间自动防抢占锁定。</p>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">底层驱动</div>
-        <h3>V2.0 驱动协议与双插件硬件解耦</h3>
-        <p>升级 Oribot V2.0 驱动（openarmx-can 2.0.0 / PyPI 2.0+），拆分 ArmHardware 与 GripperHardware 双插件及双层 CAN 总线调度，新增 TorqueGuard 过载保护与单轴故障恢复服务。</p>
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
       </div>
       <div class="rn-card">
         <div class="rn-tag">URDF 模型</div>
-        <h3>三包解耦架构与法兰标准坐标系</h3>
-        <p>拆分手臂、夹爪与整机描述包，支持 hand:=false 零修改卸除原厂夹爪挂载自定义末端；新增 J7 法兰标准工具坐标系 openarmx_{left,right}_tool 并统一 J1 左右镜像限位。</p>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
       </div>
       <div class="rn-card">
         <div class="rn-tag">桌面总控台</div>
-        <h3>OpenArmX Manager 全面升级</h3>
-        <p>重构 PySide6 桌面总控台（openarmx_motor_manager），支持初/高级控制栈分级启动、CAN 通道启停核验、16 轴只读点检、出厂零点防误触保护及 VR 接收器一键联调。</p>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">遥操作套件</div>
-        <h3>250 Hz Pico VR 与全套件适配</h3>
-        <p>Pico VR 升级为 250 Hz 零外部 IK 相对位移向量映射（Grip 离合锚定、软启动与遮挡跳变锁存）；主从遥操作与外骨骼套件同步完成 V2.0 驱动与 V6.1 控制栈适配。</p>
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">工具套件 · openarmx_tools</div>
-        <h3>9 个双语 RViz2 面板与调试工具升级</h3>
-        <p>全面升级 openarmx_tools：涵盖 9 个支持 CN/EN 实时切换的 RViz2 控制与诊断面板（点动/轨迹编排/负载与故障恢复/重复定位精度测试等）、笛卡尔轨迹校验网关及命令行示教录放工具。</p>
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
       </div>
     </div>
     <div class="rn-note">

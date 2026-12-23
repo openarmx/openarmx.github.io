@@ -89,15 +89,23 @@
     }
   }
 
-  // Floating Community QR modal.
+  // Community QR modal triggers (floating QR button, hero Join Us button, footer QR).
   const joinBtn = $('#join-btn');
   const joinModal = $('#join-modal');
-  if (joinBtn && joinModal) {
-    joinBtn.addEventListener('click', () => {
-      closeNav();
-      if (!joinModal.open) joinModal.showModal();
+  let lastJoinTrigger = null;
+  if (joinModal) {
+    all('[data-open-join]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        lastJoinTrigger = el;
+        closeNav();
+        if (!joinModal.open) joinModal.showModal();
+      });
     });
-    joinModal.addEventListener('close', () => joinBtn.blur());
+    joinModal.addEventListener('close', () => {
+      lastJoinTrigger?.blur();
+      joinBtn?.blur();
+    });
   }
 
   const verTrigger = $('#ver-trigger');

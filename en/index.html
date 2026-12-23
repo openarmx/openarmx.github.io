@@ -15,9 +15,9 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="./../_static/pygments.css">
 
-<link rel="stylesheet" href="./../_static/custom.css?v=6.1.9">
+<link rel="stylesheet" href="./../_static/custom.css?v=6.1.10">
 
-<script defer src="./../_static/doc_enhancements.js?v=6.1.9"></script>
+<script defer src="./../_static/doc_enhancements.js?v=6.1.10"></script>
 
 </head>
 <body class="landing ">
@@ -94,6 +94,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 <a href="tutorials/quick-start.html">Quick Start →</a>
 <a href="course/index.html">Fundamentals Course</a>
 <a href="tutorials/ros2-interfaces.html">Interface Reference</a>
+<button data-open-join="" type="button">Join Us</button>
 </div>
 <div class="platform">ROS 2 Humble　/　Ubuntu 22.04　/　V6.1 Rolling</div>
 <img alt="OpenArmX dual-arm robot CAD model" class="robot" fetchpriority="high" height="900" src="./../_static/dual-arm.webp" width="1060"/>
@@ -174,14 +175,22 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
     </article>
     
-    <footer>© 2026, Chengdu Changshu Robotics Co., Ltd.</footer>
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, Chengdu Changshu Robotics Co., Ltd.</p>
+        <p class="footer-join"><strong>Join OpenArmX Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="./../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
   </main>
   
 </div>
 <div class="fab-stack" aria-label="Quick actions">
   <div class="fab-wrap">
     <span class="fab-tip" aria-hidden="true">Join Us</span>
-    <button type="button" id="join-btn" class="fab-btn" aria-label="Join Us — Community QR Code" title="Join Us">
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Join Us — Community QR Code" title="Join Us">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="3" width="7" height="7" rx="1.2"/>
         <rect x="14" y="3" width="7" height="7" rx="1.2"/>
@@ -207,34 +216,34 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
   <div class="oa-modal-body">
     <div class="rn-grid">
       <div class="rn-card">
-        <div class="rn-tag">Control Stack</div>
-        <h3>Unified 4-in-1 Control & 250 Hz Cartesian</h3>
-        <p>Introduced openarmx_controller_mux for seamless switching across Joint RT, JTC/MoveIt 2, 250 Hz in-process Cartesian RT (QP/DLS/FD), and dual-mode CTC pre-validation (strict / best_effort).</p>
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">Drivers & Hardware</div>
-        <h3>V2.0 Protocol & Decoupled Hardware Plugins</h3>
-        <p>Upgraded to Oribot V2.0 (openarmx-can 2.0.0 & openarmx-arm-driver>=2.0.0), split ArmHardware and GripperHardware with two-tier CAN scheduling, and added TorqueGuard overload protection.</p>
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">URDF & Frames</div>
-        <h3>3-Package URDF Decoupling & Tool Frames</h3>
-        <p>Separated arm, gripper, and assembly descriptions so hand:=false cleanly detaches the stock gripper; added openarmx_{left,right}_tool flange frames and mirror-symmetric J1 joint limits.</p>
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
       </div>
       <div class="rn-card">
-        <div class="rn-tag">Desktop Console</div>
-        <h3>OpenArmX Manager Control Console</h3>
-        <p>Refreshed the PySide6 desktop console with Basic/Advanced ROS stack launch levels, one-click SocketCAN bringup, read-only 16-motor diagnostics, zero-calibration safeguards, and integrated VR launch.</p>
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
       </div>
       <div class="rn-card">
         <div class="rn-tag">Teleoperation</div>
-        <h3>250 Hz Pico VR & Full Teleop Compatibility</h3>
-        <p>Upgraded Pico VR to zero-external-IK relative vector mapping with Grip clutch soft-start and jump-latch protection; adapted bimanual leader–follower and exoskeleton packages to V6.1.</p>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
       </div>
       <div class="rn-card">
         <div class="rn-tag">openarmx_tools</div>
-        <h3>9 Bilingual RViz2 Panels & Diagnostics Suite</h3>
-        <p>Upgraded openarmx_tools with 9 CN/EN RViz2 panels (Joint Slider, Gripper, Cartesian Jog/Trajectory, MoveIt Goal, Kp/Kd, Motor Load & Recovery, Repeatability, VR Interlock), trajectory gateway, and teach CLI.</p>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
       </div>
     </div>
     <div class="rn-note">
