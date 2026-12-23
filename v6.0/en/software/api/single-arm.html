@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Motion Control · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../../software/api/single-arm.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">V6.0 Docs</a><a href="../../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../../software/api/single-arm.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">Home</a></li>
+<li><a href="../../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../../hardware/specs.html">Specifications</a></li>
+<li><a href="../../hardware/motors.html">Motors</a></li>
+<li><a href="../../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="../overview.html">Software Overview</a></li>
+<li><a href="../environment.html">Environment Setup</a></li>
+<li><a href="../kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details open><summary>API</summary><ul>
+<li><a href="communication.html">Basic Communication</a></li>
+<li><a class="current" href="single-arm.html">Single Arm Control</a></li>
+<li><a href="dual-arm.html">Dual Arm Control</a></li>
+<li><a href="exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../ros2/install.html">Install ROS2</a></li>
+<li><a href="../ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA Overview</a></li>
+<li><a href="../../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../../products/overview.html">Product Overview</a></li>
+<li><a href="../../products/packages.html">System Packages</a></li>
+<li><a href="../../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">Partner Users</a></li>
+<li><a href="../../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ<span>/</span>API
+      <span>/</span>Motion Control
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="motion-control">Motion Control<a class="headerlink" href="#motion-control" title="Permanent link">¶</a></h1>
+<h2 id="arm-class"><code>Arm</code> Class<a class="headerlink" href="#arm-class" title="Permanent link">¶</a></h2>
+<p>The <code>Arm</code> class is the core interface for controlling a single robot arm. Each arm has 8 motors and communicates over CAN bus.</p>
+<h3 id="feature-map">Feature Map<a class="headerlink" href="#feature-map" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>Arm
+├── Init and connection
+├── Enable/disable control
+├── Mode setup (MIT/CSP)
+├── MIT control
+├── CSP control
+├── Status/telemetry
+└── Zero-point setup
+</code></pre></div>
+<h3 id="motor-mapping">Motor Mapping<a class="headerlink" href="#motor-mapping" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Motor ID</th>
+<th>Model</th>
+<th>Joint Type</th>
+<th>Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Motor ID">1-2</td>
+<td data-label="Model">RS04</td>
+<td data-label="Joint Type">High-torque joints</td>
+<td data-label="Characteristic">High torque, lower speed</td>
+</tr>
+<tr>
+<td data-label="Motor ID">3-4</td>
+<td data-label="Model">RS03</td>
+<td data-label="Joint Type">Medium-torque joints</td>
+<td data-label="Characteristic">Balanced</td>
+</tr>
+<tr>
+<td data-label="Motor ID">5-8</td>
+<td data-label="Model">RS00</td>
+<td data-label="Joint Type">Low-torque joints/gripper</td>
+<td data-label="Characteristic">Lower torque, higher speed</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">¶</a></h2>
+<h3 id="arm"><code>Arm</code><a class="headerlink" href="#arm" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">Arm</span><span class="p">(</span><span class="n">can_channel</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bustype</span><span class="o">=</span><span class="s1">'socketcan'</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span>
+    <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction_multipliers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">auto_enable_can</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>Common parameters:</p>
+<ul>
+<li><code>can_channel</code>: e.g. <code>can0</code>, <code>can1</code></li>
+<li><code>side</code>: <code>right</code>, <code>left</code>, or <code>None</code></li>
+<li><code>bitrate</code>: default <code>1000000</code></li>
+<li><code>motor_ids</code>: default <code>[1..8]</code></li>
+<li><code>auto_enable_can</code>: auto-enable CAN on init</li>
+<li><code>password</code>: optional sudo password</li>
+</ul>
+<p>Example:</p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="n">right_arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+<span class="n">left_arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can1'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="basic-control-methods">Basic Control Methods<a class="headerlink" href="#basic-control-methods" title="Permanent link">¶</a></h2>
+<h3 id="enabledisable">Enable/Disable<a class="headerlink" href="#enabledisable" title="Permanent link">¶</a></h3>
+<ul>
+<li><code>enable(motor_id, timeout=1.0, verbose=False) -&gt; int</code></li>
+<li><code>disable(motor_id, timeout=1.0, verbose=False) -&gt; int</code></li>
+<li><code>enable_all(verbose=False) -&gt; Dict[int, int]</code></li>
+<li><code>disable_all(verbose=False) -&gt; Dict[int, int]</code></li>
+</ul>
+<p>Return code convention:</p>
+<ul>
+<li><code>0</code>: success</li>
+<li><code>1</code>: failure</li>
+</ul>
+<h3 id="mode-setting">Mode Setting<a class="headerlink" href="#mode-setting" title="Permanent link">¶</a></h3>
+<ul>
+<li><code>set_mode(mode, motor_id=None, timeout=1.0, verbose=False) -&gt; int</code></li>
+</ul>
+<p>Supported modes:</p>
+<ul>
+<li><code>mit</code> / <code>0</code></li>
+<li><code>csp</code> / <code>5</code></li>
+<li>additional internal modes may exist (<code>pp</code>, <code>speed</code>, <code>current</code>)</li>
+</ul>
+<p>OpenArmX recommended modes: <strong>MIT</strong> and <strong>CSP</strong>.</p>
+<hr/>
+<h2 id="status-and-telemetry">Status and Telemetry<a class="headerlink" href="#status-and-telemetry" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>get_status(motor_id, timeout=1.0, verbose=False) -&gt; Optional[Dict]</code></li>
+<li><code>get_telemetry(motor_id, timeout=1.0, verbose=False) -&gt; Optional[Dict]</code></li>
+<li><code>get_all_status(verbose=False) -&gt; Dict[int, Dict]</code></li>
+<li><code>show_motor_status(motor_id=None)</code></li>
+</ul>
+<p>Typical status fields include angle, velocity, torque, temperature, mode, and fault flags.</p>
+<hr/>
+<h2 id="mit-control-methods">MIT Control Methods<a class="headerlink" href="#mit-control-methods" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>move_joint_mit(motor_id, position, velocity=0, kp=0, kd=0, torque=0, timeout=1.0) -&gt; int</code></li>
+<li><code>move_joints_mit(positions, velocities=None, kps=None, kds=None, torques=None, timeout=1.0) -&gt; Dict[int, int]</code></li>
+<li><code>move_joint_position(motor_id, position, kp=10.0, kd=1.0) -&gt; int</code></li>
+<li><code>move_joint_velocity(motor_id, velocity, kd=1.0) -&gt; int</code></li>
+<li><code>move_joint_torque(motor_id, torque) -&gt; int</code></li>
+<li><code>home_joint(motor_id, kp=5.0, kd=0.5, timeout=5.0) -&gt; int</code></li>
+<li><code>home_all(kp=5.0, kd=0.5, timeout=10.0) -&gt; Dict[int, int]</code></li>
+</ul>
+<hr/>
+<h2 id="csp-control-methods">CSP Control Methods<a class="headerlink" href="#csp-control-methods" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>move_joint_csp(motor_id, position, timeout=1.0) -&gt; int</code></li>
+<li><code>move_joints_csp(positions, timeout=1.0) -&gt; Dict[int, int]</code></li>
+<li><code>set_csp_limits(motor_id=None, velocity_limit=None, current_limit=None) -&gt; int</code></li>
+<li><code>move_to_csp(target_positions, wait=True, timeout=10.0) -&gt; Dict[int, int]</code></li>
+</ul>
+<hr/>
+<h2 id="zero-point-methods">Zero-Point Methods<a class="headerlink" href="#zero-point-methods" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>set_zero(motor_id, timeout=1.0) -&gt; int</code></li>
+<li><code>set_zero_all(timeout=1.0) -&gt; Dict[int, int]</code></li>
+<li><code>set_zero_range(motor_id, min_angle, max_angle) -&gt; int</code></li>
+</ul>
+<hr/>
+<h2 id="parameter-and-config-query">Parameter and Config Query<a class="headerlink" href="#parameter-and-config-query" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>read_parameter(motor_id, param_id, timeout=1.0)</code></li>
+<li><code>get_motor_config(motor_id) -&gt; Dict</code></li>
+<li><code>get_motor_limits(motor_id) -&gt; Dict</code></li>
+</ul>
+<hr/>
+<h2 id="resource-management">Resource Management<a class="headerlink" href="#resource-management" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>close()</code></li>
+<li>context-manager usage (recommended):</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">home_all</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="complete-example">Complete Example<a class="headerlink" href="#complete-example" title="Permanent link">¶</a></h2>
+<h2 id="from-openarmx_arm_driver-import-arm-try-with-armcan0-sideright-as-arm-armenable_all-armset_modemit-armmove_joint_mit5-position08-kp12-kd12-printarmget_status5-armhome_allkp50-kd05-except-exception-as-e-printcontrol-failed-e"><div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">home_all</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Control failed:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre></div><a class="headerlink" href="#from-openarmx_arm_driver-import-arm-try-with-armcan0-sideright-as-arm-armenable_all-armset_modemit-armmove_joint_mit5-position08-kp12-kd12-printarmget_status5-armhome_allkp50-kd05-except-exception-as-e-printcontrol-failed-e" title="Permanent link">¶</a></h2>
+<h2 id="complete-source-appendix-chinese">Complete Source Appendix (Chinese)<a class="headerlink" href="#complete-source-appendix-chinese" title="Permanent link">¶</a></h2>
+<p>The full original Chinese content is included below to ensure no sections are missing in the English edition.</p>
+<h1 id="_1">运动控制<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h2 id="arm_1">Arm 类<a class="headerlink" href="#arm_1" title="Permanent link">¶</a></h2>
+<p><code>Arm</code> 类是控制单个机械臂的核心接口，用于控制基于 Robstride 电机的机械臂。每条机械臂有8个电机，通过 CAN 总线进行通信。</p>
+<h3 id="_2">功能概览<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>Arm
+├── 初始化与连接
+│   ├── __init__()          # 创建机械臂实例
+│   └── close()             # 关闭连接
+├── 电机使能控制
+│   ├── enable_motor()      # 使能单个电机
+│   ├── enable_all()        # 使能所有电机
+│   ├── disable_motor()     # 禁用单个电机
+│   └── disable_all()       # 禁用所有电机
+├── 运动模式设置
+│   ├── set_mode_mit()      # 设置MIT模式
+│   ├── set_mode_csp()      # 设置CSP模式
+│   ├── set_mode_mit_all()  # 批量设置MIT模式
+│   └── set_mode_csp_all()  # 批量设置CSP模式
+├── MIT模式控制
+│   ├── move_joint_mit()    # 单关节MIT控制
+│   └── move_joints_mit()   # 多关节MIT控制
+├── CSP模式控制
+│   ├── move_joint_csp()    # 单关节CSP控制
+│   └── move_joints_csp()   # 多关节CSP控制
+├── 状态获取
+│   ├── get_telemetry()     # 获取完整遥测数据
+│   └── get_status()        # 获取简化状态数据
+└── 零点设置
+    ├── set_zero_point()    # 设置单电机零点
+    ├── set_all_zero_points() # 设置所有零点
+    └── home_all()          # 回零位并设零点
+</code></pre></div>
+<hr/>
+<h3 id="_3">电机配置映射<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机ID</th>
+<th>型号</th>
+<th>关节类型</th>
+<th>扭矩特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机ID">1-2</td>
+<td data-label="型号">RS04</td>
+<td data-label="关节类型">大扭矩关节</td>
+<td data-label="扭矩特性">高扭矩，低速度</td>
+</tr>
+<tr>
+<td data-label="电机ID">3-4</td>
+<td data-label="型号">RS03</td>
+<td data-label="关节类型">中扭矩关节</td>
+<td data-label="扭矩特性">中等扭矩和速度</td>
+</tr>
+<tr>
+<td data-label="电机ID">5-8</td>
+<td data-label="型号">RS00</td>
+<td data-label="关节类型">小扭矩关节/夹爪</td>
+<td data-label="扭矩特性">低扭矩，高速度</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_4">构造函数<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h3 id="arm_2">Arm<a class="headerlink" href="#arm_2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">Arm</span><span class="p">(</span><span class="n">can_channel</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bustype</span><span class="o">=</span><span class="s1">'socketcan'</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span>
+    <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">direction_multipliers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">auto_enable_can</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>初始化机械臂控制器，建立CAN总线连接并加载配置。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>can_channel</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">CAN通道名称，如 <code>'can0'</code>、<code>'can1'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>side</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">机械臂方位：<code>'left'</code>/<code>'right'</code>/<code>None</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>bustype</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>'socketcan'</code></td>
+<td data-label="说明">CAN总线类型</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>bitrate</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1000000</code></td>
+<td data-label="说明">CAN总线波特率（1Mbps）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>[1-8]</code></td>
+<td data-label="说明">要控制的电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>direction_multipliers</code></td>
+<td data-label="类型"><code>Dict[int, float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">自定义方向系数</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>auto_enable_can</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否自动启用CAN接口</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动启用CAN接口</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="c1"># 创建右臂实例</span>
+<span class="n">right_arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+
+<span class="c1"># 创建左臂实例（电机方向自动反转）</span>
+<span class="n">left_arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can1'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span>
+
+<span class="c1"># 使用密码自动启用CAN接口</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+
+<span class="c1"># 自定义方向配置</span>
+<span class="n">custom_arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">direction_multipliers</span><span class="o">=</span><span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+</code></pre></div>
+<p><strong>注意：</strong>如果提供 <code>password</code> 参数，当CAN接口未启用时，将自动输入sudo密码启用接口；否则需要手动输入密码</p>
+<hr/>
+<h2 id="_5">快速开始<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="c1"># 创建机械臂实例</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+
+<span class="c1"># 使能所有电机</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+
+<span class="c1"># 设置为 MIT 模式</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+<span class="c1"># 移动电机</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># 获取电机状态</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"角度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">}</span><span class="s2">, 速度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'velocity'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 停止所有电机</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+
+<span class="c1"># 关闭连接</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_6">基础控制方法<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h3 id="enable">enable<a class="headerlink" href="#enable" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>使能指定电机，使其进入可控制状态。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID，取值范围 1-8</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">操作超时时间（秒）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否输出详细信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>int</code> </p>
+<ul>
+<li><code>0</code> 表示成功</li>
+<li><code>1</code> 表示失败</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"5号电机使能成功"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="disable">disable<a class="headerlink" href="#disable" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>停止（失能）指定电机，使其进入安全状态。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID，取值范围 1-8</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">操作超时时间（秒）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否输出详细信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>int</code> </p>
+<ul>
+<li><code>0</code> 表示成功</li>
+<li><code>1</code> 表示失败</li>
+</ul>
+<hr/>
+<h3 id="enable_all">enable_all<a class="headerlink" href="#enable_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable_all</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>使能所有电机（批量操作）。</p>
+<p><strong>返回值:</strong> <code>Dict[int, int]</code> </p>
+<ul>
+<li>每个电机的状态字典（键：电机ID，值：状态码）</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+<span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">v</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">status</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"所有电机使能成功"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="disable_all">disable_all<a class="headerlink" href="#disable_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable_all</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>停止所有电机（批量操作）。</p>
+<p><strong>返回值:</strong> <code>Dict[int, int]</code> </p>
+<ul>
+<li>每个电机的状态字典</li>
+</ul>
+<hr/>
+<h3 id="set_mode">set_mode<a class="headerlink" href="#set_mode" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_mode</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>设置电机控制模式。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>mode</code></td>
+<td data-label="类型"><code>str</code>/<code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">控制模式</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电机ID，<code>None</code>表示所有电机</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">操作超时时间</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否输出详细信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>支持的模式:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式名</th>
+<th>代码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模式名"><code>'mit'</code></td>
+<td data-label="代码"><code>0</code></td>
+<td data-label="说明">MIT运控模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'pp'</code></td>
+<td data-label="代码"><code>1</code></td>
+<td data-label="说明">PP位置模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'speed'</code></td>
+<td data-label="代码"><code>2</code></td>
+<td data-label="说明">速度模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'current'</code></td>
+<td data-label="代码"><code>3</code></td>
+<td data-label="说明">电流模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'csp'</code></td>
+<td data-label="代码"><code>5</code></td>
+<td data-label="说明">CSP位置模式</td>
+</tr>
+</tbody>
+</table></div>
+<p><span style="color: red; font-weight: bold;">注意：目前只提供 mit 和 csp 两种模式，其他模式后续陆续添加！</span></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 设置所有电机为MIT模式</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+<span class="c1"># 设置单个电机为CSP模式</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'csp'</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_7">状态获取方法<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h3 id="get_status">get_status<a class="headerlink" href="#get_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]</span>
+</code></pre></div>
+<p>获取电机完整状态信息。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID，取值范围 1-8</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">操作超时时间（秒）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否输出详细信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>Dict</code> 或 <code>None</code></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>类型</th>
+<th>说明</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="字段名"><code>angle</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">当前角度位置</td>
+<td data-label="单位">rad</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>velocity</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">当前运动速度</td>
+<td data-label="单位">rad/s</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>torque</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">当前输出力矩</td>
+<td data-label="单位">Nm</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>temperature</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">电机温度</td>
+<td data-label="单位">°C</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>mode_status</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="说明">控制模式状态</td>
+<td data-label="单位">-</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>fault_status</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="说明">故障状态</td>
+<td data-label="单位">-</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">status</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"角度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"速度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'velocity'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"力矩: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'torque'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> Nm"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"温度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> °C"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"模式: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'mode_status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"状态: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'fault_status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回内容</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>get_status()</code></td>
+<td data-label="返回内容">角度、速度、力矩、温度、模式、故障状态</td>
+<td data-label="适用场景">完整状态监控、故障诊断</td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_telemetry()</code></td>
+<td data-label="返回内容">机械位置、机械速度、电流、电压</td>
+<td data-label="适用场景">实时控制、底层数据采集</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="get_telemetry">get_telemetry<a class="headerlink" href="#get_telemetry" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_telemetry</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]</span>
+</code></pre></div>
+<p>获取电机基本遥测数据。</p>
+<p><strong>返回值:</strong> <code>Dict</code> 或 <code>None</code></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>类型</th>
+<th>说明</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="字段名"><code>mech_pos</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">机械位置</td>
+<td data-label="单位">rad</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>mech_vel</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">机械速度</td>
+<td data-label="单位">rad/s</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>iqf</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">电流反馈值</td>
+<td data-label="单位">A</td>
+</tr>
+<tr>
+<td data-label="字段名"><code>vbus</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">总线电压</td>
+<td data-label="单位">V</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">telemetry</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_telemetry</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">telemetry</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"位置: </span><span class="si">{</span><span class="n">telemetry</span><span class="p">[</span><span class="s1">'mech_pos'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="get_all_status">get_all_status<a class="headerlink" href="#get_all_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_all_status</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]]</span>
+</code></pre></div>
+<p>获取所有电机的状态（批量查询）。</p>
+<p><strong>返回值:</strong> <code>Dict[int, Optional[Dict]]</code> </p>
+<ul>
+<li>所有电机的状态字典</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">all_status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_all_status</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">all_status</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">status</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 角度=</span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="show_motor_status">show_motor_status<a class="headerlink" href="#show_motor_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">show_motor_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">show_header</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>以表格形式显示电机状态信息。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电机ID，<code>None</code>显示所有</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>show_header</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否显示表头</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="mit">MIT模式控制方法<a class="headerlink" href="#mit" title="Permanent link">¶</a></h2>
+<p>MIT模式提供灵活的运动控制接口，支持位置、速度和力矩的复合控制。</p>
+<h3 id="move_joint_mit">move_joint_mit<a class="headerlink" href="#move_joint_mit" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+               <span class="n">kp</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">wait_response</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>MIT模式运动控制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID</td>
+<td data-label="单位">-</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">目标位置</td>
+<td data-label="单位">rad</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>velocity</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">目标速度</td>
+<td data-label="单位">rad/s</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>torque</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">前馈扭矩</td>
+<td data-label="单位">Nm</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">位置增益</td>
+<td data-label="单位">-</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">速度增益</td>
+<td data-label="单位">-</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>wait_response</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否等待响应</td>
+<td data-label="单位">-</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">超时时间</td>
+<td data-label="单位">s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>增益参数建议:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机型号</th>
+<th>KP范围</th>
+<th>KD范围</th>
+<th>典型值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机型号">RS04（关节1-2）</td>
+<td data-label="KP范围">0-5000</td>
+<td data-label="KD范围">0-100</td>
+<td data-label="典型值">KP=1000, KD=10</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS03（关节3-4）</td>
+<td data-label="KP范围">0-5000</td>
+<td data-label="KD范围">0-100</td>
+<td data-label="典型值">KP=800, KD=8</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS00（关节5-8）</td>
+<td data-label="KP范围">0-500</td>
+<td data-label="KD范围">0-5</td>
+<td data-label="典型值">KP=50, KD=0.5</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 基本位置控制</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+
+<span class="c1"># 复合控制</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="move_joint_position">move_joint_position<a class="headerlink" href="#move_joint_position" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joint_position</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>MIT模式简化位置控制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">目标位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>5.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.5</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">move_joint_position</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="move_joint_velocity">move_joint_velocity<a class="headerlink" href="#move_joint_velocity" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joint_velocity</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>MIT模式速度控制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>velocity</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">目标速度（rad/s）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>2.0</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">move_joint_velocity</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="move_joint_torque">move_joint_torque<a class="headerlink" href="#move_joint_torque" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joint_torque</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">torque</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>MIT模式扭矩控制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>torque</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">目标扭矩（Nm）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>扭矩范围:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机型号</th>
+<th>扭矩范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机型号">RS04（关节1-2）</td>
+<td data-label="扭矩范围">±120.0 Nm</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS03（关节3-4）</td>
+<td data-label="扭矩范围">±60.0 Nm</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS00（关节5-8）</td>
+<td data-label="扭矩范围">±14.0 Nm</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">move_joint_torque</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="home_joint">home_joint<a class="headerlink" href="#home_joint" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">home_joint</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>将指定电机移动到零位（归零操作）。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">home_joint</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="home_all">home_all<a class="headerlink" href="#home_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">home_all</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>所有电机归零（批量操作）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>5.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>0.5</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>Dict[int, int]</code> </p>
+<ul>
+<li>每个电机的状态字典（键：电机ID，值：状态码）</li>
+</ul>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 所有电机使用相同的kp和kd值</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">home_all</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 每个电机使用不同的kp和kd值</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">home_all</span><span class="p">(</span>
+    <span class="n">kp</span><span class="o">=</span><span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+    <span class="n">kd</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
+<span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="csp">CSP模式控制方法<a class="headerlink" href="#csp" title="Permanent link">¶</a></h2>
+<p>CSP（Cyclic Synchronous Position）模式提供高精度的位置控制。</p>
+<h3 id="move_joint_csp">move_joint_csp<a class="headerlink" href="#move_joint_csp" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joint_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">wait_response</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>CSP模式位置控制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">目标位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>wait_response</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否等待位置到达</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.2</code></td>
+<td data-label="说明">超时时间（秒）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">move_joint_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_csp_limits">set_csp_limits<a class="headerlink" href="#set_csp_limits" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_csp_limits</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">speed_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>设置CSP模式的速度和电流限制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电机ID，<code>None</code>表示所有电机</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>speed_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">速度限制（rad/s）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>current_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电流限制（A）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>限制参数建议:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机型号</th>
+<th>速度限制</th>
+<th>电流限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机型号">RS04（关节1-2）</td>
+<td data-label="速度限制">5-15 rad/s</td>
+<td data-label="电流限制">8-15 A</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS03（关节3-4）</td>
+<td data-label="速度限制">10-20 rad/s</td>
+<td data-label="电流限制">4-8 A</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS00（关节5-8）</td>
+<td data-label="速度限制">20-30 rad/s</td>
+<td data-label="电流限制">2-5 A</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="move_to_csp">move_to_csp<a class="headerlink" href="#move_to_csp" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_to_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">speed_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>CSP模式完整工作流程：自动设置模式、配置限制并执行位置控制。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">arm</span><span class="o">.</span><span class="n">move_to_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_8">零点设置方法<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h3 id="set_zero">set_zero<a class="headerlink" href="#set_zero" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>设置电机的当前位置为零点。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电机ID，<code>None</code>表示所有电机</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">操作超时时间</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 设置单个电机零点</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_zero</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># 设置所有电机零点</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">set_zero</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>注意：</strong>零点设置会保存在电机控制器中，断电后仍然有效</p>
+<hr/>
+<h3 id="set_zero_range">set_zero_range<a class="headerlink" href="#set_zero_range" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero_range</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>设置零点表示范围（角度范围模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>zero_sta</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1</code></td>
+<td data-label="说明"><code>0</code>: 0~2π，<code>1</code>: -π~π</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_9">参数读取方法<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h3 id="read_parameter">read_parameter<a class="headerlink" href="#read_parameter" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">read_parameter</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">param_index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<p>读取电机控制器的内部参数。</p>
+<p><strong>常用参数索引:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>索引</th>
+<th>参数名称</th>
+<th>类型</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="索引"><code>0x7019</code></td>
+<td data-label="参数名称">当前机械角度</td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="单位">rad</td>
+</tr>
+<tr>
+<td data-label="索引"><code>0x701A</code></td>
+<td data-label="参数名称">当前机械速度</td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="单位">rad/s</td>
+</tr>
+<tr>
+<td data-label="索引"><code>0x701B</code></td>
+<td data-label="参数名称">当前电流</td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="单位">A</td>
+</tr>
+<tr>
+<td data-label="索引"><code>0x701C</code></td>
+<td data-label="参数名称">当前温度</td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="单位">°C</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">state</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">read_parameter</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">param_index</span><span class="o">=</span><span class="mh">0x7019</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"角度: </span><span class="si">{</span><span class="n">angle</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_10">配置查询方法<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="get_motor_config">get_motor_config<a class="headerlink" href="#get_motor_config" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_motor_config</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Dict</span><span class="p">]]</span>
+</code></pre></div>
+<p>获取电机的配置参数。</p>
+<p><strong>返回字典结构:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="p">{</span>
+    <span class="s1">'model'</span><span class="p">:</span> <span class="s1">'RS04'</span><span class="p">,</span>           <span class="c1"># 电机型号</span>
+    <span class="s1">'direction'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>          <span class="c1"># 方向系数</span>
+    <span class="s1">'position_min'</span><span class="p">:</span> <span class="o">-</span><span class="mf">12.57</span><span class="p">,</span>    <span class="c1"># 位置下限</span>
+    <span class="s1">'position_max'</span><span class="p">:</span> <span class="mf">12.57</span><span class="p">,</span>     <span class="c1"># 位置上限</span>
+    <span class="s1">'torque_min'</span><span class="p">:</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span>       <span class="c1"># 扭矩下限</span>
+    <span class="s1">'torque_max'</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span>        <span class="c1"># 扭矩上限</span>
+    <span class="s1">'kp_max'</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span>           <span class="c1"># KP增益上限</span>
+    <span class="s1">'kd_max'</span><span class="p">:</span> <span class="mf">5.0</span>              <span class="c1"># KD增益上限</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr/>
+<h3 id="get_motor_limits">get_motor_limits<a class="headerlink" href="#get_motor_limits" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_motor_limits</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Dict</span><span class="p">]]</span>
+</code></pre></div>
+<p>获取电机的所有限制参数。</p>
+<p><strong>返回字典结构:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="p">{</span>
+    <span class="s1">'P_MIN'</span><span class="p">:</span> <span class="o">-</span><span class="mf">12.57</span><span class="p">,</span>    <span class="c1"># 位置最小值</span>
+    <span class="s1">'P_MAX'</span><span class="p">:</span> <span class="mf">12.57</span><span class="p">,</span>     <span class="c1"># 位置最大值</span>
+    <span class="s1">'V_MIN'</span><span class="p">:</span> <span class="o">-</span><span class="mf">30.0</span><span class="p">,</span>     <span class="c1"># 速度最小值</span>
+    <span class="s1">'V_MAX'</span><span class="p">:</span> <span class="mf">30.0</span><span class="p">,</span>      <span class="c1"># 速度最大值</span>
+    <span class="s1">'T_MIN'</span><span class="p">:</span> <span class="o">-</span><span class="mf">12.0</span><span class="p">,</span>     <span class="c1"># 扭矩最小值</span>
+    <span class="s1">'T_MAX'</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span>      <span class="c1"># 扭矩最大值</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr/>
+<h2 id="_11">资源管理方法<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<h3 id="close">close<a class="headerlink" href="#close" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">close</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>关闭CAN总线连接，释放相关资源。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 标准模式</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="c1"># ... 执行控制操作</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="c1"># 推荐：使用with语句</span>
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="c1"># 自动调用close()</span>
+</code></pre></div>
+<p><strong>注意：</strong>必须调用<code>close()</code>释放CAN总线资源，否则可能导致资源泄漏</p>
+<hr/>
+<h2 id="_12">完整示例<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<h3 id="_13">基本控制流程<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="c1"># 创建机械臂实例</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 1. 使能所有电机</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">v</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">status</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"所有电机使能成功"</span><span class="p">)</span>
+
+    <span class="c1"># 2. 设置MIT模式</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 3. 归零</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">home_all</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># 4. 控制运动</span>
+    <span class="k">for</span> <span class="n">motor_id</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]:</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="c1"># 5. 显示状态</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">show_motor_status</span><span class="p">()</span>
+
+    <span class="c1"># 6. 停止电机</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="with">使用with语句（推荐）<a class="headerlink" href="#with" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 位置控制</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_position</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+
+    <span class="c1"># 获取状态</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"当前角度: </span><span class="si">{</span><span class="n">status</span><span class="p">[</span><span class="s1">'angle'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+
+    <span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+    <span class="c1"># 自动调用close()</span>
+</code></pre></div>
+<h3 id="_14">带异常处理的完整示例<a class="headerlink" href="#_14" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CANInitializationError</span><span class="p">,</span>
+    <span class="n">InvalidMotorIDError</span><span class="p">,</span>
+    <span class="n">CANTimeoutError</span>
+<span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+
+    <span class="c1"># 使能电机</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 批量控制</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">控制失败"</span><span class="p">)</span>
+
+    <span class="c1"># 显示所有状态</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">show_motor_status</span><span class="p">()</span>
+
+<span class="k">except</span> <span class="n">CANInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CAN初始化失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">InvalidMotorIDError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"无效电机ID: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"通信超时: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s1">'arm'</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="csp_1">CSP模式轨迹控制<a class="headerlink" href="#csp_1" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+
+    <span class="c1"># 设置CSP模式</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'csp'</span><span class="p">)</span>
+
+    <span class="c1"># 设置速度和电流限制</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_csp_limits</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+
+    <span class="c1"># 正弦轨迹控制</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="mf">0.05</span><span class="p">)</span>  <span class="c1"># 正弦轨迹</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+
+    <span class="c1"># 归零</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_csp</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_15">多电机协调控制<a class="headerlink" href="#_15" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 定义关节轨迹点</span>
+    <span class="n">waypoints</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>  <span class="c1"># 初始位置</span>
+        <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>  <span class="c1"># 位置1</span>
+        <span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>  <span class="c1"># 位置2</span>
+        <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>  <span class="c1"># 返回初始</span>
+    <span class="p">]</span>
+
+    <span class="c1"># 执行轨迹</span>
+    <span class="k">for</span> <span class="n">waypoint</span> <span class="ow">in</span> <span class="n">waypoints</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">waypoint</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># 等待到达</span>
+
+    <span class="n">arm</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_16">方法速查表<a class="headerlink" href="#_16" title="Permanent link">¶</a></h2>
+<h3 id="_17">基础控制<a class="headerlink" href="#_17" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>enable(motor_id)</code></td>
+<td data-label="功能">使能单个电机</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>disable(motor_id)</code></td>
+<td data-label="功能">失能单个电机</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>enable_all()</code></td>
+<td data-label="功能">使能所有电机</td>
+<td data-label="返回类型"><code>Dict[int, int]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>disable_all()</code></td>
+<td data-label="功能">失能所有电机</td>
+<td data-label="返回类型"><code>Dict[int, int]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_mode(mode, motor_id)</code></td>
+<td data-label="功能">设置控制模式</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_18">状态查询<a class="headerlink" href="#_18" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>get_status(motor_id)</code></td>
+<td data-label="功能">获取完整状态</td>
+<td data-label="返回类型"><code>Optional[Dict]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_telemetry(motor_id)</code></td>
+<td data-label="功能">获取遥测数据</td>
+<td data-label="返回类型"><code>Optional[Dict]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_all_status()</code></td>
+<td data-label="功能">获取所有电机状态</td>
+<td data-label="返回类型"><code>Dict[int, Optional[Dict]]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>show_motor_status()</code></td>
+<td data-label="功能">显示状态表格</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mit_1">MIT模式控制<a class="headerlink" href="#mit_1" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>move_joint_mit()</code></td>
+<td data-label="功能">MIT模式完整控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_joint_position()</code></td>
+<td data-label="功能">MIT简化位置控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_joint_velocity()</code></td>
+<td data-label="功能">MIT速度控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_joint_torque()</code></td>
+<td data-label="功能">MIT扭矩控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>home_joint(motor_id)</code></td>
+<td data-label="功能">单电机归零</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>home_all()</code></td>
+<td data-label="功能">所有电机归零</td>
+<td data-label="返回类型"><code>Dict[int, int]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="csp_2">CSP模式控制<a class="headerlink" href="#csp_2" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>move_joint_csp()</code></td>
+<td data-label="功能">CSP位置控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_csp_limits()</code></td>
+<td data-label="功能">设置速度/电流限制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_to_csp()</code></td>
+<td data-label="功能">CSP完整工作流程</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_19">零点设置<a class="headerlink" href="#_19" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>set_zero(motor_id)</code></td>
+<td data-label="功能">设置零点</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_range(motor_id)</code></td>
+<td data-label="功能">设置零点范围</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_20">参数读取<a class="headerlink" href="#_20" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>read_parameter()</code></td>
+<td data-label="功能">读取电机参数</td>
+<td data-label="返回类型"><code>Tuple</code> 或 <code>Dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_motor_config()</code></td>
+<td data-label="功能">获取电机配置</td>
+<td data-label="返回类型"><code>Dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_motor_limits()</code></td>
+<td data-label="功能">获取电机限制</td>
+<td data-label="返回类型"><code>Dict</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_21">资源管理<a class="headerlink" href="#_21" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>close()</code></td>
+<td data-label="功能">关闭CAN连接</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#arm-class">Arm Class</a><a class="h3" href="#feature-map">Feature Map</a><a class="h3" href="#motor-mapping">Motor Mapping</a><a class="h2" href="#constructor">Constructor</a><a class="h3" href="#arm">Arm</a><a class="h2" href="#quick-start">Quick Start</a><a class="h2" href="#basic-control-methods">Basic Control Methods</a><a class="h3" href="#enabledisable">Enable/Disable</a><a class="h3" href="#mode-setting">Mode Setting</a><a class="h2" href="#status-and-telemetry">Status and Telemetry</a><a class="h2" href="#mit-control-methods">MIT Control Methods</a><a class="h2" href="#csp-control-methods">CSP Control Methods</a><a class="h2" href="#zero-point-methods">Zero-Point Methods</a><a class="h2" href="#parameter-and-config-query">Parameter and Config Query</a><a class="h2" href="#resource-management">Resource Management</a><a class="h2" href="#complete-example">Complete Example</a><a class="h2" href="#from-openarmx_arm_driver-import-arm-try-with-armcan0-sideright-as-arm-armenable_all-armset_modemit-armmove_joint_mit5-position08-kp12-kd12-printarmget_status5-armhome_allkp50-kd05-except-exception-as-e-printcontrol-failed-e">from openarmx_arm_driver import Arm try : with Arm ( &#39;can0&#39; , side = &#39;right&#39; ) as arm : arm . enable_all () arm . set_mode ( &#39;mit&#39; ) arm . move_joint_mit ( 5 , position = 0.8 , kp = 12 , kd = 1.2 ) print ( arm . get_status ( 5 )) arm . home_all ( kp = 5.0 , kd = 0.5 ) except Exception as e : print ( &#34;Control failed:&#34; , e )</a><a class="h2" href="#complete-source-appendix-chinese">Complete Source Appendix (Chinese)</a><a class="h2" href="#arm_1">Arm 类</a><a class="h3" href="#_2">功能概览</a><a class="h3" href="#_3">电机配置映射</a><a class="h2" href="#_4">构造函数</a><a class="h3" href="#arm_2">Arm</a><a class="h2" href="#_5">快速开始</a><a class="h2" href="#_6">基础控制方法</a><a class="h3" href="#enable">enable</a><a class="h3" href="#disable">disable</a><a class="h3" href="#enable_all">enable_all</a><a class="h3" href="#disable_all">disable_all</a><a class="h3" href="#set_mode">set_mode</a><a class="h2" href="#_7">状态获取方法</a><a class="h3" href="#get_status">get_status</a><a class="h3" href="#get_telemetry">get_telemetry</a><a class="h3" href="#get_all_status">get_all_status</a><a class="h3" href="#show_motor_status">show_motor_status</a><a class="h2" href="#mit">MIT模式控制方法</a><a class="h3" href="#move_joint_mit">move_joint_mit</a><a class="h3" href="#move_joint_position">move_joint_position</a><a class="h3" href="#move_joint_velocity">move_joint_velocity</a><a class="h3" href="#move_joint_torque">move_joint_torque</a><a class="h3" href="#home_joint">home_joint</a><a class="h3" href="#home_all">home_all</a><a class="h2" href="#csp">CSP模式控制方法</a><a class="h3" href="#move_joint_csp">move_joint_csp</a><a class="h3" href="#set_csp_limits">set_csp_limits</a><a class="h3" href="#move_to_csp">move_to_csp</a><a class="h2" href="#_8">零点设置方法</a><a class="h3" href="#set_zero">set_zero</a><a class="h3" href="#set_zero_range">set_zero_range</a><a class="h2" href="#_9">参数读取方法</a><a class="h3" href="#read_parameter">read_parameter</a><a class="h2" href="#_10">配置查询方法</a><a class="h3" href="#get_motor_config">get_motor_config</a><a class="h3" href="#get_motor_limits">get_motor_limits</a><a class="h2" href="#_11">资源管理方法</a><a class="h3" href="#close">close</a><a class="h2" href="#_12">完整示例</a><a class="h3" href="#_13">基本控制流程</a><a class="h3" href="#with">使用with语句（推荐）</a><a class="h3" href="#_14">带异常处理的完整示例</a><a class="h3" href="#csp_1">CSP模式轨迹控制</a><a class="h3" href="#_15">多电机协调控制</a><a class="h2" href="#_16">方法速查表</a><a class="h3" href="#_17">基础控制</a><a class="h3" href="#_18">状态查询</a><a class="h3" href="#mit_1">MIT模式控制</a><a class="h3" href="#csp_2">CSP模式控制</a><a class="h3" href="#_19">零点设置</a><a class="h3" href="#_20">参数读取</a><a class="h3" href="#_21">资源管理</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

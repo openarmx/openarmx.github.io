@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>📹 openarmx_teach | Trajectory Recording and Playback · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../software/teach.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../software/teach.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="overview.html">Software Overview</a></li>
+<li><a href="environment.html">Environment Setup</a></li>
+<li><a href="kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="scripts/can.html">CAN</a></li>
+<li><a href="scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="api/communication.html">Basic Communication</a></li>
+<li><a href="api/single-arm.html">Single Arm Control</a></li>
+<li><a href="api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="ros2/install.html">Install ROS2</a></li>
+<li><a href="ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a class="current" href="teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../products/overview.html">Product Overview</a></li>
+<li><a href="../products/packages.html">System Packages</a></li>
+<li><a href="../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">Partner Users</a></li>
+<li><a href="../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ
+      <span>/</span>📹 openarmx_teach | Trajectory Recording and Playback
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="openarmx_teach-trajectory-recording-and-playback">📹 openarmx_teach | Trajectory Recording and Playback<a class="headerlink" href="#openarmx_teach-trajectory-recording-and-playback" title="Permanent link">¶</a></h1>
+<p>This package provides recording and playback tools for OpenArmX dual arms plus dual grippers. Recording samples <code>/joint_states</code> into one YAML file. Playback then splits that YAML by joint name and sends commands to the left and right arms through <code>FollowJointTrajectory</code> and to the grippers through <code>GripperCommand</code>. It also supports synchronized multi-robot playback.</p>
+<h2 id="highlights">✨ Highlights<a class="headerlink" href="#highlights" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Continuous recording</strong>: <code>record_joint_states_always</code> samples <code>/joint_states</code> at a fixed rate, with interactive start, pause, and save.</li>
+<li><strong>Parallel multi-controller playback</strong>: <code>play_joint_trajectory</code> automatically groups the left arm, right arm, left gripper, and right gripper and executes them together.</li>
+<li><strong>Synchronized multi-robot broadcast</strong>: <code>--arm-prefix robot1 robot2 ...</code> drives multiple robots from one command, triggered together through the same <code>asyncio.gather</code>.</li>
+<li><strong>Joint filtering</strong>: choose a custom joint list, left arm only, right arm only, both arms, or all joints.</li>
+<li><strong>Rate scaling</strong>: <code>--rate-scale</code> speeds up or slows down the whole motion.</li>
+<li><strong>Smart gripper scheduling</strong>: finger positions are averaged into a scalar, tiny changes are compressed, and gripper timing can follow arm feedback time with <code>--sync-feedback</code> and <code>--sync-margin</code>.</li>
+</ul>
+<h2 id="dependencies-and-build">🔧 Dependencies and Build<a class="headerlink" href="#dependencies-and-build" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>openarmx_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_teach
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</code></pre></div>
+<p>This package requires <code>rclpy</code>, <code>control_msgs</code>, <code>trajectory_msgs</code>, and <code>PyYAML</code>, which are typically installed through ROS 2 and apt.</p>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ Build the package and source the workspace first, otherwise the record and playback commands will not be available.</span></p>
+<h2 id="typical-workflow">🚀 Typical Workflow<a class="headerlink" href="#typical-workflow" title="Permanent link">¶</a></h2>
+<ol>
+<li>Launch the hardware or simulation and make sure the required controllers are running.</li>
+<li>Before recording, set KP / KD to 0 so the robot can be moved by hand with low impedance.</li>
+<li>Open a new terminal and start recording: move the robot, press <code>SPACE</code> to start, press <code>SPACE</code> again to pause, and press <code>w</code> to save.</li>
+<li>Before playback, restore the default or higher KP / KD values so the motors can track the trajectory.</li>
+<li>Start with <code>--all-joints</code> to verify playback, then narrow to one arm or the grippers if needed. Add <code>--sync-feedback</code> if gripper timing matters.</li>
+<li>If you see <code>Warning: Joint 'xxx' not found</code>, check whether <code>joint_names</code> in the YAML match the controller joint names currently in use.</li>
+</ol>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ The two most important steps in this workflow are: set KP / KD to 0 before recording, and restore KP / KD before playback.</span></p>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116248021179313&amp;bvid=BV1HkwYzDEzv&amp;cid=36780772656&amp;p=1" width="100%"></iframe>
+<h2 id="1-step-1-enable-can-interfaces">1️⃣ Step 1: Enable CAN Interfaces<a class="headerlink" href="#1-step-1-enable-can-interfaces" title="Permanent link">¶</a></h2>
+<p>Initialize the CAN interfaces after each boot:</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 In multi-robot setups, make sure each robot uses its own CAN interfaces.</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up
+
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up
+
+<span class="c1"># For multiple robots, continue with can2, can3...</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span>up
+
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span>up
+</code></pre></div>
+<h2 id="2-step-2-launch-the-robot">2️⃣ Step 2: Launch the Robot<a class="headerlink" href="#2-step-2-launch-the-robot" title="Permanent link">¶</a></h2>
+<h3 id="single-robot-without-gravity-compensation">Single robot without gravity compensation<a class="headerlink" href="#single-robot-without-gravity-compensation" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit
+</code></pre></div>
+<h3 id="single-robot-with-gravity-compensation">Single robot with gravity compensation<a class="headerlink" href="#single-robot-with-gravity-compensation" title="Permanent link">¶</a></h3>
+<p><span style="color: #2e7d32; font-weight: bold;">💡 Gravity compensation can remove the roughly 6-degree steady-state error caused by gravity in MIT mode. Enable it when higher accuracy is needed.</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<h3 id="multiple-robots-without-gravity-compensation">Multiple robots without gravity compensation<a class="headerlink" href="#multiple-robots-without-gravity-compensation" title="Permanent link">¶</a></h3>
+<p>Launch each robot in a separate terminal and distinguish them with <code>arm_prefix</code>:</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 Keep the same <code>arm_prefix</code> consistently in launch, recording, parameter tuning, and playback commands.</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Robot 1 (terminal 1)</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot1<span class="w"> </span>control_mode:<span class="o">=</span>mit
+
+<span class="c1"># Robot 2 (terminal 2)</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can2<span class="w"> </span>left_can_interface:<span class="o">=</span>can3<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot2<span class="w"> </span>control_mode:<span class="o">=</span>mit
+</code></pre></div>
+<h3 id="multiple-robots-with-gravity-compensation">Multiple robots with gravity compensation<a class="headerlink" href="#multiple-robots-with-gravity-compensation" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Robot 1</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot1<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+
+<span class="c1"># Robot 2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can2<span class="w"> </span>left_can_interface:<span class="o">=</span>can3<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot2<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<h2 id="3-step-3-adjust-kp-kd-before-recording">3️⃣ Step 3: Adjust KP / KD Before Recording<a class="headerlink" href="#3-step-3-adjust-kp-kd-before-recording" title="Permanent link">¶</a></h2>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ Before teaching, set KP / KD to 0 so the robot enters a near zero-impedance state and can be dragged by hand.</span></p>
+<p>In RViz, add the panel through <code>Panels -&gt; Add New Panel -&gt; KPKDPanel -&gt; OK</code>.</p>
+<h3 id="single-robot">Single robot<a class="headerlink" href="#single-robot" title="Permanent link">¶</a></h3>
+<p>Leave the namespace field empty, select both arms, move the KP / KD sliders to the far left, and click <strong>Apply KP/KD to all joints</strong>.</p>
+<p><span style="color: #c62828; font-weight: bold;">Required: confirm KP=0 and KD=0 before manually moving the robot.</span></p>
+<h3 id="multiple-robots">Multiple robots<a class="headerlink" href="#multiple-robots" title="Permanent link">¶</a></h3>
+<p>Enter the namespace prefix for each robot, for example <code>robot1</code>, and repeat the same steps for each robot.</p>
+<h3 id="feedforward-compensation-during-teaching">Feedforward compensation during teaching<a class="headerlink" href="#feedforward-compensation-during-teaching" title="Permanent link">¶</a></h3>
+<p><span style="color: #ef6c00; font-weight: bold;">💡 If gravity compensation is enabled with <code>enable_forward_effort:=true</code>, the robot may feel more assisted even when KP / KD are zero. You can temporarily disable feedforward without restarting nodes:</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Single robot</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">false</span>
+
+<span class="c1"># Multi-robot example (robot1)</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/robot1/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">false</span>
+</code></pre></div>
+<p>After teaching, enable it again:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">true</span>
+
+<span class="c1"># Or</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/robot1/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+<h2 id="4-step-4-record-motion">4️⃣ Step 4: Record Motion<a class="headerlink" href="#4-step-4-record-motion" title="Permanent link">¶</a></h2>
+<h3 id="single-robot_1">Single robot<a class="headerlink" href="#single-robot_1" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>record_joint_states_always<span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span><span class="w"> </span>--outfile<span class="w"> </span>demo.yaml
+</code></pre></div>
+<h3 id="multi-robot-with-a-namespace-prefix">Multi-robot with a namespace prefix<a class="headerlink" href="#multi-robot-with-a-namespace-prefix" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Record robot1</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>record_joint_states_always<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span><span class="w"> </span>--outfile<span class="w"> </span>demo_robot1.yaml
+</code></pre></div>
+<p>The default output name is <code>joint_states_stream_YYYYMMDD_HHMMSS.yaml</code>. The sampling rate <code>--rate</code> determines the <code>time_from_start</code> increment as <code>(i+1)*dt</code>.</p>
+<p><span style="color: #2e7d32; font-weight: bold;">✅ Recommended recording rate: <code>10-20 Hz</code>. In most cases, <code>10 Hz</code> or <code>20 Hz</code> is enough.</span></p>
+<h3 id="keyboard-controls">⌨️ Keyboard Controls<a class="headerlink" href="#keyboard-controls" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Key"><code>SPACE</code> / <code>p</code></td>
+<td data-label="Function">Start or pause recording</td>
+</tr>
+<tr>
+<td data-label="Key"><code>c</code></td>
+<td data-label="Function">Clear the buffer, with confirmation</td>
+</tr>
+<tr>
+<td data-label="Key"><code>w</code></td>
+<td data-label="Function">Save and quit, with confirmation</td>
+</tr>
+<tr>
+<td data-label="Key"><code>q</code></td>
+<td data-label="Function">Quit without saving</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="recording-parameters">🧾 Recording Parameters<a class="headerlink" href="#recording-parameters" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Parameter"><code>--rate</code></td>
+<td data-label="Description">Sampling rate in Hz, default <code>10</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--outfile</code></td>
+<td data-label="Description">Output file path, default is an auto-generated timestamped filename</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--arm-prefix</code></td>
+<td data-label="Description">Robot namespace prefix for multi-robot use, such as <code>robot1</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--topic</code></td>
+<td data-label="Description">Directly specify the topic name; higher priority than <code>--arm-prefix</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>joint_names</code> follow the order from the first received message, and each recorded snapshot is reordered to that same layout before being written.</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 If you want to record only one robot, prefer <code>--arm-prefix</code> instead of manually specifying a topic.</span></p>
+<h2 id="5-step-5-restore-kp-kd-before-playback">5️⃣ Step 5: Restore KP / KD Before Playback<a class="headerlink" href="#5-step-5-restore-kp-kd-before-playback" title="Permanent link">¶</a></h2>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ After recording, restore KP / KD before playback. Otherwise the motors will not have enough torque to follow the trajectory.</span></p>
+<p>In <code>KPKDPanel</code>, click all <strong>Restore Default</strong> buttons, then click <strong>Apply KP/KD to all joints</strong>.</p>
+<p>Default KP / KD values are intentionally conservative for safety. If you need tighter trajectory tracking, increase KP / KD appropriately or switch to CSP position mode with <code>control_mode:=csp</code>.</p>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ CSP is more accurate, but payload capacity is around 3 kg and overload can damage the motors.</span></p>
+<h2 id="6-step-6-play-motion">6️⃣ Step 6: Play Motion<a class="headerlink" href="#6-step-6-play-motion" title="Permanent link">¶</a></h2>
+<h3 id="single-robot_2">Single robot<a class="headerlink" href="#single-robot_2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--all-joints
+</code></pre></div>
+<h3 id="synchronized-multi-robot-playback">Synchronized multi-robot playback<a class="headerlink" href="#synchronized-multi-robot-playback" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--all-joints<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>robot2
+</code></pre></div>
+<p>All robot trajectories are dispatched together through the same <code>asyncio.gather</code>, which keeps the trigger timing aligned.</p>
+<p><span style="color: #2e7d32; font-weight: bold;">✅ For the first playback, start with <code>--all-joints</code> to verify the full pipeline before testing one arm or one gripper.</span></p>
+<p>Default action names:</p>
+<ul>
+<li>Left arm: <code>/left_joint_trajectory_controller/follow_joint_trajectory</code></li>
+<li>Right arm: <code>/right_joint_trajectory_controller/follow_joint_trajectory</code></li>
+<li>Left gripper: <code>/left_gripper_controller/gripper_cmd</code></li>
+<li>Right gripper: <code>/right_gripper_controller/gripper_cmd</code></li>
+</ul>
+<h3 id="common-options">🎯 Common Options<a class="headerlink" href="#common-options" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Parameter"><code>--all-joints</code></td>
+<td data-label="Description">Auto-group and play all joints, including both arms and both grippers</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--left-arm</code></td>
+<td data-label="Description">Play the left arm only</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--right-arm</code></td>
+<td data-label="Description">Play the right arm only</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--both-arms</code></td>
+<td data-label="Description">Play both arms only, without grippers</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--joints &lt;list&gt;</code></td>
+<td data-label="Description">Use a custom joint subset</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--arm-prefix</code></td>
+<td data-label="Description">Namespace prefix, supports multiple values such as <code>robot1 robot2</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--rate-scale</code></td>
+<td data-label="Description">Global speed scaling; <code>&gt;1</code> is faster, <code>&lt;1</code> is slower, default <code>1.0</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--sync-feedback</code></td>
+<td data-label="Description">Use arm feedback time to schedule gripper actions</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--sync-margin</code></td>
+<td data-label="Description">Trigger grippers when feedback time plus margin reaches the target time</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--action &lt;name&gt;</code></td>
+<td data-label="Description">Single-controller mode; names containing <code>gripper</code> use <code>GripperCommand</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="playback-examples">▶️ Playback Examples<a class="headerlink" href="#playback-examples" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Slow down to 50% speed and enable gripper synchronization</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--all-joints<span class="w"> </span>--rate-scale<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--sync-feedback
+
+<span class="c1"># Play only the left arm</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--left-arm
+
+<span class="c1"># Single-controller mode: test only the left gripper</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--action<span class="w"> </span>/left_gripper_controller/gripper_cmd<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--joints<span class="w"> </span>openarmx_left_finger_joint1<span class="w"> </span>openarmx_left_finger_joint2
+
+<span class="c1"># Play the same motion on three robots</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--all-joints<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>robot2<span class="w"> </span>robot3
+</code></pre></div>
+<h2 id="yaml-format">🗂️ YAML Format<a class="headerlink" href="#yaml-format" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nt">joint_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">openarmx_left_joint1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">openarmx_left_joint2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">openarmx_right_joint1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="nt">points</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">positions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">time_from_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">positions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.15</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">time_from_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+</code></pre></div>
+<h2 id="operational-notes">⚠️ Operational Notes<a class="headerlink" href="#operational-notes" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>time_from_start</code> is derived from the sampling rate, not from real execution timestamps. If controllers start slowly or lag, adjust <code>--rate-scale</code> or <code>--sync-margin</code>.</li>
+<li>During multi-robot playback, the order of <code>--arm-prefix</code> values does not affect synchronization because all robots are triggered through the same <code>asyncio.gather</code>.</li>
+<li>Too low a recording rate produces sparse trajectories. Too high a rate makes larger files and adds limited value for grippers. <code>10-20 Hz</code> is usually the best range.</li>
+<li>Gripper commands are compressed before sending, so clear open and close motions are easier to reproduce reliably.</li>
+<li><span style="color: #c62828; font-weight: bold;">Before playback, make sure the action servers are running and their names match the expected configuration, otherwise the command will fail or time out quickly.</span></li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#highlights">✨ Highlights</a><a class="h2" href="#dependencies-and-build">🔧 Dependencies and Build</a><a class="h2" href="#typical-workflow">🚀 Typical Workflow</a><a class="h2" href="#1-step-1-enable-can-interfaces">1️⃣ Step 1: Enable CAN Interfaces</a><a class="h2" href="#2-step-2-launch-the-robot">2️⃣ Step 2: Launch the Robot</a><a class="h3" href="#single-robot-without-gravity-compensation">Single robot without gravity compensation</a><a class="h3" href="#single-robot-with-gravity-compensation">Single robot with gravity compensation</a><a class="h3" href="#multiple-robots-without-gravity-compensation">Multiple robots without gravity compensation</a><a class="h3" href="#multiple-robots-with-gravity-compensation">Multiple robots with gravity compensation</a><a class="h2" href="#3-step-3-adjust-kp-kd-before-recording">3️⃣ Step 3: Adjust KP / KD Before Recording</a><a class="h3" href="#single-robot">Single robot</a><a class="h3" href="#multiple-robots">Multiple robots</a><a class="h3" href="#feedforward-compensation-during-teaching">Feedforward compensation during teaching</a><a class="h2" href="#4-step-4-record-motion">4️⃣ Step 4: Record Motion</a><a class="h3" href="#single-robot_1">Single robot</a><a class="h3" href="#multi-robot-with-a-namespace-prefix">Multi-robot with a namespace prefix</a><a class="h3" href="#keyboard-controls">⌨️ Keyboard Controls</a><a class="h3" href="#recording-parameters">🧾 Recording Parameters</a><a class="h2" href="#5-step-5-restore-kp-kd-before-playback">5️⃣ Step 5: Restore KP / KD Before Playback</a><a class="h2" href="#6-step-6-play-motion">6️⃣ Step 6: Play Motion</a><a class="h3" href="#single-robot_2">Single robot</a><a class="h3" href="#synchronized-multi-robot-playback">Synchronized multi-robot playback</a><a class="h3" href="#common-options">🎯 Common Options</a><a class="h3" href="#playback-examples">▶️ Playback Examples</a><a class="h2" href="#yaml-format">🗂️ YAML Format</a><a class="h2" href="#operational-notes">⚠️ Operational Notes</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

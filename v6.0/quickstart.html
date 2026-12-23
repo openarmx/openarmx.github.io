@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="./" data-assets="../" data-content_root="./" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🚀 快速开始指南 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.12">
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="./index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="./index.html" aria-current="page">V6.0 文档</a>
+    <a href="../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="en/quickstart.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="./index.html">V6.0 文档</a><a href="../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="en/quickstart.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="index.html">首页</a></li>
+<li><a href="safety.html">⚠️ 安全声明</a></li>
+<li><a class="current" href="quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="ker/hardware.html">硬件介绍</a></li>
+<li><a href="ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="ker/teleop.html">遥操作教程</a></li>
+<li><a href="ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="hardware/specs.html">规格</a></li>
+<li><a href="hardware/motors.html">电机</a></li>
+<li><a href="hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details><summary>软件</summary><ul>
+<li><a href="software/overview.html">软件结构简介</a></li>
+<li><a href="software/environment.html">环境配置</a></li>
+<li><a href="software/kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="software/scripts/can.html">CAN</a></li>
+<li><a href="software/scripts/motor-basics.html">电机基础</a></li>
+<li><a href="software/scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="software/api/communication.html">基础通信</a></li>
+<li><a href="software/api/single-arm.html">单臂控制</a></li>
+<li><a href="software/api/dual-arm.html">双臂控制</a></li>
+<li><a href="software/api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="software/motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="software/ros2/install.html">安装ROS2</a></li>
+<li><a href="software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="software/teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="teleop/overview.html">摇操简介</a></li>
+<li><a href="teleop/homologous.html">同构遥操</a></li>
+<li><a href="teleop/vr.html">VR遥操作</a></li>
+<li><a href="teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="vla/overview.html">VLA简介</a></li>
+<li><a href="vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="vla/data/vr.html">VR</a></li>
+<li><a href="vla/data/homologous.html">同构</a></li>
+<li><a href="vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="vla/train/model-download.html">模型下载</a></li>
+<li><a href="vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="faq/hardware.html">硬件</a></li>
+<li><a href="faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="products/overview.html">产品概览</a></li>
+<li><a href="products/packages.html">整机方案</a></li>
+<li><a href="products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="products/partners.html">合作用户</a></li>
+<li><a href="products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="./index.html">V6.0 文档</a>
+      
+      <span>/</span>🚀 快速开始指南
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="_1">🚀 快速开始指南<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>本指南将帮助您完成 OpenArmX 双臂机器人的基础配置和第一次运行。</p>
+<p><strong>⚠️ 开始前必读</strong></p>
+<p>请在操作 OpenArmX 前仔细阅读本指南，并安全使用，风险自负。</p>
+<ul>
+<li>请先阅读 <a href="safety.html">安全声明</a> 章节</li>
+<li>确保已配备硬件急停按钮</li>
+<li>首次使用建议在专业人员指导下进行</li>
+<li><strong>如不满足以上要求，请勿使用本产品</strong></li>
+</ul>
+<p>📞 操作过程中如遇问题，请联系 <a href="#technical-support">技术支持</a> 获取帮助。</p>
+<hr/>
+<h2 id="_2">📦 用户自备<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>开箱前请先备齐以下物品。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th style="text-align: center;">物品</th>
+<th style="text-align: center;">图片</th>
+<th style="text-align: center;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="序号" style="text-align: center;">1</td>
+<td data-label="物品" style="text-align: center;"><strong>G型夹</strong></td>
+<td data-label="图片" style="text-align: center;"><img decoding="async" height="1103" loading="lazy" src="_assets/img_023.webp" width="1598"/></td>
+<td data-label="说明" style="text-align: center;"><strong>至少2个</strong>，用于固定机械臂到桌面</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">2</td>
+<td data-label="物品" style="text-align: center;"><strong>显示器</strong></td>
+<td data-label="图片" style="text-align: center;"><img decoding="async" height="1122" loading="lazy" src="_assets/img_026.webp" width="1152"/></td>
+<td data-label="说明" style="text-align: center;">用于调试和可视化</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">3</td>
+<td data-label="物品" style="text-align: center;"><strong>HDMI 线</strong></td>
+<td data-label="图片" style="text-align: center;"><img decoding="async" height="1024" loading="lazy" src="_assets/img_024.webp" width="1536"/></td>
+<td data-label="说明" style="text-align: center;">连接主控计算机和显示器</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">4</td>
+<td data-label="物品" style="text-align: center;"><strong>键盘鼠标</strong></td>
+<td data-label="图片" style="text-align: center;"><img decoding="async" height="344" loading="lazy" src="_assets/img_025.webp" width="891"/></td>
+<td data-label="说明" style="text-align: center;">操作主控计算机</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_3">🎯 开箱自检指南<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>带领您安全、系统地完成开箱到基础功能验证的全过程，确认机器人可正常投入开发。</p>
+<h4 id="_4">⚠️ 安全准备与开箱<a class="headerlink" href="#_4" title="Permanent link">¶</a></h4>
+<p><strong>原则</strong>：先检查，后通电；先静后动，步步确认。</p>
+<ul>
+<li><strong>环境</strong>：干净、干燥、平整、稳固的桌面</li>
+<li><strong>搬运</strong>：托住机器人主体结构搬运，<strong>切勿抓握线缆或单个关节</strong></li>
+<li><strong>电源</strong>：在此阶段结束前，切勿连接电源</li>
+</ul>
+<h4 id="_5">📝 清点配件与目视检查<a class="headerlink" href="#_5" title="Permanent link">¶</a></h4>
+<p>请对照下表，取出物品并逐一检查。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th style="text-align: center;">物品名称</th>
+<th style="text-align: center;">图片</th>
+<th style="text-align: center;">数量</th>
+<th style="text-align: center;">检查要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="序号" style="text-align: center;">1</td>
+<td data-label="物品名称" style="text-align: center;">包装箱</td>
+<td data-label="图片" style="text-align: center;"><img alt="包装箱" decoding="async" height="433" loading="lazy" src="_assets/img_069.png" width="577"/></td>
+<td data-label="数量" style="text-align: center;">1个</td>
+<td data-label="检查要点" style="text-align: center;">外包装无破损、受潮或挤压变形</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">2</td>
+<td data-label="物品名称" style="text-align: center;">机械臂主体</td>
+<td data-label="图片" style="text-align: center;"><img alt="机械臂" decoding="async" height="577" loading="lazy" src="_assets/img_065.png" width="433"/></td>
+<td data-label="数量" style="text-align: center;">1台</td>
+<td data-label="检查要点" style="text-align: center;">整体无变形、裂纹、深划痕</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">3</td>
+<td data-label="物品名称" style="text-align: center;">48V 电源适配器</td>
+<td data-label="图片" style="text-align: center;"><img alt="电源适配器" decoding="async" height="577" loading="lazy" src="_assets/img_061.png" width="433"/></td>
+<td data-label="数量" style="text-align: center;">1个</td>
+<td data-label="检查要点" style="text-align: center;">标签电压正确，线缆无破损</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">4</td>
+<td data-label="物品名称" style="text-align: center;">PCAN-USB 适配器</td>
+<td data-label="图片" style="text-align: center;"><img alt="PCAN-USB" decoding="async" height="577" loading="lazy" src="_assets/img_063.png" width="433"/></td>
+<td data-label="数量" style="text-align: center;">1个</td>
+<td data-label="检查要点" style="text-align: center;">USB接口金属片无弯曲、锈蚀</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">5</td>
+<td data-label="物品名称" style="text-align: center;">CAN 通信线缆</td>
+<td data-label="图片" style="text-align: center;"><img alt="CAN线缆" decoding="async" height="433" loading="lazy" src="_assets/img_062.png" width="577"/></td>
+<td data-label="数量" style="text-align: center;">2根</td>
+<td data-label="检查要点" style="text-align: center;"><span style="color: red; font-weight: bold;">已安装在机器人机身上！！</span> ⚠️ <strong>拆时小心，线缆易缠绕</strong>；两端接口卡扣完好，线身无挤压</td>
+</tr>
+<tr>
+<td data-label="序号" style="text-align: center;">6</td>
+<td data-label="物品名称" style="text-align: center;">电源线</td>
+<td data-label="图片" style="text-align: center;"><img alt="电源线" decoding="async" height="577" loading="lazy" src="_assets/img_073.png" width="433"/></td>
+<td data-label="数量" style="text-align: center;">1根</td>
+<td data-label="检查要点" style="text-align: center;"><span style="color: red; font-weight: bold;">已安装在机器人机身上！！</span> 请查看插头有无烧蚀，线皮有无破损</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="_6">📦 开箱<a class="headerlink" href="#_6" title="Permanent link">¶</a></h4>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116244665602469&amp;bvid=BV182wRz4EHr&amp;cid=36769497523&amp;p=1&amp;autoplay=0" width="100%"></iframe>
+<h4 id="_7">硬件连接<a class="headerlink" href="#_7" title="Permanent link">¶</a></h4>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247886895798&amp;bvid=BV1T8wYzfEDa&amp;cid=36779855070&amp;p=1&amp;autoplay=0" width="100%"></iframe>
+<p>ℹ️ 发现问题？立刻停下，不要通电。拍摄问题部位、外包装箱、序列号标签照片，保持原状，并联系 <a href="#technical-support">技术支持</a>。</p>
+<hr/>
+<p><a id="motor-test"></a></p>
+<h2 id="_8">⚡ 第二步：电机测试<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>此步骤是为了验证机器人关节是否正常</p>
+</blockquote>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247920450227&amp;bvid=BV1GHwYzNEup&amp;cid=36780182059&amp;p=1&amp;autoplay=0" width="100%"></iframe>
+<hr/>
+<h2 id="moveit">🎯 第三步：启动 MoveIt<a class="headerlink" href="#moveit" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>此步骤用于验证 ROS 2 + MoveIt 的基础运动规划链路是否可用，包括：</p>
+<ul>
+<li>机器人模型（URDF / SRDF）是否正确</li>
+<li>规划器是否能够生成一条可执行的关节轨迹</li>
+<li>规划结果是否能够正确下发并驱动机器人运动</li>
+</ul>
+</blockquote>
+<h3 id="mit">真机推荐启动方式：MIT + 重力补偿<a class="headerlink" href="#mit" title="Permanent link">¶</a></h3>
+<p>普通 MoveIt 真机模式直接使用以下命令。<code>enable_forward_effort:=true</code> 会同时启动 effort controller 和重力补偿节点；补偿力矩随机器人姿态实时变化，可减小 MIT 模式下的重力下垂误差。</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>启动前请确认急停可用、工作区无人员和障碍物、<code>can0</code>/<code>can1</code> 已配置且机器人各关节接近零位（偏差不超过 30°）。</p>
+<h3 id="mit-csp">MIT 与 CSP 模式<a class="headerlink" href="#mit-csp" title="Permanent link">¶</a></h3>
+<p>通过 <code>control_mode</code> 选择模式。切换时请先停止当前程序，再重新启动。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>特点</th>
+<th>优点</th>
+<th>重要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模式"><code>mit</code>（推荐）</td>
+<td data-label="特点">位置/速度/KP/KD/前馈力矩运动控制</td>
+<td data-label="优点">支持重力补偿、力矩控制和柔顺示教，适合 MoveIt</td>
+<td data-label="重要限制">需要合理调节 KP/KD；未开启补偿时可能有约 6° 静态误差</td>
+</tr>
+<tr>
+<td data-label="模式"><code>csp</code></td>
+<td data-label="特点">CiA402 周期同步位置控制</td>
+<td data-label="优点">刚性和位置精度较高</td>
+<td data-label="重要限制"><strong>负载能力非常低</strong>，末端不建议加负载；负载或堵转很容易过热，甚至烧毁电机。CSP 不使用 effort 前馈力矩，不能获得本节重力补偿效果</td>
+</tr>
+</tbody>
+</table></div>
+<p>如需测试 CSP（仅空载、低速、短时）：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span>control_mode:<span class="o">=</span>csp
+</code></pre></div>
+<p>需要重力补偿时必须使用 MIT：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116247987624698&amp;bvid=BV1WzwYzXEFV&amp;cid=36780639953&amp;p=1&amp;autoplay=0" width="100%"></iframe>
+<p><span style="color: red; font-weight: bold;">注意：</span><br/>
+<span style="color: red; font-weight: bold;">
+以下关于轻微抖动、下垂和运动不平滑的说明，针对未启用重力补偿（<code>enable_forward_effort:=false</code>）的 MIT MoveIt 配置。此时纯 PD 控制需要抵抗重力，可能出现较明显的静态误差或抖动。
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+启用 MIT 重力补偿（<code>enable_forward_effort:=true</code>）后，重力前馈力矩会随姿态实时注入，重力引起的下垂和抖动应明显减小；若仍有抖动，请按下述轨迹参数和控制器参数进行检查，不应将其视为启用重力补偿后的必然现象。
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+这是因为 MoveIt 本身并非底层实时控制器，而是：
+</span></p>
+<ul>
+<li><span style="color: red; font-weight: bold;">将规划好的轨迹离散成多个时间段点</span> </li>
+<li><span style="color: red; font-weight: bold;">以固定频率发送给机器人控制器执行</span> </li>
+</ul>
+<p><span style="color: red; font-weight: bold;">
+在未启用重力补偿时，如果速度 / 加速度 / jerk 参数匹配不佳，机器人在运动过程中会同时受到重力稳态误差和频繁加减速的影响，从而表现为抖动或非平滑运动。
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+可缓解方式包括：
+</span></p>
+<ul>
+<li><span style="color: red; font-weight: bold;">适当降低 MoveIt 中的速度和加速度限制</span> </li>
+<li><span style="color: red; font-weight: bold;">调整机器人控制器的 PID 参数，提高系统刚性</span> </li>
+</ul>
+<p><span style="color: red; font-weight: bold;">
+需要注意的是：
+</span></p>
+<blockquote>
+<p><span style="color: red; font-weight: bold;">
+本步骤仅验证“基础运动规划是否可用”，<br/>
+并不代表运动规划质量、动态性能或工程级平滑性已经达到最优。
+</span></p>
+</blockquote>
+<p><span style="color: red; font-weight: bold;">
+如对运动平滑性或工业级轨迹质量有更高要求，可考虑使用其他专用轨迹规划或时间参数化方案（例如基于时间最优或工业控制器的规划方式）。
+</span></p>
+<p><span style="color: green; font-weight: bold;">或者使用我们的机器人关节运动控制插件控制机器人运动！</span> </p>
+<hr/>
+<h2 id="_9">✅ 验证清单<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<p>完成以下检查，确认系统正常运行：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: left;">检查项</th>
+<th style="text-align: center;">仿真</th>
+<th style="text-align: center;">真机</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="检查项" style="text-align: left;">CAN 接口状态</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">单臂: can0/can1，双臂: can0~can3 均为 UP</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">电机使能</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">无报错信息</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">电机测试</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">电机平滑转动</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">RViz 显示</td>
+<td data-label="仿真" style="text-align: center;">✓</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">正常显示机器人模型</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">运动规划</td>
+<td data-label="仿真" style="text-align: center;">✓</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">按规划路径运动</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">重力补偿</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">MIT 启动时检查 effort controller 为 active</td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">控制模式</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;"><code>control_mode:=mit</code> 或 <code>control_mode:=csp</code></td>
+</tr>
+<tr>
+<td data-label="检查项" style="text-align: left;">急停按钮</td>
+<td data-label="仿真" style="text-align: center;">-</td>
+<td data-label="真机" style="text-align: center;">✓</td>
+<td data-label="说明" style="text-align: left;">按下后电机立即断电</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_10">🎉 恭喜！<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<p>您已完成 OpenArmX 机器人的基础功能验证，可以开始探索更多功能了！</p>
+<p><a id="technical-support"></a></p>
+<h2 id="_11">技术支持<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<p>这里放技术支持的信息，比如微信二维码！</p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#_2">📦 用户自备</a><a class="h2" href="#_3">🎯 开箱自检指南</a><a class="h4" href="#_4">⚠️ 安全准备与开箱</a><a class="h4" href="#_5">📝 清点配件与目视检查</a><a class="h4" href="#_6">📦 开箱</a><a class="h4" href="#_7">硬件连接</a><a class="h2" href="#_8">⚡ 第二步：电机测试</a><a class="h2" href="#moveit">🎯 第三步：启动 MoveIt</a><a class="h3" href="#mit">真机推荐启动方式：MIT + 重力补偿</a><a class="h3" href="#mit-csp">MIT 与 CSP 模式</a><a class="h2" href="#_9">✅ 验证清单</a><a class="h2" href="#_10">🎉 恭喜！</a><a class="h2" href="#_11">技术支持</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

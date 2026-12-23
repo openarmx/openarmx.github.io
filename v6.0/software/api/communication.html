@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>底层通信 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/software/api/communication.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">V6.0 文档</a><a href="../../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../../en/software/api/communication.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">首页</a></li>
+<li><a href="../../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../../quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="../../ker/hardware.html">硬件介绍</a></li>
+<li><a href="../../ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="../../ker/teleop.html">遥操作教程</a></li>
+<li><a href="../../ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../../hardware/specs.html">规格</a></li>
+<li><a href="../../hardware/motors.html">电机</a></li>
+<li><a href="../../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details open><summary>软件</summary><ul>
+<li><a href="../overview.html">软件结构简介</a></li>
+<li><a href="../environment.html">环境配置</a></li>
+<li><a href="../kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">电机基础</a></li>
+<li><a href="../scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details open><summary>API</summary><ul>
+<li><a class="current" href="communication.html">基础通信</a></li>
+<li><a href="single-arm.html">单臂控制</a></li>
+<li><a href="dual-arm.html">双臂控制</a></li>
+<li><a href="exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../ros2/install.html">安装ROS2</a></li>
+<li><a href="../ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../../teleop/overview.html">摇操简介</a></li>
+<li><a href="../../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA简介</a></li>
+<li><a href="../../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">同构</a></li>
+<li><a href="../../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../../faq/hardware.html">硬件</a></li>
+<li><a href="../../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../../products/overview.html">产品概览</a></li>
+<li><a href="../../products/packages.html">整机方案</a></li>
+<li><a href="../../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">合作用户</a></li>
+<li><a href="../../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../index.html">V6.0 文档</a>
+      <span>/</span>软件<span>/</span>API
+      <span>/</span>底层通信
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="_1">底层通信<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h2 id="can_utils">can_utils 模块<a class="headerlink" href="#can_utils" title="Permanent link">¶</a></h2>
+<h3 id="_2">模块概述<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p><code>can_utils</code> 模块提供CAN接口的通用工具函数，包括接口检测、启用、验证等功能。所有函数均设计为在Linux系统下运行，依赖标准的<code>ip</code>命令和can-utils工具包。</p>
+<h3 id="_3">功能概览<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>can_utils
+├── CAN接口检测
+│   ├── get_available_can_interfaces()  # 获取已启用接口
+│   ├── get_all_can_interfaces()        # 获取所有接口
+│   ├── check_can_interface_type()      # 检查接口类型(真实/虚拟)
+│   └── verify_can_interface()          # 验证接口状态
+├── CAN接口配置
+│   ├── enable_can_interface()          # 启用单个接口
+│   ├── disable_can_interface()         # 禁用单个接口
+│   ├── enable_all_can_interfaces()     # 启用所有接口
+│   └── disable_all_can_interfaces()    # 禁用所有接口
+└── CAN通道配对
+    └── pair_can_channels()             # 双臂CAN通道配对
+</code></pre></div>
+<hr/>
+<h2 id="can">CAN接口检测函数<a class="headerlink" href="#can" title="Permanent link">¶</a></h2>
+<h3 id="get_available_can_interfaces">get_available_can_interfaces<a class="headerlink" href="#get_available_can_interfaces" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_available_can_interfaces</span><span class="p">(</span><span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+<p>自动检测系统中所有可用且已启用的CAN接口。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>List[str]</code> </p>
+<ul>
+<li>可用的CAN接口列表，例如 <code>['can0', 'can1']</code></li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_available_can_interfaces</span>
+
+<span class="c1"># 获取所有可用CAN接口</span>
+<span class="n">can_interfaces</span> <span class="o">=</span> <span class="n">get_available_can_interfaces</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"可用CAN接口: </span><span class="si">{</span><span class="n">can_interfaces</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>说明：</strong></p>
+<ul>
+<li>依赖Linux <code>ip</code>命令</li>
+<li>只返回状态为UP的接口</li>
+<li>检测失败返回空列表</li>
+</ul>
+<hr/>
+<h3 id="get_all_can_interfaces">get_all_can_interfaces<a class="headerlink" href="#get_all_can_interfaces" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_all_can_interfaces</span><span class="p">(</span><span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</code></pre></div>
+<p>检测系统中所有的CAN接口（包括未启用的）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>List[str]</code> </p>
+<ul>
+<li>所有CAN接口列表，例如 <code>['can0', 'can1', 'can2']</code></li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_all_can_interfaces</span>
+
+<span class="n">all_interfaces</span> <span class="o">=</span> <span class="n">get_all_can_interfaces</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"所有CAN接口: </span><span class="si">{</span><span class="n">all_interfaces</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="check_can_interface_type">check_can_interface_type<a class="headerlink" href="#check_can_interface_type" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">check_can_interface_type</span><span class="p">(</span><span class="n">interface</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>检查CAN接口类型，判断是否为虚拟接口。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>interface</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">CAN接口名称，如 <code>'can0'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>bool</code> </p>
+<ul>
+<li><code>True</code> 表示真实硬件接口</li>
+<li><code>False</code> 表示虚拟接口（vcan）</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_can_interface_type</span>
+
+<span class="n">is_real</span> <span class="o">=</span> <span class="n">check_can_interface_type</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"can0 是真实接口: </span><span class="si">{</span><span class="n">is_real</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="verify_can_interface">verify_can_interface<a class="headerlink" href="#verify_can_interface" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">verify_can_interface</span><span class="p">(</span><span class="n">interface</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>验证CAN接口是否已成功启用。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>interface</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">CAN接口名称，如 <code>'can0'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>bool</code> </p>
+<ul>
+<li><code>True</code> 表示接口已启用（UP状态）</li>
+<li><code>False</code> 表示未启用或不存在</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_can_interface</span>
+
+<span class="k">if</span> <span class="n">verify_can_interface</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"can0 已启用"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"can0 未启用"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="can_1">CAN接口配置函数<a class="headerlink" href="#can_1" title="Permanent link">¶</a></h2>
+<h3 id="enable_can_interface">enable_can_interface<a class="headerlink" href="#enable_can_interface" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable_can_interface</span><span class="p">(</span><span class="n">interface</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">loopback</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>启用单个CAN接口。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>interface</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">CAN接口名称，如 <code>'can0'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>bitrate</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1000000</code></td>
+<td data-label="说明">波特率（1Mbps）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>loopback</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否启用loopback模式</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否显示详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动输入密码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>bool</code> </p>
+<ul>
+<li><code>True</code> 表示启用成功</li>
+<li><code>False</code> 表示启用失败</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_can_interface</span>
+
+<span class="c1"># 手动输入密码</span>
+<span class="n">success</span> <span class="o">=</span> <span class="n">enable_can_interface</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">)</span>
+
+<span class="c1"># 自动输入密码</span>
+<span class="n">success</span> <span class="o">=</span> <span class="n">enable_can_interface</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">success</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"CAN接口启用成功"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>注意： "权限要求"</strong></p>
+<p>此函数需要sudo权限。如果提供 <code>password</code> 参数，将自动输入密码；否则需要手动输入</p>
+<hr/>
+<h3 id="disable_can_interface">disable_can_interface<a class="headerlink" href="#disable_can_interface" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable_can_interface</span><span class="p">(</span><span class="n">interface</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>禁用单个CAN接口。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>interface</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">CAN接口名称，如 <code>'can0'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否显示详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动输入密码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>bool</code> </p>
+<ul>
+<li><code>True</code> 表示禁用成功</li>
+<li><code>False</code> 表示禁用失败</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_can_interface</span>
+
+<span class="c1"># 手动输入密码</span>
+<span class="n">disable_can_interface</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">)</span>
+
+<span class="c1"># 自动输入密码</span>
+<span class="n">disable_can_interface</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="enable_all_can_interfaces">enable_all_can_interfaces<a class="headerlink" href="#enable_all_can_interfaces" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable_all_can_interfaces</span><span class="p">(</span><span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">loopback</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span>
+</code></pre></div>
+<p>启用所有检测到的CAN接口（批量操作）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>bitrate</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1000000</code></td>
+<td data-label="说明">波特率（1Mbps）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>loopback</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否启用loopback模式</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否显示详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动输入密码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>Dict[str, bool]</code> </p>
+<ul>
+<li>每个接口的启用结果</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_all_can_interfaces</span>
+
+<span class="c1"># 手动输入密码</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">enable_all_can_interfaces</span><span class="p">()</span>
+
+<span class="c1"># 自动输入密码</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">enable_all_can_interfaces</span><span class="p">(</span><span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">iface</span><span class="p">,</span> <span class="n">success</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">iface</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'成功'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'失败'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="disable_all_can_interfaces">disable_all_can_interfaces<a class="headerlink" href="#disable_all_can_interfaces" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable_all_can_interfaces</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span>
+</code></pre></div>
+<p>禁用所有检测到的CAN接口（批量操作）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否显示详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动输入密码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>Dict[str, bool]</code> </p>
+<ul>
+<li>每个接口的禁用结果</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_all_can_interfaces</span>
+
+<span class="c1"># 手动输入密码</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">disable_all_can_interfaces</span><span class="p">()</span>
+
+<span class="c1"># 自动输入密码</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">disable_all_can_interfaces</span><span class="p">(</span><span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="can_2">CAN通道配对函数<a class="headerlink" href="#can_2" title="Permanent link">¶</a></h2>
+<h3 id="pair_can_channels">pair_can_channels<a class="headerlink" href="#pair_can_channels" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">pair_can_channels</span><span class="p">(</span><span class="n">available_channels</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>
+</code></pre></div>
+<p>将可用的CAN通道按固定规则配对为双臂机器人。</p>
+<p><strong>配对规则：</strong> 偶数通道(右臂) - 奇数通道(左臂)</p>
+<ul>
+<li><code>can0</code>(右) - <code>can1</code>(左)</li>
+<li><code>can2</code>(右) - <code>can3</code>(左)</li>
+<li><code>can4</code>(右) - <code>can5</code>(左)</li>
+<li>...</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>available_channels</code></td>
+<td data-label="类型"><code>List[str]</code></td>
+<td data-label="说明">可用的CAN通道列表，如 <code>['can0', 'can1']</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值:</strong> <code>List[Tuple[str, str]]</code> </p>
+<ul>
+<li>有效的配对组列表，格式：<code>[(right_arm, left_arm), ...]</code></li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pair_can_channels</span><span class="p">,</span> <span class="n">get_available_can_interfaces</span>
+
+<span class="c1"># 获取可用接口</span>
+<span class="n">available</span> <span class="o">=</span> <span class="n">get_available_can_interfaces</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"可用接口: </span><span class="si">{</span><span class="n">available</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 配对为双臂</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">pair_can_channels</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">right</span><span class="p">,</span> <span class="n">left</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"右臂: </span><span class="si">{</span><span class="n">right</span><span class="si">}</span><span class="s2">, 左臂: </span><span class="si">{</span><span class="n">left</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 输出示例:</span>
+<span class="c1"># ✓ Found valid pair: right_arm can0 - left_arm can1</span>
+<span class="c1"># ✓ Found valid pair: right_arm can2 - left_arm can3</span>
+</code></pre></div>
+<p><strong>注意： "配对说明"</strong></p>
+<ul>
+<li>只有当一组中的两个通道都可用时，才保留该组</li>
+<li>如果只有单个通道可用（如只有can0没有can1），会给出提示但不包含在返回结果中</li>
+<li>适用于自动检测并初始化多组双臂机器人</li>
+</ul>
+<p><strong>使用场景示例：</strong></p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pair_can_channels</span><span class="p">,</span> <span class="n">get_available_can_interfaces</span>
+
+<span class="c1"># 自动检测并创建多个双臂机器人</span>
+<span class="n">available</span> <span class="o">=</span> <span class="n">get_available_can_interfaces</span><span class="p">()</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">pair_can_channels</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>
+
+<span class="n">robots</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">right_channel</span><span class="p">,</span> <span class="n">left_channel</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+    <span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="n">right_channel</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="n">left_channel</span><span class="p">)</span>
+    <span class="n">robots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">robot</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"创建机器人: 右臂=</span><span class="si">{</span><span class="n">right_channel</span><span class="si">}</span><span class="s2">, 左臂=</span><span class="si">{</span><span class="n">left_channel</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"共创建 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">robots</span><span class="p">)</span><span class="si">}</span><span class="s2"> 个双臂机器人"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_4">函数速查表<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>功能</th>
+<th>返回类型</th>
+<th style="text-align: center;">需要sudo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="函数"><code>get_available_can_interfaces()</code></td>
+<td data-label="功能">获取已启用接口</td>
+<td data-label="返回类型"><code>List[str]</code></td>
+<td data-label="需要sudo" style="text-align: center;">否</td>
+</tr>
+<tr>
+<td data-label="函数"><code>get_all_can_interfaces()</code></td>
+<td data-label="功能">获取所有接口</td>
+<td data-label="返回类型"><code>List[str]</code></td>
+<td data-label="需要sudo" style="text-align: center;">否</td>
+</tr>
+<tr>
+<td data-label="函数"><code>check_can_interface_type()</code></td>
+<td data-label="功能">检查接口类型</td>
+<td data-label="返回类型"><code>bool</code></td>
+<td data-label="需要sudo" style="text-align: center;">否</td>
+</tr>
+<tr>
+<td data-label="函数"><code>verify_can_interface()</code></td>
+<td data-label="功能">验证接口状态</td>
+<td data-label="返回类型"><code>bool</code></td>
+<td data-label="需要sudo" style="text-align: center;">否</td>
+</tr>
+<tr>
+<td data-label="函数"><code>enable_can_interface()</code></td>
+<td data-label="功能">启用单个接口</td>
+<td data-label="返回类型"><code>bool</code></td>
+<td data-label="需要sudo" style="text-align: center;">是</td>
+</tr>
+<tr>
+<td data-label="函数"><code>disable_can_interface()</code></td>
+<td data-label="功能">禁用单个接口</td>
+<td data-label="返回类型"><code>bool</code></td>
+<td data-label="需要sudo" style="text-align: center;">是</td>
+</tr>
+<tr>
+<td data-label="函数"><code>enable_all_can_interfaces()</code></td>
+<td data-label="功能">启用所有接口</td>
+<td data-label="返回类型"><code>Dict[str, bool]</code></td>
+<td data-label="需要sudo" style="text-align: center;">是</td>
+</tr>
+<tr>
+<td data-label="函数"><code>disable_all_can_interfaces()</code></td>
+<td data-label="功能">禁用所有接口</td>
+<td data-label="返回类型"><code>Dict[str, bool]</code></td>
+<td data-label="需要sudo" style="text-align: center;">是</td>
+</tr>
+<tr>
+<td data-label="函数"><code>pair_can_channels()</code></td>
+<td data-label="功能">CAN通道配对</td>
+<td data-label="返回类型"><code>List[Tuple]</code></td>
+<td data-label="需要sudo" style="text-align: center;">否</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_5">使用示例<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="_6">系统初始化<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">get_available_can_interfaces</span><span class="p">,</span>
+    <span class="n">enable_all_can_interfaces</span><span class="p">,</span>
+    <span class="n">verify_can_interface</span>
+<span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">initialize_can_system</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""初始化CAN系统"""</span>
+    <span class="c1"># 1. 检查现有接口</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="n">get_available_can_interfaces</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"已启用接口: </span><span class="si">{</span><span class="n">available</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'无'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># 2. 启用所有接口</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">enable_all_can_interfaces</span><span class="p">(</span><span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">)</span>
+
+    <span class="c1"># 3. 验证结果</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"所有接口启用成功"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="n">iface</span> <span class="k">for</span> <span class="n">iface</span><span class="p">,</span> <span class="n">success</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">success</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"部分接口启用失败: </span><span class="si">{</span><span class="n">failed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_7">安全清理<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver._lib.can_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_all_can_interfaces</span>
+
+<span class="nd">@atexit</span><span class="o">.</span><span class="n">register</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">safe_shutdown</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""程序退出时安全关闭所有CAN接口"""</span>
+    <span class="n">disable_all_can_interfaces</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_8">故障排除<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h3 id="_9">权限问题<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 错误: Permission denied</span>
+<span class="c1"># 解决方案1: 使用sudo</span>
+sudo<span class="w"> </span>python<span class="w"> </span>your_script.py
+
+<span class="c1"># 解决方案2: 添加用户到dialout组</span>
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+<span class="c1"># 重新登录生效</span>
+</code></pre></div>
+<h3 id="_10">接口不存在<a class="headerlink" href="#_10" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 检查CAN驱动</span>
+lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>can
+
+<span class="c1"># 查看内核日志</span>
+dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>can
+
+<span class="c1"># 加载CAN驱动</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>can_raw
+</code></pre></div>
+<hr/>
+<h2 id="_11">系统要求<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<h3 id="_12">软件依赖<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Ubuntu/Debian</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>can-utils<span class="w"> </span>iproute2
+
+<span class="c1"># 验证安装</span>
+ip<span class="w"> </span>link<span class="w"> </span><span class="nb">help</span>
+candump<span class="w"> </span>-h
+</code></pre></div>
+<h3 id="_13">硬件要求<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<ul>
+<li>Linux操作系统（推荐Ubuntu 18.04+）</li>
+<li>CAN接口硬件（PCIe CAN卡、USB CAN适配器等）</li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#can_utils">can_utils 模块</a><a class="h3" href="#_2">模块概述</a><a class="h3" href="#_3">功能概览</a><a class="h2" href="#can">CAN接口检测函数</a><a class="h3" href="#get_available_can_interfaces">get_available_can_interfaces</a><a class="h3" href="#get_all_can_interfaces">get_all_can_interfaces</a><a class="h3" href="#check_can_interface_type">check_can_interface_type</a><a class="h3" href="#verify_can_interface">verify_can_interface</a><a class="h2" href="#can_1">CAN接口配置函数</a><a class="h3" href="#enable_can_interface">enable_can_interface</a><a class="h3" href="#disable_can_interface">disable_can_interface</a><a class="h3" href="#enable_all_can_interfaces">enable_all_can_interfaces</a><a class="h3" href="#disable_all_can_interfaces">disable_all_can_interfaces</a><a class="h2" href="#can_2">CAN通道配对函数</a><a class="h3" href="#pair_can_channels">pair_can_channels</a><a class="h2" href="#_4">函数速查表</a><a class="h2" href="#_5">使用示例</a><a class="h3" href="#_6">系统初始化</a><a class="h3" href="#_7">安全清理</a><a class="h2" href="#_8">故障排除</a><a class="h3" href="#_9">权限问题</a><a class="h3" href="#_10">接口不存在</a><a class="h2" href="#_11">系统要求</a><a class="h3" href="#_12">软件依赖</a><a class="h3" href="#_13">硬件要求</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

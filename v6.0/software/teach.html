@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>📹 openarmx_teach | 轨迹录制与回放工具 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/software/teach.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">V6.0 文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/software/teach.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">首页</a></li>
+<li><a href="../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="../ker/hardware.html">硬件介绍</a></li>
+<li><a href="../ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="../ker/teleop.html">遥操作教程</a></li>
+<li><a href="../ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../hardware/specs.html">规格</a></li>
+<li><a href="../hardware/motors.html">电机</a></li>
+<li><a href="../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details open><summary>软件</summary><ul>
+<li><a href="overview.html">软件结构简介</a></li>
+<li><a href="environment.html">环境配置</a></li>
+<li><a href="kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="scripts/can.html">CAN</a></li>
+<li><a href="scripts/motor-basics.html">电机基础</a></li>
+<li><a href="scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="api/communication.html">基础通信</a></li>
+<li><a href="api/single-arm.html">单臂控制</a></li>
+<li><a href="api/dual-arm.html">双臂控制</a></li>
+<li><a href="api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="ros2/install.html">安装ROS2</a></li>
+<li><a href="ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a class="current" href="teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../teleop/overview.html">摇操简介</a></li>
+<li><a href="../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA简介</a></li>
+<li><a href="../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">同构</a></li>
+<li><a href="../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../faq/hardware.html">硬件</a></li>
+<li><a href="../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../products/overview.html">产品概览</a></li>
+<li><a href="../products/packages.html">整机方案</a></li>
+<li><a href="../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">合作用户</a></li>
+<li><a href="../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">V6.0 文档</a>
+      <span>/</span>软件
+      <span>/</span>📹 openarmx_teach | 轨迹录制与回放工具
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="openarmx_teach">📹 openarmx_teach | 轨迹录制与回放工具<a class="headerlink" href="#openarmx_teach" title="Permanent link">¶</a></h1>
+<p>本包提供录制与回放两类脚本，面向 OpenArmX 双臂 + 双夹爪场景。录制阶段从 <code>/joint_states</code> 采样生成统一 YAML；回放阶段自动按关节命名拆分，分别下发到左右臂的 <code>FollowJointTrajectory</code> 与夹爪的 <code>GripperCommand</code> Action，支持多机器人同步广播。</p>
+<h2 id="_1">✨ 功能概览<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>长时间录制</strong>：<code>record_joint_states_always</code> 按频率采样 <code>/joint_states</code>，手动开始、暂停、保存，支持命名空间。</li>
+<li><strong>多控制器并行回放</strong>：<code>play_joint_trajectory</code> 自动分组左右臂与左右夹爪，同时执行。</li>
+<li><strong>多机器人同步广播</strong>：<code>--arm-prefix robot1 robot2 ...</code> 一条命令同时驱动多台机器人，通过同一 <code>asyncio.gather</code> 保证同步触发。</li>
+<li><strong>关节过滤</strong>：支持指定关节列表、左臂、右臂、双臂或全部关节。</li>
+<li><strong>速率缩放</strong>：<code>--rate-scale</code> 让轨迹整体加速或减速。</li>
+<li><strong>夹爪智能调度</strong>：位置均值映射为标量，去噪并压缩微小变化；可用臂的反馈时间触发夹爪动作（<code>--sync-feedback</code> / <code>--sync-margin</code>）。</li>
+</ul>
+<h2 id="_2">🔧 依赖与构建<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>openarmx_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_teach
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</code></pre></div>
+<p>依赖 <code>rclpy</code>、<code>control_msgs</code>、<code>trajectory_msgs</code>、<code>PyYAML</code>，通常随 ROS 2 / apt 环境安装。</p>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ 请先完成编译并 source 工作空间，否则录制与回放命令无法找到。</span></p>
+<h2 id="_3">🚀 典型流程<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<ol>
+<li>启动硬件或仿真，并确保对应控制器已启动。</li>
+<li>示教前把 KP / KD 调到 0，降低阻抗，方便手动拖动。</li>
+<li>新开终端开始录制：拖动机器人，按 <code>SPACE</code> 开始，再按 <code>SPACE</code> 暂停，按 <code>w</code> 保存。</li>
+<li>回放前恢复默认或更高的 KP / KD，确保电机有足够跟随能力。</li>
+<li>回放时先用 <code>--all-joints</code> 验证，再按需要缩小到单臂或夹爪；若夹爪时序重要，可加 <code>--sync-feedback</code>。</li>
+<li>如果出现 <code>Warning: Joint 'xxx' not found</code>，检查 YAML 中的 <code>joint_names</code> 是否与当前控制器实际关节名一致。</li>
+</ol>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ 录制前必须降 KP/KD，回放前必须恢复 KP/KD，这是整套流程里最关键的两个步骤。</span></p>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116248021179313&amp;bvid=BV1HkwYzDEzv&amp;cid=36780772656&amp;p=1" width="100%"></iframe>
+<h2 id="1-can">1️⃣ 第一步：开启 CAN 通道<a class="headerlink" href="#1-can" title="Permanent link">¶</a></h2>
+<p>每次开机后需要初始化 CAN 接口：</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 多机器人场景下，请确认每台机器人使用独立 CAN 口，不要混用。</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up
+
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can1<span class="w"> </span>up
+
+<span class="c1"># 多机器人时继续初始化 can2、can3...</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can2<span class="w"> </span>up
+
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span>down
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">1000000</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can3<span class="w"> </span>up
+</code></pre></div>
+<h2 id="2">2️⃣ 第二步：启动机器人<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
+<h3 id="_4">单机器人（不带重力补偿）<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit
+</code></pre></div>
+<h3 id="_5">单机器人（带重力补偿）<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<p><span style="color: #2e7d32; font-weight: bold;">💡 重力补偿可消除 MIT 模式下因重力引起的约 6° 稳态误差，精度要求较高时建议开启。</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<h3 id="_6">多机器人（不带重力补偿）<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>每台机器人在独立终端启动，通过 <code>arm_prefix</code> 区分命名空间：</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 <code>arm_prefix</code> 会影响后续录制、参数设置和回放命令中的命名空间，请保持前后一致。</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 机器人 1（终端 1）</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot1<span class="w"> </span>control_mode:<span class="o">=</span>mit
+
+<span class="c1"># 机器人 2（终端 2）</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can2<span class="w"> </span>left_can_interface:<span class="o">=</span>can3<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot2<span class="w"> </span>control_mode:<span class="o">=</span>mit
+</code></pre></div>
+<h3 id="_7">多机器人（带重力补偿）<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 机器人 1</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot1<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+
+<span class="c1"># 机器人 2</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can2<span class="w"> </span>left_can_interface:<span class="o">=</span>can3<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>arm_prefix:<span class="o">=</span>robot2<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<h2 id="3-kp-kd">3️⃣ 第三步：调节 KP / KD（示教前必做）<a class="headerlink" href="#3-kp-kd" title="Permanent link">¶</a></h2>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ 示教录制前需将 KP / KD 调为 0，使机器人进入零阻抗状态，方便手动拖动。</span></p>
+<p>在 RViz 中添加面板：<code>Panels -&gt; Add New Panel -&gt; KPKDPanel -&gt; OK</code></p>
+<h3 id="_8">单机器人<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<p>命名空间输入框留空，选择“双臂”，将 KP / KD 滑轨拖到最左（0），点击<strong>应用KP/KD到所有关节</strong>。</p>
+<p><span style="color: #c62828; font-weight: bold;">必做：确认 KP=0、KD=0 后再开始拖动机器人。</span></p>
+<h3 id="_9">多机器人<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<p>在命名空间输入框填入对应机器人的前缀，例如 <code>robot1</code>，分别对每台机器人操作。</p>
+<h3 id="_10">关于前馈补偿与示教<a class="headerlink" href="#_10" title="Permanent link">¶</a></h3>
+<p><span style="color: #ef6c00; font-weight: bold;">💡 启用了重力补偿（<code>enable_forward_effort:=true</code>）时，KP / KD 置零后机器人会更“跟手”。如需降低这种辅助，可在不重启节点的情况下临时关闭前馈：</span></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 单机器人</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">false</span>
+
+<span class="c1"># 多机器人（robot1）</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/robot1/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">false</span>
+</code></pre></div>
+<p>示教完成后恢复：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">true</span>
+
+<span class="c1"># 或</span>
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/robot1/gravity_comp_node<span class="w"> </span>enable_compensation<span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+<h2 id="4">4️⃣ 第四步：录制动作<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
+<h3 id="_11">单机器人<a class="headerlink" href="#_11" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>record_joint_states_always<span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span><span class="w"> </span>--outfile<span class="w"> </span>demo.yaml
+</code></pre></div>
+<h3 id="_12">多机器人（指定前缀）<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 录制 robot1 的动作</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>record_joint_states_always<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span><span class="w"> </span>--outfile<span class="w"> </span>demo_robot1.yaml
+</code></pre></div>
+<p>默认输出文件名为 <code>joint_states_stream_YYYYMMDD_HHMMSS.yaml</code>。采样频率 <code>--rate</code>（Hz）会决定 <code>time_from_start</code> 的步长，计算方式为 <code>(i+1)*dt</code>。</p>
+<p><span style="color: #2e7d32; font-weight: bold;">✅ 推荐录制频率：<code>10-20 Hz</code>。常规示教用 <code>10 Hz</code> 或 <code>20 Hz</code> 即可。</span></p>
+<h3 id="_13">⌨️ 键盘控制<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="按键"><code>SPACE</code> / <code>p</code></td>
+<td data-label="功能">开始 / 暂停录制</td>
+</tr>
+<tr>
+<td data-label="按键"><code>c</code></td>
+<td data-label="功能">清空缓存（需确认）</td>
+</tr>
+<tr>
+<td data-label="按键"><code>w</code></td>
+<td data-label="功能">保存并退出（需确认）</td>
+</tr>
+<tr>
+<td data-label="按键"><code>q</code></td>
+<td data-label="功能">不保存退出</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_14">🧾 录制参数<a class="headerlink" href="#_14" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数"><code>--rate</code></td>
+<td data-label="说明">采样频率（Hz），默认 10</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--outfile</code></td>
+<td data-label="说明">输出文件路径，默认自动生成带时间戳的文件名</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--arm-prefix</code></td>
+<td data-label="说明">机器人命名空间前缀，多机器人时使用，如 <code>robot1</code></td>
+</tr>
+<tr>
+<td data-label="参数"><code>--topic</code></td>
+<td data-label="说明">直接指定话题名，优先级高于 <code>--arm-prefix</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>joint_names</code> 采用首次收到消息时的顺序，后续每一帧都会重排到同一顺序后再写入文件。</p>
+<p><span style="color: #1565c0; font-weight: bold;">📌 如果你只想录某一台机器人，优先使用 <code>--arm-prefix</code>，这样不容易选错话题。</span></p>
+<h2 id="5-kp-kd">5️⃣ 第五步：恢复 KP / KD（回放前必做）<a class="headerlink" href="#5-kp-kd" title="Permanent link">¶</a></h2>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ 录制完成后，回放前必须恢复 KP / KD，否则电机无力，轨迹无法正常执行。</span></p>
+<p>在 <code>KPKDPanel</code> 中点击所有<strong>恢复默认</strong>按钮，再点击<strong>应用KP/KD到所有关节</strong>。</p>
+<p>默认 KP / KD 为安全起见设得较低。若需要更精准地跟随录制路径，可适当调大 KP / KD，或切换到 CSP 位置模式（<code>control_mode:=csp</code>）。</p>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ CSP 精度更高，但负载能力约 3 kg，带载不当可能损坏电机。</span></p>
+<h2 id="6">6️⃣ 第六步：播放动作<a class="headerlink" href="#6" title="Permanent link">¶</a></h2>
+<h3 id="_15">单机器人<a class="headerlink" href="#_15" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--all-joints
+</code></pre></div>
+<h3 id="_16">多机器人同步播放<a class="headerlink" href="#_16" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--all-joints<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>robot2
+</code></pre></div>
+<p>所有机器人的轨迹通过同一个 <code>asyncio.gather</code> 同时发出，保证多机器人动作整齐同步。</p>
+<p><span style="color: #2e7d32; font-weight: bold;">✅ 首次回放建议先用 <code>--all-joints</code> 全量验证，确认无误后再切换到单臂或夹爪测试。</span></p>
+<p>默认 Action 名称：</p>
+<ul>
+<li>左臂：<code>/left_joint_trajectory_controller/follow_joint_trajectory</code></li>
+<li>右臂：<code>/right_joint_trajectory_controller/follow_joint_trajectory</code></li>
+<li>左夹爪：<code>/left_gripper_controller/gripper_cmd</code></li>
+<li>右夹爪：<code>/right_gripper_controller/gripper_cmd</code></li>
+</ul>
+<h3 id="_17">🎯 常用参数<a class="headerlink" href="#_17" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数"><code>--all-joints</code></td>
+<td data-label="说明">自动分组所有关节，同时发给左右臂和夹爪</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--left-arm</code></td>
+<td data-label="说明">仅播放左臂</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--right-arm</code></td>
+<td data-label="说明">仅播放右臂</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--both-arms</code></td>
+<td data-label="说明">仅播放双臂，不含夹爪</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--joints &lt;list&gt;</code></td>
+<td data-label="说明">自定义关节子集</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--arm-prefix</code></td>
+<td data-label="说明">命名空间前缀，支持多个，如 <code>robot1 robot2</code></td>
+</tr>
+<tr>
+<td data-label="参数"><code>--rate-scale</code></td>
+<td data-label="说明">速率缩放，<code>&gt;1</code> 加速，<code>&lt;1</code> 减速，默认 <code>1.0</code></td>
+</tr>
+<tr>
+<td data-label="参数"><code>--sync-feedback</code></td>
+<td data-label="说明">用臂轨迹反馈时间驱动夹爪调度，提升同步精度</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--sync-margin</code></td>
+<td data-label="说明">反馈时间加上 margin 大于等于目标时间时触发夹爪，单位秒</td>
+</tr>
+<tr>
+<td data-label="参数"><code>--action &lt;name&gt;</code></td>
+<td data-label="说明">单控制器模式；名称中包含 <code>gripper</code> 时使用 <code>GripperCommand</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_18">▶️ 播放示例<a class="headerlink" href="#_18" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 50% 速度播放，并启用夹爪同步</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--all-joints<span class="w"> </span>--rate-scale<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--sync-feedback
+
+<span class="c1"># 仅播放左臂</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span>--left-arm
+
+<span class="c1"># 单控制器模式，仅测试左夹爪</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--action<span class="w"> </span>/left_gripper_controller/gripper_cmd<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--joints<span class="w"> </span>openarmx_left_finger_joint1<span class="w"> </span>openarmx_left_finger_joint2
+
+<span class="c1"># 三台机器人同步播放</span>
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_teach<span class="w"> </span>play_joint_trajectory<span class="w"> </span>demo.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--all-joints<span class="w"> </span>--arm-prefix<span class="w"> </span>robot1<span class="w"> </span>robot2<span class="w"> </span>robot3
+</code></pre></div>
+<h2 id="yaml">🗂️ YAML 格式<a class="headerlink" href="#yaml" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nt">joint_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">openarmx_left_joint1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">openarmx_left_joint2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">openarmx_right_joint1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="nt">points</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">positions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">time_from_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">positions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.15</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">time_from_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+</code></pre></div>
+<h2 id="_19">⚠️ 使用注意<a class="headerlink" href="#_19" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>time_from_start</code> 由采样频率推导，不是真实执行时间戳；若控制器启动较慢或存在延迟，可适当调整 <code>--rate-scale</code> 或 <code>--sync-margin</code>。</li>
+<li>多机器人播放时，<code>--arm-prefix</code> 的顺序不影响同步性，所有机器人仍通过同一 <code>asyncio.gather</code> 同时触发。</li>
+<li>录制频率过低会让轨迹稀疏；过高会增大文件体积，且对夹爪意义有限，推荐 <code>10-20 Hz</code>。</li>
+<li>夹爪点位在发送前会自动压缩微小或过密变化，录制时尽量保持清晰的开合动作。</li>
+<li><span style="color: #c62828; font-weight: bold;">回放前确保 Action Server 已启动且名称匹配默认配置，否则会快速报错或超时。</span></li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#_1">✨ 功能概览</a><a class="h2" href="#_2">🔧 依赖与构建</a><a class="h2" href="#_3">🚀 典型流程</a><a class="h2" href="#1-can">1️⃣ 第一步：开启 CAN 通道</a><a class="h2" href="#2">2️⃣ 第二步：启动机器人</a><a class="h3" href="#_4">单机器人（不带重力补偿）</a><a class="h3" href="#_5">单机器人（带重力补偿）</a><a class="h3" href="#_6">多机器人（不带重力补偿）</a><a class="h3" href="#_7">多机器人（带重力补偿）</a><a class="h2" href="#3-kp-kd">3️⃣ 第三步：调节 KP / KD（示教前必做）</a><a class="h3" href="#_8">单机器人</a><a class="h3" href="#_9">多机器人</a><a class="h3" href="#_10">关于前馈补偿与示教</a><a class="h2" href="#4">4️⃣ 第四步：录制动作</a><a class="h3" href="#_11">单机器人</a><a class="h3" href="#_12">多机器人（指定前缀）</a><a class="h3" href="#_13">⌨️ 键盘控制</a><a class="h3" href="#_14">🧾 录制参数</a><a class="h2" href="#5-kp-kd">5️⃣ 第五步：恢复 KP / KD（回放前必做）</a><a class="h2" href="#6">6️⃣ 第六步：播放动作</a><a class="h3" href="#_15">单机器人</a><a class="h3" href="#_16">多机器人同步播放</a><a class="h3" href="#_17">🎯 常用参数</a><a class="h3" href="#_18">▶️ 播放示例</a><a class="h2" href="#yaml">🗂️ YAML 格式</a><a class="h2" href="#_19">⚠️ 使用注意</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

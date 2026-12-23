@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🔧 Environment Setup · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../software/environment.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../software/environment.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="overview.html">Software Overview</a></li>
+<li><a class="current" href="environment.html">Environment Setup</a></li>
+<li><a href="kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="scripts/can.html">CAN</a></li>
+<li><a href="scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="api/communication.html">Basic Communication</a></li>
+<li><a href="api/single-arm.html">Single Arm Control</a></li>
+<li><a href="api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="ros2/install.html">Install ROS2</a></li>
+<li><a href="ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../products/overview.html">Product Overview</a></li>
+<li><a href="../products/packages.html">System Packages</a></li>
+<li><a href="../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">Partner Users</a></li>
+<li><a href="../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ
+      <span>/</span>🔧 Environment Setup
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="environment-setup">🔧 Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">¶</a></h1>
+<p>💡 <span style="color: red; font-weight: bold;">The host IPC is pre-installed with required environments. This guide is for new machine setup only.</span></p>
+<h2 id="prerequisites">📋 Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
+<h4 id="software-environment">💻 Software Environment<a class="headerlink" href="#software-environment" title="Permanent link">¶</a></h4>
+<ul>
+<li>Ubuntu 22.04 LTS</li>
+<li>ROS2 Humble</li>
+</ul>
+<hr/>
+<h2 id="11-install-ros2-humble">1.1 Install ROS2 Humble<a class="headerlink" href="#11-install-ros2-humble" title="Permanent link">¶</a></h2>
+<p>Skip if already installed. See <a href="ros2/install.html">ROS2 Installation</a>.</p>
+<h2 id="12-install-system-dependencies">1.2 Install System Dependencies<a class="headerlink" href="#12-install-system-dependencies" title="Permanent link">¶</a></h2>
+<div class="sphinx-tabs" data-v60-tabs="0"><div role="tablist"><button aria-selected="true" class="sphinx-tabs-tab" role="tab" type="button">6.0 basic</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">VR Teleoperation</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">Exoskeleton Teleoperation</button></div><div class="sphinx-tabs-panel" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-gripper-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-position-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-state-broadcaster<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-trajectory-controller<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-xacro<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-hardware-interface<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-controller-manager<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit-plugins<span class="w"> </span>ros-humble-moveit-ros-perception<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-pinocchio<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libxcb-cursor0<span class="w"> </span>libxcb-xinerama0<span class="w"> </span>libxcb-icccm4<span class="w"> </span>libxcb-keysyms1<span class="w"> </span>libxcb-render-util0<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>can-utils<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3-vcstool<span class="w"> </span>-y
+
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>python-can<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyside6<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>openarmx_arm_driver<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>casadi<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">numpy</span><span class="o">==</span><span class="m">1</span>.26.4<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-gripper-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-position-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-state-broadcaster<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-trajectory-controller<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-xacro<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-hardware-interface<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-controller-manager<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit-plugins<span class="w"> </span>ros-humble-moveit-ros-perception<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-pinocchio<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libxcb-cursor0<span class="w"> </span>libxcb-xinerama0<span class="w"> </span>libxcb-icccm4<span class="w"> </span>libxcb-keysyms1<span class="w"> </span>libxcb-render-util0<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>can-utils<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3-vcstool<span class="w"> </span>-y
+
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>python-can<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyside6<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>openarmx_arm_driver<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>casadi<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">numpy</span><span class="o">==</span><span class="m">1</span>.26.4<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-gripper-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-position-controllers<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-state-broadcaster<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-trajectory-controller<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-xacro<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-hardware-interface<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-controller-manager<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-moveit-plugins<span class="w"> </span>ros-humble-moveit-ros-perception<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ros-humble-pinocchio<span class="w"> </span>-y
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libxcb-cursor0<span class="w"> </span>libxcb-xinerama0<span class="w"> </span>libxcb-icccm4<span class="w"> </span>libxcb-keysyms1<span class="w"> </span>libxcb-render-util0<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>can-utils<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libfuse2
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>python3-vcstool<span class="w"> </span>-y
+
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>python-can<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyside6<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>openarmx_arm_driver<span class="w"> </span>-i<span class="w"> </span>https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>websockets<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>casadi<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">numpy</span><span class="o">==</span><span class="m">1</span>.26.4<span class="w"> </span>-i<span class="w"> </span>https://pypi.tuna.tsinghua.edu.cn/simple
+
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="s1">'Qnbot HMI Control-1.2.2.AppImage'</span>
+</code></pre></div>
+</div></div>
+<h2 id="13-install-can-driver-skip-if-already-installed">1.3 Install CAN Driver (skip if already installed)<a class="headerlink" href="#13-install-can-driver-skip-if-already-installed" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>Note: If you use the Homologous Teleoperation setup, install the PCAN driver. Otherwise, install the KCAN driver.</p>
+</blockquote>
+<h3 id="pcan-driver-installation">PCAN Driver Installation<a class="headerlink" href="#pcan-driver-installation" title="Permanent link">¶</a></h3>
+<p>Download the PCAN driver package first, then run:
+<a download="peak-linux-driver-8.20.0.tar.gz" href="../../../_static/files/peak-linux-driver-8.20.0.tar.gz">PCAN driver package</a></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># extract</span>
+tar<span class="w"> </span>-xzvf<span class="w"> </span>peak-linux-driver-8.20.0.tar.gz<span class="w"> </span>-C<span class="w"> </span>~
+
+<span class="c1"># install PCAN</span>
+<span class="nb">cd</span><span class="w"> </span>~/peak-linux-driver-8.20.0
+sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>libpopt-dev
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>gcc-12<span class="w"> </span>g++-12<span class="w"> </span>-y
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-ftrivial-auto-var-init=zero//g'</span><span class="w"> </span>/lib/modules/<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>/build/Makefile
+make<span class="w"> </span>clean
+make<span class="w"> </span>all
+sudo<span class="w"> </span>make<span class="w"> </span>install
+
+<span class="c1"># enable PCAN</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>peak_usb
+</code></pre></div>
+<p>After plugging in the CAN adapter, run <code>ip link show</code> and you should see <code>can0</code>, <code>can1</code>, etc. Next, configure PCAN to start on boot.</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1">## start PCAN on boot</span>
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/^blacklist peak_usb$/#blacklist peak_usb/'</span><span class="w"> </span>/etc/modprobe.d/blacklist-peak.conf
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"peak_usb"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/etc/modules
+sudo<span class="w"> </span>depmod<span class="w"> </span>-a
+</code></pre></div>
+<h3 id="kcan-driver-installation">KCAN Driver Installation<a class="headerlink" href="#kcan-driver-installation" title="Permanent link">¶</a></h3>
+<p>See <a href="kcan.html">Install KCAN Driver</a>.</p>
+<h2 id="14-build-workspace">1.4 Build Workspace<a class="headerlink" href="#14-build-workspace" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/openarmx_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/openarmx_ws/src
+</code></pre></div>
+<p><strong>Pull source</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># clone </span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/openarmx/openarmx_ros2.git
+<span class="c1"># Fetch the required full optional set</span>
+vcs<span class="w"> </span>import<span class="w"> </span>&lt;<span class="w"> </span>openarmx_ros2/openarmx.repos
+</code></pre></div>
+<p><strong>Install openarmx_can</strong>
+</p><div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># amd structure</span>
+<span class="nb">cd</span><span class="w"> </span>openarmx_ros2
+sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>openarmx-can_1.0.0_amd64.deb
+
+<span class="c1"># arm structure</span>
+<span class="nb">cd</span><span class="w"> </span>openarmx_ros2
+sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>openarmx-can_1.0.0_arm64.deb
+</code></pre></div><p></p>
+<p><strong>Build</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+colcon<span class="w"> </span>build
+</code></pre></div>
+<p><strong>Shell aliases (optional)</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"alias sc='source install/local_setup.bash'"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"alias cb='colcon build --packages-select'"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</code></pre></div>
+<h2 id="15-set-ros_domain_id">1.5 Set ROS_DOMAIN_ID<a class="headerlink" href="#15-set-ros_domain_id" title="Permanent link">¶</a></h2>
+<p><span style="color: #1565c0; font-weight: bold;">📌 If multiple ROS2 systems are running on the same local network, it is recommended to assign different <code>ROS_DOMAIN_ID</code> values to prevent topic discovery and communication interference.</span></p>
+<h3 id="temporary-setting">Temporary setting<a class="headerlink" href="#temporary-setting" title="Permanent link">¶</a></h3>
+<p>This only affects the current terminal:</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">10</span>
+</code></pre></div>
+<h3 id="persistent-setting">Persistent setting<a class="headerlink" href="#persistent-setting" title="Permanent link">¶</a></h3>
+<p>Add it to <code>~/.bashrc</code> so it is applied automatically for future terminals:</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"export ROS_DOMAIN_ID=10"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</code></pre></div>
+<h3 id="verify-the-setting">Verify the setting<a class="headerlink" href="#verify-the-setting" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$ROS_DOMAIN_ID</span>
+</code></pre></div>
+<p>If the output is the value you set, such as <code>10</code>, then the configuration is active.</p>
+<p><span style="color: #c62828; font-weight: bold;">⚠️ Devices that need to communicate with each other must use the same <code>ROS_DOMAIN_ID</code>. Devices that should stay isolated should use different <code>ROS_DOMAIN_ID</code> values.</span></p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#prerequisites">📋 Prerequisites</a><a class="h4" href="#software-environment">💻 Software Environment</a><a class="h2" href="#11-install-ros2-humble">1.1 Install ROS2 Humble</a><a class="h2" href="#12-install-system-dependencies">1.2 Install System Dependencies</a><a class="h2" href="#13-install-can-driver-skip-if-already-installed">1.3 Install CAN Driver (skip if already installed)</a><a class="h3" href="#pcan-driver-installation">PCAN Driver Installation</a><a class="h3" href="#kcan-driver-installation">KCAN Driver Installation</a><a class="h2" href="#14-build-workspace">1.4 Build Workspace</a><a class="h2" href="#15-set-ros_domain_id">1.5 Set ROS_DOMAIN_ID</a><a class="h3" href="#temporary-setting">Temporary setting</a><a class="h3" href="#persistent-setting">Persistent setting</a><a class="h3" href="#verify-the-setting">Verify the setting</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

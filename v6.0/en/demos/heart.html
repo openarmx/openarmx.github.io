@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Bimanual Heart Gesture · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../demos/heart.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../demos/heart.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../software/overview.html">Software Overview</a></li>
+<li><a href="../software/environment.html">Environment Setup</a></li>
+<li><a href="../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../products/overview.html">Product Overview</a></li>
+<li><a href="../products/packages.html">System Packages</a></li>
+<li><a href="../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">Partner Users</a></li>
+<li><a href="../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      
+      <span>/</span>Bimanual Heart Gesture
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="bimanual-heart-gesture">Bimanual Heart Gesture<a class="headerlink" href="#bimanual-heart-gesture" title="Permanent link">¶</a></h1>
+<p>The bimanual robot makes a heart for you.</p>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="500" loading="lazy" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" scrolling="no" src="https://player.bilibili.com/player.html?aid=115519504130032&amp;bvid=BV13LkDBeEpy&amp;cid=33858913515&amp;page=1&amp;high_quality=1&amp;danmaku=0" width="100%"></iframe>
+<hr/>
+<h2 id="effect">Effect<a class="headerlink" href="#effect" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="text"><pre><span></span><code>      ❤️
+    ╱    ╲
+   🤖    🤖
+</code></pre></div>
+<p>Both arms raise from the sides and converge at the front to form a heart.</p>
+<h2 id="motion-design">Motion Design<a class="headerlink" href="#motion-design" title="Permanent link">¶</a></h2>
+<h3 id="version-1-simple-gripper-heart">Version 1: Simple (gripper heart)<a class="headerlink" href="#version-1-simple-gripper-heart" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>[Start] -&gt; [Open Arms] -&gt; [Move Inward] -&gt; [Gripper Contact] -&gt; [Hold]
+</code></pre></div>
+<h3 id="version-2-full-heart-with-custom-tool">Version 2: Full heart (with custom tool)<a class="headerlink" href="#version-2-full-heart-with-custom-tool" title="Permanent link">¶</a></h3>
+<p>Use custom half-heart end effectors to form a complete heart shape.</p>
+<h2 id="key-steps">Key Steps<a class="headerlink" href="#key-steps" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: center;">Left Arm</th>
+<th style="text-align: center;">Right Arm</th>
+<th style="text-align: left;">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step" style="text-align: center;">Spread</td>
+<td data-label="Left Arm" style="text-align: center;">Extend left</td>
+<td data-label="Right Arm" style="text-align: center;">Extend right</td>
+<td data-label="Note" style="text-align: left;">Arms fully open</td>
+</tr>
+<tr>
+<td data-label="Step" style="text-align: center;">Raise</td>
+<td data-label="Left Arm" style="text-align: center;">Arc upward</td>
+<td data-label="Right Arm" style="text-align: center;">Arc upward</td>
+<td data-label="Note" style="text-align: left;">Synchronized</td>
+</tr>
+<tr>
+<td data-label="Step" style="text-align: center;">Close</td>
+<td data-label="Left Arm" style="text-align: center;">Move right</td>
+<td data-label="Right Arm" style="text-align: center;">Move left</td>
+<td data-label="Note" style="text-align: left;">Converge center</td>
+</tr>
+<tr>
+<td data-label="Step" style="text-align: center;">Shape</td>
+<td data-label="Left Arm" style="text-align: center;">Gripper down-right</td>
+<td data-label="Right Arm" style="text-align: center;">Gripper down-left</td>
+<td data-label="Note" style="text-align: left;">Form heart</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="code-example">Code Example<a class="headerlink" href="#code-example" title="Permanent link">¶</a></h2>
+<h2 id="def-make_heart-left_armmove_tox00-y04-z03-right_armmove_tox00-y-04-z03"><div class="highlight" data-language="python"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_heart</span><span class="p">():</span>
+    <span class="n">left_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">right_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</code></pre></div><a class="headerlink" href="#def-make_heart-left_armmove_tox00-y04-z03-right_armmove_tox00-y-04-z03" title="Permanent link">¶</a></h2>
+<h2 id="complete-source-appendix-chinese">Complete Source Appendix (Chinese)<a class="headerlink" href="#complete-source-appendix-chinese" title="Permanent link">¶</a></h2>
+<p>The full original Chinese content is included below to ensure no sections are missing in the English edition.</p>
+<h1 id="_1">双臂比心<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>双臂机器人给你比个心！</p>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="500" loading="lazy" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" scrolling="no" src="https://player.bilibili.com/player.html?aid=115519504130032&amp;bvid=BV13LkDBeEpy&amp;cid=33858913515&amp;page=1&amp;high_quality=1&amp;danmaku=0" width="100%"></iframe>
+<hr/>
+<h2 id="_2">效果<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="text"><pre><span></span><code>      ❤️
+    ╱    ╲
+   🤖    🤖
+  左臂   右臂
+</code></pre></div>
+<p>双臂从两侧举起，在胸前汇合成一个爱心！</p>
+<h2 id="_3">动作设计<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="1">版本 1：简易版（夹爪比心）<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>[起始] → [双臂展开] → [向内合拢] → [夹爪相碰] → [保持]
+   ↓         ↓            ↓            ↓          ↓
+  零位    双臂水平      弧形运动     形成爱心    拍照时刻
+</code></pre></div>
+<p>两个夹爪相对，形成爱心的下半部分。</p>
+<h3 id="2">版本 2：完整版（需要末端工具）<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<p>如果有特制的"半心"末端工具，可以拼成完整爱心。</p>
+<h2 id="_4">关键点<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">步骤</th>
+<th style="text-align: center;">左臂</th>
+<th style="text-align: center;">右臂</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="步骤" style="text-align: center;">展开</td>
+<td data-label="左臂" style="text-align: center;">向左平伸</td>
+<td data-label="右臂" style="text-align: center;">向右平伸</td>
+<td data-label="说明" style="text-align: left;">手臂完全展开</td>
+</tr>
+<tr>
+<td data-label="步骤" style="text-align: center;">抬起</td>
+<td data-label="左臂" style="text-align: center;">向上弧形</td>
+<td data-label="右臂" style="text-align: center;">向上弧形</td>
+<td data-label="说明" style="text-align: left;">同步运动</td>
+</tr>
+<tr>
+<td data-label="步骤" style="text-align: center;">合拢</td>
+<td data-label="左臂" style="text-align: center;">向右移动</td>
+<td data-label="右臂" style="text-align: center;">向左移动</td>
+<td data-label="说明" style="text-align: left;">在中间汇合</td>
+</tr>
+<tr>
+<td data-label="步骤" style="text-align: center;">定型</td>
+<td data-label="左臂" style="text-align: center;">夹爪朝右下</td>
+<td data-label="右臂" style="text-align: center;">夹爪朝左下</td>
+<td data-label="说明" style="text-align: left;">形成心形</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_5">代码示例<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_heart</span><span class="p">():</span>
+    <span class="c1"># 1. 双臂展开</span>
+    <span class="n">left_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">right_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="c1"># 2. 同步向上画弧</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="mf">3.14</span> <span class="o">/</span> <span class="mi">100</span>
+        <span class="n">left_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+            <span class="n">y</span><span class="o">=</span><span class="mf">0.4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+            <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">right_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+            <span class="n">y</span><span class="o">=-</span><span class="mf">0.4</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+            <span class="n">z</span><span class="o">=</span><span class="mf">0.3</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="c1"># 3. 在顶部汇合</span>
+    <span class="n">left_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">right_arm</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># 4. 保持姿势</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="_6">适合场景<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<ul>
+<li>情人节活动</li>
+<li>婚礼现场</li>
+<li>表白神器</li>
+<li>短视频素材</li>
+<li>展会互动</li>
+</ul>
+<h2 id="_7">进阶玩法<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h3 id="_8">动态爱心<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<ul>
+<li>比心后轻轻"跳动"（上下小幅运动）</li>
+<li>模拟心跳节奏</li>
+</ul>
+<h3 id="_9">加入灯光<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<ul>
+<li>夹爪装 LED 灯</li>
+<li>比心时灯光亮起</li>
+</ul>
+<h3 id="_10">配合语音<a class="headerlink" href="#_10" title="Permanent link">¶</a></h3>
+<ul>
+<li>"我爱你！"</li>
+<li>"比心~"</li>
+</ul>
+<hr/>
+<h2 id="_11">你的创意<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<p>有更好的玩法？欢迎投稿！</p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#effect">Effect</a><a class="h2" href="#motion-design">Motion Design</a><a class="h3" href="#version-1-simple-gripper-heart">Version 1: Simple (gripper heart)</a><a class="h3" href="#version-2-full-heart-with-custom-tool">Version 2: Full heart (with custom tool)</a><a class="h2" href="#key-steps">Key Steps</a><a class="h2" href="#code-example">Code Example</a><a class="h2" href="#def-make_heart-left_armmove_tox00-y04-z03-right_armmove_tox00-y-04-z03">def make_heart (): left_arm . move_to ( x = 0.0 , y = 0.4 , z = 0.3 ) right_arm . move_to ( x = 0.0 , y =- 0.4 , z = 0.3 )</a><a class="h2" href="#complete-source-appendix-chinese">Complete Source Appendix (Chinese)</a><a class="h2" href="#_2">效果</a><a class="h2" href="#_3">动作设计</a><a class="h3" href="#1">版本 1：简易版（夹爪比心）</a><a class="h3" href="#2">版本 2：完整版（需要末端工具）</a><a class="h2" href="#_4">关键点</a><a class="h2" href="#_5">代码示例</a><a class="h2" href="#_6">适合场景</a><a class="h2" href="#_7">进阶玩法</a><a class="h3" href="#_8">动态爱心</a><a class="h3" href="#_9">加入灯光</a><a class="h3" href="#_10">配合语音</a><a class="h2" href="#_11">你的创意</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

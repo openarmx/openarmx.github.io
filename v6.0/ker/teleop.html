@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🦾 KER 外骨骼遥操作教程 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/ker/teleop.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">V6.0 文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/ker/teleop.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">首页</a></li>
+<li><a href="../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../quickstart.html">🚀 快速开始</a></li>
+<li><details open><summary>KER外骨骼</summary><ul>
+<li><a href="hardware.html">硬件介绍</a></li>
+<li><a href="manager.html">KER Manager上位机应用教程</a></li>
+<li><a class="current" href="teleop.html">遥操作教程</a></li>
+<li><a href="config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../hardware/specs.html">规格</a></li>
+<li><a href="../hardware/motors.html">电机</a></li>
+<li><a href="../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details><summary>软件</summary><ul>
+<li><a href="../software/overview.html">软件结构简介</a></li>
+<li><a href="../software/environment.html">环境配置</a></li>
+<li><a href="../software/kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">电机基础</a></li>
+<li><a href="../software/scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">基础通信</a></li>
+<li><a href="../software/api/single-arm.html">单臂控制</a></li>
+<li><a href="../software/api/dual-arm.html">双臂控制</a></li>
+<li><a href="../software/api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">安装ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../teleop/overview.html">摇操简介</a></li>
+<li><a href="../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA简介</a></li>
+<li><a href="../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">同构</a></li>
+<li><a href="../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../faq/hardware.html">硬件</a></li>
+<li><a href="../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../products/overview.html">产品概览</a></li>
+<li><a href="../products/packages.html">整机方案</a></li>
+<li><a href="../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">合作用户</a></li>
+<li><a href="../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">V6.0 文档</a>
+      <span>/</span>KER外骨骼
+      <span>/</span>🦾 KER 外骨骼遥操作教程
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="ker">🦾 KER 外骨骼遥操作教程<a class="headerlink" href="#ker" title="Permanent link">¶</a></h1>
+<p>本教程使用 <code>openarmx_teleop_ker</code> ROS 2 包，将 KER 的 16 路角度映射到 OpenArm 1.0、OpenArm 2.0 或 OpenArmX。首次联调必须先使用仿真硬件；确认方向、范围、夹爪和失联行为后，再切换真实机器人。</p>
+<h2 id="_1">🧰 环境和编译<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>需要 Ubuntu 22.04、ROS 2 Humble、Python 3、NumPy、PyYAML 和 <code>pyusb</code>。在 ROS 2 工作区执行：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>--symlink-install
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</code></pre></div>
+<p>USB 数据接口需要权限时，将用户加入 <code>dialout</code> 组并重新登录：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+</code></pre></div>
+<h2 id="_2">🚀 启动顺序<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>建议打开三个终端：</p>
+<ol>
+<li>启动机器人控制器（先用 fake hardware）。</li>
+<li>启动 KER 遥操作节点。</li>
+<li>观察话题、关节状态和日志，逐步增加动作幅度。</li>
+</ol>
+<div class="sphinx-tabs" data-v60-tabs="0"><div role="tablist"><button aria-selected="true" class="sphinx-tabs-tab" role="tab" type="button">OpenArmX（默认）</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">OpenArm 2.0</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">OpenArm 1.0</button></div><div class="sphinx-tabs-panel" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarm_bringup<span class="w"> </span>openarm.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_type:<span class="o">=</span>openarm_v2.0<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarm_bringup<span class="w"> </span>openarm.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_type:<span class="o">=</span>openarm_v1.0<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div></div>
+<h2 id="ker_1">🔌 连接 KER<a class="headerlink" href="#ker_1" title="Permanent link">¶</a></h2>
+<p>根据上一步启动的机器人选择 <code>robot</code>：OpenArmX 为 <code>openarmx</code>，OpenArm 2.0 为 <code>openarm_2.0</code>，OpenArm 1.0 为 <code>openarm_1.0</code>。以下命令默认使用 OpenArmX，其他机器人请替换 <code>robot</code> 参数。</p>
+<div class="sphinx-tabs" data-v60-tabs="1"><div role="tablist"><button aria-selected="true" class="sphinx-tabs-tab" role="tab" type="button">USB（默认）</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">Wi‑Fi</button></div><div class="sphinx-tabs-panel" role="tabpanel">
+<p>使用 USB 数据线连接 KER 与电脑，然后执行：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>teleop_ker.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot:<span class="o">=</span>openarmx<span class="w"> </span>connection:<span class="o">=</span>usb
+</code></pre></div>
+<p>节点通过 USB Vendor 接口读取姿态，KER Manager 通过 USB CDC 接口管理设备。不要让两个遥操作节点同时占用同一个 USB Vendor 接口。</p>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<p>在 KER Manager 中配置 Wi‑Fi 并切换数据通道，确认电脑与 KER 在同一网络中。将示例 IP 替换为设备实际地址：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>teleop_ker.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot:<span class="o">=</span>openarmx<span class="w"> </span>connection:<span class="o">=</span>wifi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>wifi_host:<span class="o">=</span><span class="m">192</span>.168.3.112<span class="w"> </span>wifi_port:<span class="o">=</span><span class="m">19090</span>
+</code></pre></div>
+<p>支持 mDNS 时，<code>wifi_host</code> 也可以填写 <code>openarm-ker.local</code>。Wi‑Fi 使用 UDP，只保留最新姿态，每秒发送心跳维持设备会话；设备重启或网络恢复后会重新握手。</p>
+</div></div>
+<p>节点会读取设备 schema，并以默认 500 Hz 发布控制命令。</p>
+<h2 id="_3">🔍 检查数据和控制器<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'forward_position|joint_trajectory'</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/left_forward_position_controller/commands
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
+</code></pre></div>
+<p>OpenArmX 默认发布到左右两个 <code>forward_position_controller</code> 话题，每个话题包含 7 个关节和 1 个夹爪。控制器的关节数量、名称和顺序必须与 YAML 完全一致。</p>
+<h2 id="_4">🛡️ 安全验证清单<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<ul>
+<li>仿真中每个关节方向正确，左右臂没有对调。</li>
+<li>中立姿态启动不会跳变；必要时增大 <code>startup.ramp_sec</code>。</li>
+<li>夹爪开合方向和行程正确。</li>
+<li>USB 拔出、Wi‑Fi 中断或 KER 停止发送时，机器人不会继续执行危险动作。</li>
+<li>真机运行时急停可用，操作者和安全员保持可立即释放控制的位置。</li>
+</ul>
+<h2 id="_5">❓ 故障排查<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>无数据</strong>：检查 USB 权限、接口是否被占用，或检查 Wi‑Fi 地址、端口和同网段设置。</li>
+<li><strong>控制器 update error</strong>：检查输出类型、话题/action、关节数量和顺序。</li>
+<li><strong>方向错误</strong>：在 YAML 中交换该关节的 <code>output_range</code>。</li>
+<li><strong>夹爪不动</strong>：检查 trigger 索引、输入范围、<code>output_unit</code> 和控制器接口。</li>
+<li><strong>启动跳动</strong>：确认 <code>/joint_states</code> 已发布，增大 <code>startup.ramp_sec</code>。</li>
+<li><strong>动作卡顿</strong>：优先使用合理的 <code>jump_reject</code> 和 <code>max_step</code>；不要在正常快速动作上盲目启用 Hampel。</li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#_1">🧰 环境和编译</a><a class="h2" href="#_2">🚀 启动顺序</a><a class="h2" href="#ker_1">🔌 连接 KER</a><a class="h2" href="#_3">🔍 检查数据和控制器</a><a class="h2" href="#_4">🛡️ 安全验证清单</a><a class="h2" href="#_5">❓ 故障排查</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

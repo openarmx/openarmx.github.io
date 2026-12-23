@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Bimanual Control · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../../software/api/dual-arm.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">V6.0 Docs</a><a href="../../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../../software/api/dual-arm.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">Home</a></li>
+<li><a href="../../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../../hardware/specs.html">Specifications</a></li>
+<li><a href="../../hardware/motors.html">Motors</a></li>
+<li><a href="../../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="../overview.html">Software Overview</a></li>
+<li><a href="../environment.html">Environment Setup</a></li>
+<li><a href="../kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details open><summary>API</summary><ul>
+<li><a href="communication.html">Basic Communication</a></li>
+<li><a href="single-arm.html">Single Arm Control</a></li>
+<li><a class="current" href="dual-arm.html">Dual Arm Control</a></li>
+<li><a href="exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../ros2/install.html">Install ROS2</a></li>
+<li><a href="../ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA Overview</a></li>
+<li><a href="../../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../../products/overview.html">Product Overview</a></li>
+<li><a href="../../products/packages.html">System Packages</a></li>
+<li><a href="../../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">Partner Users</a></li>
+<li><a href="../../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ<span>/</span>API
+      <span>/</span>Bimanual Control
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="bimanual-control">Bimanual Control<a class="headerlink" href="#bimanual-control" title="Permanent link">¶</a></h1>
+<h2 id="robot-class"><code>Robot</code> Class<a class="headerlink" href="#robot-class" title="Permanent link">¶</a></h2>
+<p><code>Robot</code> is the core interface for bimanual control. It manages left and right <code>Arm</code> objects under one unified API.</p>
+<h3 id="feature-map">Feature Map<a class="headerlink" href="#feature-map" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>Robot
+├── Initialization and connection
+├── Enable/disable control
+├── Mode setup
+├── MIT control
+├── CSP control
+├── Status query
+├── Zero-point setup
+└── Shutdown
+</code></pre></div>
+<h3 id="main-attributes">Main Attributes<a class="headerlink" href="#main-attributes" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Attribute"><code>right_arm</code></td>
+<td data-label="Description">Right arm object</td>
+</tr>
+<tr>
+<td data-label="Attribute"><code>left_arm</code></td>
+<td data-label="Description">Left arm object</td>
+</tr>
+<tr>
+<td data-label="Attribute"><code>arms</code></td>
+<td data-label="Description">Arm list <code>[right_arm, left_arm]</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">¶</a></h2>
+<h3 id="robot"><code>Robot</code><a class="headerlink" href="#robot" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+      <span class="n">auto_enable_can</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+<p>Typical usage:</p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+    <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span>
+<span class="p">)</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_all_status</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+</code></pre></div>
+<p>Context manager pattern:</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="k">with</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span> <span class="k">as</span> <span class="n">robot</span><span class="p">:</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="enabledisable-control">Enable/Disable Control<a class="headerlink" href="#enabledisable-control" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>enable_all(motor_ids=None, verbose=False, timeout=1.0, progress_callback=None) -&gt; dict</code></li>
+<li><code>disable_all(motor_ids=None, verbose=False, timeout=1.0, progress_callback=None) -&gt; dict</code></li>
+<li><code>enable_left(...)</code>, <code>enable_right(...)</code></li>
+<li><code>disable_left(...)</code>, <code>disable_right(...)</code></li>
+</ul>
+<h3 id="result-structure-typical">Result Structure (typical)<a class="headerlink" href="#result-structure-typical" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="p">{</span>
+  <span class="s1">'summary'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'total'</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">'success'</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">'failed'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'total_time'</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">},</span>
+  <span class="s1">'details'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'right'</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span> <span class="s1">'left'</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}}</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr/>
+<h2 id="mode-setting">Mode Setting<a class="headerlink" href="#mode-setting" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>set_mode_all(mode, motor_ids=None, timeout=1.0, verbose=False)</code></li>
+<li><code>set_mode_left(mode, ...)</code></li>
+<li><code>set_mode_right(mode, ...)</code></li>
+</ul>
+<p>Recommended modes:</p>
+<ul>
+<li><code>mit</code></li>
+<li><code>csp</code></li>
+</ul>
+<hr/>
+<h2 id="mit-control">MIT Control<a class="headerlink" href="#mit-control" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>move_joints_mit(left_positions=None, right_positions=None, kp=10.0, kd=1.0, ...)</code></li>
+<li><code>move_one_joint_mit(side, motor_id, position, velocity=0, kp=10.0, kd=1.0, torque=0, ...)</code></li>
+<li><code>test_motor_one_by_one(side='right', ...)</code></li>
+</ul>
+<p>Use cases:</p>
+<ul>
+<li>Symmetric bimanual motion</li>
+<li>Per-joint gain customization</li>
+<li>Arm-specific debugging</li>
+</ul>
+<hr/>
+<h2 id="csp-control">CSP Control<a class="headerlink" href="#csp-control" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>move_joints_csp(left_positions=None, right_positions=None, ...)</code></li>
+<li><code>move_one_joint_csp(side, motor_id, position, ...)</code></li>
+<li><code>set_csp_limits_all(velocity_limit=None, current_limit=None)</code></li>
+<li><code>set_csp_limits_left(...)</code>, <code>set_csp_limits_right(...)</code></li>
+</ul>
+<hr/>
+<h2 id="status-query">Status Query<a class="headerlink" href="#status-query" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>get_all_status() -&gt; dict</code></li>
+<li><code>get_left_status(motor_id=None) -&gt; dict</code></li>
+<li><code>get_right_status(motor_id=None) -&gt; dict</code></li>
+<li><code>show_all_status()</code></li>
+<li><code>show_left_status(...)</code>, <code>show_right_status(...)</code></li>
+</ul>
+<hr/>
+<h2 id="zero-point-setup">Zero-Point Setup<a class="headerlink" href="#zero-point-setup" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>set_zero_all(timeout=1.0)</code></li>
+<li><code>set_zero_left(...)</code>, <code>set_zero_right(...)</code></li>
+<li><code>set_zero_range_all(min_angle, max_angle)</code></li>
+<li><code>set_zero_range_left(...)</code>, <code>set_zero_range_right(...)</code></li>
+</ul>
+<p>Common ranges:</p>
+<ul>
+<li><code>-pi ~ pi</code></li>
+<li><code>0 ~ 2pi</code></li>
+</ul>
+<hr/>
+<h2 id="homing">Homing<a class="headerlink" href="#homing" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>move_all_to_zero(kp=5.0, kd=0.5, progress_callback=None, ...)</code></li>
+</ul>
+<p>Supports:</p>
+<ul>
+<li>Unified gains for all motors</li>
+<li>Per-motor gain tables</li>
+<li>Progress callback monitoring</li>
+</ul>
+<hr/>
+<h2 id="resource-management">Resource Management<a class="headerlink" href="#resource-management" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>shutdown()</code></li>
+<li><code>close()</code> (if available in your version)</li>
+</ul>
+<h2 id="always-stopdisable-motors-before-closing-connection">Always stop/disable motors before closing connection.<a class="headerlink" href="#always-stopdisable-motors-before-closing-connection" title="Permanent link">¶</a></h2>
+<h2 id="complete-source-appendix-chinese">Complete Source Appendix (Chinese)<a class="headerlink" href="#complete-source-appendix-chinese" title="Permanent link">¶</a></h2>
+<p>The full original Chinese content is included below to ensure no sections are missing in the English edition.</p>
+<h1 id="_1">双臂控制<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h2 id="robot_1">Robot 类<a class="headerlink" href="#robot_1" title="Permanent link">¶</a></h2>
+<p><code>Robot</code> 类是控制双臂机器人的核心接口，管理左右两条机械臂，提供统一的控制接口。</p>
+<h3 id="_2">功能概览<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code>Robot
+├── 初始化与连接
+│   ├── __init__()          # 创建双臂机器人实例
+│   └── close()             # 关闭连接
+├── 电机使能控制
+│   ├── enable_motor()      # 使能指定臂电机
+│   ├── enable_all()        # 使能双臂所有电机
+│   ├── disable_motor()     # 禁用指定臂电机
+│   └── disable_all()       # 禁用双臂所有电机
+├── 运动模式设置
+│   ├── set_mode_mit()      # 设置指定臂MIT模式
+│   ├── set_mode_csp()      # 设置指定臂CSP模式
+│   ├── set_mode_mit_all()  # 双臂批量设置MIT模式
+│   └── set_mode_csp_all()  # 双臂批量设置CSP模式
+├── MIT模式控制
+│   ├── move_joint_mit()    # 指定臂单关节MIT控制
+│   └── move_joints_mit()   # 指定臂多关节MIT控制
+├── CSP模式控制
+│   ├── move_joint_csp()    # 指定臂单关节CSP控制
+│   └── move_joints_csp()   # 指定臂多关节CSP控制
+├── 状态获取
+│   ├── get_telemetry()     # 获取双臂遥测数据
+│   └── get_status()        # 获取双臂状态数据
+└── 零点设置
+    ├── set_zero_point()    # 设置指定臂电机零点
+    └── set_all_zero_points() # 设置双臂所有零点
+</code></pre></div>
+<h3 id="_3">类概述<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="属性"><code>left_arm</code></td>
+<td data-label="说明">左臂控制对象 (Arm实例)</td>
+</tr>
+<tr>
+<td data-label="属性"><code>right_arm</code></td>
+<td data-label="说明">右臂控制对象 (Arm实例)</td>
+</tr>
+<tr>
+<td data-label="属性"><code>arms</code></td>
+<td data-label="说明">机械臂列表 <code>[right_arm, left_arm]</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_4">构造函数<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h3 id="robot_2">Robot<a class="headerlink" href="#robot_2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+      <span class="n">auto_enable_can</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+<p>初始化双臂机器人控制器。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>right_can_channel</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>'can0'</code></td>
+<td data-label="说明">右臂CAN通道名称</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>left_can_channel</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>'can1'</code></td>
+<td data-label="说明">左臂CAN通道名称</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>[1-8]</code></td>
+<td data-label="说明">要控制的电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>auto_enable_can</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>True</code></td>
+<td data-label="说明">是否自动启用CAN接口</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>bitrate</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1000000</code></td>
+<td data-label="说明">CAN总线波特率（1Mbps）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>password</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">sudo密码，用于自动启用CAN接口</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>log</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">日志函数</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="c1"># 基本用法</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">)</span>
+
+<span class="c1"># 使用密码自动启用CAN接口</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s1">'your_password'</span><span class="p">)</span>
+
+<span class="c1"># 自定义电机ID列表</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
+</code></pre></div>
+<p><strong>注意：</strong>"CAN通道配置"</p>
+<ul>
+<li>默认配置：右臂使用 <code>can0</code>，左臂使用 <code>can1</code></li>
+<li>右臂电机方向正常，左臂电机方向自动反转</li>
+<li>如果提供 <code>password</code> 参数，将自动输入sudo密码启用CAN接口</li>
+</ul>
+<hr/>
+<h2 id="_5">快速开始<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="c1"># 创建双臂机器人实例</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">)</span>
+
+<span class="c1"># 使能所有电机</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+
+<span class="c1"># 设置控制模式</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+<span class="c1"># 控制双臂运动</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+    <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span>
+<span class="p">)</span>
+
+<span class="c1"># 获取状态</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_all_status</span><span class="p">()</span>
+
+<span class="c1"># 停止所有电机</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+
+<span class="c1"># 关闭连接</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>使用with语句（推荐）：</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="k">with</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span> <span class="k">as</span> <span class="n">robot</span><span class="p">:</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="c1"># 自动调用shutdown()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_6">使能/失能控制<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h3 id="enable_all">enable_all<a class="headerlink" href="#enable_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable_all</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>使能所有机械臂的所有电机。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表，默认为所有电机</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">每个电机的超时时间（秒）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>progress_callback</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">进度回调函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值结构：</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="p">{</span>
+    <span class="s1">'summary'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'total'</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>        <span class="c1"># 总电机数</span>
+        <span class="s1">'success'</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>      <span class="c1"># 成功数</span>
+        <span class="s1">'failed'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>        <span class="c1"># 失败数</span>
+        <span class="s1">'total_time'</span><span class="p">:</span> <span class="mf">1.5</span>   <span class="c1"># 总耗时（秒）</span>
+    <span class="p">},</span>
+    <span class="s1">'details'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'right'</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'success'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span> <span class="o">...</span><span class="p">},</span>
+        <span class="s1">'left'</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'success'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span> <span class="o">...</span><span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>回调函数格式：</strong></p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">arm_name</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">error_msg</span><span class="p">,</span> <span class="n">exec_time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    arm_name: 'right' 或 'left'</span>
+<span class="sd">    motor_id: 电机ID</span>
+<span class="sd">    success: True/False</span>
+<span class="sd">    error_msg: 错误信息（成功时为None）</span>
+<span class="sd">    exec_time: 执行时间（秒）</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">arm_name</span><span class="si">}</span><span class="s2"> - Motor </span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'✓'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'✗'</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">exec_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s)"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="c1"># 基本用法</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"成功: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'success'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'total'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 使用回调函数实时监控</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">arm</span><span class="si">}</span><span class="s2"> - Motor </span><span class="si">{</span><span class="n">mid</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'✓'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'✗'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">(</span><span class="n">progress_callback</span><span class="o">=</span><span class="n">callback</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="disable_all">disable_all<a class="headerlink" href="#disable_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable_all</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>失能所有机械臂的所有电机。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">每个电机的超时时间</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>progress_callback</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">进度回调函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值：</strong> 同 <code>enable_all()</code></p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'failed'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"所有电机已安全停止"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="enable_left-enable_right">enable_left / enable_right<a class="headerlink" href="#enable_left-enable_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">enable_left</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+<span class="n">enable_right</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>使能单侧机械臂的所有电机。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 只使能左臂</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">enable_left</span><span class="p">()</span>
+
+<span class="c1"># 只使能右臂</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">enable_right</span><span class="p">()</span>
+
+<span class="c1"># 使能左臂指定电机</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">enable_left</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+</code></pre></div>
+<hr/>
+<h3 id="disable_left-disable_right">disable_left / disable_right<a class="headerlink" href="#disable_left-disable_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">disable_left</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+<span class="n">disable_right</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>失能单侧机械臂的所有电机。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">disable_left</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">disable_right</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_7">模式设置<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h3 id="set_mode_all">set_mode_all<a class="headerlink" href="#set_mode_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_mode_all</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>设置所有机械臂的控制模式。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>mode</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">控制模式</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">每个电机的超时时间</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>progress_callback</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">进度回调函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>支持的模式：</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模式名</th>
+<th>代码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模式名"><code>'mit'</code></td>
+<td data-label="代码"><code>0</code></td>
+<td data-label="说明">MIT运控模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'pp'</code></td>
+<td data-label="代码"><code>1</code></td>
+<td data-label="说明">PP位置模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'speed'</code></td>
+<td data-label="代码"><code>2</code></td>
+<td data-label="说明">速度模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'current'</code></td>
+<td data-label="代码"><code>3</code></td>
+<td data-label="说明">电流模式</td>
+</tr>
+<tr>
+<td data-label="模式名"><code>'csp'</code></td>
+<td data-label="代码"><code>5</code></td>
+<td data-label="说明">CSP位置模式</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 设置所有电机为MIT模式</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+<span class="c1"># 设置所有电机为CSP模式</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'csp'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_mode_left-set_mode_right">set_mode_left / set_mode_right<a class="headerlink" href="#set_mode_left-set_mode_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_mode_left</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">set_mode_right</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置单侧机械臂的控制模式。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">set_mode_left</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_mode_right</span><span class="p">(</span><span class="s1">'csp'</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="mit">MIT模式控制<a class="headerlink" href="#mit" title="Permanent link">¶</a></h2>
+<h3 id="move_joints_mit">move_joints_mit<a class="headerlink" href="#move_joints_mit" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joints_mit</span><span class="p">(</span><span class="n">left_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<p>同时控制左右臂关节位置（MIT模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>left_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">左臂各关节位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>right_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">右臂各关节位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>5.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>0.5</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 左右臂对称运动，统一增益</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+    <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span>
+<span class="p">)</span>
+
+<span class="c1"># 每个电机使用不同的增益</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+    <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">kp</span><span class="o">=</span><span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+    <span class="n">kd</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="c1"># 只控制右臂</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span><span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>注意：</strong>"增益参数建议"</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机型号</th>
+<th>KP范围</th>
+<th>KD范围</th>
+<th>典型值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机型号">RS04（关节1-2）</td>
+<td data-label="KP范围">0-5000</td>
+<td data-label="KD范围">0-100</td>
+<td data-label="典型值">KP=1000, KD=10</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS03（关节3-4）</td>
+<td data-label="KP范围">0-5000</td>
+<td data-label="KD范围">0-100</td>
+<td data-label="典型值">KP=800, KD=8</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS00（关节5-8）</td>
+<td data-label="KP范围">0-500</td>
+<td data-label="KD范围">0-5</td>
+<td data-label="典型值">KP=50, KD=0.5</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="move_one_joint_mit">move_one_joint_mit<a class="headerlink" href="#move_one_joint_mit" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_one_joint_mit</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">torque</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                   <span class="n">kp</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">wait_response</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>控制单臂单个电机（MIT模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>arm</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">机械臂选择：<code>'left'</code> 或 <code>'right'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID (1-8)</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">目标位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>velocity</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">目标速度（rad/s）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>torque</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">前馈扭矩（Nm）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.0</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>wait_response</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否等待响应</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">超时时间（秒）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值：</strong> <code>int</code> </p>
+<ul>
+<li><code>0</code> 表示成功</li>
+<li><code>1</code> 表示失败</li>
+</ul>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 控制右臂的电机5移动到位置1.0</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_one_joint_mit</span><span class="p">(</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1"># 控制左臂的电机3</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_one_joint_mit</span><span class="p">(</span><span class="s1">'left'</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="test_motor_one_by_one">test_motor_one_by_one<a class="headerlink" href="#test_motor_one_by_one" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">test_motor_one_by_one</span><span class="p">(</span><span class="n">left_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<p>逐个测试电机运动（MIT模式）- 每个电机移动到指定位置后再回零。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>left_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">左臂各关节测试位置</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>right_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">右臂各关节测试位置</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>5.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>0.5</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 逐个测试右臂电机</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">test_motor_one_by_one</span><span class="p">(</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span>
+    <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong>测试流程：</strong>每个电机依次执行：移动到目标位置 → 等待0.5秒 → 回到零位 → 等待0.5秒 → 下一个电机</p>
+<hr/>
+<h2 id="csp">CSP模式控制<a class="headerlink" href="#csp" title="Permanent link">¶</a></h2>
+<h3 id="move_joints_csp">move_joints_csp<a class="headerlink" href="#move_joints_csp" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_joints_csp</span><span class="p">(</span><span class="n">left_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right_positions</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>同时控制左右臂关节位置（CSP模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>left_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">左臂各关节位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>right_positions</code></td>
+<td data-label="类型"><code>List[float]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">右臂各关节位置（rad）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">move_joints_csp</span><span class="p">(</span>
+    <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="move_one_joint_csp">move_one_joint_csp<a class="headerlink" href="#move_one_joint_csp" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_one_joint_csp</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">wait_response</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>控制单臂单个电机（CSP模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>arm</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">机械臂选择：<code>'left'</code> 或 <code>'right'</code></td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">电机ID (1-8)</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">目标位置（rad）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>wait_response</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否等待位置到达</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>0.2</code></td>
+<td data-label="说明">超时时间（秒）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值：</strong> <code>int</code> </p>
+<ul>
+<li><code>0</code> 表示成功</li>
+<li><code>1</code> 表示失败</li>
+</ul>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">move_one_joint_csp</span><span class="p">(</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">move_one_joint_csp</span><span class="p">(</span><span class="s1">'left'</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_csp_limits_all">set_csp_limits_all<a class="headerlink" href="#set_csp_limits_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_csp_limits_all</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置所有机械臂的CSP速度/电流限制。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>speed_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">速度限制（rad/s）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>current_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电流限制（A）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>限制参数建议：</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>电机型号</th>
+<th>速度限制</th>
+<th>电流限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="电机型号">RS04（关节1-2）</td>
+<td data-label="速度限制">5-15 rad/s</td>
+<td data-label="电流限制">8-15 A</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS03（关节3-4）</td>
+<td data-label="速度限制">10-20 rad/s</td>
+<td data-label="电流限制">4-8 A</td>
+</tr>
+<tr>
+<td data-label="电机型号">RS00（关节5-8）</td>
+<td data-label="速度限制">20-30 rad/s</td>
+<td data-label="电流限制">2-5 A</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 设置所有电机速度限制</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_csp_limits_all</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+
+<span class="c1"># 设置速度和电流限制</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_csp_limits_all</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_csp_limits_left-set_csp_limits_right">set_csp_limits_left / set_csp_limits_right<a class="headerlink" href="#set_csp_limits_left-set_csp_limits_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_csp_limits_left</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">set_csp_limits_right</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置单侧机械臂的CSP速度/电流限制。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">set_csp_limits_left</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_csp_limits_right</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="mf">8.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_8">状态查询<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h3 id="get_all_status">get_all_status<a class="headerlink" href="#get_all_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_all_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">]</span>
+</code></pre></div>
+<p>获取所有机械臂的状态。</p>
+<p><strong>返回值结构：</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="p">{</span>
+    <span class="s1">'left'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'angle'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'velocity'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'torque'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'temperature'</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">},</span>
+    <span class="s1">'right'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'angle'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'velocity'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'torque'</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s1">'temperature'</span><span class="p">:</span> <span class="mf">25.0</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+        <span class="o">...</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">status</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_all_status</span><span class="p">()</span>
+
+<span class="c1"># 获取右臂电机5的角度</span>
+<span class="n">angle</span> <span class="o">=</span> <span class="n">status</span><span class="p">[</span><span class="s1">'right'</span><span class="p">][</span><span class="mi">5</span><span class="p">][</span><span class="s1">'angle'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"右臂电机5角度: </span><span class="si">{</span><span class="n">angle</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="get_left_status-get_right_status">get_left_status / get_right_status<a class="headerlink" href="#get_left_status-get_right_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">get_left_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span>
+<span class="n">get_right_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span>
+</code></pre></div>
+<p>获取单侧机械臂状态。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">电机ID，<code>None</code>返回所有电机</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 获取左臂所有电机状态</span>
+<span class="n">left_status</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_left_status</span><span class="p">()</span>
+
+<span class="c1"># 获取右臂电机5状态</span>
+<span class="n">motor5_status</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">get_right_status</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="show_all_status">show_all_status<a class="headerlink" href="#show_all_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">show_all_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>显示双臂机器人的整体状态（统一表格）。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">show_all_status</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>输出示例：</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>==================================================================
+机器人状态 (双臂)
+==================================================================
+臂   | ID | 角度(rad) | 速度(rad/s) | 力矩(Nm) |  温度    | 模式              | 状态
+------------------------------------------------------------------
+右臂 |  1 |     0.000 |       0.000 |    0.000 |  25.0°C | 🟢 Motor模式      | ✓ 正常
+右臂 |  2 |     0.123 |       0.010 |    0.100 |  26.5°C | 🟢 Motor模式      | ✓ 正常
+...
+------------------------------------------------------------------
+左臂 |  1 |     0.000 |       0.000 |    0.000 |  25.0°C | 🟢 Motor模式      | ✓ 正常
+左臂 |  2 |     0.123 |       0.010 |    0.100 |  26.5°C | 🟢 Motor模式      | ✓ 正常
+...
+==================================================================
+</code></pre></div>
+<hr/>
+<h3 id="show_left_status-show_right_status">show_left_status / show_right_status<a class="headerlink" href="#show_left_status-show_right_status" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">show_left_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<span class="n">show_right_status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>显示单侧机械臂状态表格。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">show_left_status</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">show_right_status</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_9">零点设置<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h3 id="set_zero_all">set_zero_all<a class="headerlink" href="#set_zero_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero_all</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>设置所有机械臂的零点。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>1.0</code></td>
+<td data-label="说明">每个电机的超时时间</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>progress_callback</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">进度回调函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值：</strong> 同 <code>enable_all()</code></p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">set_zero_all</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'failed'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"所有电机零点设置成功"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>注意：</strong>零点设置会保存在电机控制器中，断电后仍然有效</p>
+<hr/>
+<h3 id="set_zero_left-set_zero_right">set_zero_left / set_zero_right<a class="headerlink" href="#set_zero_left-set_zero_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero_left</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">set_zero_right</span><span class="p">(</span><span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置单侧机械臂零点。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">set_zero_left</span><span class="p">()</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_zero_right</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_zero_range_all">set_zero_range_all<a class="headerlink" href="#set_zero_range_all" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero_range_all</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置所有机械臂的零点表示范围。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>zero_sta</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>1</code></td>
+<td data-label="说明"><code>0</code>: 0~2π，<code>1</code>: -π~π</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 设置所有电机零点范围为 -π~π</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_zero_range_all</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># 设置所有电机零点范围为 0~2π</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_zero_range_all</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="set_zero_range_left-set_zero_range_right">set_zero_range_left / set_zero_range_right<a class="headerlink" href="#set_zero_range_left-set_zero_range_right" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">set_zero_range_left</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">set_zero_range_right</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>设置单侧机械臂的零点表示范围。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">set_zero_range_left</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">robot</span><span class="o">.</span><span class="n">set_zero_range_right</span><span class="p">(</span><span class="n">zero_sta</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_10">归零控制<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<h3 id="move_all_to_zero">move_all_to_zero<a class="headerlink" href="#move_all_to_zero" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">motor_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">progress_callback</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
+</code></pre></div>
+<p>所有机械臂回到零位（MIT模式）。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>5.0</code></td>
+<td data-label="说明">位置增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code> 或 <code>List[float]</code></td>
+<td data-label="默认值"><code>0.5</code></td>
+<td data-label="说明">速度增益</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>motor_ids</code></td>
+<td data-label="类型"><code>List[int]</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">指定电机ID列表</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>verbose</code></td>
+<td data-label="类型"><code>bool</code></td>
+<td data-label="默认值"><code>False</code></td>
+<td data-label="说明">是否打印详细信息</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>progress_callback</code></td>
+<td data-label="类型"><code>callable</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">进度回调函数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>返回值：</strong> 同 <code>enable_all()</code></p>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="c1"># 所有电机使用相同增益归零</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 每个电机使用不同增益归零</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span>
+    <span class="n">kp</span><span class="o">=</span><span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">],</span>
+    <span class="n">kd</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
+<span class="p">)</span>
+
+<span class="c1"># 使用回调函数实时监控</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">arm</span><span class="si">}</span><span class="s2"> - Motor </span><span class="si">{</span><span class="n">mid</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'✓'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'✗'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">progress_callback</span><span class="o">=</span><span class="n">callback</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_11">资源管理<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<h3 id="shutdown">shutdown<a class="headerlink" href="#shutdown" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">shutdown</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>关闭所有CAN总线连接。</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">robot</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>注意：</strong>必须调用 <code>shutdown()</code> 释放CAN总线资源，否则可能导致资源泄漏。推荐使用 <code>with</code> 语句自动管理。</p>
+<hr/>
+<h2 id="_12">完整示例<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
+<h3 id="_13">基本控制流程<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="c1"># 创建双臂机器人</span>
+<span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="n">right_can_channel</span><span class="o">=</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">left_can_channel</span><span class="o">=</span><span class="s1">'can1'</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 1. 使能所有电机</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"使能结果: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'success'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'total'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># 2. 设置MIT模式</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 3. 归零</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">move_all_to_zero</span><span class="p">(</span><span class="n">kp</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># 4. 控制运动</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+        <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 5. 显示状态</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">show_all_status</span><span class="p">()</span>
+
+    <span class="c1"># 6. 停止电机</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_14">带进度回调的控制<a class="headerlink" href="#_14" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">progress_callback</span><span class="p">(</span><span class="n">arm_name</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">success</span><span class="p">,</span> <span class="n">error_msg</span><span class="p">,</span> <span class="n">exec_time</span><span class="p">):</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="s2">"✓"</span> <span class="k">if</span> <span class="n">success</span> <span class="k">else</span> <span class="s2">"✗"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">arm_name</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2"> Motor </span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">exec_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">error_msg</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    Error: </span><span class="si">{</span><span class="n">error_msg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span> <span class="k">as</span> <span class="n">robot</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"正在使能电机..."</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">(</span><span class="n">progress_callback</span><span class="o">=</span><span class="n">progress_callback</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">总结: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'success'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'total'</span><span class="p">]</span><span class="si">}</span><span class="s2"> 成功"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"总耗时: </span><span class="si">{</span><span class="n">results</span><span class="p">[</span><span class="s1">'summary'</span><span class="p">][</span><span class="s1">'total_time'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="csp_1">CSP模式高精度控制<a class="headerlink" href="#csp_1" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">with</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span> <span class="k">as</span> <span class="n">robot</span><span class="p">:</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+
+    <span class="c1"># 设置CSP模式</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'csp'</span><span class="p">)</span>
+
+    <span class="c1"># 设置速度限制</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_csp_limits_all</span><span class="p">(</span><span class="n">speed_limit</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">current_limit</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+
+    <span class="c1"># 轨迹控制</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">))</span>  <span class="c1"># 正弦轨迹</span>
+        <span class="n">robot</span><span class="o">.</span><span class="n">move_joints_csp</span><span class="p">(</span>
+            <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+            <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+
+    <span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_15">方法速查表<a class="headerlink" href="#_15" title="Permanent link">¶</a></h2>
+<h3 id="_16">使能/失能<a class="headerlink" href="#_16" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>enable_all()</code></td>
+<td data-label="功能">使能所有电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>disable_all()</code></td>
+<td data-label="功能">失能所有电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>enable_left()</code></td>
+<td data-label="功能">使能左臂电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>enable_right()</code></td>
+<td data-label="功能">使能右臂电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>disable_left()</code></td>
+<td data-label="功能">失能左臂电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>disable_right()</code></td>
+<td data-label="功能">失能右臂电机</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_17">模式设置<a class="headerlink" href="#_17" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>set_mode_all(mode)</code></td>
+<td data-label="功能">设置所有电机模式</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_mode_left(mode)</code></td>
+<td data-label="功能">设置左臂电机模式</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_mode_right(mode)</code></td>
+<td data-label="功能">设置右臂电机模式</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mit_1">MIT模式控制<a class="headerlink" href="#mit_1" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>move_joints_mit()</code></td>
+<td data-label="功能">批量位置控制</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_one_joint_mit()</code></td>
+<td data-label="功能">单关节控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>test_motor_one_by_one()</code></td>
+<td data-label="功能">逐个测试电机</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_all_to_zero()</code></td>
+<td data-label="功能">所有电机归零</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="csp_2">CSP模式控制<a class="headerlink" href="#csp_2" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>move_joints_csp()</code></td>
+<td data-label="功能">批量位置控制</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>move_one_joint_csp()</code></td>
+<td data-label="功能">单关节控制</td>
+<td data-label="返回类型"><code>int</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_csp_limits_all()</code></td>
+<td data-label="功能">设置所有电机限制</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_csp_limits_left()</code></td>
+<td data-label="功能">设置左臂限制</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_csp_limits_right()</code></td>
+<td data-label="功能">设置右臂限制</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_18">状态查询<a class="headerlink" href="#_18" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>get_all_status()</code></td>
+<td data-label="功能">获取所有电机状态</td>
+<td data-label="返回类型"><code>Dict[str, Dict]</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_left_status()</code></td>
+<td data-label="功能">获取左臂状态</td>
+<td data-label="返回类型"><code>Dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>get_right_status()</code></td>
+<td data-label="功能">获取右臂状态</td>
+<td data-label="返回类型"><code>Dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>show_all_status()</code></td>
+<td data-label="功能">显示状态表格</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>show_left_status()</code></td>
+<td data-label="功能">显示左臂状态</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>show_right_status()</code></td>
+<td data-label="功能">显示右臂状态</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_19">零点设置<a class="headerlink" href="#_19" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>set_zero_all()</code></td>
+<td data-label="功能">设置所有电机零点</td>
+<td data-label="返回类型"><code>dict</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_left()</code></td>
+<td data-label="功能">设置左臂零点</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_right()</code></td>
+<td data-label="功能">设置右臂零点</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_range_all()</code></td>
+<td data-label="功能">设置零点范围</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_range_left()</code></td>
+<td data-label="功能">设置左臂零点范围</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+<tr>
+<td data-label="方法"><code>set_zero_range_right()</code></td>
+<td data-label="功能">设置右臂零点范围</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_20">资源管理<a class="headerlink" href="#_20" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法"><code>shutdown()</code></td>
+<td data-label="功能">关闭所有连接</td>
+<td data-label="返回类型"><code>None</code></td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#robot-class">Robot Class</a><a class="h3" href="#feature-map">Feature Map</a><a class="h3" href="#main-attributes">Main Attributes</a><a class="h2" href="#constructor">Constructor</a><a class="h3" href="#robot">Robot</a><a class="h2" href="#quick-start">Quick Start</a><a class="h2" href="#enabledisable-control">Enable/Disable Control</a><a class="h3" href="#result-structure-typical">Result Structure (typical)</a><a class="h2" href="#mode-setting">Mode Setting</a><a class="h2" href="#mit-control">MIT Control</a><a class="h2" href="#csp-control">CSP Control</a><a class="h2" href="#status-query">Status Query</a><a class="h2" href="#zero-point-setup">Zero-Point Setup</a><a class="h2" href="#homing">Homing</a><a class="h2" href="#resource-management">Resource Management</a><a class="h2" href="#always-stopdisable-motors-before-closing-connection">Always stop/disable motors before closing connection.</a><a class="h2" href="#complete-source-appendix-chinese">Complete Source Appendix (Chinese)</a><a class="h2" href="#robot_1">Robot 类</a><a class="h3" href="#_2">功能概览</a><a class="h3" href="#_3">类概述</a><a class="h2" href="#_4">构造函数</a><a class="h3" href="#robot_2">Robot</a><a class="h2" href="#_5">快速开始</a><a class="h2" href="#_6">使能/失能控制</a><a class="h3" href="#enable_all">enable_all</a><a class="h3" href="#disable_all">disable_all</a><a class="h3" href="#enable_left-enable_right">enable_left / enable_right</a><a class="h3" href="#disable_left-disable_right">disable_left / disable_right</a><a class="h2" href="#_7">模式设置</a><a class="h3" href="#set_mode_all">set_mode_all</a><a class="h3" href="#set_mode_left-set_mode_right">set_mode_left / set_mode_right</a><a class="h2" href="#mit">MIT模式控制</a><a class="h3" href="#move_joints_mit">move_joints_mit</a><a class="h3" href="#move_one_joint_mit">move_one_joint_mit</a><a class="h3" href="#test_motor_one_by_one">test_motor_one_by_one</a><a class="h2" href="#csp">CSP模式控制</a><a class="h3" href="#move_joints_csp">move_joints_csp</a><a class="h3" href="#move_one_joint_csp">move_one_joint_csp</a><a class="h3" href="#set_csp_limits_all">set_csp_limits_all</a><a class="h3" href="#set_csp_limits_left-set_csp_limits_right">set_csp_limits_left / set_csp_limits_right</a><a class="h2" href="#_8">状态查询</a><a class="h3" href="#get_all_status">get_all_status</a><a class="h3" href="#get_left_status-get_right_status">get_left_status / get_right_status</a><a class="h3" href="#show_all_status">show_all_status</a><a class="h3" href="#show_left_status-show_right_status">show_left_status / show_right_status</a><a class="h2" href="#_9">零点设置</a><a class="h3" href="#set_zero_all">set_zero_all</a><a class="h3" href="#set_zero_left-set_zero_right">set_zero_left / set_zero_right</a><a class="h3" href="#set_zero_range_all">set_zero_range_all</a><a class="h3" href="#set_zero_range_left-set_zero_range_right">set_zero_range_left / set_zero_range_right</a><a class="h2" href="#_10">归零控制</a><a class="h3" href="#move_all_to_zero">move_all_to_zero</a><a class="h2" href="#_11">资源管理</a><a class="h3" href="#shutdown">shutdown</a><a class="h2" href="#_12">完整示例</a><a class="h3" href="#_13">基本控制流程</a><a class="h3" href="#_14">带进度回调的控制</a><a class="h3" href="#csp_1">CSP模式高精度控制</a><a class="h2" href="#_15">方法速查表</a><a class="h3" href="#_16">使能/失能</a><a class="h3" href="#_17">模式设置</a><a class="h3" href="#mit_1">MIT模式控制</a><a class="h3" href="#csp_2">CSP模式控制</a><a class="h3" href="#_18">状态查询</a><a class="h3" href="#_19">零点设置</a><a class="h3" href="#_20">资源管理</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

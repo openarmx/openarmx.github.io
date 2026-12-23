@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="./" data-assets="../../" data-content_root="./" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🚀 Quick Start Guide · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="./index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="./index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../quickstart.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="./index.html">V6.0 Docs</a><a href="../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../quickstart.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="safety.html">⚠️ Safety Statement</a></li>
+<li><a class="current" href="quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="ker/hardware.html">Hardware Overview</a></li>
+<li><a href="ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="hardware/specs.html">Specifications</a></li>
+<li><a href="hardware/motors.html">Motors</a></li>
+<li><a href="hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="software/overview.html">Software Overview</a></li>
+<li><a href="software/environment.html">Environment Setup</a></li>
+<li><a href="software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="software/scripts/can.html">CAN</a></li>
+<li><a href="software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="software/api/communication.html">Basic Communication</a></li>
+<li><a href="software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="software/ros2/install.html">Install ROS2</a></li>
+<li><a href="software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="vla/overview.html">VLA Overview</a></li>
+<li><a href="vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="vla/data/vr.html">VR</a></li>
+<li><a href="vla/data/homologous.html">Homologous</a></li>
+<li><a href="vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="vla/train/model-download.html">Model Download</a></li>
+<li><a href="vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="products/overview.html">Product Overview</a></li>
+<li><a href="products/packages.html">System Packages</a></li>
+<li><a href="products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="products/partners.html">Partner Users</a></li>
+<li><a href="products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="./index.html">V6.0 Docs</a>
+      
+      <span>/</span>🚀 Quick Start Guide
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="quick-start-guide">🚀 Quick Start Guide<a class="headerlink" href="#quick-start-guide" title="Permanent link">¶</a></h1>
+<p>This guide helps you complete the basic setup and first run of the OpenArmX bimanual robot.</p>
+<p><strong>⚠️ Read Before You Start</strong></p>
+<p>Please read this guide carefully before operating OpenArmX. Operate safely and at your own risk.</p>
+<ul>
+<li>Read the <a href="http://docs.openarmx.com/en/quickstart/Safety_Statement.md">Safety Statement</a> first</li>
+<li>Make sure a hardware emergency stop button is available</li>
+<li>First-time use should be supervised by professional personnel</li>
+<li><strong>Do not use this product if the above requirements are not met</strong></li>
+</ul>
+<p>📞 If you encounter issues during operation, contact <a href="#technical-support">Technical Support</a>.</p>
+<hr/>
+<h2 id="user-provided-items">📦 User-Provided Items<a class="headerlink" href="#user-provided-items" title="Permanent link">¶</a></h2>
+<p>Prepare the following items before unboxing.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">No.</th>
+<th style="text-align: center;">Item</th>
+<th style="text-align: center;">Image</th>
+<th style="text-align: center;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="No." style="text-align: center;">1</td>
+<td data-label="Item" style="text-align: center;"><strong>G Clamp</strong></td>
+<td data-label="Image" style="text-align: center;"><img decoding="async" height="1103" loading="lazy" src="../_assets/img_023.webp" width="1598"/></td>
+<td data-label="Notes" style="text-align: center;"><strong>At least 2</strong> for fixing the robot arm to the desk</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">2</td>
+<td data-label="Item" style="text-align: center;"><strong>Monitor</strong></td>
+<td data-label="Image" style="text-align: center;"><img decoding="async" height="1122" loading="lazy" src="../_assets/img_026.webp" width="1152"/></td>
+<td data-label="Notes" style="text-align: center;">For debugging and visualization</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">3</td>
+<td data-label="Item" style="text-align: center;"><strong>HDMI Cable</strong></td>
+<td data-label="Image" style="text-align: center;"><img decoding="async" height="1024" loading="lazy" src="../_assets/img_024.webp" width="1536"/></td>
+<td data-label="Notes" style="text-align: center;">Connects the host computer and monitor</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">4</td>
+<td data-label="Item" style="text-align: center;"><strong>Keyboard &amp; Mouse</strong></td>
+<td data-label="Image" style="text-align: center;"><img decoding="async" height="344" loading="lazy" src="../_assets/img_025.webp" width="891"/></td>
+<td data-label="Notes" style="text-align: center;">For operating the host computer</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="unboxing-and-self-check-guide">🎯 Unboxing and Self-Check Guide<a class="headerlink" href="#unboxing-and-self-check-guide" title="Permanent link">¶</a></h2>
+<p>This section guides you through safe and systematic verification from unboxing to basic functional checks, confirming that the robot is ready for development.</p>
+<h4 id="safety-preparation-and-unboxing">⚠️ Safety Preparation and Unboxing<a class="headerlink" href="#safety-preparation-and-unboxing" title="Permanent link">¶</a></h4>
+<p><strong>Principle</strong>: Inspect first, power on later; keep static first, then move step by step.</p>
+<ul>
+<li><strong>Environment</strong>: Clean, dry, flat, and stable tabletop</li>
+<li><strong>Handling</strong>: Hold the main robot structure while moving; <strong>do not pull cables or single joints</strong></li>
+<li><strong>Power</strong>: Do not connect power before completing this stage</li>
+</ul>
+<h4 id="accessory-inventory-and-visual-inspection">📝 Accessory Inventory and Visual Inspection<a class="headerlink" href="#accessory-inventory-and-visual-inspection" title="Permanent link">¶</a></h4>
+<p>Take out each item and inspect against the table below.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: center;">No.</th>
+<th style="text-align: center;">Item</th>
+<th style="text-align: center;">Image</th>
+<th style="text-align: center;">Qty</th>
+<th style="text-align: center;">Inspection Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="No." style="text-align: center;">1</td>
+<td data-label="Item" style="text-align: center;">Packaging Box</td>
+<td data-label="Image" style="text-align: center;"><img alt="Box" decoding="async" height="433" loading="lazy" src="../_assets/img_069.png" width="577"/></td>
+<td data-label="Qty" style="text-align: center;">1</td>
+<td data-label="Inspection Points" style="text-align: center;">No outer damage, moisture, or crushing deformation</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">2</td>
+<td data-label="Item" style="text-align: center;">Robot Main Body</td>
+<td data-label="Image" style="text-align: center;"><img alt="Robot" decoding="async" height="577" loading="lazy" src="../_assets/img_065.png" width="433"/></td>
+<td data-label="Qty" style="text-align: center;">1</td>
+<td data-label="Inspection Points" style="text-align: center;">No deformation, cracks, or deep scratches</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">3</td>
+<td data-label="Item" style="text-align: center;">48V Power Adapter</td>
+<td data-label="Image" style="text-align: center;"><img alt="Power Adapter" decoding="async" height="577" loading="lazy" src="../_assets/img_061.png" width="433"/></td>
+<td data-label="Qty" style="text-align: center;">1</td>
+<td data-label="Inspection Points" style="text-align: center;">Correct voltage label, no cable damage</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">4</td>
+<td data-label="Item" style="text-align: center;">PCAN-USB Adapter</td>
+<td data-label="Image" style="text-align: center;"><img alt="PCAN-USB" decoding="async" height="577" loading="lazy" src="../_assets/img_063.png" width="433"/></td>
+<td data-label="Qty" style="text-align: center;">1</td>
+<td data-label="Inspection Points" style="text-align: center;">USB metal contacts not bent or corroded</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">5</td>
+<td data-label="Item" style="text-align: center;">CAN Communication Cable</td>
+<td data-label="Image" style="text-align: center;"><img alt="CAN Cable" decoding="async" height="433" loading="lazy" src="../_assets/img_062.png" width="577"/></td>
+<td data-label="Qty" style="text-align: center;">2</td>
+<td data-label="Inspection Points" style="text-align: center;"><span style="color: red; font-weight: bold;">Pre-installed on the robot body!!</span> ⚠️ <strong>Handle carefully during removal; cables may tangle</strong>. End latches intact, cable body not squeezed</td>
+</tr>
+<tr>
+<td data-label="No." style="text-align: center;">6</td>
+<td data-label="Item" style="text-align: center;">Power Cable</td>
+<td data-label="Image" style="text-align: center;"><img alt="Power Cable" decoding="async" height="577" loading="lazy" src="../_assets/img_073.png" width="433"/></td>
+<td data-label="Qty" style="text-align: center;">1</td>
+<td data-label="Inspection Points" style="text-align: center;"><span style="color: red; font-weight: bold;">Pre-installed on the robot body!!</span> Check plug for burn marks and insulation damage</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="unboxing-and-hardware-wiring-video">📦 Unboxing and Hardware Wiring Video<a class="headerlink" href="#unboxing-and-hardware-wiring-video" title="Permanent link">¶</a></h4>
+ <iframe src="//player.bilibili.com/player.html?aid=115519504130032&bvid=BV13LkDBeEpy&cid=33858913515&page=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" width="100%" height="500" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe> 
+<p><span style="color: red; font-weight: bold;">Video in production, coming soon!</span></p>
+<p>ℹ️ Found an issue? Stop immediately and do not power on. Take photos of the problem area, outer box, and serial-number label, keep everything as-is, and contact <a href="#technical-support">Technical Support</a>.</p>
+<hr/>
+<p><a id="motor-test"></a></p>
+<h2 id="step-2-motor-test">⚡ Step 2: Motor Test<a class="headerlink" href="#step-2-motor-test" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>This step verifies whether robot joints are functioning properly.</p>
+</blockquote>
+<p>Video in production, coming soon!</p>
+ <iframe src="//player.bilibili.com/player.html?aid=115519504130032&bvid=BV13LkDBeEpy&cid=33858913515&page=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" width="100%" height="500" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe> 
+<hr/>
+<h2 id="step-3-launch-moveit">🎯 Step 3: Launch MoveIt<a class="headerlink" href="#step-3-launch-moveit" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>This step verifies that the ROS 2 + MoveIt basic motion-planning pipeline is available, including:</p>
+<ul>
+<li>Whether the robot model (URDF / SRDF) is correct</li>
+<li>Whether the planner can generate an executable joint trajectory</li>
+<li>Whether the planned result can be sent correctly to drive robot motion</li>
+</ul>
+</blockquote>
+<h3 id="recommended-real-robot-launch-mit-gravity-compensation">Recommended Real-Robot Launch: MIT + Gravity Compensation<a class="headerlink" href="#recommended-real-robot-launch-mit-gravity-compensation" title="Permanent link">¶</a></h3>
+<p>Use the command below for the standard real-robot MoveIt workflow. <code>enable_forward_effort:=true</code> starts the effort controllers and gravity-compensation node; the feedforward torque changes with the robot posture and reduces MIT gravity sag.</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>Before launching, verify that the emergency stop is reachable, the workspace is clear, <code>can0</code>/<code>can1</code> are configured, and all joints are near zero (within 30°).</p>
+<h3 id="mit-vs-csp">MIT vs. CSP<a class="headerlink" href="#mit-vs-csp" title="Permanent link">¶</a></h3>
+<p>Select the mode with <code>control_mode</code>. Stop the current program and relaunch when switching modes.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Characteristics</th>
+<th>Advantages</th>
+<th>Important limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mode"><code>mit</code> (recommended)</td>
+<td data-label="Characteristics">Motion control with position, velocity, KP, KD, and feedforward torque</td>
+<td data-label="Advantages">Supports gravity compensation, torque control, and compliant teaching; suitable for MoveIt</td>
+<td data-label="Important limitations">Requires sensible KP/KD tuning; without compensation, static error may be about 6°</td>
+</tr>
+<tr>
+<td data-label="Mode"><code>csp</code></td>
+<td data-label="Characteristics">CiA402 cyclic synchronous position control</td>
+<td data-label="Advantages">Higher stiffness and position accuracy</td>
+<td data-label="Important limitations"><strong>Very low payload capability</strong>. Do not add an end-effector load; load or stall can quickly overheat or burn the motors. CSP does not use effort feedforward torque, so it does not provide the gravity-compensation behavior above</td>
+</tr>
+</tbody>
+</table></div>
+<p>For CSP testing (unloaded, low speed, short duration only):</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span>control_mode:<span class="o">=</span>csp
+</code></pre></div>
+<p>Use MIT whenever gravity compensation is required:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>Video in production, coming soon!</p>
+ <iframe src="//player.bilibili.com/player.html?aid=115519504130032&bvid=BV13LkDBeEpy&cid=33858913515&page=1&high_quality=1&danmaku=0" allowfullscreen="allowfullscreen" width="100%" height="500" scrolling="no" frameborder="0" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe> 
+<p><span style="color: red; font-weight: bold;">Note:</span>
+<span style="color: red; font-weight: bold;">
+The following notes about mild jitter, sag, and non-smooth motion apply to the MIT MoveIt configuration without gravity compensation (<code>enable_forward_effort:=false</code>). With pure PD control, gravity can produce noticeable steady-state error and jitter.
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+When MIT gravity compensation is enabled (<code>enable_forward_effort:=true</code>), posture-dependent feedforward torque is injected in real time, so gravity-induced sag and jitter should be significantly reduced. If jitter remains, inspect the trajectory and controller parameters below; it should not be treated as an inevitable behavior with gravity compensation enabled.
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+This is because MoveIt is not a low-level real-time controller. Instead, it:
+</span></p>
+<ul>
+<li><span style="color: red; font-weight: bold;">Discretizes planned trajectories into multiple time points</span></li>
+<li><span style="color: red; font-weight: bold;">Sends them to the robot controller at a fixed frequency</span></li>
+</ul>
+<p><span style="color: red; font-weight: bold;">
+Without gravity compensation, poor speed / acceleration / jerk matching combines with gravity steady-state error and may cause frequent acceleration/deceleration, appearing as jitter or non-smooth motion.
+</span></p>
+<p><span style="color: red; font-weight: bold;">
+Mitigation options include:
+</span></p>
+<ul>
+<li><span style="color: red; font-weight: bold;">Reducing speed and acceleration limits in MoveIt appropriately</span></li>
+<li><span style="color: red; font-weight: bold;">Tuning robot controller PID parameters to improve system stiffness</span></li>
+</ul>
+<p><span style="color: red; font-weight: bold;">
+Please note:
+</span></p>
+<blockquote>
+<p><span style="color: red; font-weight: bold;">
+This step only verifies that "basic motion planning is available".
+It does not mean motion quality, dynamic performance, or engineering-level smoothness has reached the optimum.
+</span></p>
+</blockquote>
+<p><span style="color: red; font-weight: bold;">
+If you need higher smoothness or industrial-grade trajectory quality, consider specialized trajectory planning or time-parameterization solutions (for example, time-optimal planning or industrial-controller-based methods).
+</span></p>
+<p><span style="color: green; font-weight: bold;">Or use our robot joint motion control plugin to control robot movement!</span></p>
+<hr/>
+<h2 id="verification-checklist">✅ Verification Checklist<a class="headerlink" href="#verification-checklist" title="Permanent link">¶</a></h2>
+<p>Complete the checks below to confirm the system is running normally:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Check Item</th>
+<th style="text-align: center;">Simulation</th>
+<th style="text-align: center;">Real Robot</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Check Item" style="text-align: left;">CAN interface status</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">Single-arm: can0/can1; bimanual: can0~can3 are all UP</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Motor enable</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">No error messages</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Motor test</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">Motor rotates smoothly</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">RViz display</td>
+<td data-label="Simulation" style="text-align: center;">✓</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">Robot model displays correctly</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Motion planning</td>
+<td data-label="Simulation" style="text-align: center;">✓</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">Follows planned path</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Gravity compensation</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">With MIT, verify the effort controller is active</td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Control mode</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;"><code>control_mode:=mit</code> or <code>control_mode:=csp</code></td>
+</tr>
+<tr>
+<td data-label="Check Item" style="text-align: left;">Emergency stop button</td>
+<td data-label="Simulation" style="text-align: center;">-</td>
+<td data-label="Real Robot" style="text-align: center;">✓</td>
+<td data-label="Notes" style="text-align: left;">Pressing it cuts motor power immediately</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="congratulations">🎉 Congratulations!<a class="headerlink" href="#congratulations" title="Permanent link">¶</a></h2>
+<p>You have completed the OpenArmX basic function verification and can now explore more advanced features.</p>
+<p><a id="technical-support"></a></p>
+<h2 id="technical-support">Technical Support<a class="headerlink" href="#technical-support" title="Permanent link">¶</a></h2>
+<p>Place technical support details here, such as a WeChat QR code.</p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#user-provided-items">📦 User-Provided Items</a><a class="h2" href="#unboxing-and-self-check-guide">🎯 Unboxing and Self-Check Guide</a><a class="h4" href="#safety-preparation-and-unboxing">⚠️ Safety Preparation and Unboxing</a><a class="h4" href="#accessory-inventory-and-visual-inspection">📝 Accessory Inventory and Visual Inspection</a><a class="h4" href="#unboxing-and-hardware-wiring-video">📦 Unboxing and Hardware Wiring Video</a><a class="h2" href="#step-2-motor-test">⚡ Step 2: Motor Test</a><a class="h2" href="#step-3-launch-moveit">🎯 Step 3: Launch MoveIt</a><a class="h3" href="#recommended-real-robot-launch-mit-gravity-compensation">Recommended Real-Robot Launch: MIT + Gravity Compensation</a><a class="h3" href="#mit-vs-csp">MIT vs. CSP</a><a class="h2" href="#verification-checklist">✅ Verification Checklist</a><a class="h2" href="#congratulations">🎉 Congratulations!</a><a class="h2" href="#technical-support">Technical Support</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

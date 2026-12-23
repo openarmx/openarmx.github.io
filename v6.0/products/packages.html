@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>整机方案 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/products/packages.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">V6.0 文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/products/packages.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">首页</a></li>
+<li><a href="../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="../ker/hardware.html">硬件介绍</a></li>
+<li><a href="../ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="../ker/teleop.html">遥操作教程</a></li>
+<li><a href="../ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../hardware/specs.html">规格</a></li>
+<li><a href="../hardware/motors.html">电机</a></li>
+<li><a href="../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details><summary>软件</summary><ul>
+<li><a href="../software/overview.html">软件结构简介</a></li>
+<li><a href="../software/environment.html">环境配置</a></li>
+<li><a href="../software/kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">电机基础</a></li>
+<li><a href="../software/scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">基础通信</a></li>
+<li><a href="../software/api/single-arm.html">单臂控制</a></li>
+<li><a href="../software/api/dual-arm.html">双臂控制</a></li>
+<li><a href="../software/api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">安装ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../teleop/overview.html">摇操简介</a></li>
+<li><a href="../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA简介</a></li>
+<li><a href="../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">同构</a></li>
+<li><a href="../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../faq/hardware.html">硬件</a></li>
+<li><a href="../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details open><summary>产品与购买</summary><ul>
+<li><details open><summary>产品详情</summary><ul>
+<li><a href="overview.html">产品概览</a></li>
+<li><a class="current" href="packages.html">整机方案</a></li>
+<li><a href="controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="partners.html">合作用户</a></li>
+<li><a href="purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">V6.0 文档</a>
+      <span>/</span>产品与购买<span>/</span>产品详情
+      <span>/</span>整机方案
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="_1">整机方案<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<div class="product-page">
+<section class="pd-hero">
+<div class="pd-eyebrow">System Packages</div>
+<h2 id="sec-1">OpenArmX 与 OpenFlex 整机方案</h2>
+<p>本页展示 OpenArmX 双臂系列与 OpenFlex 移动操作系列的整机方案，覆盖基础控制、遥操作应用以及面向 VLA 的完整工作流配置，便于根据项目目标选择合适方案。</p>
+<div class="pd-stat-row">
+<div class="pd-stat">
+<strong>OpenArmX 双臂</strong>
+<span>提供基础套件、PRO 遥操方案和 Ultra VLA 方案。</span>
+</div>
+<div class="pd-stat">
+<strong>OpenFlex 整机</strong>
+<span>覆盖移动底盘、升降、全身遥操与移动操作整机交付。</span>
+</div>
+<div class="pd-stat">
+<strong>Ultra 级方案</strong>
+<span>在双臂或移动操作平台上集成视觉、算力与 VLA 工作流。</span>
+</div>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-2">OpenArmX 双臂整机方案</h3>
+<p>面向固定工位、桌面操作、遥操示教与 VLA 数采等场景，提供从基础双臂平台到完整 VLA 工作流的分层交付。</p>
+</section>
+<section class="pd-section">
+<h3 id="sec-3">基础套件</h3>
+<p>把双臂机器人、供电、通讯与控制基础设施一次配齐，适合作为产品线的起点。</p>
+<div class="pd-grid">
+<article class="pd-card featured">
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge basic">Basic</span>
+<span class="pd-kicker">标准双臂平台</span>
+</div>
+<h4 id="sec-4">OpenArmX 基础套件</h4>
+<p>OpenArmX 双臂机器人，单臂 7DOF + 夹爪，使用灵足电机 RS04 x4、RS03 x4、RS00 x8。单臂额定负载约 5kg，名义负载约 8kg，峰值负载约 12kg，单臂臂展 714mm，整机重量约 25kg。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">7DOF + 夹爪</span>
+<span class="pd-chip">48V / 20A 供电</span>
+<span class="pd-chip">CANFD 通讯盒</span>
+<span class="pd-chip">航空包装箱</span>
+</div>
+<ul class="pd-list">
+<li>套件内容：双臂机器人 + 48V/20A 电源适配器 + CANFD 通讯盒 + 航空包装箱</li>
+<li>控制主机可选配，按遥操方式和软件部署需求组合</li>
+<li>控制器与输入端的详细区别见“控制与扩展”页面</li>
+</ul>
+</div>
+<div class="pd-media">
+<img alt="OpenArmX 基础套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_041.png" width="712"/>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-5">PRO 方案</h3>
+<p>针对不同遥操方式提供成套方案，重点是把输入端、控制器和部署环境收拢成更完整的交付形态。</p>
+<div class="pd-grid">
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO VR 遥操套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_036.webp" width="1344"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">开箱即遥操</span>
+</div>
+<h4 id="sec-6">OpenArmX PRO VR 遥操方案</h4>
+<p>在基础双臂平台上增加 VR 设备与控制器，优先满足快速演示、沉浸式操控和低门槛部署。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Pico4 Ultra</span>
+<span class="pd-chip">VR 控制主机</span>
+</div>
+<ul class="pd-list">
+<li>基础硬件：OpenArmX 双臂机器人 + 48V/20A 电源 + CANFD 通讯盒 + 航空包装箱</li>
+<li>输入端：Pico4 Ultra 一体机</li>
+<li>主机预部署：MoveIt2 + 同构遥操程序 + VR 遥操程序</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO 外骨骼遥操套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_043.webp" width="1435"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">高精度动作映射</span>
+</div>
+<h4 id="sec-7">OpenArmX PRO 外骨骼遥操方案</h4>
+<p>加入外骨骼遥操输入端，适合对动作还原和细节映射要求更高的场景。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">外骨骼遥操设备</span>
+<span class="pd-chip">外骨骼控制主机</span>
+</div>
+<ul class="pd-list">
+<li>基础硬件：OpenArmX 双臂机器人 + 48V/20A 电源 + CANFD 通讯盒 + 航空包装箱</li>
+<li>控制主机：默认 i7 8550U / 16G / 256G，可升级</li>
+<li>主机预部署：MoveIt2 + 同构遥操程序 + 外骨骼遥操控制程序</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO 同构遥操套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_039.webp" width="1355"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">主从同构方案</span>
+</div>
+<h4 id="sec-8">OpenArmX PRO 同构遥操方案</h4>
+<p>同时包含主动端与从动端双臂系统，更适合标准化主从遥操和结构化动作采集。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">主动端 + 从动端</span>
+<span class="pd-chip">同构控制主机</span>
+</div>
+<ul class="pd-list">
+<li>双侧双臂机器人：单臂 7DOF + 夹爪 / 遥操杆</li>
+<li>电源与通讯：48V/20A 电源适配器 + CANFD 通讯盒 + 航空包装箱</li>
+<li>主机预部署：MoveIt2 + 同构遥操程序</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-9">Ultra 方案</h3>
+<p>围绕 VLA 的数采、训练、推理完整链路设计，在遥操方案之外补齐视觉组件和高算力控制器。</p>
+<div class="pd-grid">
+<article class="pd-card" id="ultra-vr-vla">
+<div class="pd-media">
+<img alt="OpenArmX Ultra VR 遥操 VLA 套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_037.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">VR + VLA 工作流</span>
+</div>
+<h4 id="sec-10">OpenArmX Ultra VR 遥操 VLA 方案</h4>
+<p>在 VR 遥操基础上加入多视角视觉与高算力控制器，适合直接开展 VLA 数据闭环。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">D435 + D405 x2</span>
+<span class="pd-chip">VLA 高算力主机</span>
+</div>
+<ul class="pd-list">
+<li>基础硬件 + Pico4 Ultra 一体机</li>
+<li>头部视觉 D435 + 腕部视觉 D405 x2，含视觉夹具组件</li>
+<li>高速 USB 扩展坞，支持 OpenArmX-LerobotVLA 数采 / 训练 / 推理流程</li>
+</ul>
+</div>
+</article>
+<article class="pd-card" id="ultra-exo-vla">
+<div class="pd-media">
+<img alt="OpenArmX Ultra 外骨骼遥操 VLA 套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_042.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">外骨骼 + VLA 工作流</span>
+</div>
+<h4 id="sec-11">OpenArmX Ultra 外骨骼遥操 VLA 方案</h4>
+<p>以外骨骼遥操作为高精度输入侧，配合视觉与算力栈完成训练和推理环节的衔接。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">外骨骼设备</span>
+<span class="pd-chip">ACT 推理支持</span>
+</div>
+<ul class="pd-list">
+<li>基础硬件 + 外骨骼遥操设备</li>
+<li>头部视觉 D435 + 腕部视觉 D405 x2，含视觉夹具组件</li>
+<li>控制主机：AMD 锐龙 9 Pro / 16GB / 1TB，部署 OpenArmX-LerobotVLA 流程</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX Ultra 同构遥操 VLA 套件" decoding="async" height="1033" loading="lazy" src="../_assets/img_040.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">同构 + VLA 工作流</span>
+</div>
+<h4 id="sec-12">OpenArmX Ultra 同构遥操 VLA 方案</h4>
+<p>以主从同构遥操为输入链路，叠加多视角视觉和高算力主机，适合做高一致性的结构化采集与 VLA 训练闭环。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">主动端 + 从动端</span>
+<span class="pd-chip">D435 + D405 x2</span>
+</div>
+<ul class="pd-list">
+<li>基础硬件：OpenArmX 主动端 + 从动端双臂系统</li>
+<li>视觉组件：头部视觉 D435 + 腕部视觉 D405 x2，含视觉夹具组件</li>
+<li>控制主机：AMD 锐龙 9 Pro / 16GB / 1TB，支持 OpenArmX-LerobotVLA 数采 / 训练 / 推理流程</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-13">OpenFlex 整机方案</h3>
+<p>面向移动操作、全身遥操与具身智能数据闭环场景，整合移动底盘、升降机构、双臂、视觉和算力平台，适合直接作为完整机器人系统交付。</p>
+<div class="pd-grid">
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenFlex 整机方案" decoding="async" height="1691" loading="lazy" src="../_assets/img_038.jpg" width="1280"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">Standard</span>
+<span class="pd-kicker">移动操作整机</span>
+</div>
+<h4 id="sec-14">OpenFlex 整机方案</h4>
+<p>提供可移动双臂操作平台，集成升降机构、头部视觉与 VR 全身遥操能力，适合移动操作演示、VR 数采与一体化部署。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">27 个关节空间自由度</span>
+<span class="pd-chip">10 寸屏幕</span>
+<span class="pd-chip">锐龙 7 Pro / 16G / 512G</span>
+</div>
+<ul class="pd-list">
+<li>整机结构：头部关节 x2 + 双臂关节 x16 + 升降 x1 + 四轮四转底盘 x8，整机高度约 1700mm，重量约 120kg</li>
+<li>运动能力：单臂额定负载约 5kg，峰值负载约 12kg，单臂臂展 714mm；升降有效行程约 700mm，垂直负载 50kg</li>
+<li>传感器与控制：头部 RGB-D 视觉 RealSense D435，预部署 VR teleoperation 系统，实现全身遥操作</li>
+<li>主机与续航：锐龙 7 Pro / 16G / 512GB 控制器，可支持 VR 遥操数采；48V 30Ah x2 超大容量锂电池续航</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenFlex Ultra 整机方案" decoding="async" height="1691" loading="lazy" src="../_assets/img_038.jpg" width="1280"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">移动操作 + VLA 工作流</span>
+</div>
+<h4 id="sec-15">OpenFlex Ultra 整机方案</h4>
+<p>在 OpenFlex 移动操作平台上补齐多视角视觉与高算力外置算力包，支持从 VR 全身遥操到 VLA 数采、训练、推理的完整闭环。</p>
+<div class="pd-chip-row">
+<span class="pd-chip">D435 + D405 x2 + MID360</span>
+<span class="pd-chip">锐龙 9 Pro + RTX 3090</span>
+<span class="pd-chip">Pi0 / Pi0.5 / X-VLA</span>
+</div>
+<ul class="pd-list">
+<li>整机结构：27 个关节空间自由度，单臂额定负载约 5kg、峰值负载约 12kg，整机高度约 1700mm，重量约 120kg</li>
+<li>视觉配置：头部 RGB-D 视觉 RealSense D435，腕部 RGB-D 视觉 RealSense D405 x2，底盘 RGB-D 视觉 RealSense D435，底盘 3D 激光雷达 Livox MID360</li>
+<li>算力与软件：预部署 VR teleoperation 系统与 OpenFlex-Lerobot VLA 数采、训练、推理全流程系统</li>
+<li>高算力扩展：锐龙 9 Pro / 16G / 1TB + RTX 3090 外置算力包，并提供客户部署 Pi0、Pi0.5、X-VLA 大模型的技术支持</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+</div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#sec-1">OpenArmX 与 OpenFlex 整机方案</a><a class="h3" href="#sec-2">OpenArmX 双臂整机方案</a><a class="h3" href="#sec-3">基础套件</a><a class="h4" href="#sec-4">OpenArmX 基础套件</a><a class="h3" href="#sec-5">PRO 方案</a><a class="h4" href="#sec-6">OpenArmX PRO VR 遥操方案</a><a class="h4" href="#sec-7">OpenArmX PRO 外骨骼遥操方案</a><a class="h4" href="#sec-8">OpenArmX PRO 同构遥操方案</a><a class="h3" href="#sec-9">Ultra 方案</a><a class="h4" href="#sec-10">OpenArmX Ultra VR 遥操 VLA 方案</a><a class="h4" href="#sec-11">OpenArmX Ultra 外骨骼遥操 VLA 方案</a><a class="h4" href="#sec-12">OpenArmX Ultra 同构遥操 VLA 方案</a><a class="h3" href="#sec-13">OpenFlex 整机方案</a><a class="h4" href="#sec-14">OpenFlex 整机方案</a><a class="h4" href="#sec-15">OpenFlex Ultra 整机方案</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

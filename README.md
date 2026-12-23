@@ -14,7 +14,7 @@
 | **Developer Documentation (English · V6.1 Rolling)** | https://openarmx.github.io/en/ |
 | **Robotics & Physical AI Fundamentals Course (Chinese)** | https://openarmx.github.io/course/ |
 | **Robotics & Physical AI Fundamentals Course (English)** | https://openarmx.github.io/en/course/ |
-| **Legacy Documentation (V6.0)** | http://docs.openarmx.com/en/ |
+| **Legacy Documentation (V6.0 · Chinese / English)** | https://openarmx.github.io/v6.0/ · https://openarmx.github.io/v6.0/en/ |
 
 ## Looking for OpenArmX Robot Source Code?
 

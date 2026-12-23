@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Exoskeleton Teleoperation Data Collection · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../../vla/data/exoskeleton.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">V6.0 Docs</a><a href="../../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../../vla/data/exoskeleton.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">Home</a></li>
+<li><a href="../../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../../hardware/specs.html">Specifications</a></li>
+<li><a href="../../hardware/motors.html">Motors</a></li>
+<li><a href="../../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../../software/overview.html">Software Overview</a></li>
+<li><a href="../../software/environment.html">Environment Setup</a></li>
+<li><a href="../../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../../software/scripts/can.html">CAN</a></li>
+<li><a href="../../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details open><summary>VLA</summary><ul>
+<li><a href="../overview.html">VLA Overview</a></li>
+<li><a href="../environment.html">Environment Setup</a></li>
+<li><details open><summary>Data Collection</summary><ul>
+<li><a href="vr.html">VR</a></li>
+<li><a href="homologous.html">Homologous</a></li>
+<li><a class="current" href="exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../train/model-download.html">Model Download</a></li>
+<li><a href="../train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../../products/overview.html">Product Overview</a></li>
+<li><a href="../../products/packages.html">System Packages</a></li>
+<li><a href="../../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">Partner Users</a></li>
+<li><a href="../../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">V6.0 Docs</a>
+      <span>/</span>VLA<span>/</span>Data Collection
+      <span>/</span>Exoskeleton Teleoperation Data Collection
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="exoskeleton-teleoperation-data-collection">Exoskeleton Teleoperation Data Collection<a class="headerlink" href="#exoskeleton-teleoperation-data-collection" title="Permanent link">¶</a></h1>
+<blockquote>
+<p>This page corresponds to the LeRobot data collection workflow for OpenArmX + Qnbot exoskeleton.</p>
+</blockquote>
+<hr/>
+<h2 id="hardware-checklist">🧩 Hardware Checklist<a class="headerlink" href="#hardware-checklist" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Quantity</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Device">OpenArmX bimanual robot (follower side)</td>
+<td data-label="Quantity">1 unit</td>
+<td data-label="Description">Execution side, receives teleoperation commands</td>
+</tr>
+<tr>
+<td data-label="Device">Qnbot exoskeleton</td>
+<td data-label="Quantity">1 set</td>
+<td data-label="Description">Operation side, worn by the operator</td>
+</tr>
+<tr>
+<td data-label="Device">RealSense D405</td>
+<td data-label="Quantity">2 units</td>
+<td data-label="Description">Left/right wrist cameras</td>
+</tr>
+<tr>
+<td data-label="Device">RealSense D435</td>
+<td data-label="Quantity">1 unit</td>
+<td data-label="Description">Head camera</td>
+</tr>
+<tr>
+<td data-label="Device">USB 3.0 high-speed hub (&gt;=3 ports)</td>
+<td data-label="Quantity">1 unit</td>
+<td data-label="Description">Ensures camera bandwidth</td>
+</tr>
+<tr>
+<td data-label="Device">Collection host (industrial PC)</td>
+<td data-label="Quantity">1 unit</td>
+<td data-label="Description">Robot + camera side</td>
+</tr>
+<tr>
+<td data-label="Device">Gigabit router + gigabit Ethernet cable</td>
+<td data-label="Quantity">1 each</td>
+<td data-label="Description">Dual-host communication (optional for single-host setup)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>If you use a local server for training, you can also receive data directly on that server. You only need both hosts to be on the same Wi-Fi network.</p>
+</blockquote>
+<hr/>
+<h2 id="safety-checks-before-collection">⚠️ Safety Checks Before Collection<a class="headerlink" href="#safety-checks-before-collection" title="Permanent link">¶</a></h2>
+<ul>
+<li>Before starting the bimanual robot, confirm the CAN board is started (blue light solid on; green light usually means not started)</li>
+<li>After startup, the CAN board blue light may blink (data is being transmitted), which is normal</li>
+<li>Gently move the robot arm to confirm motor resistance is present (enable succeeded)</li>
+<li>Keep away from flammable, explosive, and corrosive hazardous materials</li>
+<li>Keep a safe distance from the robot during collection</li>
+</ul>
+<hr/>
+<h2 id="1-start-exoskeleton-teleoperation">1. Start Exoskeleton Teleoperation<a class="headerlink" href="#1-start-exoskeleton-teleoperation" title="Permanent link">¶</a></h2>
+<h3 id="start-can">Start CAN<a class="headerlink" href="#start-can" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight" data-language="text"><pre><span></span><code>python3<span class="w"> </span>/home/openarmx/openarmx_ws/src/openarmx_motor_manager/scripts/en_all_can.py
+</code></pre></div>
+Note: There are multiple ways to start CAN. You can also start it via the upper-level software or manually from the command line.<p></p>
+<h3 id="terminal-1-start-websocket-teleoperation-service">Terminal 1: Start WebSocket teleoperation service<a class="headerlink" href="#terminal-1-start-websocket-teleoperation-service" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_exo<span class="w"> </span>websocket_teleoperator.launch.py
+</code></pre></div>
+<h3 id="terminal-2-connect-exoskeleton-qnbot-hmi">Terminal 2: Connect exoskeleton (Qnbot HMI)<a class="headerlink" href="#terminal-2-connect-exoskeleton-qnbot-hmi" title="Permanent link">¶</a></h3>
+<p>Wear the exoskeleton, push up the switches on both sides of the two handles, then double-click to open the control software:</p>
+<div class="highlight" data-language="text"><pre><span></span><code>/home/openarmx/Qnbot HMI Control-1.2.2.AppImage
+</code></pre></div>
+<p>Operate in the following order:</p>
+<ol>
+<li>Click "Exoskeleton Device"</li>
+<li>Click "Add Exoskeleton Device"</li>
+<li>Click "Create Connection"</li>
+<li>Click the small gear icon, copy and paste <code>ws://localhost:19091</code></li>
+<li>Click "Add Forwarding Target"</li>
+<li>Copy and paste <code>ws://localhost:19091</code> again</li>
+<li>Click "Add Configuration"</li>
+</ol>
+<p>At this point, you can see data being forwarded in <strong>Terminal 1</strong>.
+<strong>Note:</strong> If the switches on both sides of the handles are not pushed up, warnings will be sent and no data will be sent.</p>
+<h3 id="terminal-3-start-exoskeleton-retargeting-node">Terminal 3: Start exoskeleton retargeting node<a class="headerlink" href="#terminal-3-start-exoskeleton-retargeting-node" title="Permanent link">¶</a></h3>
+<p>Map exoskeleton data to the OpenArmX robot joint space:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_exo<span class="w"> </span>exo_retargeting.launch.py<span class="w"> </span>robot_type:<span class="o">=</span>OpenArmX
+</code></pre></div>
+<h3 id="terminal-4-start-follower-side-robot">Terminal 4: Start follower-side robot<a class="headerlink" href="#terminal-4-start-follower-side-robot" title="Permanent link">¶</a></h3>
+<blockquote>
+<p>💡 <strong>First-time recommendation</strong>: Start in simulation mode first. Wear the exoskeleton and move your arms, compare whether the initial joint positions in Rviz match the real robot, then switch to real hardware after confirmation.</p>
+</blockquote>
+<p>Simulation mode (for first-time verification):</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>Real hardware mode:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>robot_controller:<span class="o">=</span>forward_position_controller
+</code></pre></div>
+<h3 id="terminal-5-start-ros2-bridge-control">Terminal 5: Start ROS2 bridge control<a class="headerlink" href="#terminal-5-start-ros2-bridge-control" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_exo<span class="w"> </span>exoskeleton_bridge.launch.py<span class="w"> </span>gripper_scaling_factor:<span class="o">=</span><span class="m">0</span>.05
+</code></pre></div>
+<hr/>
+<h2 id="2-data-collection">2. Data Collection<a class="headerlink" href="#2-data-collection" title="Permanent link">¶</a></h2>
+<h3 id="terminal-6-start-publishing-three-cameras">Terminal 6: Start publishing three cameras<a class="headerlink" href="#terminal-6-start-publishing-three-cameras" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+<span class="nv">W</span><span class="o">=</span><span class="m">424</span><span class="p">;</span><span class="w"> </span><span class="nv">H</span><span class="o">=</span><span class="m">240</span><span class="p">;</span><span class="w"> </span><span class="nv">FPS</span><span class="o">=</span><span class="m">30</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_lerobot<span class="w"> </span>camera_publisher.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>width:<span class="o">=</span><span class="nv">$W</span><span class="w"> </span>height:<span class="o">=</span><span class="nv">$H</span><span class="w"> </span>fps:<span class="o">=</span><span class="nv">$FPS</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam_left_serial:<span class="o">=</span>左手序列号<span class="w"> </span>cam_left_type:<span class="o">=</span>D405<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam_right_serial:<span class="o">=</span>右手序列号<span class="w"> </span>cam_right_type:<span class="o">=</span>D405<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam_head_serial:<span class="o">=</span>头部序列号<span class="w"> </span>cam_head_type:<span class="o">=</span>D435
+</code></pre></div>
+<blockquote>
+<p>Query camera serial numbers (output is ordered as left, center, right; use the <code>Serial Number</code> field, do not use <code>Asic Serial Number</code>):</p>
+</blockquote>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>D405</th>
+<th>D435</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="D405"><img alt="D405" decoding="async" height="388" loading="lazy" src="../../../_assets/img_003.png" width="649"/></td>
+<td data-label="D435"><img alt="D435" decoding="async" height="404" loading="lazy" src="../../../_assets/img_004.webp" width="1038"/></td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code>rs-enumerate-devices<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Serial Number"</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> <code>width</code>/<code>height</code>/<code>fps</code> must be exactly the same as the later LeRobot collection command.</p>
+</blockquote>
+<h3 id="check-camera-feeds-optional">Check camera feeds (optional)<a class="headerlink" href="#check-camera-feeds-optional" title="Permanent link">¶</a></h3>
+<p>Open another terminal, verify the three image streams are normal, then close it:</p>
+<div class="highlight" data-language="text"><pre><span></span><code>rqt
+</code></pre></div>
+<div class="highlight" data-language="text"><pre><span></span><code>Plugins -&gt; Visualization -&gt; Image View -&gt; Add three camera topics
+</code></pre></div>
+<h3 id="terminal-7-start-lerobot-collection">Terminal 7: Start LeRobot collection<a class="headerlink" href="#terminal-7-start-lerobot-collection" title="Permanent link">¶</a></h3>
+<p>Enter the LeRobot environment first, then run the recording command:</p>
+<ul>
+<li><code>W/H/FPS</code> configures camera resolution and frame rate during collection (for example, <code>W=640; H=480; FPS=30</code>).</li>
+<li><code>W/H/FPS</code> here must be exactly the same as <code>width/height/fps</code> in <code>camera_publisher.launch.py</code>.</li>
+<li>After changing W/H/FPS in the camera publisher node, also change W/H/FPS in the data collection command to match; otherwise, camera format mismatch will cause errors.</li>
+</ul>
+<blockquote>
+<p><span style="background:#FFEBEE;color:#B71C1C;padding:2px 6px;border-radius:4px;"><b>🚨 Key constraint: <code>collection W/H/FPS</code> = <code>camera publish width/height/fps</code>.</b></span>
+Default save path: <code>~/.cache/huggingface/lerobot/local</code></p>
+<p>If batch collection fails, delete the folder with the same name under <code>local</code> and rerun collection. If you do not delete it, an error will occur and collection will fail.</p>
+</blockquote>
+<p>General template:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>lerobot-env<span class="w">  </span><span class="c1"># Enter lerobot environment</span>
+<span class="nv">W</span><span class="o">=</span><span class="m">424</span><span class="p">;</span><span class="w"> </span><span class="nv">H</span><span class="o">=</span><span class="m">240</span><span class="p">;</span><span class="w"> </span><span class="nv">FPS</span><span class="o">=</span><span class="m">15</span>
+<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>lerobot-record<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--robot.type<span class="o">=</span>openarmx_follower_ros2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--robot.cameras<span class="o">=</span><span class="s2">"{cam_left: {type: ros2, image_topic: /cam_left/color/image, depth_topic: /cam_left/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}, cam_right: {type: ros2, image_topic: /cam_right/color/image, depth_topic: /cam_right/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}, cam_head: {type: ros2, image_topic: /cam_head/color/image, depth_topic: /cam_head/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--teleop.type<span class="o">=</span>openarmx_leader_ros2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.repo_id<span class="o">=</span>local/你的数据名称<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.single_task<span class="o">=</span><span class="s2">"你执行的任务描述"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.num_episodes<span class="o">=</span>采集的总组数<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.episode_time_s<span class="o">=</span>每组时长秒数<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.reset_time_s<span class="o">=</span>组间重置时长秒数<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--display_data<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>lerobot-env
+<span class="nv">W</span><span class="o">=</span><span class="m">424</span><span class="p">;</span><span class="w"> </span><span class="nv">H</span><span class="o">=</span><span class="m">240</span><span class="p">;</span><span class="w"> </span><span class="nv">FPS</span><span class="o">=</span><span class="m">15</span>
+<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>lerobot-record<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--robot.type<span class="o">=</span>openarmx_follower_ros2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--robot.cameras<span class="o">=</span><span class="s2">"{cam_left: {type: ros2, image_topic: /cam_left/color/image, depth_topic: /cam_left/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}, cam_right: {type: ros2, image_topic: /cam_right/color/image, depth_topic: /cam_right/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}, cam_head: {type: ros2, image_topic: /cam_head/color/image, depth_topic: /cam_head/depth/image, use_depth: true, width: </span><span class="nv">$W</span><span class="s2">, height: </span><span class="nv">$H</span><span class="s2">, fps: </span><span class="nv">$FPS</span><span class="s2">}}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--teleop.type<span class="o">=</span>openarmx_leader_ros2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.repo_id<span class="o">=</span>local/wgg_100<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.single_task<span class="o">=</span><span class="s2">"up_box"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.num_episodes<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.episode_time_s<span class="o">=</span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.reset_time_s<span class="o">=</span><span class="m">6</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataset.push_to_hub<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--display_data<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<hr/>
+<h2 id="collection-shortcuts">⌨️ Collection Shortcuts<a class="headerlink" href="#collection-shortcuts" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Key"><code>→</code> Right Arrow</td>
+<td data-label="Action">End and save current episode</td>
+</tr>
+<tr>
+<td data-label="Key"><code>←</code> Left Arrow</td>
+<td data-label="Action">Discard current episode and re-record</td>
+</tr>
+<tr>
+<td data-label="Key"><code>Esc</code></td>
+<td data-label="Action">Stop recording and exit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: The example shows a 60-second single-episode duration. If you complete the task within 60 seconds, press <code>→</code> Right Arrow to save data; if you do not press it, data is auto-saved after 60 seconds. If collection is wrong, you can press <code>←</code> Left Arrow to discard the current wrong data, but you must discard before 60 seconds; otherwise, wrong data will be auto-saved. Also, collection cannot be paused during the collection stage. If the dataset is large, alternating operators is recommended.</p>
+<hr/>
+<h2 id="common-parameter-descriptions">🔍 Common Parameter Descriptions<a class="headerlink" href="#common-parameter-descriptions" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Parameter"><code>--dataset.repo_id</code></td>
+<td data-label="Description">Dataset name, e.g. <code>local/wgg_100</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.single_task</code></td>
+<td data-label="Description">Task description text</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.num_episodes</code></td>
+<td data-label="Description">Total number of episodes</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.episode_time_s</code></td>
+<td data-label="Description">Max duration per episode (seconds)</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.reset_time_s</code></td>
+<td data-label="Description">Scene reset duration between episodes (seconds)</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--display_data</code></td>
+<td data-label="Description">Whether to enable visualization/debug display</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.root</code></td>
+<td data-label="Description">Custom dataset save directory</td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>--dataset.vcodec</code></td>
+<td data-label="Description">Video codec, options: <code>h264</code>, <code>hevc</code>, <code>libsvtav1</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="camera-parameter-reference">📷 Camera Parameter Reference<a class="headerlink" href="#camera-parameter-reference" title="Permanent link">¶</a></h2>
+<h3 id="available-resolution-frame-rate-combinations">Available Resolution / Frame Rate Combinations<a class="headerlink" href="#available-resolution-frame-rate-combinations" title="Permanent link">¶</a></h3>
+<h3 id="intel-realsense-d405">Intel RealSense D405<a class="headerlink" href="#intel-realsense-d405" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resolution</th>
+<th>Supported FPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Resolution">1280 × 720</td>
+<td data-label="Supported FPS">5, 15, 30</td>
+</tr>
+<tr>
+<td data-label="Resolution">848 × 480</td>
+<td data-label="Supported FPS">5, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">640 × 480</td>
+<td data-label="Supported FPS">5, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">640 × 360</td>
+<td data-label="Supported FPS">5, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">480 × 270</td>
+<td data-label="Supported FPS">5, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">424 × 240</td>
+<td data-label="Supported FPS">5, 15, 30, 60, 90</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="intel-realsense-d435-d435i">Intel RealSense D435 / D435i<a class="headerlink" href="#intel-realsense-d435-d435i" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resolution</th>
+<th>Supported FPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Resolution">1920 × 1080</td>
+<td data-label="Supported FPS">6, 15, 30</td>
+</tr>
+<tr>
+<td data-label="Resolution">1280 × 720</td>
+<td data-label="Supported FPS">6, 15, 30</td>
+</tr>
+<tr>
+<td data-label="Resolution">848 × 480</td>
+<td data-label="Supported FPS">6, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">640 × 480</td>
+<td data-label="Supported FPS">6, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">640 × 360</td>
+<td data-label="Supported FPS">6, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">480 × 270</td>
+<td data-label="Supported FPS">6, 15, 30, 60, 90</td>
+</tr>
+<tr>
+<td data-label="Resolution">424 × 240</td>
+<td data-label="Supported FPS">6, 15, 30, 60, 90</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>With the standard industrial PC + standard expansion hub, the stable upper limit for three cameras is <code>640×480 @ 30fps</code>. The default recommendation is <code>424×240 @ 15fps</code> for lower bandwidth usage and better stability.</p>
+</blockquote>
+<h3 id="color-parameter-adjustment">Color Parameter Adjustment<a class="headerlink" href="#color-parameter-adjustment" title="Permanent link">¶</a></h3>
+<p>You can append the following parameters when launching <code>camera_publisher.launch.py</code> (<code>*</code> replaced with <code>cam_left</code> / <code>cam_right</code> / <code>cam_head</code>):</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+<th>Range / Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_auto_exposure</code></td>
+<td data-label="Description">Auto exposure</td>
+<td data-label="Range / Values"><code>true</code> / <code>false</code> / <code>unset</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_exposure</code></td>
+<td data-label="Description">Manual exposure</td>
+<td data-label="Range / Values"><code>1..10000</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_gain</code></td>
+<td data-label="Description">Manual gain</td>
+<td data-label="Range / Values"><code>0..128</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_auto_white_balance</code></td>
+<td data-label="Description">Auto white balance</td>
+<td data-label="Range / Values"><code>true</code> / <code>false</code> / <code>unset</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_white_balance</code></td>
+<td data-label="Description">Manual white balance</td>
+<td data-label="Range / Values"><code>2800..6500</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_brightness</code></td>
+<td data-label="Description">Brightness</td>
+<td data-label="Range / Values"><code>-64..64</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_contrast</code></td>
+<td data-label="Description">Contrast</td>
+<td data-label="Range / Values"><code>0..100</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_saturation</code></td>
+<td data-label="Description">Saturation</td>
+<td data-label="Range / Values"><code>0..100</code></td>
+</tr>
+<tr>
+<td data-label="Parameter"><code>cam_*_color_sharpness</code></td>
+<td data-label="Description">Sharpness</td>
+<td data-label="Range / Values"><code>0..100</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>If only <code>cam_*_color_exposure</code> or <code>cam_*_color_gain</code> is provided, launch will automatically add <code>cam_*_color_auto_exposure:=false</code>; if only <code>cam_*_color_white_balance</code> is provided, it will automatically add <code>cam_*_color_auto_white_balance:=false</code>.</p>
+</blockquote>
+<hr/>
+<h2 id="practical-recommendations">🧠 Practical Recommendations<a class="headerlink" href="#practical-recommendations" title="Permanent link">¶</a></h2>
+<ul>
+<li>First validate the full pipeline with a small batch (10-20 episodes), then run long-duration collection</li>
+<li>Camera <code>width</code>/<code>height</code>/<code>fps</code> must be exactly consistent across collection, training, and inference</li>
+<li>Keep camera exposure and camera placement consistent to reduce training distribution drift</li>
+<li>Create a separate <code>repo_id</code> for each task to simplify later training and reproduction</li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#hardware-checklist">🧩 Hardware Checklist</a><a class="h2" href="#safety-checks-before-collection">⚠️ Safety Checks Before Collection</a><a class="h2" href="#1-start-exoskeleton-teleoperation">1. Start Exoskeleton Teleoperation</a><a class="h3" href="#start-can">Start CAN</a><a class="h3" href="#terminal-1-start-websocket-teleoperation-service">Terminal 1: Start WebSocket teleoperation service</a><a class="h3" href="#terminal-2-connect-exoskeleton-qnbot-hmi">Terminal 2: Connect exoskeleton (Qnbot HMI)</a><a class="h3" href="#terminal-3-start-exoskeleton-retargeting-node">Terminal 3: Start exoskeleton retargeting node</a><a class="h3" href="#terminal-4-start-follower-side-robot">Terminal 4: Start follower-side robot</a><a class="h3" href="#terminal-5-start-ros2-bridge-control">Terminal 5: Start ROS2 bridge control</a><a class="h2" href="#2-data-collection">2. Data Collection</a><a class="h3" href="#terminal-6-start-publishing-three-cameras">Terminal 6: Start publishing three cameras</a><a class="h3" href="#check-camera-feeds-optional">Check camera feeds (optional)</a><a class="h3" href="#terminal-7-start-lerobot-collection">Terminal 7: Start LeRobot collection</a><a class="h2" href="#collection-shortcuts">⌨️ Collection Shortcuts</a><a class="h2" href="#common-parameter-descriptions">🔍 Common Parameter Descriptions</a><a class="h2" href="#camera-parameter-reference">📷 Camera Parameter Reference</a><a class="h3" href="#available-resolution-frame-rate-combinations">Available Resolution / Frame Rate Combinations</a><a class="h3" href="#intel-realsense-d405">Intel RealSense D405</a><a class="h3" href="#intel-realsense-d435-d435i">Intel RealSense D435 / D435i</a><a class="h3" href="#color-parameter-adjustment">Color Parameter Adjustment</a><a class="h2" href="#practical-recommendations">🧠 Practical Recommendations</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

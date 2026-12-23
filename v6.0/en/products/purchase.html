@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Purchase Channels · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../products/purchase.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../products/purchase.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../software/overview.html">Software Overview</a></li>
+<li><a href="../software/environment.html">Environment Setup</a></li>
+<li><a href="../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details open><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="overview.html">Product Overview</a></li>
+<li><a href="packages.html">System Packages</a></li>
+<li><a href="controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="partners.html">Partner Users</a></li>
+<li><a class="current" href="purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>Products & Purchase
+      <span>/</span>Purchase Channels
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="purchase-channels">Purchase Channels<a class="headerlink" href="#purchase-channels" title="Permanent link">¶</a></h1>
+<p>To ensure valid warranty and technical support, please purchase OpenArmX products through the official channels below.</p>
+<style>
+.purchase-panel {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  margin: 10px 0 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.purchase-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+.purchase-panel h3 {
+  margin: 0 0 8px;
+}
+.purchase-badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 136, 229, 0.22);
+  background: rgba(30, 136, 229, 0.08);
+  margin-bottom: 10px;
+}
+.purchase-panel img {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  margin: 6px 0 10px;
+}
+.purchase-panel ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.reseller-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+.official-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+.official-mark {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+.official-meta h3 {
+  margin: 0 0 4px;
+}
+.official-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.reseller-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 6px;
+}
+.reseller-meta h3 {
+  margin: 0 0 4px;
+}
+.reseller-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.reseller-stars {
+  margin-top: 4px;
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+.reseller-intro {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+  border: 1px solid rgba(30, 136, 229, 0.15);
+  color: #1e293b;
+  line-height: 1.75;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.product-card {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0;
+}
+.product-card-link {
+  display: block;
+  border-radius: 10px;
+}
+.product-card p {
+  margin: 10px 4px 4px;
+  font-size: 13px;
+  color: #334155;
+  font-weight: 600;
+}
+.reseller-content {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+.reseller-block {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 12px;
+}
+.channel-group {
+  margin: 0 0 12px;
+}
+.channel-group-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #0f172a;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.channel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.channel-btn {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(30, 136, 229, 0.22);
+  background: #fff;
+  color: #1e3a8a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.channel-btn:hover {
+  background: #eaf2ff;
+  border-color: rgba(30, 136, 229, 0.4);
+  transform: translateY(-1px);
+}
+.support-mail {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(15, 23, 42, 0.16);
+  background: #fff;
+  font-size: 13px;
+  color: #334155;
+}
+.official-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.official-list li {
+  margin: 6px 0;
+  color: #334155;
+}
+.coming-soon-card {
+  border: 1px dashed rgba(30, 136, 229, 0.35);
+  background: linear-gradient(135deg, #f8fbff 0%, #f1f7ff 100%);
+}
+.coming-soon-visual {
+  width: 100%;
+  height: 160px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e3a8a;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 136, 229, 0.08),
+    rgba(30, 136, 229, 0.08) 12px,
+    rgba(30, 136, 229, 0.03) 12px,
+    rgba(30, 136, 229, 0.03) 24px
+  );
+}
+@media (max-width: 820px) {
+  .reseller-content {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<div class="purchase-panel">
+<div class="purchase-badge">Official Direct</div>
+<div class="official-header">
+<img alt="OpenArmX Official Logo" class="official-mark" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/>
+<div class="official-meta">
+<h3 id="sec-1">Chengdu Changshu Robotics Co., Ltd. (Official)</h3>
+<p>Official direct channel | Factory delivery and technical support</p>
+</div>
+</div>
+<div class="reseller-intro">
+    The official direct channel provides a complete procurement and delivery workflow, including product consultation, configuration confirmation, formal quotation, contract signing, invoicing, after-sales maintenance, and technical support.
+  </div>
+<div class="reseller-content">
+<div class="reseller-block">
+<p class="channel-group-title">Popular Configurations</p>
+<div class="product-grid">
+<div class="product-card">
+<a class="product-card-link" href="packages.html#ultra-vr-vla">
+<img alt="OpenArmX Ultra VR Teleoperation VLA Configuration" decoding="async" height="1033" loading="lazy" src="../../_assets/img_037.webp" width="1606"/>
+</a>
+<p>OpenArmX Ultra VR Teleoperation VLA Configuration</p>
+</div>
+<div class="product-card">
+<a class="product-card-link" href="packages.html#ultra-exo-vla">
+<img alt="OpenArmX Ultra Exoskeleton Teleoperation VLA Configuration" decoding="async" height="1033" loading="lazy" src="../../_assets/img_042.webp" width="1606"/>
+</a>
+<p>OpenArmX Ultra Exoskeleton Teleoperation VLA Configuration</p>
+</div>
+</div>
+</div>
+<div class="reseller-block">
+<div class="channel-group">
+<p class="channel-group-title">Official Entry</p>
+<div class="channel-buttons">
+<a class="channel-btn" href="https://openarmx.com/">Visit Official Website</a>
+<a class="channel-btn" href="../../index.html">Visit Documentation</a>
+<a class="channel-btn" href="packages.html">View Popular Configuration Details</a>
+</div>
+</div>
+<p class="channel-group-title">Contact and Service Scope</p>
+<ul class="official-list">
+<li>Contact: <code>+86-17746530375</code></li>
+<li>Email: <code>wangxunyue1@163.com</code> / <code>openarmrobot@gmail.com</code></li>
+<li>Service: Official quotation, contracts, invoices, after-sales, and technical support</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="purchase-panel">
+<div class="purchase-badge">Official Authorized Reseller</div>
+<div class="reseller-header">
+<img alt="Huixinghai Technology (Tianjin) Co., Ltd. Logo" class="reseller-logo" decoding="async" height="120" loading="lazy" src="../../_assets/img_046.jpg" width="200"/>
+<div class="reseller-meta">
+<h3 id="sec-2">Huixinghai Technology (Tianjin) Co., Ltd.</h3>
+<p>Location: Tianjin, China</p>
+<div class="reseller-stars">★★★★★</div>
+</div>
+</div>
+<div class="reseller-intro">
+    The Agility A2 series is a high-performance dual-arm robotics solution built on the OpenArmX platform for embodied AI, teleoperation, and advanced robotics research. It supports dual-arm research platforms, homologous teleoperation systems, and ExoArm-7 integrated teleoperation kits for data collection and robot learning workflows.
+  </div>
+<div class="reseller-content">
+<div class="reseller-block">
+<p class="channel-group-title">Popular Configurations</p>
+<div class="product-grid">
+<div class="product-card">
+<a class="product-card-link" href="https://store.foxtech.com/agility-a2-vr-teleoperation-dual-arm-robot-system-embodied-ai-vla-based-learning/">
+<img alt="VR Teleoperation Kit" decoding="async" height="600" loading="lazy" src="../../_assets/img_044.webp" width="600"/>
+</a>
+<p>VR Teleoperation Kit</p>
+</div>
+<div class="product-card">
+<a class="product-card-link" href="https://store.foxtech.com/agility-a2-exoarm-7-bimanual-teleoperation-kit-for-vla-data-collection-robot-learning/">
+<img alt="Exoskeleton Teleoperation Kit" decoding="async" height="800" loading="lazy" src="../../_assets/img_045.jpg" width="800"/>
+</a>
+<p>Exoskeleton Teleoperation Kit</p>
+</div>
+</div>
+</div>
+<div class="reseller-block">
+<div class="channel-group">
+<p class="channel-group-title">Domestic Purchase Entry (Mainland China)</p>
+<div class="channel-buttons">
+<a class="channel-btn" href="https://taikerobot.taobao.com/">Buy from Taobao Official Store</a>
+</div>
+</div>
+<div class="channel-group">
+<p class="channel-group-title">International Purchase Entry (Overseas)</p>
+<div class="channel-buttons">
+<a class="channel-btn" href="https://foxtech.com/Agility-A2-robotic-arm">Foxtech Online Store</a>
+<a class="channel-btn" href="https://www.foxtechrobotics.com/agility-a2-robotic-arm-series.html">Foxtech Robotics Website</a>
+<a class="channel-btn" href="https://www.alibaba.com/product-detail/Foxtech-Agility-A2-OpenArm-14-DOF_1601655739576.html">Alibaba Global Listing</a>
+</div>
+</div>
+<p class="support-mail">Overseas email support: <code>support1@foxtechrobot.com</code> / <code>support@foxtechrobot.com</code></p>
+</div>
+</div>
+</div>
+<h2 id="all-official-authorized-resellers">All Official Authorized Resellers<a class="headerlink" href="#all-official-authorized-resellers" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reseller</th>
+<th>Coverage</th>
+<th>Contact</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Reseller">Huixinghai Technology (Tianjin) Co., Ltd.</td>
+<td data-label="Coverage">China + Overseas</td>
+<td data-label="Contact">Taobao + foxtech websites + Alibaba + Email support</td>
+<td data-label="Status">Officially Authorized</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="purchase-notes">Purchase Notes<a class="headerlink" href="#purchase-notes" title="Permanent link">¶</a></h2>
+<ol>
+<li>Please place orders through the official direct channel or the authorized resellers listed on this page.</li>
+<li>Before ordering, confirm product model, configuration list, lead time, and after-sales terms.</li>
+<li>If a seller is not listed on this page, contact the official team first to verify authorization.</li>
+<li>The official team reserves the right to update the authorized reseller list.</li>
+</ol>
+<h2 id="authorization-verification">Authorization Verification<a class="headerlink" href="#authorization-verification" title="Permanent link">¶</a></h2>
+<p>To verify whether a seller is officially authorized, contact our team and provide the seller's name and contact details.</p>
+<h2 id="apply-to-become-an-official-reseller">Apply to Become an Official Reseller<a class="headerlink" href="#apply-to-become-an-official-reseller" title="Permanent link">¶</a></h2>
+<p>Teams with capabilities in robotics sales, delivery, or technical services are welcome to apply as official resellers.<br/>
+To apply, please contact our official team:</p>
+<ul>
+<li>Contact: <code>+86-17746530375</code></li>
+<li>Email: <code>wangxunyue1@163.com</code> / <code>openarmrobot@gmail.com</code></li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h3" href="#sec-1">Chengdu Changshu Robotics Co., Ltd. (Official)</a><a class="h3" href="#sec-2">Huixinghai Technology (Tianjin) Co., Ltd.</a><a class="h2" href="#all-official-authorized-resellers">All Official Authorized Resellers</a><a class="h2" href="#purchase-notes">Purchase Notes</a><a class="h2" href="#authorization-verification">Authorization Verification</a><a class="h2" href="#apply-to-become-an-official-reseller">Apply to Become an Official Reseller</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🎯 MoveIt Tutorial · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../../software/ros2/moveit.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">V6.0 Docs</a><a href="../../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../../software/ros2/moveit.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">Home</a></li>
+<li><a href="../../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../../hardware/specs.html">Specifications</a></li>
+<li><a href="../../hardware/motors.html">Motors</a></li>
+<li><a href="../../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="../overview.html">Software Overview</a></li>
+<li><a href="../environment.html">Environment Setup</a></li>
+<li><a href="../kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../api/communication.html">Basic Communication</a></li>
+<li><a href="../api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">Motor Management System</a></li>
+<li><details open><summary>ROS2</summary><ul>
+<li><a href="install.html">Install ROS2</a></li>
+<li><a class="current" href="moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA Overview</a></li>
+<li><a href="../../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../../products/overview.html">Product Overview</a></li>
+<li><a href="../../products/packages.html">System Packages</a></li>
+<li><a href="../../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">Partner Users</a></li>
+<li><a href="../../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ<span>/</span>ROS2
+      <span>/</span>🎯 MoveIt Tutorial
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="moveit-tutorial">🎯 MoveIt Tutorial<a class="headerlink" href="#moveit-tutorial" title="Permanent link">¶</a></h1>
+<p>MoveIt motion-planning tutorial covering simulation, real-robot use, gravity compensation, and MIT/CSP mode switching.</p>
+<hr/>
+<h2 id="prerequisites">📋 Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item">🔧 <strong>ROS2</strong></td>
+<td data-label="Requirement">Humble installed</td>
+</tr>
+<tr>
+<td data-label="Item">📁 <strong>Workspace</strong></td>
+<td data-label="Requirement"><code>openarmx_ws</code> built</td>
+</tr>
+<tr>
+<td data-label="Item">🤖 <strong>Hardware</strong></td>
+<td data-label="Requirement">Optional for simulation</td>
+</tr>
+</tbody>
+</table></div>
+<p>After installing or updating the source tree, build the packages used by the real-robot launch:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_gravity_comp<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx_bimanual_moveit_config
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</code></pre></div>
+<hr/>
+<h2 id="simulation-mode">Simulation Mode<a class="headerlink" href="#simulation-mode" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo_sim.launch.py
+</code></pre></div>
+<p>⏱️ Wait 3-5 seconds for RViz to open.</p>
+<p><img alt="RViz Startup" decoding="async" height="758" loading="lazy" src="../../../_assets/img_064.png" width="1381"/></p>
+<h3 id="example-operations">Example operations<a class="headerlink" href="#example-operations" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Hands_up</strong>: <code>Planning_Group = left_arm</code>, <code>Goal State = hands_up</code>, click <strong>Execute</strong></li>
+<li><strong>Open_gripper</strong>: <code>Planning_Group = left_gripper</code>, <code>Goal State = open</code>, click <strong>Execute</strong></li>
+<li><strong>Home</strong>: <code>Planning_Group = left_arm</code>, <code>Goal State = home</code>, click <strong>Execute</strong></li>
+</ul>
+<p><img alt="Simulation 1" decoding="async" height="1017" loading="lazy" src="../../../_assets/img_066.png" width="1838"/>
+<img alt="Simulation 2" decoding="async" height="1034" loading="lazy" src="../../../_assets/img_067.png" width="1906"/>
+<img alt="Simulation 3" decoding="async" height="1034" loading="lazy" src="../../../_assets/img_068.png" width="1906"/></p>
+<hr/>
+<h2 id="real-robot-mode">Real Robot Mode<a class="headerlink" href="#real-robot-mode" title="Permanent link">¶</a></h2>
+<p>🚨 Before motion:</p>
+<ul>
+<li>Emergency stop is reachable</li>
+<li>Workspace is clear</li>
+<li>Motor test is completed</li>
+</ul>
+<p>For real-robot MoveIt, the recommended default is <strong>MIT with gravity compensation</strong>. The gravity node computes posture-dependent feedforward torques and injects them through the effort controllers into the MIT control loop.</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p>Before launching, configure <code>can0</code> (right arm) and <code>can1</code> (left arm) at 1 Mbps, power the robot, and place every joint near its zero position (within 30°).</p>
+<h3 id="switching-between-mit-and-csp">Switching Between MIT and CSP<a class="headerlink" href="#switching-between-mit-and-csp" title="Permanent link">¶</a></h3>
+<p>Select the low-level mode with <code>control_mode</code>. Stop the current launch and restart it to switch modes; the mode is not changed dynamically at runtime.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Control method</th>
+<th>Advantages</th>
+<th>Limitations and guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mode"><code>mit</code> (recommended)</td>
+<td data-label="Control method">Motion-control frames containing position, velocity, KP, KD, and feedforward torque</td>
+<td data-label="Advantages">Supports torque feedforward and gravity compensation; compliant and suitable for MoveIt, force control, teleoperation, and teaching</td>
+<td data-label="Limitations and guidance">Requires sensible KP/KD tuning; without compensation, gravity can cause about 6° of steady-state error; poor tuning may cause jitter</td>
+</tr>
+<tr>
+<td data-label="Mode"><code>csp</code></td>
+<td data-label="Control method">CiA402 cyclic synchronous position mode; sends target positions</td>
+<td data-label="Advantages">Higher position stiffness/accuracy and a simple position interface</td>
+<td data-label="Limitations and guidance"><strong>Very low payload capability</strong>. Do not add an end-effector load; load or stall can cause over-current, overheating, and motor burn-out. The CSP path does not consume effort/<code>τ_ff</code>, so it does not provide the gravity-compensation behavior described here</td>
+</tr>
+</tbody>
+</table></div>
+<p>Switch to CSP for unloaded, low-speed, short-duration testing only:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>csp
+</code></pre></div>
+<p>Do not rely on <code>enable_forward_effort:=true</code> in CSP mode. Gravity compensation targets the MIT control path; CSP effort commands are not converted into motor feedforward torque. Use MIT when gravity compensation is required:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bimanual_moveit_config<span class="w"> </span>demo.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>enable_forward_effort:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<p><img alt="RViz Startup" decoding="async" height="758" loading="lazy" src="../../../_assets/img_064.png" width="1381"/>{ width="100%" }</p>
+<h3 id="first-motion">First motion<a class="headerlink" href="#first-motion" title="Permanent link">¶</a></h3>
+<ol>
+<li>Select <code>right_arm</code> or <code>left_arm</code> in <strong>Planning Group</strong>.</li>
+<li>Set goal:</li>
+<li>Beginner: click <strong>Select Random Valid Goal</strong></li>
+<li>Advanced: drag colored interactive marker in 3D view</li>
+<li>Click <strong>Plan</strong>, check trajectory, then click <strong>Execute</strong>.</li>
+</ol>
+<p><img alt="Planning Group" decoding="async" height="1080" loading="lazy" src="../../../_assets/img_021.webp" width="1920"/>
+<img alt="Select Random Valid Goal" decoding="async" height="1007" loading="lazy" src="../../../_assets/img_022.webp" width="1769"/>
+<img alt="Plan Execute" decoding="async" height="1080" loading="lazy" src="../../../_assets/img_020.webp" width="1920"/></p>
+<h3 id="common-operations">Common operations<a class="headerlink" href="#common-operations" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Operation">Adjust speed</td>
+<td data-label="Steps">Planning panel -&gt; Velocity Scaling Factor (0.1-0.3 suggested)</td>
+</tr>
+<tr>
+<td data-label="Operation">Move to home</td>
+<td data-label="Steps">Goal State -&gt; home -&gt; Update -&gt; Plan &amp; Execute</td>
+</tr>
+<tr>
+<td data-label="Operation">Manual control</td>
+<td data-label="Steps">Drag interactive marker in 3D view</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="verify-gravity-compensation">Verify Gravity Compensation<a class="headerlink" href="#verify-gravity-compensation" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>effort
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/left_forward_effort_controller/commands
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/right_forward_effort_controller/commands
+</code></pre></div>
+<p>The effort controllers should be <code>active</code>, and the command topics should publish posture-dependent feedforward torques. The default <code>g_scale</code> is <code>1.05</code> and can be adjusted at runtime:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/gravity_comp_node<span class="w"> </span>g_scale<span class="w"> </span><span class="m">1</span>.05
+</code></pre></div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#prerequisites">📋 Prerequisites</a><a class="h2" href="#simulation-mode">Simulation Mode</a><a class="h3" href="#example-operations">Example operations</a><a class="h2" href="#real-robot-mode">Real Robot Mode</a><a class="h3" href="#switching-between-mit-and-csp">Switching Between MIT and CSP</a><a class="h3" href="#first-motion">First motion</a><a class="h3" href="#common-operations">Common operations</a><a class="h3" href="#verify-gravity-compensation">Verify Gravity Compensation</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

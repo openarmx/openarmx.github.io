@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Hardware FAQ · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../faq/hardware.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../faq/hardware.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../software/overview.html">Software Overview</a></li>
+<li><a href="../software/environment.html">Environment Setup</a></li>
+<li><a href="../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details open><summary>FAQ</summary><ul>
+<li><a class="current" href="hardware.html">Hardware FAQ</a></li>
+<li><a href="software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../products/overview.html">Product Overview</a></li>
+<li><a href="../products/packages.html">System Packages</a></li>
+<li><a href="../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">Partner Users</a></li>
+<li><a href="../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>FAQ
+      <span>/</span>Hardware FAQ
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1>Hardware FAQ</h1>
+<h2 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">¶</a></h2>
+<p><a id="power-issue"></a></p>
+<h3 id="power-self-check">Power Self-Check<a class="headerlink" href="#power-self-check" title="Permanent link">¶</a></h3>
+<h4 id="1-current-is-zero">1. Current is zero<a class="headerlink" href="#1-current-is-zero" title="Permanent link">¶</a></h4>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<p><strong>Issue analysis:</strong> Under normal conditions, when power is connected and no operation is performed, current should be at least about 0.1 A, which is the minimum standby current for motors. If current is zero, wiring may be incorrect and no current flows in the circuit. Use the correct wiring layout as shown.</p>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<p><strong>Self-check:</strong> Use a multimeter to verify whether the power output is <strong>48V</strong>. Measure both output ports.</p>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<p><a id="can-issue"></a></p>
+<h3 id="can-cable-self-check">CAN Cable Self-Check<a class="headerlink" href="#can-cable-self-check" title="Permanent link">¶</a></h3>
+<h4 id="can-cable-open-circuit">CAN cable open circuit<a class="headerlink" href="#can-cable-open-circuit" title="Permanent link">¶</a></h4>
+<p>Use a multimeter continuity test as shown. If the meter does not beep, the <strong>CAN cable</strong> has an open circuit.</p>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<h4 id="can-cable-short-circuit">CAN cable short circuit<a class="headerlink" href="#can-cable-short-circuit" title="Permanent link">¶</a></h4>
+<p>Use a multimeter continuity test. If the meter beeps when connected between <strong>CAN H and L</strong>, the <strong>CAN cable</strong> is short-circuited.</p>
+<p>In most cases, whether the <strong>CAN cable</strong> is <strong>open</strong> or <strong>shorted</strong>, re-soldering can fix it.</p>
+<p><a id="pcb-issue"></a></p>
+<h3 id="backplane-self-check">Backplane Self-Check<a class="headerlink" href="#backplane-self-check" title="Permanent link">¶</a></h3>
+<p>A normal backplane is shown below. If any solder joints are missing, manually re-solder them.</p>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<p><a id="cable-issue"></a></p>
+<h3 id="cable-self-check">Cable Self-Check<a class="headerlink" href="#cable-self-check" title="Permanent link">¶</a></h3>
+<p>Use a multimeter to test cable continuity. Key points:</p>
+<ul>
+<li>⚡️ Check whether power cable is shorted or open -&gt; <a href="#can-issue">Go to CAN section</a></li>
+<li>⏏️ Check whether CAN cable is shorted or open -&gt; <a href="#can-issue">Go to CAN section</a></li>
+</ul>
+<h3 id="robot-arm">Robot Arm<a class="headerlink" href="#robot-arm" title="Permanent link">¶</a></h3>
+<h4 id="1-no-motors-are-detected-on-the-entire-arm">1. No motors are detected on the entire arm<a class="headerlink" href="#1-no-motors-are-detected-on-the-entire-arm" title="Permanent link">¶</a></h4>
+<p><strong>Issue analysis:</strong> Possible causes include:</p>
+<ol>
+<li>⚡️ Power issue</li>
+<li>⏏️ CAN cable issue</li>
+<li>🕹︎ Backplane issue</li>
+<li>⚟ Cable harness issue</li>
+</ol>
+<p>Start by excluding easy-to-check causes first:</p>
+<ul>
+<li>Check <strong>power</strong> -&gt; <a href="#power-issue">Go to Power section</a></li>
+<li>Check <strong>CAN cable</strong> -&gt; <a href="#can-issue">Go to CAN section</a></li>
+<li>Check <strong>backplane</strong> -&gt; <a href="#pcb-issue">Go to Backplane section</a></li>
+</ul>
+<p>If power, CAN cable, and backplane are all normal, continue with deeper checks:</p>
+<ol>
+<li>Disconnect <strong>all</strong> cables.</li>
+<li>Use isolated <strong>power</strong> and <strong>CAN</strong> to connect a single motor.</li>
+<li>Use <strong>check_motor_status</strong> script to read current motor status.</li>
+</ol>
+<p>Motor wiring method is shown below.</p>
+<p><img alt="OpenArmX Logo" decoding="async" height="1024" loading="lazy" src="../../_assets/img_019.png" width="1024"/></p>
+<p><strong>If script can read status:</strong></p>
+<ul>
+<li>✅ Motor is normal</li>
+<li>✅ Power is normal</li>
+<li>✅ CAN cable is normal</li>
+</ul>
+<p>Then the likely root cause is:</p>
+<ul>
+<li>❌ Cable harness issue</li>
+</ul>
+<p>For cable troubleshooting, see -&gt; <a href="#cable-issue">Go to Cable Issues</a></p>
+<p><strong>Note:</strong> A CAN short can disable communication on the whole arm because CAN is daisy-chained along the arm. A short on power lines can cause serious accidents (rare but critical).</p>
+<p><strong>If script cannot read status, continue testing:</strong></p>
+<ul>
+<li>⚙️ Test other motors and check if they can report status</li>
+</ul>
+<p>If other motors can report status:</p>
+<ul>
+<li>❌ This motor may be damaged.</li>
+</ul>
+<p>If other motors also cannot report status:</p>
+<ul>
+<li>❌ Likely still a power/CAN issue</li>
+<li>❌ If power/CAN were already excluded, software issues are also possible, such as missing PCAN driver</li>
+</ul>
+<h4 id="2-only-some-motors-are-not-detected">2. Only some motors are not detected<a class="headerlink" href="#2-only-some-motors-are-not-detected" title="Permanent link">¶</a></h4>
+<p>If only one or several motors have issues, then:</p>
+<ul>
+<li>✅ Power is likely normal</li>
+<li>✅ CAN backbone is likely mostly normal</li>
+</ul>
+<p>Possible causes:</p>
+<ul>
+<li>❌ Motor damage</li>
+<li>❌ Cable harness issue</li>
+</ul>
+<p>Use isolated <strong>power</strong> and <strong>CAN</strong> again to test suspect motors.</p>
+<p><strong>Note:</strong> Plugging/unplugging cables without cutting power may burn motor interfaces. Motors usually have two interfaces; try the other one for verification.</p>
+<p>If motor is normal, continue checking harness quality.</p>
+<p><strong>Note:</strong> For partial detection failure, a CAN open-circuit in a branch is likely. Power-line faults are less likely but should still be checked.</p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#faq">FAQ</a><a class="h3" href="#power-self-check">Power Self-Check</a><a class="h4" href="#1-current-is-zero">1. Current is zero</a><a class="h3" href="#can-cable-self-check">CAN Cable Self-Check</a><a class="h4" href="#can-cable-open-circuit">CAN cable open circuit</a><a class="h4" href="#can-cable-short-circuit">CAN cable short circuit</a><a class="h3" href="#backplane-self-check">Backplane Self-Check</a><a class="h3" href="#cable-self-check">Cable Self-Check</a><a class="h3" href="#robot-arm">Robot Arm</a><a class="h4" href="#1-no-motors-are-detected-on-the-entire-arm">1. No motors are detected on the entire arm</a><a class="h4" href="#2-only-some-motors-are-not-detected">2. Only some motors are not detected</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

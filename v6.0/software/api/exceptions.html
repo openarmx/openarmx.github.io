@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>异常处理 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/software/api/exceptions.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">V6.0 文档</a><a href="../../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../../en/software/api/exceptions.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">首页</a></li>
+<li><a href="../../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../../quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="../../ker/hardware.html">硬件介绍</a></li>
+<li><a href="../../ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="../../ker/teleop.html">遥操作教程</a></li>
+<li><a href="../../ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../../hardware/specs.html">规格</a></li>
+<li><a href="../../hardware/motors.html">电机</a></li>
+<li><a href="../../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details open><summary>软件</summary><ul>
+<li><a href="../overview.html">软件结构简介</a></li>
+<li><a href="../environment.html">环境配置</a></li>
+<li><a href="../kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">电机基础</a></li>
+<li><a href="../scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details open><summary>API</summary><ul>
+<li><a href="communication.html">基础通信</a></li>
+<li><a href="single-arm.html">单臂控制</a></li>
+<li><a href="dual-arm.html">双臂控制</a></li>
+<li><a class="current" href="exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../ros2/install.html">安装ROS2</a></li>
+<li><a href="../ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../../teleop/overview.html">摇操简介</a></li>
+<li><a href="../../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA简介</a></li>
+<li><a href="../../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">同构</a></li>
+<li><a href="../../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../../faq/hardware.html">硬件</a></li>
+<li><a href="../../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../../products/overview.html">产品概览</a></li>
+<li><a href="../../products/packages.html">整机方案</a></li>
+<li><a href="../../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">合作用户</a></li>
+<li><a href="../../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../index.html">V6.0 文档</a>
+      <span>/</span>软件<span>/</span>API
+      <span>/</span>异常处理
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="_1">异常处理<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h2 id="_2">异常类总览<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>所有异常继承自 <code>OpenArmXError</code>，便于统一捕获处理。</p>
+<div class="highlight" data-language="text"><pre><span></span><code>OpenArmXError
+├── CANError（CAN通信异常）
+│   ├── CANInitializationError
+│   ├── CANTimeoutError
+│   └── CANTransmissionError
+├── MotorError（电机异常）
+│   ├── MotorNotEnabledError
+│   ├── MotorFaultError
+│   ├── MotorTimeoutError
+│   └── MotorCalibrationError
+├── ConfigurationError（配置异常）
+│   ├── InvalidMotorIDError
+│   ├── InvalidModeError
+│   ├── InvalidParameterError
+│   └── ConfigFileError
+├── LimitExceededError（限制异常）
+│   ├── PositionLimitError
+│   ├── VelocityLimitError
+│   ├── TorqueLimitError
+│   ├── KpLimitError
+│   └── KdLimitError
+└── ConnectionError（连接异常）
+    └── ConnectionLostError
+</code></pre></div>
+<hr/>
+<h2 id="can">CAN通信异常<a class="headerlink" href="#can" title="Permanent link">¶</a></h2>
+<h3 id="caninitializationerror">CANInitializationError<a class="headerlink" href="#caninitializationerror" title="Permanent link">¶</a></h3>
+<p>CAN总线初始化失败。</p>
+<p><strong>抛出场景:</strong></p>
+<ul>
+<li>CAN接口不存在</li>
+<li>权限不足</li>
+<li>驱动未加载</li>
+<li>硬件故障</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can9'</span><span class="p">)</span>  <span class="c1"># can9不存在</span>
+<span class="k">except</span> <span class="n">CANInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CAN初始化失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="cantimeouterror">CANTimeoutError<a class="headerlink" href="#cantimeouterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">CANTimeoutError</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>CAN通信超时。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">超时的电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">超时时间（秒）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>抛出场景:</strong></p>
+<ul>
+<li>电机未连接或断电</li>
+<li>CAN总线故障</li>
+<li>电机ID配置错误</li>
+<li>网络拥堵</li>
+</ul>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">通信超时: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">timeout</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="cantransmissionerror">CANTransmissionError<a class="headerlink" href="#cantransmissionerror" title="Permanent link">¶</a></h3>
+<p>CAN消息发送失败。</p>
+<p><strong>抛出场景:</strong></p>
+<ul>
+<li>CAN总线错误</li>
+<li>总线关闭状态</li>
+<li>硬件故障</li>
+</ul>
+<hr/>
+<h2 id="_3">电机异常<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="motornotenablederror">MotorNotEnabledError<a class="headerlink" href="#motornotenablederror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">MotorNotEnabledError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+</code></pre></div>
+<p>电机未使能。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">未使能的电机ID</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># 在未使能的情况下尝试移动电机</span>
+<span class="n">arm</span><span class="o">.</span><span class="n">move_joint_position</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="c1"># 抛出 MotorNotEnabledError</span>
+</code></pre></div>
+<hr/>
+<h3 id="motorfaulterror">MotorFaultError<a class="headerlink" href="#motorfaulterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">MotorFaultError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">fault_code</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fault_description</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>电机故障。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">故障的电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>fault_code</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">故障代码（16进制）</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>fault_description</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">故障描述</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>故障类型:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>位</th>
+<th>故障类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="位">bit 0</td>
+<td data-label="故障类型">欠压故障</td>
+</tr>
+<tr>
+<td data-label="位">bit 1</td>
+<td data-label="故障类型">驱动故障</td>
+</tr>
+<tr>
+<td data-label="位">bit 2</td>
+<td data-label="故障类型">过温</td>
+</tr>
+<tr>
+<td data-label="位">bit 3</td>
+<td data-label="故障类型">磁编码故障</td>
+</tr>
+<tr>
+<td data-label="位">bit 4</td>
+<td data-label="故障类型">堵转过载故障</td>
+</tr>
+<tr>
+<td data-label="位">bit 5</td>
+<td data-label="故障类型">未标定</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="motortimeouterror">MotorTimeoutError<a class="headerlink" href="#motortimeouterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">MotorTimeoutError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>电机响应超时。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">超时的电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>command</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">超时的命令类型</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>timeout</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">超时时间（秒）</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="motorcalibrationerror">MotorCalibrationError<a class="headerlink" href="#motorcalibrationerror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">MotorCalibrationError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+</code></pre></div>
+<p>电机未标定。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">未标定的电机ID</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_4">配置异常<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h3 id="invalidmotoriderror">InvalidMotorIDError<a class="headerlink" href="#invalidmotoriderror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">InvalidMotorIDError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">valid_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+</code></pre></div>
+<p>无效的电机ID。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">无效的电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>valid_range</code></td>
+<td data-label="类型"><code>tuple</code></td>
+<td data-label="默认值"><code>(1, 8)</code></td>
+<td data-label="说明">有效范围</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># ID超出范围</span>
+<span class="k">except</span> <span class="n">InvalidMotorIDError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机ID错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h3 id="invalidmodeerror">InvalidModeError<a class="headerlink" href="#invalidmodeerror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">InvalidModeError</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">valid_modes</span><span class="o">=</span><span class="p">[</span><span class="s1">'mit'</span><span class="p">,</span> <span class="s1">'pp'</span><span class="p">,</span> <span class="s1">'speed'</span><span class="p">,</span> <span class="s1">'current'</span><span class="p">,</span> <span class="s1">'csp'</span><span class="p">])</span>
+</code></pre></div>
+<p>无效的控制模式。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>mode</code></td>
+<td data-label="类型"><code>str</code>/<code>int</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">无效的模式</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>valid_modes</code></td>
+<td data-label="类型"><code>list</code></td>
+<td data-label="默认值"><code>['mit', 'pp', 'speed', 'current', 'csp']</code></td>
+<td data-label="说明">有效模式列表</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="invalidparametererror">InvalidParameterError<a class="headerlink" href="#invalidparametererror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">InvalidParameterError</span><span class="p">(</span><span class="n">param_name</span><span class="p">,</span> <span class="n">param_value</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>无效的参数。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>param_name</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">参数名称</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>param_value</code></td>
+<td data-label="类型"><code>any</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">参数值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>reason</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">无效原因</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="configfileerror">ConfigFileError<a class="headerlink" href="#configfileerror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">ConfigFileError</span><span class="p">(</span><span class="n">config_file</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>配置文件错误。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>config_file</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值">-</td>
+<td data-label="说明">配置文件路径</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>reason</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">错误原因</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_5">限制异常<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="positionlimiterror">PositionLimitError<a class="headerlink" href="#positionlimiterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">PositionLimitError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">min_limit</span><span class="p">,</span> <span class="n">max_limit</span><span class="p">)</span>
+</code></pre></div>
+<p>位置超限。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>position</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">设置的位置值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>min_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最小限制</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>max_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最大限制</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="velocitylimiterror">VelocityLimitError<a class="headerlink" href="#velocitylimiterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">VelocityLimitError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">velocity</span><span class="p">,</span> <span class="n">min_limit</span><span class="p">,</span> <span class="n">max_limit</span><span class="p">)</span>
+</code></pre></div>
+<p>速度超限。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>velocity</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">设置的速度值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>min_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最小限制</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>max_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最大限制</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="torquelimiterror">TorqueLimitError<a class="headerlink" href="#torquelimiterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">TorqueLimitError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">torque</span><span class="p">,</span> <span class="n">min_limit</span><span class="p">,</span> <span class="n">max_limit</span><span class="p">)</span>
+</code></pre></div>
+<p>扭矩超限。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>torque</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">设置的扭矩值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>min_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最小限制</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>max_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最大限制</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="kplimiterror">KpLimitError<a class="headerlink" href="#kplimiterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">KpLimitError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">kp</span><span class="p">,</span> <span class="n">min_limit</span><span class="p">,</span> <span class="n">max_limit</span><span class="p">)</span>
+</code></pre></div>
+<p>KP增益超限。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kp</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">设置的KP值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>min_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最小限制</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>max_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最大限制</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="kdlimiterror">KdLimitError<a class="headerlink" href="#kdlimiterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">KdLimitError</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">kd</span><span class="p">,</span> <span class="n">min_limit</span><span class="p">,</span> <span class="n">max_limit</span><span class="p">)</span>
+</code></pre></div>
+<p>KD增益超限。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>motor_id</code></td>
+<td data-label="类型"><code>int</code></td>
+<td data-label="说明">电机ID</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>kd</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">设置的KD值</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>min_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最小限制</td>
+</tr>
+<tr>
+<td data-label="参数名"><code>max_limit</code></td>
+<td data-label="类型"><code>float</code></td>
+<td data-label="说明">最大限制</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_6">连接异常<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h3 id="connectionerror">ConnectionError<a class="headerlink" href="#connectionerror" title="Permanent link">¶</a></h3>
+<p>连接错误基类。</p>
+<p><strong>抛出场景:</strong></p>
+<ul>
+<li>与硬件的连接出现问题</li>
+</ul>
+<hr/>
+<h3 id="connectionlosterror">ConnectionLostError<a class="headerlink" href="#connectionlosterror" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="n">ConnectionLostError</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<p>连接丢失。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数名"><code>device</code></td>
+<td data-label="类型"><code>str</code></td>
+<td data-label="默认值"><code>None</code></td>
+<td data-label="说明">丢失连接的设备描述</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="_7">异常处理示例<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 1. 初始化机械臂</span>
+    <span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+
+    <span class="c1"># 2. 使能电机</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+
+    <span class="c1"># 3. 控制运动</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="c1"># 4. 状态查询</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="n">CANInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CAN初始化失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"请检查:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  1. CAN接口是否存在"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  2. 是否有sudo权限"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  3. CAN驱动是否已加载"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="n">MotorNotEnabledError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机未使能: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"请先调用 enable() 或 enable_all() 方法"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="n">InvalidMotorIDError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"无效的电机ID: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"有效范围: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">valid_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">valid_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="n">MotorFaultError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机故障: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">fault_code</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"故障代码: 0x</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">fault_code</span><span class="si">:</span><span class="s2">02X</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"通信超时: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"可能的原因:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  1. 电机电源未开"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  2. CAN线连接不良"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  3. 网络拥堵"</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"未知错误: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">finally</span><span class="p">:</span>
+    <span class="c1"># 确保连接关闭</span>
+    <span class="k">if</span> <span class="s1">'arm'</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+        <span class="n">arm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<hr/>
+<h2 id="_8">异常处理建议<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>从具体到一般</strong>: 先捕获具体异常，再捕获基类异常</li>
+<li><strong>资源清理</strong>: 在finally块中确保资源释放</li>
+<li><strong>错误恢复</strong>: 根据异常类型尝试恢复操作</li>
+<li><strong>日志记录</strong>: 记录异常信息便于调试</li>
+<li><strong>用户提示</strong>: 提供明确的错误解决建议</li>
+</ul>
+<hr/>
+<h2 id="_9">场景化异常处理示例<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h3 id="1">场景1：机械臂初始化<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CANInitializationError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">init_arm_safely</span><span class="p">(</span><span class="n">can_channel</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">max_retries</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""安全初始化机械臂，支持重试"""</span>
+    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_retries</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">arm</span> <span class="o">=</span> <span class="n">Arm</span><span class="p">(</span><span class="n">can_channel</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">side</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"机械臂初始化成功: </span><span class="si">{</span><span class="n">can_channel</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">arm</span>
+        <span class="k">except</span> <span class="n">CANInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"初始化失败 (尝试 </span><span class="si">{</span><span class="n">attempt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">max_retries</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="n">max_retries</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"检查CAN接口后重试..."</span><span class="p">)</span>
+                <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"初始化失败，请检查:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  1. CAN接口是否存在: ip link show"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  2. CAN接口是否启用: sudo ip link set can0 up type can bitrate 1000000"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  3. 是否有足够权限"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="c1"># 使用</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">init_arm_safely</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="c1"># 继续操作...</span>
+    <span class="k">pass</span>
+</code></pre></div>
+<h3 id="2">场景2：电机使能与故障检测<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MotorNotEnabledError</span><span class="p">,</span>
+    <span class="n">MotorFaultError</span><span class="p">,</span>
+    <span class="n">CANTimeoutError</span>
+<span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">enable_motors_with_check</span><span class="p">(</span><span class="n">arm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""使能电机并检测故障"""</span>
+    <span class="n">failed_motors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">fault_motors</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">motor_id</span> <span class="ow">in</span> <span class="n">arm</span><span class="o">.</span><span class="n">motor_ids</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">failed_motors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 使能失败"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># 检查电机状态</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">get_status</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">status</span> <span class="ow">and</span> <span class="n">status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'fault_status'</span><span class="p">)</span> <span class="o">!=</span> <span class="s1">'正常'</span><span class="p">:</span>
+                    <span class="n">fault_motors</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'fault_status'</span><span class="p">)))</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 存在故障 - </span><span class="si">{</span><span class="n">status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'fault_status'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 使能成功 ✓"</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">failed_motors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">motor_id</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 通信超时"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">MotorFaultError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">fault_motors</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">fault_description</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"电机</span><span class="si">{</span><span class="n">motor_id</span><span class="si">}</span><span class="s2">: 故障 - </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">fault_description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s1">'success'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed_motors</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">fault_motors</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s1">'failed'</span><span class="p">:</span> <span class="n">failed_motors</span><span class="p">,</span>
+        <span class="s1">'faults'</span><span class="p">:</span> <span class="n">fault_motors</span>
+    <span class="p">}</span>
+
+<span class="c1"># 使用</span>
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">enable_motors_with_check</span><span class="p">(</span><span class="n">arm</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="p">[</span><span class="s1">'success'</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"警告: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'failed'</span><span class="p">])</span><span class="si">}</span><span class="s2">个电机使能失败, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'faults'</span><span class="p">])</span><span class="si">}</span><span class="s2">个电机有故障"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="3">场景3：参数限制检查<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PositionLimitError</span><span class="p">,</span>
+    <span class="n">VelocityLimitError</span><span class="p">,</span>
+    <span class="n">TorqueLimitError</span><span class="p">,</span>
+    <span class="n">KpLimitError</span><span class="p">,</span>
+    <span class="n">KdLimitError</span>
+<span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">safe_move_joint</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""安全移动关节，自动处理限制异常"""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span>
+            <span class="n">motor_id</span><span class="o">=</span><span class="n">motor_id</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span>
+            <span class="n">kd</span><span class="o">=</span><span class="n">kd</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="k">except</span> <span class="n">PositionLimitError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"位置超限: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">position</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"允许范围: [</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">min_limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">max_limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">] rad"</span><span class="p">)</span>
+        <span class="c1"># 自动裁剪到安全范围</span>
+        <span class="n">safe_pos</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">min_limit</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">max_limit</span><span class="p">,</span> <span class="n">position</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"自动调整到: </span><span class="si">{</span><span class="n">safe_pos</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">safe_pos</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="n">kd</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="k">except</span> <span class="n">KpLimitError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"KP增益超限: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">kp</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"允许范围: [</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">min_limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">max_limit</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="n">safe_kp</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">min_limit</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">max_limit</span><span class="p">,</span> <span class="n">kp</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="n">safe_kp</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="n">kd</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="k">except</span> <span class="n">KdLimitError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"KD增益超限: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">kd</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">safe_kd</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">min_limit</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">max_limit</span><span class="p">,</span> <span class="n">kd</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="n">safe_kd</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="c1"># 使用</span>
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 即使参数超限也能安全执行</span>
+    <span class="n">safe_move_joint</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">motor_id</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10000.0</span><span class="p">)</span>  <span class="c1"># 会自动裁剪</span>
+</code></pre></div>
+<h3 id="4">场景4：双臂协调控制异常处理<a class="headerlink" href="#4" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CANInitializationError</span><span class="p">,</span>
+    <span class="n">CANTimeoutError</span><span class="p">,</span>
+    <span class="n">OpenArmXError</span>
+<span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">coordinated_move</span><span class="p">(</span><span class="n">robot</span><span class="p">,</span> <span class="n">left_positions</span><span class="p">,</span> <span class="n">right_positions</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""双臂协调运动，带异常恢复"""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span>
+            <span class="n">left_positions</span><span class="o">=</span><span class="n">left_positions</span><span class="p">,</span>
+            <span class="n">right_positions</span><span class="o">=</span><span class="n">right_positions</span><span class="p">,</span>
+            <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span>
+            <span class="n">kd</span><span class="o">=</span><span class="n">kd</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"通信超时: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># 尝试单独控制未超时的臂</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"尝试单独控制..."</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">'left'</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span><span class="n">right_positions</span><span class="o">=</span><span class="n">right_positions</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="n">kd</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"右臂控制成功，左臂通信异常"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">robot</span><span class="o">.</span><span class="n">move_joints_mit</span><span class="p">(</span><span class="n">left_positions</span><span class="o">=</span><span class="n">left_positions</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="n">kp</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="n">kd</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"左臂控制成功，右臂通信异常"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"双臂均无法控制"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">except</span> <span class="n">OpenArmXError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"控制异常: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># 紧急停止</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">robot</span><span class="o">.</span><span class="n">disable_all</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"已紧急停止所有电机"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+<span class="c1"># 使用</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="s1">'can1'</span><span class="p">)</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">robot</span><span class="o">.</span><span class="n">set_mode_all</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="n">coordinated_move</span><span class="p">(</span>
+        <span class="n">robot</span><span class="p">,</span>
+        <span class="n">left_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">right_positions</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="p">)</span>
+
+<span class="k">except</span> <span class="n">CANInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"机器人初始化失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s1">'robot'</span> <span class="ow">in</span> <span class="nb">locals</span><span class="p">():</span>
+        <span class="n">robot</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="5">场景5：异常日志记录<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenArmXError</span>
+
+<span class="c1"># 配置日志</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
+    <span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s1">'openarmx_</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S"</span><span class="p">)</span><span class="si">}</span><span class="s1">.log'</span><span class="p">,</span>
+    <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+    <span class="nb">format</span><span class="o">=</span><span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">'</span>
+<span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">logged_operation</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">operation_name</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""带日志的操作执行器"""</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"开始执行: </span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"执行成功: </span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">except</span> <span class="n">OpenArmXError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"执行失败: </span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"未知错误: </span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span>
+
+<span class="c1"># 使用</span>
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">logged_operation</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="s2">"使能所有电机"</span><span class="p">,</span> <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">)</span>
+    <span class="n">logged_operation</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="s2">"设置MIT模式"</span><span class="p">,</span> <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">,</span> <span class="s1">'mit'</span><span class="p">)</span>
+    <span class="n">logged_operation</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="s2">"移动电机5"</span><span class="p">,</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="6">场景6：重试机制<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="python"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">openarmx_arm_driver.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">CANTimeoutError</span><span class="p">,</span> <span class="n">OpenArmXError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">retry_on_timeout</span><span class="p">(</span><span class="n">max_retries</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""超时重试装饰器"""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">last_exception</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_retries</span><span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">CANTimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="n">last_exception</span> <span class="o">=</span> <span class="n">e</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"超时重试 (</span><span class="si">{</span><span class="n">attempt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">max_retries</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">last_exception</span>
+        <span class="k">return</span> <span class="n">wrapper</span>
+    <span class="k">return</span> <span class="n">decorator</span>
+
+<span class="c1"># 使用</span>
+<span class="nd">@retry_on_timeout</span><span class="p">(</span><span class="n">max_retries</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">reliable_move</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""可靠的移动操作"""</span>
+    <span class="k">return</span> <span class="n">arm</span><span class="o">.</span><span class="n">move_joint_mit</span><span class="p">(</span><span class="n">motor_id</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">kp</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Arm</span><span class="p">(</span><span class="s1">'can0'</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">'right'</span><span class="p">)</span> <span class="k">as</span> <span class="n">arm</span><span class="p">:</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">enable_all</span><span class="p">()</span>
+    <span class="n">arm</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="s1">'mit'</span><span class="p">)</span>
+
+    <span class="c1"># 自动重试</span>
+    <span class="n">reliable_move</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="_10">异常速查表<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>异常类</th>
+<th>常见原因</th>
+<th>处理建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="异常类"><code>CANInitializationError</code></td>
+<td data-label="常见原因">CAN接口不存在/未启用</td>
+<td data-label="处理建议">检查接口配置，使用password参数自动启用</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>CANTimeoutError</code></td>
+<td data-label="常见原因">电机断电/线缆故障</td>
+<td data-label="处理建议">检查电源和连接，增加timeout</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>CANTransmissionError</code></td>
+<td data-label="常见原因">CAN总线错误</td>
+<td data-label="处理建议">检查总线状态，重启接口</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>MotorNotEnabledError</code></td>
+<td data-label="常见原因">未调用enable</td>
+<td data-label="处理建议">先调用enable()或enable_all()</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>MotorFaultError</code></td>
+<td data-label="常见原因">电机硬件故障</td>
+<td data-label="处理建议">根据fault_code诊断，可能需要重启</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>MotorTimeoutError</code></td>
+<td data-label="常见原因">电机响应慢</td>
+<td data-label="处理建议">增加timeout，检查负载</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>MotorCalibrationError</code></td>
+<td data-label="常见原因">电机未标定</td>
+<td data-label="处理建议">执行标定流程</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>InvalidMotorIDError</code></td>
+<td data-label="常见原因">ID超出范围</td>
+<td data-label="处理建议">检查motor_ids配置</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>InvalidModeError</code></td>
+<td data-label="常见原因">模式名错误</td>
+<td data-label="处理建议">使用有效模式：mit/csp/pp/speed/current</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>PositionLimitError</code></td>
+<td data-label="常见原因">位置超限</td>
+<td data-label="处理建议">裁剪到有效范围</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>VelocityLimitError</code></td>
+<td data-label="常见原因">速度超限</td>
+<td data-label="处理建议">降低速度设置</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>TorqueLimitError</code></td>
+<td data-label="常见原因">扭矩超限</td>
+<td data-label="处理建议">降低扭矩设置</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>KpLimitError</code></td>
+<td data-label="常见原因">KP增益超限</td>
+<td data-label="处理建议">使用合理的KP值</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>KdLimitError</code></td>
+<td data-label="常见原因">KD增益超限</td>
+<td data-label="处理建议">使用合理的KD值</td>
+</tr>
+<tr>
+<td data-label="异常类"><code>ConnectionLostError</code></td>
+<td data-label="常见原因">连接断开</td>
+<td data-label="处理建议">重新初始化连接</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#_2">异常类总览</a><a class="h2" href="#can">CAN通信异常</a><a class="h3" href="#caninitializationerror">CANInitializationError</a><a class="h3" href="#cantimeouterror">CANTimeoutError</a><a class="h3" href="#cantransmissionerror">CANTransmissionError</a><a class="h2" href="#_3">电机异常</a><a class="h3" href="#motornotenablederror">MotorNotEnabledError</a><a class="h3" href="#motorfaulterror">MotorFaultError</a><a class="h3" href="#motortimeouterror">MotorTimeoutError</a><a class="h3" href="#motorcalibrationerror">MotorCalibrationError</a><a class="h2" href="#_4">配置异常</a><a class="h3" href="#invalidmotoriderror">InvalidMotorIDError</a><a class="h3" href="#invalidmodeerror">InvalidModeError</a><a class="h3" href="#invalidparametererror">InvalidParameterError</a><a class="h3" href="#configfileerror">ConfigFileError</a><a class="h2" href="#_5">限制异常</a><a class="h3" href="#positionlimiterror">PositionLimitError</a><a class="h3" href="#velocitylimiterror">VelocityLimitError</a><a class="h3" href="#torquelimiterror">TorqueLimitError</a><a class="h3" href="#kplimiterror">KpLimitError</a><a class="h3" href="#kdlimiterror">KdLimitError</a><a class="h2" href="#_6">连接异常</a><a class="h3" href="#connectionerror">ConnectionError</a><a class="h3" href="#connectionlosterror">ConnectionLostError</a><a class="h2" href="#_7">异常处理示例</a><a class="h2" href="#_8">异常处理建议</a><a class="h2" href="#_9">场景化异常处理示例</a><a class="h3" href="#1">场景1：机械臂初始化</a><a class="h3" href="#2">场景2：电机使能与故障检测</a><a class="h3" href="#3">场景3：参数限制检查</a><a class="h3" href="#4">场景4：双臂协调控制异常处理</a><a class="h3" href="#5">场景5：异常日志记录</a><a class="h3" href="#6">场景6：重试机制</a><a class="h2" href="#_10">异常速查表</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

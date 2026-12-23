@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>System Packages · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../products/packages.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../products/packages.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../software/overview.html">Software Overview</a></li>
+<li><a href="../software/environment.html">Environment Setup</a></li>
+<li><a href="../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details open><summary>Products &amp; Purchase</summary><ul>
+<li><details open><summary>Product Details</summary><ul>
+<li><a href="overview.html">Product Overview</a></li>
+<li><a class="current" href="packages.html">System Packages</a></li>
+<li><a href="controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="partners.html">Partner Users</a></li>
+<li><a href="purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>Products & Purchase<span>/</span>Product Details
+      <span>/</span>System Packages
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="system-packages">System Packages<a class="headerlink" href="#system-packages" title="Permanent link">¶</a></h1>
+<div class="product-page">
+<section class="pd-hero">
+<div class="pd-eyebrow">System Packages</div>
+<h2 id="sec-1">OpenArmX and OpenFlex System Packages</h2>
+<p>This page presents both the OpenArmX dual-arm lineup and the OpenFlex mobile manipulation lineup across different delivery levels, covering base control, teleoperation applications, and complete VLA-ready workflows for formal product selection.</p>
+<div class="pd-stat-row">
+<div class="pd-stat">
+<strong>OpenArmX Dual-Arm</strong>
+<span>Provides Basic, PRO, and Ultra system packages for fixed-platform bimanual workflows.</span>
+</div>
+<div class="pd-stat">
+<strong>OpenFlex Integrated Platform</strong>
+<span>Covers mobile base, lift, full-body teleoperation, and integrated mobile manipulation delivery.</span>
+</div>
+<div class="pd-stat">
+<strong>Ultra-Level Systems</strong>
+<span>Integrate vision, compute, and VLA workflow on either dual-arm or mobile manipulation platforms.</span>
+</div>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-2">OpenArmX Dual-Arm System Packages</h3>
+<p>Designed for fixed workcells, tabletop manipulation, teleoperation teaching, and VLA data collection, with a clear progression from the base dual-arm platform to a full VLA workflow stack.</p>
+</section>
+<section class="pd-section">
+<h3 id="sec-3">Basic Kit</h3>
+<p>The entry point of the lineup, combining the dual-arm robot, power, communication, and core control infrastructure.</p>
+<div class="pd-grid">
+<article class="pd-card featured">
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge basic">Basic</span>
+<span class="pd-kicker">Standard dual-arm platform</span>
+</div>
+<h4 id="sec-4">OpenArmX Basic Kit</h4>
+<p>OpenArmX dual-arm robot with 7DOF and gripper per arm, using RS04 x4, RS03 x4, and RS00 x8 motors. Rated payload is about 5kg per arm, nominal payload about 8kg, peak payload about 12kg, with 714mm reach per arm and total system weight around 25kg.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">7DOF + gripper</span>
+<span class="pd-chip">48V / 20A power</span>
+<span class="pd-chip">CANFD communication box</span>
+<span class="pd-chip">Flight case</span>
+</div>
+<ul class="pd-list">
+<li>Included: dual-arm robot + 48V/20A power adapter + CANFD communication box + flight case</li>
+<li>Controller hardware is available as an add-on based on teleoperation mode and deployment needs</li>
+<li>See Controllers &amp; Add-ons for controller and input-device differences</li>
+</ul>
+</div>
+<div class="pd-media">
+<img alt="OpenArmX Basic Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_041.png" width="712"/>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-5">PRO Configurations</h3>
+<p>Designed for different teleoperation methods, with the input device, controller, and deployment environment bundled into a cleaner delivery format.</p>
+<div class="pd-grid">
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO VR Teleoperation Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_036.webp" width="1344"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">Out-of-box teleoperation</span>
+</div>
+<h4 id="sec-6">OpenArmX PRO VR Teleoperation Configuration</h4>
+<p>Adds a VR device and controller on top of the base dual-arm platform, optimized for fast demos, immersive operation, and low-friction deployment.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Pico4 Ultra</span>
+<span class="pd-chip">VR controller PC</span>
+</div>
+<ul class="pd-list">
+<li>Base hardware: OpenArmX dual-arm robot + 48V/20A power + CANFD box + flight case</li>
+<li>Input device: Pico4 Ultra headset</li>
+<li>Preinstalled software: MoveIt2 + homologous teleoperation + VR teleoperation</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO Exoskeleton Teleoperation Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_043.webp" width="1435"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">High-fidelity motion mapping</span>
+</div>
+<h4 id="sec-7">OpenArmX PRO Exoskeleton Teleoperation Configuration</h4>
+<p>Adds an exoskeleton input device for use cases that need more precise motion reproduction and higher control fidelity.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Exoskeleton input</span>
+<span class="pd-chip">Exoskeleton controller PC</span>
+</div>
+<ul class="pd-list">
+<li>Base hardware: OpenArmX dual-arm robot + 48V/20A power + CANFD box + flight case</li>
+<li>Default controller: i7 8550U / 16G / 256G, upgradeable</li>
+<li>Preinstalled software: MoveIt2 + homologous teleoperation + exoskeleton teleoperation control</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX PRO Homologous Teleoperation Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_039.webp" width="1355"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">PRO</span>
+<span class="pd-kicker">Master-slave homologous setup</span>
+</div>
+<h4 id="sec-8">OpenArmX PRO Homologous Teleoperation Configuration</h4>
+<p>Includes both the master side and follower side dual-arm systems, better suited for structured teleoperation and repeatable data collection.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Master + follower</span>
+<span class="pd-chip">Homologous controller PC</span>
+</div>
+<ul class="pd-list">
+<li>Bimanual systems on both sides, with 7DOF and gripper / teleoperation handle per arm</li>
+<li>Power and communication: 48V/20A adapter + CANFD communication box + flight case</li>
+<li>Preinstalled software: MoveIt2 + homologous teleoperation</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-9">Ultra Configurations</h3>
+<p>Built around the full VLA workflow, adding vision modules and high-compute controllers on top of the teleoperation stack.</p>
+<div class="pd-grid">
+<article class="pd-card" id="ultra-vr-vla">
+<div class="pd-media">
+<img alt="OpenArmX Ultra VR Teleoperation VLA Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_037.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">VR + VLA workflow</span>
+</div>
+<h4 id="sec-10">OpenArmX Ultra VR Teleoperation VLA Configuration</h4>
+<p>Extends VR teleoperation with multi-view vision and a higher-compute controller, ready for an end-to-end VLA data loop.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">D435 + D405 x2</span>
+<span class="pd-chip">VLA compute host</span>
+</div>
+<ul class="pd-list">
+<li>Base hardware + Pico4 Ultra headset</li>
+<li>Head camera D435 + wrist cameras D405 x2, including mounting kit</li>
+<li>High-speed USB hub with OpenArmX-LerobotVLA collection, training, and inference workflow</li>
+</ul>
+</div>
+</article>
+<article class="pd-card" id="ultra-exo-vla">
+<div class="pd-media">
+<img alt="OpenArmX Ultra Exoskeleton Teleoperation VLA Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_042.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">Exoskeleton + VLA workflow</span>
+</div>
+<h4 id="sec-11">OpenArmX Ultra Exoskeleton Teleoperation VLA Configuration</h4>
+<p>Uses exoskeleton teleoperation as the precision input side, paired with vision and compute infrastructure for training and inference workflows.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Exoskeleton input</span>
+<span class="pd-chip">ACT inference ready</span>
+</div>
+<ul class="pd-list">
+<li>Base hardware + exoskeleton teleoperation device</li>
+<li>Head camera D435 + wrist cameras D405 x2, including mounting kit</li>
+<li>Controller: AMD Ryzen 9 Pro / 16GB / 1TB with OpenArmX-LerobotVLA workflow deployed</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenArmX Ultra Homologous Teleoperation VLA Kit" decoding="async" height="1033" loading="lazy" src="../../_assets/img_040.webp" width="1606"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">Homologous + VLA workflow</span>
+</div>
+<h4 id="sec-12">OpenArmX Ultra Homologous Teleoperation VLA Configuration</h4>
+<p>Uses master-slave homologous teleoperation as the input chain, combined with multi-view vision and a high-compute host for structured data collection and a tighter VLA training loop.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">Master + follower</span>
+<span class="pd-chip">D435 + D405 x2</span>
+</div>
+<ul class="pd-list">
+<li>Base hardware: OpenArmX master-side and follower-side dual-arm system</li>
+<li>Vision stack: head camera D435 + wrist cameras D405 x2, including mounting hardware</li>
+<li>Controller: AMD Ryzen 9 Pro / 16GB / 1TB with OpenArmX-LerobotVLA collection, training, and inference workflow</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section class="pd-section">
+<h3 id="sec-13">OpenFlex Integrated System Packages</h3>
+<p>Designed for mobile manipulation, full-body teleoperation, and embodied-AI data-loop scenarios, integrating a mobile base, lift mechanism, dual arms, vision stack, and compute platform into a complete robot delivery.</p>
+<div class="pd-grid">
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenFlex integrated configuration" decoding="async" height="1691" loading="lazy" src="../../_assets/img_038.jpg" width="1280"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge pro">Standard</span>
+<span class="pd-kicker">Mobile manipulation platform</span>
+</div>
+<h4 id="sec-14">OpenFlex Integrated Configuration</h4>
+<p>A mobile dual-arm manipulation platform with lift, head vision, and VR full-body teleoperation, suitable for mobile manipulation demos, VR data collection, and integrated deployment.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">27 kinematic DOFs</span>
+<span class="pd-chip">10-inch display</span>
+<span class="pd-chip">Ryzen 7 Pro / 16G / 512G</span>
+</div>
+<ul class="pd-list">
+<li>System structure: 2 head joints + 16 arm joints + 1 lift axis + 8 steering/drive DOFs on the four-wheel base, with overall height about 1700mm and total weight about 120kg</li>
+<li>Manipulation capability: rated payload about 5kg per arm, peak payload about 12kg, 714mm reach per arm; lift travel about 700mm with 50kg vertical load</li>
+<li>Sensors and control: head-mounted RealSense D435 RGB-D camera with VR teleoperation predeployed for full-body operation</li>
+<li>Controller and runtime: Ryzen 7 Pro / 16G / 512GB controller for VR teleoperation data collection, plus 48V 30Ah x2 high-capacity battery pack</li>
+</ul>
+</div>
+</article>
+<article class="pd-card">
+<div class="pd-media">
+<img alt="OpenFlex Ultra integrated configuration" decoding="async" height="1691" loading="lazy" src="../../_assets/img_038.jpg" width="1280"/>
+</div>
+<div class="pd-copy">
+<div class="pd-card-head">
+<span class="pd-badge ultra">Ultra</span>
+<span class="pd-kicker">Mobile manipulation + VLA workflow</span>
+</div>
+<h4 id="sec-15">OpenFlex Ultra Integrated Configuration</h4>
+<p>Extends the OpenFlex platform with multi-view vision and an external high-compute package, supporting the full loop from VR full-body teleoperation to VLA data collection, training, and inference.</p>
+<div class="pd-chip-row">
+<span class="pd-chip">D435 + D405 x2 + MID360</span>
+<span class="pd-chip">Ryzen 9 Pro + RTX 3090</span>
+<span class="pd-chip">Pi0 / Pi0.5 / X-VLA</span>
+</div>
+<ul class="pd-list">
+<li>System structure: 27 kinematic DOFs, rated payload about 5kg per arm, peak payload about 12kg, overall height about 1700mm, and total weight about 120kg</li>
+<li>Vision stack: head-mounted RealSense D435 RGB-D camera, wrist-mounted RealSense D405 RGB-D cameras x2, base-mounted RealSense D435 RGB-D camera, and Livox MID360 3D lidar</li>
+<li>Compute and software: VR teleoperation predeployed together with the full OpenFlex-Lerobot VLA workflow for data collection, training, and inference</li>
+<li>High-compute expansion: Ryzen 9 Pro / 16G / 1TB plus external RTX 3090 compute pack, with technical support for deploying Pi0, Pi0.5, and X-VLA models</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+</div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#sec-1">OpenArmX and OpenFlex System Packages</a><a class="h3" href="#sec-2">OpenArmX Dual-Arm System Packages</a><a class="h3" href="#sec-3">Basic Kit</a><a class="h4" href="#sec-4">OpenArmX Basic Kit</a><a class="h3" href="#sec-5">PRO Configurations</a><a class="h4" href="#sec-6">OpenArmX PRO VR Teleoperation Configuration</a><a class="h4" href="#sec-7">OpenArmX PRO Exoskeleton Teleoperation Configuration</a><a class="h4" href="#sec-8">OpenArmX PRO Homologous Teleoperation Configuration</a><a class="h3" href="#sec-9">Ultra Configurations</a><a class="h4" href="#sec-10">OpenArmX Ultra VR Teleoperation VLA Configuration</a><a class="h4" href="#sec-11">OpenArmX Ultra Exoskeleton Teleoperation VLA Configuration</a><a class="h4" href="#sec-12">OpenArmX Ultra Homologous Teleoperation VLA Configuration</a><a class="h3" href="#sec-13">OpenFlex Integrated System Packages</a><a class="h4" href="#sec-14">OpenFlex Integrated Configuration</a><a class="h4" href="#sec-15">OpenFlex Ultra Integrated Configuration</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

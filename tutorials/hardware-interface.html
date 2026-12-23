@@ -17,11 +17,11 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="../_static/tabs.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.11">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.12">
 
 <script defer src="../_static/tabs.js"></script>
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.11"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.12"></script>
 
 </head>
 <body class="reader ">
@@ -35,20 +35,24 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
     </button>
     <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
       <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
         <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">当前</span></span>
         <small>滚动更新版（当前默认）</small>
       </button>
-      <a role="menuitemradio" aria-checked="false" class="ver-item" href="http://docs.openarmx.com/">
-        <span class="ver-row"><strong>V6.0</strong><span class="ver-ext" aria-hidden="true">↗</span></span>
-        <small>历史版本文档（docs.openarmx.com）</small>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../v6.0/index.html">
+        <span class="ver-row"><strong>V6.0</strong></span>
+        <small>历史稳定版本文档</small>
       </a>
+      
     </div>
   </div>
   <nav aria-label="站点">
+    
     <a href="../index.html" aria-current="page">开发者文档</a>
     <a href="../course/index.html" >基础课程</a>
     <a href="https://github.com/openarmx">GitHub ↗</a>
+    
   </nav>
   <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
   <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
@@ -60,6 +64,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
     <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/tutorials/hardware-interface.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
     
     
     
@@ -81,14 +86,17 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 </ul>
 
     
+    
   </nav>
   <button class="scrim" aria-label="关闭目录" hidden></button>
   <main id="main">
+    
     <div id="rolling-banner" class="rolling-banner" role="status">
       <span class="rolling-dot" aria-hidden="true"></span>
       <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
       <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
     </div>
+    
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>

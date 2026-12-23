@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🖥️ KER Manager 上位机应用教程 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/ker/manager.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">V6.0 文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/ker/manager.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">首页</a></li>
+<li><a href="../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../quickstart.html">🚀 快速开始</a></li>
+<li><details open><summary>KER外骨骼</summary><ul>
+<li><a href="hardware.html">硬件介绍</a></li>
+<li><a class="current" href="manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="teleop.html">遥操作教程</a></li>
+<li><a href="config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../hardware/specs.html">规格</a></li>
+<li><a href="../hardware/motors.html">电机</a></li>
+<li><a href="../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details><summary>软件</summary><ul>
+<li><a href="../software/overview.html">软件结构简介</a></li>
+<li><a href="../software/environment.html">环境配置</a></li>
+<li><a href="../software/kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">电机基础</a></li>
+<li><a href="../software/scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">基础通信</a></li>
+<li><a href="../software/api/single-arm.html">单臂控制</a></li>
+<li><a href="../software/api/dual-arm.html">双臂控制</a></li>
+<li><a href="../software/api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">安装ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../teleop/overview.html">摇操简介</a></li>
+<li><a href="../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA简介</a></li>
+<li><a href="../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">同构</a></li>
+<li><a href="../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../faq/hardware.html">硬件</a></li>
+<li><a href="../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../products/overview.html">产品概览</a></li>
+<li><a href="../products/packages.html">整机方案</a></li>
+<li><a href="../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">合作用户</a></li>
+<li><a href="../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">V6.0 文档</a>
+      <span>/</span>KER外骨骼
+      <span>/</span>🖥️ KER Manager 上位机应用教程
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="ker-manager">🖥️ KER Manager 上位机应用教程<a class="headerlink" href="#ker-manager" title="Permanent link">¶</a></h1>
+<p>KER Manager 用于连接 KER M5 主控，完成 Wi‑Fi 配置、16 通道角度监控、零位标定、串口调试和固件烧录。Windows 和 Ubuntu 均可使用发布版安装包，无需在目标电脑配置 Python、PlatformIO 或 Arduino IDE。</p>
+<h2 id="_1">📦 下载与安装<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>KER Manager 提供安装包下载，不公开应用源码。可以下载本站提供的 1.0.0 版本，也可以前往 <a href="https://github.com/openarmx/openarmx_ker_manager/releases/latest">GitHub 下载最新版本</a>。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作系统</th>
+<th>1.0.0 安装包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="操作系统">Ubuntu（amd64）</td>
+<td data-label="1.0.0 安装包"><a href="http://docs.openarmx.com/files/ker-manager_1.0.0_amd64.deb">ker-manager_1.0.0_amd64.deb</a></td>
+</tr>
+<tr>
+<td data-label="操作系统">Windows</td>
+<td data-label="1.0.0 安装包"><a href="http://docs.openarmx.com/files/KER_Manager_Setup_1.0.0.exe">KER_Manager_Setup_1.0.0.exe</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ubuntu 下载完成后，在安装包所在目录执行：</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./ker-manager_1.0.0_amd64.deb
+</code></pre></div>
+<p>Windows 下载完成后，双击 <code>KER_Manager_Setup_1.0.0.exe</code>，按照安装向导完成安装。</p>
+<p>KER 的主控与编码器固件提供<a href="https://github.com/openarmx/openarmx_firmware_ker">公开源码</a>，下文中的“源码烧录”指编译并烧录固件。</p>
+<h2 id="_2">🔌 连接设备<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<ol>
+<li>使用 USB 线连接 KER M5 与电脑。</li>
+<li>启动 KER Manager，在串口列表中选择标记为 <strong>M5 正常模式</strong> 的端口。</li>
+<li>点击连接。程序以 <code>115200</code> 波特率打开 USB CDC，并自动请求固件、Wi‑Fi 和 TCP 状态。</li>
+<li>若没有端口，Linux 先确认用户属于 <code>dialout</code> 组，并重新插拔设备；也可检查 <code>/dev/ttyACM*</code>、<code>/dev/ttyUSB*</code> 和 <code>/dev/serial/by-id/</code>。</li>
+</ol>
+<p>连接成功后，状态卡片会显示固件版本、Wi‑Fi 状态、IP、RSSI 和数据通道。</p>
+<h2 id="wifi">📶 Wi‑Fi 配置和数据通道<a class="headerlink" href="#wifi" title="Permanent link">¶</a></h2>
+<p>在 <strong>WiFi 配置</strong> 页面：</p>
+<ol>
+<li>扫描附近网络，选择 SSID 并输入密码。</li>
+<li>保存配置后等待设备连接；如果失败，固件会回退到 USB。</li>
+<li>记录状态卡片中的 IPv4 地址。</li>
+<li>将数据传输方式切换为 Wi‑Fi；ROS 2 教程中使用该地址作为 <code>wifi_host</code>。</li>
+</ol>
+<p>KER 遥操作使用 UDP 端口 <code>19090</code>。电脑和 KER 必须在同一网络中；若局域网不提供 mDNS，不要使用 <code>openarm-ker.local</code>，直接填写 IPv4 地址。</p>
+<h2 id="_3">🎯 关节角度和零位标定<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>在 <strong>关节标定</strong> 页面可以实时查看右臂 <code>CH1–CH8</code>、左臂 <code>CH9–CH16</code> 的角度。</p>
+<p>标定前：</p>
+<ol>
+<li>停止真实机器人遥操作，把 KER 放在产品规定的标准中立姿态。</li>
+<li>确认 16 个通道没有通信错误，角度刷新稳定。</li>
+<li>选择全部通道或点选需要标定的通道，执行设置零位。</li>
+<li>重新移动各关节，确认回到中立姿态时角度接近零位。</li>
+</ol>
+<p>不要在机器人运动过程中标定，也不要把存在通信错误的通道强行写入零位。</p>
+<h2 id="_4">🧪 串口调试<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p><strong>Serial Debug</strong> 页面用于查看 M5 的 USB CDC 日志、清空日志和请求一次传感器数据，也可以发送重启请求。遇到无数据、Wi‑Fi 连接失败或传感器异常时，先保存日志，再检查连接状态和错误通道。</p>
+<h2 id="_5">💾 固件烧录<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="encoder">🔩 Encoder 烧录<a class="headerlink" href="#encoder" title="Permanent link">¶</a></h3>
+<p>Encoder 页面支持源码烧录或 HEX 直烧。UPDI 串口用于写入，RS485 串口用于扫描 ID 和读取角度，两者不是同一个接口。设备出厂通道对应 ID 1–16。</p>
+<p>HEX 直烧时：</p>
+<ol>
+<li>选择目标 Encoder ID 和对应 <code>firmware_IDxx.hex</code>。</li>
+<li>只有全新芯片或 Fuse/时钟异常时才勾选“写入标准 Fuse”。</li>
+<li>开始烧录，程序会擦除、写入并校验；锁定芯片会先执行解锁擦除。</li>
+<li>完成后进入 Encoder 测试，扫描 ID 1–16 并观察角度是否连续变化。</li>
+</ol>
+<h3 id="m5">🧠 M5 烧录<a class="headerlink" href="#m5" title="Permanent link">¶</a></h3>
+<p>M5 页面支持源码烧录或合并 BIN 直烧。直烧必须选择包含 bootloader、分区表和应用的合并固件（例如 <code>firmware_ker.bin</code>），普通 <code>firmware.bin</code> 不能从 <code>0x0</code> 写入。</p>
+<p>烧录后重新连接设备，并确认固件版本、USB 数据和 Wi‑Fi 状态正常。固件更新页可从 GitHub 或 Gitee 检查正式 Release；下载的固件会先校验 SHA256 和镜像结构，再替换本地版本。</p>
+<h2 id="_6">🎬 操作视频<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h3 id="m5-wifi">🧭 M5 烧录与 Wi‑Fi 连接<a class="headerlink" href="#m5-wifi" title="Permanent link">¶</a></h3>
+<video controls="" preload="metadata" width="100%"><source src="../_assets/vid_001.mp4" type="video/mp4"/>您的浏览器不支持 HTML5 视频。</video>
+<h3 id="_7">🎯 零位标定<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<video controls="" preload="metadata" width="100%"><source src="../_assets/vid_004.mp4" type="video/mp4"/>您的浏览器不支持 HTML5 视频。</video>
+<h3 id="encoder_1">🔩 Encoder 烧录<a class="headerlink" href="#encoder_1" title="Permanent link">¶</a></h3>
+<video controls="" preload="metadata" width="100%"><source src="../_assets/vid_002.mp4" type="video/mp4"/>您的浏览器不支持 HTML5 视频。</video>
+<h2 id="_8">❓ 常见问题<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="现象">找不到串口</td>
+<td data-label="处理">更换 USB 线/接口；Linux 检查 <code>dialout</code> 权限和 <code>brltty</code> 是否占用 CH340</td>
+</tr>
+<tr>
+<td data-label="现象">角度不刷新</td>
+<td data-label="处理">检查连接端口、M5 固件和 Encoder 测试串口</td>
+</tr>
+<tr>
+<td data-label="现象">Wi‑Fi 连接失败</td>
+<td data-label="处理">确认 SSID/密码、同网段和设备 IP；先用 USB 恢复配置</td>
+</tr>
+<tr>
+<td data-label="现象">烧录被拒绝</td>
+<td data-label="处理">检查是否误选普通应用 BIN；M5 必须使用合并镜像</td>
+</tr>
+<tr>
+<td data-label="现象">零位异常</td>
+<td data-label="处理">停止遥操作，在标准姿态重新标定并检查错误通道</td>
+</tr>
+</tbody>
+</table></div>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#_1">📦 下载与安装</a><a class="h2" href="#_2">🔌 连接设备</a><a class="h2" href="#wifi">📶 Wi‑Fi 配置和数据通道</a><a class="h2" href="#_3">🎯 关节角度和零位标定</a><a class="h2" href="#_4">🧪 串口调试</a><a class="h2" href="#_5">💾 固件烧录</a><a class="h3" href="#encoder">🔩 Encoder 烧录</a><a class="h3" href="#m5">🧠 M5 烧录</a><a class="h2" href="#_6">🎬 操作视频</a><a class="h3" href="#m5-wifi">🧭 M5 烧录与 Wi‑Fi 连接</a><a class="h3" href="#_7">🎯 零位标定</a><a class="h3" href="#encoder_1">🔩 Encoder 烧录</a><a class="h2" href="#_8">❓ 常见问题</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

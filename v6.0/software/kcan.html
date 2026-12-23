@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>安装KCAN驱动 · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">最新</span></span>
+        <small>最新滚动更新版</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">当前</span></span>
+        <small>历史稳定版本</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">V6.0 文档</a>
+    <a href="../../course/index.html">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/software/kcan.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">V6.0 文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/software/kcan.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">首页</a></li>
+<li><a href="../safety.html">⚠️ 安全声明</a></li>
+<li><a href="../quickstart.html">🚀 快速开始</a></li>
+<li><details><summary>KER外骨骼</summary><ul>
+<li><a href="../ker/hardware.html">硬件介绍</a></li>
+<li><a href="../ker/manager.html">KER Manager上位机应用教程</a></li>
+<li><a href="../ker/teleop.html">遥操作教程</a></li>
+<li><a href="../ker/config-adaptation.html">配置文件与第三方机器人适配</a></li>
+</ul></details></li>
+<li><details><summary>硬件</summary><ul>
+<li><a href="../hardware/specs.html">规格</a></li>
+<li><a href="../hardware/motors.html">电机</a></li>
+<li><a href="../hardware/grippers.html">夹爪</a></li>
+</ul></details></li>
+<li><details open><summary>软件</summary><ul>
+<li><a href="overview.html">软件结构简介</a></li>
+<li><a href="environment.html">环境配置</a></li>
+<li><a class="current" href="kcan.html">安装KCAN驱动</a></li>
+<li><details><summary>python 脚本</summary><ul>
+<li><a href="scripts/can.html">CAN</a></li>
+<li><a href="scripts/motor-basics.html">电机基础</a></li>
+<li><a href="scripts/motion-control.html">运动控制</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="api/communication.html">基础通信</a></li>
+<li><a href="api/single-arm.html">单臂控制</a></li>
+<li><a href="api/dual-arm.html">双臂控制</a></li>
+<li><a href="api/exceptions.html">异常类型</a></li>
+</ul></details></li>
+<li><a href="motor-manager.html">电机管理系统</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="ros2/install.html">安装ROS2</a></li>
+<li><a href="ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="teach.html">示教功能</a></li>
+</ul></details></li>
+<li><details><summary>遥操作</summary><ul>
+<li><a href="../teleop/overview.html">摇操简介</a></li>
+<li><a href="../teleop/homologous.html">同构遥操</a></li>
+<li><a href="../teleop/vr.html">VR遥操作</a></li>
+<li><a href="../teleop/exoskeleton.html">外骨骼遥操作</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA简介</a></li>
+<li><a href="../vla/environment.html">环境配置</a></li>
+<li><details><summary>采集数据</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">同构</a></li>
+<li><a href="../vla/data/exoskeleton.html">外骨骼</a></li>
+</ul></details></li>
+<li><details><summary>训练</summary><ul>
+<li><a href="../vla/train/model-download.html">模型下载</a></li>
+<li><a href="../vla/train/single-gpu.html">单卡训练</a></li>
+<li><a href="../vla/train/multi-gpu.html">多卡训练</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">推理</a></li>
+</ul></details></li>
+<li><details><summary>常见问题</summary><ul>
+<li><a href="../faq/hardware.html">硬件</a></li>
+<li><a href="../faq/software.html">软件</a></li>
+</ul></details></li>
+<li><details><summary>产品与购买</summary><ul>
+<li><details><summary>产品详情</summary><ul>
+<li><a href="../products/overview.html">产品概览</a></li>
+<li><a href="../products/packages.html">整机方案</a></li>
+<li><a href="../products/controllers.html">控制与扩展</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">合作用户</a></li>
+<li><a href="../products/purchase.html">购买渠道</a></li>
+</ul></details></li>
+<li><a href="../contact.html">联系我们</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 历史版本</strong>：您当前正在浏览 V6.0 归档文档。 <a href="../../index.html">切换至最新 V6.1（Rolling）文档 →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">V6.0 文档</a>
+      <span>/</span>软件
+      <span>/</span>安装KCAN驱动
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1>安装KCAN驱动</h1>
+<h2 id="kcan">安装 KCAN 驱动<a class="headerlink" href="#kcan" title="Permanent link">¶</a></h2>
+<h3 id="1-pcan">1. 卸载 PCAN 驱动（如未安装过，可跳过此步骤）<a class="headerlink" href="#1-pcan" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>peak-linux-driver-8.20.0<span class="w">   </span><span class="c1"># PCAN 驱动目录</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>-r<span class="w"> </span>pcan
+sudo<span class="w"> </span>make<span class="w"> </span>uninstall
+<span class="nb">cd</span>
+</code></pre></div>
+<h3 id="2-kcan">2. 安装 KCAN 依赖<a class="headerlink" href="#2-kcan" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>g++<span class="w"> </span>dkms<span class="w"> </span>wget<span class="w"> </span>unzip<span class="w"> </span>libpopt-dev<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span>
+</code></pre></div>
+<h3 id="3-gcc">3. 验证gcc版本（需与内核编译版本一致，查询方法如下）<a class="headerlink" href="#3-gcc" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight" data-language="text"><pre><span></span><code>cat<span class="w"> </span>/boot/config-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"gcc_version"</span>
+</code></pre></div>
+如果输出：CONFIG_GCC_VERSION=120300（表示需安装gcc-12）安装命令如下，如果不是则可跳过这步。<p></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gcc-12
+</code></pre></div>
+<h3 id="4-kcan">4. 下载 KCAN 驱动<a class="headerlink" href="#4-kcan" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 下载SDK（最新版本）</span>
+wget<span class="w"> </span>https://gitee.com/ChengDu-KunHong/KH-UCANFD_Linux_SDK/releases/download/v1.2.2/KH-UCANFD_Linux_SDK.zip
+
+<span class="c1"># 解压SDK</span>
+unzip<span class="w"> </span>KH-UCANFD_Linux_SDK.zip
+</code></pre></div>
+<h3 id="5-kcan">5 安装 KCAN 驱动<a class="headerlink" href="#5-kcan" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 进入SDK目录</span>
+<span class="nb">cd</span><span class="w"> </span>KH-UCANFD_LinuxSDK-v1.2.2/
+
+<span class="c1"># 查找并临时禁用这个选项</span>
+sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/-ftrivial-auto-var-init=zero//g'</span><span class="w"> </span>/usr/src/linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>/Makefile<span class="w"> </span>
+
+<span class="c1"># 附权</span>
+sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>./build.sh
+
+<span class="c1"># 重新编译</span>
+./build.sh
+</code></pre></div>
+<h3 id="6">6. 编译进入内核<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/usr/src/kcan-8.20.0/
+
+cat<span class="w"> </span><span class="s">&lt;&lt; 'EOF' | sudo tee /usr/src/kcan-8.20.0/dkms.conf</span>
+<span class="s">PACKAGE_NAME="kunhong-linux-driver"</span>
+<span class="s">PACKAGE_VERSION="8.20.0"</span>
+<span class="s">CLEAN="make clean"</span>
+<span class="s">MAKE[0]="sed -i 's/-ftrivial-auto-var-init=zero//g' /usr/src/linux-headers-${kernelver}/Makefile 2&gt;/dev/null || true; make DKMS_KERNEL_DIR=$kernel_source_dir MOD=MODVERSIONS PAR=NO_PARPORT_SUBSYSTEM USB=USB_SUPPORT PCI=PCI_SUPPORT PCIEC=PCIEC_SUPPORT ISA=ISA_SUPPORT DNG=NO_DONGLE_SUPPORT PCC=NO_PCCARD_SUPPORT NET=NETDEV_SUPPORT RT=NO_RT"</span>
+<span class="s">BUILT_MODULE_NAME[0]="kcan"</span>
+<span class="s">BUILT_MODULE_LOCATION[0]="."</span>
+<span class="s">DEST_MODULE_LOCATION[0]="/updates"</span>
+<span class="s">AUTOINSTALL="yes"</span>
+<span class="s">EOF</span>
+</code></pre></div>
+<h3 id="7-kcan">7. KCAN 驱动加载验证<a class="headerlink" href="#7-kcan" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 加载kcan驱动模块</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>kcan
+
+<span class="c1"># 验证驱动是否加载成功（输出含"kcan"即正常）</span>
+lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>kcan
+</code></pre></div>
+<img alt="KCAN 驱动加载验证" decoding="async" height="51" loading="lazy" src="../_assets/img_002.png" width="358"/><p></p>
+<p>重新拔插 CAN FD 设备后，执行以下命令确认设备被识别：</p>
+<p></p><div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 查看CAN接口信息（输出含"can0"、"can1"等接口即正常）</span>
+ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<img alt="KCAN 驱动加载验证" decoding="async" height="319" loading="lazy" src="../_assets/img_001.jpeg" width="1280"/><p></p>
+<h3 id="8">8. 创建内核更新<a class="headerlink" href="#8" title="Permanent link">¶</a></h3>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 复制驱动源码</span>
+sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>~/KH-UCANFD_LinuxSDK-v1.2.2/driver/*<span class="w"> </span>/usr/src/kcan-8.20.0/
+
+<span class="c1"># 创建 DKMS 配置</span>
+cat<span class="w"> </span><span class="s">&lt;&lt; 'EOF' | sudo tee /usr/src/kcan-8.20.0/dkms.conf</span>
+<span class="s">PACKAGE_NAME="kunhong-linux-driver"</span>
+<span class="s">PACKAGE_VERSION="8.20.0"</span>
+<span class="s">CLEAN="make clean"</span>
+<span class="s"># 优化：仅修改当前编译目录的临时Makefile（不改动系统文件），同时指定正确的源码路径</span>
+<span class="s">MAKE[0]="cd ${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/source; sed -i 's/-ftrivial-auto-var-init=zero//g' /usr/src/linux-headers-${kernelver}/Makefile 2&gt;/dev/null || true; make DKMS_KERNEL_DIR=${kernel_source_dir} MOD=MODVERSIONS PAR=NO_PARPORT_SUBSYSTEM USB=USB_SUPPORT PCI=PCI_SUPPORT PCIEC=PCIEC_SUPPORT ISA=ISA_SUPPORT DNG=NO_DONGLE_SUPPORT PCC=NO_PCCARD_SUPPORT NET=NETDEV_SUPPORT RT=NO_RT"</span>
+<span class="s">BUILT_MODULE_NAME[0]="kcan"</span>
+<span class="s">BUILT_MODULE_LOCATION[0]="."</span>
+<span class="s">DEST_MODULE_LOCATION[0]="/updates"</span>
+<span class="s">AUTOINSTALL="yes"</span>
+<span class="s">EOF</span>
+</code></pre></div>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># 注册并安装 DKMS</span>
+sudo<span class="w"> </span>dkms<span class="w"> </span>add<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+sudo<span class="w"> </span>dkms<span class="w"> </span>build<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+sudo<span class="w"> </span>dkms<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span>kcan<span class="w"> </span>-v<span class="w"> </span><span class="m">8</span>.20.0
+</code></pre></div>
+<p>输入以下命令进行，验证
+</p><div class="highlight" data-language="text"><pre><span></span><code>dkms<span class="w"> </span>status
+</code></pre></div><p></p>
+<p>可看到如下结果，只看到一个也是成功了！</p>
+<div class="highlight" data-language="text"><pre><span></span><code>kcan/8.20.0,<span class="w"> </span><span class="m">6</span>.8.0-90-generic,<span class="w"> </span>x86_64:<span class="w"> </span>installed<span class="w"> </span><span class="o">(</span>WARNING!<span class="w"> </span>Diff<span class="w"> </span>between<span class="w"> </span>built<span class="w"> </span>and<span class="w"> </span>installed<span class="w"> </span>module!<span class="o">)</span>
+nvidia/580.126.09,<span class="w"> </span><span class="m">6</span>.8.0-40-generic,<span class="w"> </span>x86_64:<span class="w"> </span>installed
+nvidia/580.126.09,<span class="w"> </span><span class="m">6</span>.8.0-90-generic,<span class="w"> </span>x86_64:<span class="w"> </span>installed
+</code></pre></div>
+<h3 id="9">9. 开启自启动<a class="headerlink" href="#9" title="Permanent link">¶</a></h3>
+<p>配置
+</p><div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"kcan"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/modules-load.d/kcan.conf<span class="w"> </span>
+</code></pre></div><p></p>
+<p>检查，输入以下命令查看
+</p><div class="highlight" data-language="text"><pre><span></span><code>cat<span class="w"> </span>/etc/modules-load.d/kcan.conf
+</code></pre></div><p></p>
+<p>可看到如下结果
+</p><div class="highlight" data-language="text"><pre><span></span><code>kcan
+</code></pre></div><p></p>
+<p>💡 如果重启后 KCAN 未自动加载，可手动执行：<code>sudo modprobe kcan</code>，如果还是不加载可尝试：<code>sudo modprobe peak_usb</code></p>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#kcan">安装 KCAN 驱动</a><a class="h3" href="#1-pcan">1. 卸载 PCAN 驱动（如未安装过，可跳过此步骤）</a><a class="h3" href="#2-kcan">2. 安装 KCAN 依赖</a><a class="h3" href="#3-gcc">3. 验证gcc版本（需与内核编译版本一致，查询方法如下）</a><a class="h3" href="#4-kcan">4. 下载 KCAN 驱动</a><a class="h3" href="#5-kcan">5 安装 KCAN 驱动</a><a class="h3" href="#6">6. 编译进入内核</a><a class="h3" href="#7-kcan">7. KCAN 驱动加载验证</a><a class="h3" href="#8">8. 创建内核更新</a><a class="h3" href="#9">9. 开启自启动</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

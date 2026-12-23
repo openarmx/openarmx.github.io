@@ -82,11 +82,23 @@
         openReleaseModal();
       });
     });
-    if (html.dataset.releaseRead !== '1' && !location.pathname.endsWith('/search.html')) {
+    if (html.dataset.siteVersion !== '6.0' && html.dataset.releaseRead !== '1' && !location.pathname.endsWith('/search.html')) {
       setTimeout(() => {
         if (!$('dialog[open]')) openReleaseModal();
       }, 220);
     }
+  }
+
+  // Interactive tabs for migrated V6.0 pages (same styling as sphinx-tabs).
+  for (const group of all('[data-v60-tabs]')) {
+    const tabs = all('[role="tab"]', group);
+    const panels = all('[role="tabpanel"]', group);
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        panels.forEach((p, i) => { p.hidden = i !== idx; });
+      });
+    });
   }
 
   // Community QR modal triggers (floating QR button, hero Join Us button, footer QR).

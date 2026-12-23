@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../../" data-assets="../../../../" data-content_root="../../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>ROS2 Humble Installation Guide · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../../software/ros2/install.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../../index.html">V6.0 Docs</a><a href="../../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../../software/ros2/install.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../../index.html">Home</a></li>
+<li><a href="../../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../../quickstart.html">🚀 Quick Start</a></li>
+<li><details><summary>KER Exoskeleton</summary><ul>
+<li><a href="../../ker/hardware.html">Hardware Overview</a></li>
+<li><a href="../../ker/manager.html">KER Manager Application Tutorial</a></li>
+<li><a href="../../ker/teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="../../ker/config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../../hardware/specs.html">Specifications</a></li>
+<li><a href="../../hardware/motors.html">Motors</a></li>
+<li><a href="../../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details open><summary>Software FAQ</summary><ul>
+<li><a href="../overview.html">Software Overview</a></li>
+<li><a href="../environment.html">Environment Setup</a></li>
+<li><a href="../kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../scripts/can.html">CAN</a></li>
+<li><a href="../scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../api/communication.html">Basic Communication</a></li>
+<li><a href="../api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../motor-manager.html">Motor Management System</a></li>
+<li><details open><summary>ROS2</summary><ul>
+<li><a class="current" href="install.html">Install ROS2</a></li>
+<li><a href="moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../../vla/overview.html">VLA Overview</a></li>
+<li><a href="../../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../../vla/data/vr.html">VR</a></li>
+<li><a href="../../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../../products/overview.html">Product Overview</a></li>
+<li><a href="../../products/packages.html">System Packages</a></li>
+<li><a href="../../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../../products/partners.html">Partner Users</a></li>
+<li><a href="../../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">V6.0 Docs</a>
+      <span>/</span>Software FAQ<span>/</span>ROS2
+      <span>/</span>ROS2 Humble Installation Guide
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="ros2-humble-installation-guide">ROS2 Humble Installation Guide<a class="headerlink" href="#ros2-humble-installation-guide" title="Permanent link">¶</a></h1>
+<p>This document uses the <strong>FishROS one-click ROS2 installer</strong> to simplify setup.</p>
+<p><span style="color: blue; font-weight: bold;">👏 Thanks to the FishROS team (fishros.com) for providing this convenient installer.</span></p>
+<hr/>
+<h2 id="installation-overview">📋 Installation Overview<a class="headerlink" href="#installation-overview" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Content</th>
+<th>Estimated Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1️⃣</td>
+<td data-label="Content">Switch package mirrors</td>
+<td data-label="Estimated Time">5-10 minutes</td>
+</tr>
+<tr>
+<td data-label="Step">2️⃣</td>
+<td data-label="Content">Install ROS2 Humble</td>
+<td data-label="Estimated Time">20-30 minutes</td>
+</tr>
+<tr>
+<td data-label="Step">3️⃣</td>
+<td data-label="Content">Configure rosdep</td>
+<td data-label="Estimated Time">5-10 minutes</td>
+</tr>
+<tr>
+<td data-label="Step">4️⃣</td>
+<td data-label="Content">Update system environment</td>
+<td data-label="Estimated Time">1-2 minutes</td>
+</tr>
+<tr>
+<td data-label="Step">5️⃣</td>
+<td data-label="Content">Test and verify</td>
+<td data-label="Estimated Time">5 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total time:</strong> about 40-60 minutes (depends on network speed)</p>
+<hr/>
+<h2 id="system-requirements">⚙️ System Requirements<a class="headerlink" href="#system-requirements" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item"><strong>OS</strong></td>
+<td data-label="Requirement">Ubuntu 22.04 LTS</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>ROS2 Version</strong></td>
+<td data-label="Requirement">Humble Hawksbill</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>Disk Space</strong></td>
+<td data-label="Requirement">At least 10 GB free space</td>
+</tr>
+<tr>
+<td data-label="Item"><strong>Network</strong></td>
+<td data-label="Requirement">Stable internet connection</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="installation-steps">🚀 Installation Steps<a class="headerlink" href="#installation-steps" title="Permanent link">¶</a></h2>
+<iframe allowfullscreen="true" border="0" frameborder="no" framespacing="0" height="500" loading="lazy" scrolling="no" src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=116374135381372&amp;bvid=BV1jpDWBpEba&amp;cid=37363647445&amp;p=1" width="100%"></iframe>
+<h3 id="step-1-switch-mirrors">Step 1️⃣: Switch Mirrors<a class="headerlink" href="#step-1-switch-mirrors" title="Permanent link">¶</a></h3>
+<p><strong>Purpose:</strong> Use domestic mirrors to speed up package downloads.</p>
+<p><strong>Command:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+</code></pre></div>
+<p><strong>Operation flow:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>1. Enter 5  -&gt; One-click system source configuration
+   ↓
+2. Enter 2  -&gt; Replace system source and clean third-party sources
+   ↓
+3. Enter 1  -&gt; Add ROS/ROS2 source
+</code></pre></div>
+<p><strong>Mirror selection notes:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Recommended action</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Prompt">Choose fastest mirror</td>
+<td data-label="Recommended action">Enter <code>1</code></td>
+<td data-label="Notes">Auto-test and pick the fastest source</td>
+</tr>
+<tr>
+<td data-label="Prompt">Mirror list</td>
+<td data-label="Recommended action">Choose USTC or Tsinghua</td>
+<td data-label="Notes">Usually faster in mainland China</td>
+</tr>
+</tbody>
+</table></div>
+<p><span style="color: green; font-weight: bold;">✅ Completion sign: "source configured successfully" or similar message appears</span></p>
+<hr/>
+<h3 id="step-2-install-ros2-humble">Step 2️⃣: Install ROS2 Humble<a class="headerlink" href="#step-2-install-ros2-humble" title="Permanent link">¶</a></h3>
+<p><strong>Purpose:</strong> Install ROS2 Humble Desktop version (includes RViz, Gazebo, etc.).</p>
+<p><strong>Command:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+</code></pre></div>
+<p><strong>Operation flow:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>1. Enter 1  -&gt; Install ROS2
+   ↓
+2. Enter 2  -&gt; Install without switching source (already done in Step 1)
+   ↓
+3. Enter 1  -&gt; Install ROS2 Humble
+   ↓
+4. Enter 1  -&gt; Install ROS2 Humble Desktop version
+</code></pre></div>
+<p><strong>Installation options:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Included</th>
+<th>Size</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Option"><strong>Desktop</strong></td>
+<td data-label="Included">ROS2 + RViz + Gazebo + dev tools</td>
+<td data-label="Size">~2GB</td>
+<td data-label="Recommendation">✅ Recommended</td>
+</tr>
+<tr>
+<td data-label="Option">Base</td>
+<td data-label="Included">ROS2 core only</td>
+<td data-label="Size">~500MB</td>
+<td data-label="Recommendation">For server usage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Install process notes:</strong></p>
+<p><span style="color: blue; font-weight: bold;">
+💡 During installation you may need to:<br/>
+- Press Enter to continue<br/>
+- Type Y to confirm installation<br/>
+- Wait about 20-30 minutes (depends on network)
+</span></p>
+<p><span style="color: orange; font-weight: bold;">⚠️ Keep network stable during installation; do not interrupt.</span></p>
+<p><span style="color: green; font-weight: bold;">✅ Completion sign: "ROS2 installation completed" or "Installation complete"</span></p>
+<hr/>
+<h3 id="step-3-configure-rosdep">Step 3️⃣: Configure rosdep<a class="headerlink" href="#step-3-configure-rosdep" title="Permanent link">¶</a></h3>
+<p><strong>Purpose:</strong> Configure ROS dependency manager for automatic package dependency installation.</p>
+<p><strong>Command:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+</code></pre></div>
+<p><strong>Operation flow:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>1. Enter 3  -&gt; Configure rosdep
+   ↓
+2. Wait for configuration to finish
+   ↓
+3. Update rosdep manually
+</code></pre></div>
+<p><strong>Update rosdep:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>rosdepc<span class="w"> </span>update
+</code></pre></div>
+<p><span style="color: green; font-weight: bold;">✅ Completion sign: <code>rosdepc update</code> runs successfully without errors</span></p>
+<hr/>
+<h3 id="step-4-update-system-environment">Step 4️⃣: Update System Environment<a class="headerlink" href="#step-4-update-system-environment" title="Permanent link">¶</a></h3>
+<p><strong>Purpose:</strong> Configure ROS2 environment variables so ROS2 commands are available in terminal.</p>
+<p><strong>Command:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+</code></pre></div>
+<p><strong>Operation flow:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>Enter 4  -&gt; Update system environment
+</code></pre></div>
+<p><strong>Environment configuration details:</strong></p>
+<p>The script automatically appends this line to <code>~/.bashrc</code>:</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+</code></pre></div>
+<p><strong>Manual fallback:</strong></p>
+<p>If automatic configuration fails:</p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"source /opt/ros/humble/setup.bash"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</code></pre></div>
+<p><span style="color: green; font-weight: bold;">✅ Completion sign: ROS2 commands (e.g. <code>ros2</code>) work in a new terminal</span></p>
+<hr/>
+<h2 id="step-5-test-verification">✅ Step 5️⃣: Test Verification<a class="headerlink" href="#step-5-test-verification" title="Permanent link">¶</a></h2>
+<h3 id="run-demo_nodes">Run demo_nodes<a class="headerlink" href="#run-demo_nodes" title="Permanent link">¶</a></h3>
+<p><strong>Test 1 - Publisher (Talker):</strong></p>
+<p>Open the <strong>first terminal</strong> and run:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>talker
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>[INFO] [talker]: Publishing: 'Hello World: 1'
+[INFO] [talker]: Publishing: 'Hello World: 2'
+[INFO] [talker]: Publishing: 'Hello World: 3'
+...
+</code></pre></div>
+<p><strong>Test 2 - Subscriber (Listener):</strong></p>
+<p>Open the <strong>second terminal</strong> and run:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>run<span class="w"> </span>demo_nodes_cpp<span class="w"> </span>listener
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>[INFO] [listener]: I heard: [Hello World: 1]
+[INFO] [listener]: I heard: [Hello World: 2]
+[INFO] [listener]: I heard: [Hello World: 3]
+...
+</code></pre></div>
+<p><strong>Result criteria:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Behavior">Talker publishes messages</td>
+<td data-label="Result">✅</td>
+<td data-label="Notes">Publisher node works</td>
+</tr>
+<tr>
+<td data-label="Behavior">Listener receives messages</td>
+<td data-label="Result">✅</td>
+<td data-label="Notes">Subscriber node works</td>
+</tr>
+<tr>
+<td data-label="Behavior">Message contents match</td>
+<td data-label="Result">✅</td>
+<td data-label="Notes">Communication works</td>
+</tr>
+</tbody>
+</table></div>
+<p><span style="color: green; font-weight: bold;">✅ If both nodes run and communicate correctly, ROS2 is working properly</span></p>
+<hr/>
+<h3 id="check-rviz">Check RViz<a class="headerlink" href="#check-rviz" title="Permanent link">¶</a></h3>
+<p><strong>Command:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>rviz2
+</code></pre></div>
+<p><strong>Expected result:</strong></p>
+<ul>
+<li>RViz window opens normally</li>
+<li>3D visualization interface is shown</li>
+<li>Left-side display panel appears</li>
+<li>No error prompts</li>
+</ul>
+<p><strong>RViz checklist:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check item</th>
+<th>Normal status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Check item">Window opens</td>
+<td data-label="Normal status">✅ Visible normally</td>
+</tr>
+<tr>
+<td data-label="Check item">Left panel</td>
+<td data-label="Normal status">✅ Displays panel visible</td>
+</tr>
+<tr>
+<td data-label="Check item">Center viewport</td>
+<td data-label="Normal status">✅ 3D view normal</td>
+</tr>
+<tr>
+<td data-label="Check item">Error state</td>
+<td data-label="Normal status">✅ No red error messages</td>
+</tr>
+</tbody>
+</table></div>
+<p><span style="color: green; font-weight: bold;">✅ If RViz launches correctly, desktop installation is successful</span></p>
+<hr/>
+<h2 id="final-verification-checklist">📊 Final Verification Checklist<a class="headerlink" href="#final-verification-checklist" title="Permanent link">¶</a></h2>
+<p>After all tests, confirm:</p>
+<ul>
+<li>[ ] ✅ <code>ros2 --version</code> shows a valid version</li>
+<li>[ ] ✅ <code>talker</code> and <code>listener</code> communicate correctly</li>
+<li>[ ] ✅ <code>rviz2</code> starts normally</li>
+<li>[ ] ✅ <code>colcon</code> and <code>rosdep</code> tools are available</li>
+<li>[ ] ✅ ROS2 commands work in a newly opened terminal</li>
+</ul>
+<p><strong>If all above pass, congratulations, ROS2 Humble is installed successfully!</strong> 🎉</p>
+<hr/>
+<h2 id="common-troubleshooting">🔧 Common Troubleshooting<a class="headerlink" href="#common-troubleshooting" title="Permanent link">¶</a></h2>
+<h3 id="issue-1-ros2-command-not-found">Issue 1: <code>ros2</code> command not found<a class="headerlink" href="#issue-1-ros2-command-not-found" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>bash: ros2: command not found
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code><span class="c1"># Source environment manually</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+<span class="c1"># Persist in shell startup</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"source /opt/ros/humble/setup.bash"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</code></pre></div>
+<hr/>
+<h3 id="issue-2-rosdep-update-fails">Issue 2: <code>rosdep update</code> fails<a class="headerlink" href="#issue-2-rosdep-update-fails" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>ERROR: unable to process source ...
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="c1"># Reconfigure rosdep</span>
+sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/etc/ros/rosdep
+wget<span class="w"> </span>http://fishros.com/install<span class="w"> </span>-O<span class="w"> </span>fishros<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.<span class="w"> </span>fishros
+<span class="c1"># Select option 3 to configure rosdep</span>
+
+<span class="c1"># Update again</span>
+rosdep<span class="w"> </span>update
+</code></pre></div>
+<hr/>
+<h3 id="issue-3-demo_nodes-package-not-found">Issue 3: <code>demo_nodes</code> package not found<a class="headerlink" href="#issue-3-demo_nodes-package-not-found" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong></p>
+<div class="highlight" data-language="text"><pre><span></span><code>Package 'demo_nodes_cpp' not found
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-humble-demo-nodes-cpp<span class="w"> </span>ros-humble-demo-nodes-py
+</code></pre></div>
+<hr/>
+<h2 id="related-resources">🔗 Related Resources<a class="headerlink" href="#related-resources" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.ros.org/en/humble/">ROS2 Official Docs</a></li>
+<li><a href="https://fishros.com/">FishROS ROS2 Tutorial</a></li>
+</ul>
+<hr/>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#installation-overview">📋 Installation Overview</a><a class="h2" href="#system-requirements">⚙️ System Requirements</a><a class="h2" href="#installation-steps">🚀 Installation Steps</a><a class="h3" href="#step-1-switch-mirrors">Step 1️⃣: Switch Mirrors</a><a class="h3" href="#step-2-install-ros2-humble">Step 2️⃣: Install ROS2 Humble</a><a class="h3" href="#step-3-configure-rosdep">Step 3️⃣: Configure rosdep</a><a class="h3" href="#step-4-update-system-environment">Step 4️⃣: Update System Environment</a><a class="h2" href="#step-5-test-verification">✅ Step 5️⃣: Test Verification</a><a class="h3" href="#run-demo_nodes">Run demo_nodes</a><a class="h3" href="#check-rviz">Check RViz</a><a class="h2" href="#final-verification-checklist">📊 Final Verification Checklist</a><a class="h2" href="#common-troubleshooting">🔧 Common Troubleshooting</a><a class="h3" href="#issue-1-ros2-command-not-found">Issue 1: ros2 command not found</a><a class="h3" href="#issue-2-rosdep-update-fails">Issue 2: rosdep update fails</a><a class="h3" href="#issue-3-demo_nodes-package-not-found">Issue 3: demo_nodes package not found</a><a class="h2" href="#related-resources">🔗 Related Resources</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

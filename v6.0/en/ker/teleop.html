@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate" data-root="../" data-assets="../../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23" data-site-version="6.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>🦾 KER Exoskeleton Teleoperation Tutorial · OpenArmX V6.0 Documentation</title>
+<link rel="icon" href="../../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../../_static/custom.css?v=6.1.12">
+
+<script defer src="../../../_static/doc_enhancements.js?v=6.1.12"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapter navigation" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version doc-version-stable" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="Switch documentation version">
+      <span>V6.0</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../../en/index.html">
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">Latest</span></span>
+        <small>Active rolling release</small>
+      </a>
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.0</strong><span class="ver-tag ver-tag-blue">Current</span></span>
+        <small>Previous stable release</small>
+      </button>
+      
+    </div>
+  </div>
+  <nav aria-label="Site">
+    
+    <a href="../index.html" aria-current="page">V6.0 Docs</a>
+    <a href="../../../en/course/index.html">Fundamentals Course</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="Search docs and course"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search docs & course</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="Release notes and changelog" title="Release Notes & Changelog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../ker/teleop.html" aria-label="切换到中文文档" title="切换到中文 (Switch to Chinese)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>中文</span></a>
+  <button id="theme" aria-label="Switch theme" title="Switch theme"><span>◐</span><small>System</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">On this page</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="Chapter navigation">
+    <div class="mobile-links"><a href="../index.html">V6.0 Docs</a><a href="../../../en/course/index.html">Fundamentals Course</a><button type="button" class="mobile-link-btn" data-open-release>Release Notes</button><a href="../../ker/teleop.html" class="lang-switch-mobile">🌐 中文版</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../safety.html">⚠️ Safety Statement</a></li>
+<li><a href="../quickstart.html">🚀 Quick Start</a></li>
+<li><details open><summary>KER Exoskeleton</summary><ul>
+<li><a href="hardware.html">Hardware Overview</a></li>
+<li><a href="manager.html">KER Manager Application Tutorial</a></li>
+<li><a class="current" href="teleop.html">Teleoperation Tutorial</a></li>
+<li><a href="config-adaptation.html">Configuration and Third-party Robot Adaptation</a></li>
+</ul></details></li>
+<li><details><summary>Hardware FAQ</summary><ul>
+<li><a href="../hardware/specs.html">Specifications</a></li>
+<li><a href="../hardware/motors.html">Motors</a></li>
+<li><a href="../hardware/grippers.html">Grippers</a></li>
+</ul></details></li>
+<li><details><summary>Software FAQ</summary><ul>
+<li><a href="../software/overview.html">Software Overview</a></li>
+<li><a href="../software/environment.html">Environment Setup</a></li>
+<li><a href="../software/kcan.html">Install KCAN Driver</a></li>
+<li><details><summary>Python Scripts</summary><ul>
+<li><a href="../software/scripts/can.html">CAN</a></li>
+<li><a href="../software/scripts/motor-basics.html">Motor Basics</a></li>
+<li><a href="../software/scripts/motion-control.html">Motion Control</a></li>
+</ul></details></li>
+<li><details><summary>API</summary><ul>
+<li><a href="../software/api/communication.html">Basic Communication</a></li>
+<li><a href="../software/api/single-arm.html">Single Arm Control</a></li>
+<li><a href="../software/api/dual-arm.html">Dual Arm Control</a></li>
+<li><a href="../software/api/exceptions.html">Exception Types</a></li>
+</ul></details></li>
+<li><a href="../software/motor-manager.html">Motor Management System</a></li>
+<li><details><summary>ROS2</summary><ul>
+<li><a href="../software/ros2/install.html">Install ROS2</a></li>
+<li><a href="../software/ros2/moveit.html">MoveIt</a></li>
+</ul></details></li>
+<li><a href="../software/teach.html">Teaching Function</a></li>
+</ul></details></li>
+<li><details><summary>Teleoperation</summary><ul>
+<li><a href="../teleop/overview.html">Teleoperation Overview</a></li>
+<li><a href="../teleop/homologous.html">Homologous Teleoperation</a></li>
+<li><a href="../teleop/vr.html">VR Teleoperation</a></li>
+<li><a href="../teleop/exoskeleton.html">Exoskeleton Teleoperation</a></li>
+</ul></details></li>
+<li><details><summary>VLA</summary><ul>
+<li><a href="../vla/overview.html">VLA Overview</a></li>
+<li><a href="../vla/environment.html">Environment Setup</a></li>
+<li><details><summary>Data Collection</summary><ul>
+<li><a href="../vla/data/vr.html">VR</a></li>
+<li><a href="../vla/data/homologous.html">Homologous</a></li>
+<li><a href="../vla/data/exoskeleton.html">Exoskeleton</a></li>
+</ul></details></li>
+<li><details><summary>Training</summary><ul>
+<li><a href="../vla/train/model-download.html">Model Download</a></li>
+<li><a href="../vla/train/single-gpu.html">Single GPU Training</a></li>
+<li><a href="../vla/train/multi-gpu.html">Multi GPU Training</a></li>
+</ul></details></li>
+<li><a href="../vla/inference.html">Inference</a></li>
+</ul></details></li>
+<li><details><summary>FAQ</summary><ul>
+<li><a href="../faq/hardware.html">Hardware FAQ</a></li>
+<li><a href="../faq/software.html">Software FAQ</a></li>
+</ul></details></li>
+<li><details><summary>Products &amp; Purchase</summary><ul>
+<li><details><summary>Product Details</summary><ul>
+<li><a href="../products/overview.html">Product Overview</a></li>
+<li><a href="../products/packages.html">System Packages</a></li>
+<li><a href="../products/controllers.html">Controllers &amp; Add-ons</a></li>
+</ul></details></li>
+<li><a href="../products/partners.html">Partner Users</a></li>
+<li><a href="../products/purchase.html">Purchase Channels</a></li>
+</ul></details></li>
+<li><a href="../contact.html">Contact Us</a></li>
+</ul>
+    
+  </nav>
+  <button class="scrim" aria-label="Close navigation" hidden></button>
+  <main id="main">
+    
+    <div class="legacy-banner" role="status">
+      <span class="legacy-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>OpenArmX V6.0 Documentation</strong>: You are browsing the previous V6.0 release archive. <a href="../../../en/index.html">Switch to V6.1 (Rolling) →</a></span>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="../index.html">V6.0 Docs</a>
+      <span>/</span>KER Exoskeleton
+      <span>/</span>🦾 KER Exoskeleton Teleoperation Tutorial
+    </nav>
+    
+    <article class="rst-content">
+      
+<h1 id="ker-exoskeleton-teleoperation-tutorial">🦾 KER Exoskeleton Teleoperation Tutorial<a class="headerlink" href="#ker-exoskeleton-teleoperation-tutorial" title="Permanent link">¶</a></h1>
+<p>This tutorial uses the <code>openarmx_teleop_ker</code> ROS 2 package to map the KER's 16 angle channels to OpenArm 1.0, OpenArm 2.0, or OpenArmX. For the first integration, use simulated hardware; verify directions, ranges, gripper behavior, and loss-of-link behavior before switching to a real robot.</p>
+<h2 id="environment-and-build">🧰 Environment and build<a class="headerlink" href="#environment-and-build" title="Permanent link">¶</a></h2>
+<p>The package targets Ubuntu 22.04 with ROS 2 Humble, Python 3, NumPy, PyYAML, and <code>pyusb</code>. In your ROS 2 workspace:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>--symlink-install
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</code></pre></div>
+<p>If USB permissions are required, add the user to <code>dialout</code> and log in again:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span>
+</code></pre></div>
+<h2 id="startup-order">🚀 Startup order<a class="headerlink" href="#startup-order" title="Permanent link">¶</a></h2>
+<p>Open three terminals:</p>
+<ol>
+<li>Start the robot controller, initially with fake hardware.</li>
+<li>Start the KER teleoperation node.</li>
+<li>Observe topics, joint states, and logs while gradually increasing motion amplitude.</li>
+</ol>
+<div class="sphinx-tabs" data-v60-tabs="0"><div role="tablist"><button aria-selected="true" class="sphinx-tabs-tab" role="tab" type="button">OpenArmX (default)</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">OpenArm 2.0</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">OpenArm 1.0</button></div><div class="sphinx-tabs-panel" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>control_mode:<span class="o">=</span>mit<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarm_bringup<span class="w"> </span>openarm.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_type:<span class="o">=</span>openarm_v2.0<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarm_bringup<span class="w"> </span>openarm.bimanual.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>arm_type:<span class="o">=</span>openarm_v1.0<span class="w"> </span>robot_controller:<span class="o">=</span>forward_position_controller<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+</div></div>
+<h2 id="connect-the-ker">🔌 Connect the KER<a class="headerlink" href="#connect-the-ker" title="Permanent link">¶</a></h2>
+<p>Choose the <code>robot</code> value matching the robot started above: <code>openarmx</code> for OpenArmX, <code>openarm_2.0</code> for OpenArm 2.0, and <code>openarm_1.0</code> for OpenArm 1.0. The examples below default to OpenArmX; replace <code>robot</code> for another platform.</p>
+<div class="sphinx-tabs" data-v60-tabs="1"><div role="tablist"><button aria-selected="true" class="sphinx-tabs-tab" role="tab" type="button">USB (default)</button><button aria-selected="false" class="sphinx-tabs-tab" role="tab" type="button">Wi-Fi</button></div><div class="sphinx-tabs-panel" role="tabpanel">
+<p>Connect the KER to the computer with a USB cable, then run:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>teleop_ker.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot:<span class="o">=</span>openarmx<span class="w"> </span>connection:<span class="o">=</span>usb
+</code></pre></div>
+<p>The node reads poses through the USB Vendor interface while KER Manager uses USB CDC for device management. Do not let two teleoperation nodes claim the same USB Vendor interface.</p>
+</div><div class="sphinx-tabs-panel" hidden="" role="tabpanel">
+<p>Configure Wi-Fi and switch the data transport in KER Manager. Put the computer and KER on the same network, then replace the example IP with the actual device address:</p>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_teleop_ker<span class="w"> </span>teleop_ker.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>robot:<span class="o">=</span>openarmx<span class="w"> </span>connection:<span class="o">=</span>wifi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>wifi_host:<span class="o">=</span><span class="m">192</span>.168.3.112<span class="w"> </span>wifi_port:<span class="o">=</span><span class="m">19090</span>
+</code></pre></div>
+<p>When mDNS is available, <code>wifi_host</code> can be <code>openarm-ker.local</code>. Wi-Fi uses UDP, keeps only the newest pose, sends a heartbeat every second, and re-handshakes after a device restart or network recovery.</p>
+</div></div>
+<p>The node reads the device schema and publishes commands at 500 Hz by default.</p>
+<h2 id="check-data-and-controllers">🔍 Check data and controllers<a class="headerlink" href="#check-data-and-controllers" title="Permanent link">¶</a></h2>
+<div class="highlight" data-language="bash"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'forward_position|joint_trajectory'</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/left_forward_position_controller/commands
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
+</code></pre></div>
+<p>OpenArmX publishes to the two <code>forward_position_controller</code> topics. Each topic contains 7 joints and 1 gripper. The controller joint count, names, and order must exactly match the YAML configuration.</p>
+<h2 id="safety-verification-checklist">🛡️ Safety verification checklist<a class="headerlink" href="#safety-verification-checklist" title="Permanent link">¶</a></h2>
+<ul>
+<li>Confirm every joint direction in simulation and make sure the arms are not swapped.</li>
+<li>Confirm that startup from the neutral pose does not jump; increase <code>startup.ramp_sec</code> if needed.</li>
+<li>Confirm gripper direction and travel.</li>
+<li>Confirm that unplugging USB, interrupting Wi-Fi, or stopping KER data does not leave the robot executing dangerous motion.</li>
+<li>Keep the emergency stop available for real-robot operation, with the operator and safety person ready to release control.</li>
+</ul>
+<h2 id="troubleshooting">❓ Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No data</strong>: check USB permissions and interface ownership, or check Wi-Fi address, port, and network segment.</li>
+<li><strong>Controller update error</strong>: check output type, topic/action, joint count, and order.</li>
+<li><strong>Wrong direction</strong>: swap the two values in that joint's <code>output_range</code> in YAML.</li>
+<li><strong>Gripper does not move</strong>: check trigger index, input range, <code>output_unit</code>, and controller interface.</li>
+<li><strong>Startup jump</strong>: confirm <code>/joint_states</code> is published and increase <code>startup.ramp_sec</code>.</li>
+<li><strong>Jerky motion</strong>: use appropriate <code>jump_reject</code> and <code>max_step</code>; do not enable Hampel blindly for normal fast motion.</li>
+</ul>
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX Tech Community</strong> · OpenArmX Frontier Tech Group 1 · If QR expires, add WeChat ID: <code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="Enlarge WeChat Community QR Code" title="Click to enlarge QR code">
+        <img src="../../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="On this page">
+    <a class="h2" href="#environment-and-build">🧰 Environment and build</a><a class="h2" href="#startup-order">🚀 Startup order</a><a class="h2" href="#connect-the-ker">🔌 Connect the KER</a><a class="h2" href="#check-data-and-controllers">🔍 Check data and controllers</a><a class="h2" href="#safety-verification-checklist">🛡️ Safety verification checklist</a><a class="h2" href="#troubleshooting">❓ Troubleshooting</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="Quick actions">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">Tech Community</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="Tech Community — Scan WeChat QR Code" title="Tech Community">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="Back to top" title="Back to top" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.0 · Rolling</span>
+        <span class="oa-pill-blue">Release Notes</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 What’s New</h2>
+      <p class="oa-modal-sub">Key architectural and tooling upgrades compared with V6.0 (Rolling release).</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">Control</div>
+        <h3>Unified 4-in-1 Control</h3>
+        <p>One single launch supports all four control modes (Joint RT, Joint Trajectory, Cartesian RT, and Cartesian Trajectory) with automatic switching.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Driver V2.0</div>
+        <h3>V2.0 Driver & Payload Support</h3>
+        <p>Upgraded to V2.0 drivers with decoupled arm/gripper hardware interfaces, supporting custom end-effector payloads and overload protection.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF Model</div>
+        <h3>Custom End-Effector Mounting</h3>
+        <p>Decoupled arm and gripper models let you easily attach your own custom end-effector without modifying official files.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Manager</div>
+        <h3>OpenArmX Manager Upgrade</h3>
+        <p>Refreshed UI and richer tools for one-click stack launch, motor checks, zero-point protection, and VR setup.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">Teleoperation</div>
+        <h3>Smoother 250 Hz Teleop</h3>
+        <p>Upgraded 250 Hz real-time mapping makes Pico VR teleoperation smoother and more responsive, alongside bimanual and exoskeleton updates.</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 Bilingual RViz2 Panels</h3>
+        <p>Added and updated 9 bilingual RViz2 panels covering jogging, trajectory editing, load monitoring, and repeatability testing.</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>Rolling Release Note:</strong> V6.1 packages and docs are updated continuously. Click the header bell icon at any time to revisit this notice, or switch to <strong>V6.0</strong> via the top-left version dropdown.
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">View OpenArmX on GitHub ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>Got it</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">Tech Community</span></div>
+      <h2 id="join-modal-title">OpenArmX Tech Community</h2>
+      <p class="oa-modal-sub">OpenArmX Frontier Tech Group 1 (WeChat)</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX WeChat Technical Group 1 QR Code" loading="lazy">
+    </div>
+    <p class="join-desc">Scan with WeChat to join OpenArmX developers for V6.1 updates, debugging discussions, and community support.</p>
+    <p class="join-meta">If expired, please add WeChat ID: <code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="Site search">
+  <div class="finder-head"><input type="search" aria-label="Search keywords" placeholder="Search headings, topics, or code…" autocomplete="off"><button data-close>Close</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="Image preview">
+  <div class="image-tools"><button data-scale="0.8" aria-label="Zoom out">−</button><button data-scale="1">Reset</button><button data-scale="1.25" aria-label="Zoom in">＋</button><button data-close>Close</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>
