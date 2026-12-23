@@ -1,31 +1,21 @@
 # OpenArmX Official Documentation Portal (`openarmx.github.io`)
 
-> **说明 / Notice**
+> **Notice**
 >
-> 本仓库仅用于通过 GitHub Pages 托管 **OpenArmX 官方文档** 编译生成的静态网页产物，**并非机械臂控制代码或 ROS 2 功能包，无需克隆（`git clone`）或下载本仓库内容**。
+> This repository hosts **compiled static HTML assets** published via GitHub Pages for the official OpenArmX documentation website. It is **not** a ROS 2 software package and does **not** need to be cloned (`git clone`) or downloaded.
 >
-> 请直接通过下方官方网址在线浏览完整文档与三维交互演示。
+> Please browse the live documentation directly using the links below.
 
-## 在线访问官方文档
+## Live Documentation Links
 
-| 站点入口 | 在线地址 |
+| Portal | URL |
 | :--- | :--- |
-| **开发者文档（中文 · V6.1 Rolling）** | https://openarmx.github.io/ |
+| **Developer Documentation (Chinese · V6.1 Rolling)** | https://openarmx.github.io/ |
 | **Developer Documentation (English · V6.1 Rolling)** | https://openarmx.github.io/en/ |
-| **机器人与具身智能基础课程（中文）** | https://openarmx.github.io/course/ |
+| **Robotics & Physical AI Fundamentals Course (Chinese)** | https://openarmx.github.io/course/ |
 | **Robotics & Physical AI Fundamentals Course (English)** | https://openarmx.github.io/en/course/ |
-| **V6.0 历史版本文档** | http://docs.openarmx.com/ |
+| **Legacy Documentation (V6.0)** | http://docs.openarmx.com/en/ |
 
-## 获取机械臂代码仓库
+## Looking for OpenArmX Robot Source Code?
 
-如需获取 OpenArmX 机械臂的 ROS 2 控制栈、RViz2 工具面板、桌面总控台及遥操作功能包，请前往 **[OpenArmX GitHub 组织主页](https://github.com/openarmx)**，或参照 **[安装部署指南](https://openarmx.github.io/installation/index.html)** 进行环境配置与源码拉取。
-
----
-
-## About This Repository (English)
-
-This repository hosts **compiled static HTML assets** published via GitHub Pages for the OpenArmX documentation portal. It is **not** a ROS 2 software package and does **not** need to be cloned or downloaded.
-
-* **Read the online documentation**: https://openarmx.github.io/en/
-* **Get OpenArmX ROS 2 software packages**: https://github.com/openarmx
-* **Installation & workspace setup guide**: https://openarmx.github.io/en/installation/index.html
+To obtain the OpenArmX ROS 2 control stack, RViz2 panels, desktop console (`OpenArmX Manager`), and teleoperation packages, please visit the **[OpenArmX GitHub Organization](https://github.com/openarmx)** or follow the **[Installation & Setup Guide](https://openarmx.github.io/en/installation/index.html)**.
