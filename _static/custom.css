@@ -5,7 +5,7 @@
   --text: #2d3f56; --muted: #576a83; --blue: #155ad2; --wash: #eaf2ff;
   --amber-bg: #fffbeb; --amber-line: #f59e0b5c; --amber-ink: #92400e; --amber-dot: #d97706;
   --top: 66px; --gap: clamp(22px, 2.7vw, 48px);
-  --left: clamp(222px, 18vw, 282px);
+  --left: clamp(232px, 16vw, 276px);
   font: 16px/1.8 Inter, system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   scroll-padding-top: calc(var(--top) + 22px);
 }
@@ -35,7 +35,7 @@ article p a:hover, article li a:hover { text-decoration: underline; text-underli
   display: flex; align-items: center; gap: 10px;
 }
 .top {
-  position: sticky; top: 0; height: var(--top); z-index: 50; padding: 0 var(--gap);
+  position: sticky; top: 0; height: var(--top); z-index: 50; padding: 0 clamp(18px, 2vw, 28px);
   background: var(--paper); border-bottom: 1px solid var(--line);
 }
 .brand { font-size: 21px; font-weight: 780; color: var(--ink); letter-spacing: -.8px }
@@ -139,15 +139,15 @@ kbd { margin-left: 32px; font: 12px system-ui; padding: 2px 5px; border-radius: 
 .menu, .toc-open, .mobile-links { display: none }
 #progress { position: absolute; bottom: -1px; left: 0; height: 2px; width: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left }
 .shell {
-  max-width: 1640px; margin: auto; display: grid;
-  grid-template-columns: var(--left) minmax(0, 1fr) clamp(202px, 16vw, 258px);
-  gap: var(--gap); padding-right: var(--gap); align-items: start;
+  width: 100%; max-width: none; margin: 0; display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) clamp(212px, 15vw, 268px);
+  gap: 0; padding-right: 0; align-items: start;
 }
 #chapters, #outline {
   position: sticky; top: var(--top); overflow: auto; overscroll-behavior: contain;
   height: calc(100dvh - var(--top)); scrollbar-width: thin;
 }
-#chapters { padding: 24px 14px; background: var(--tint); border-right: 1px solid var(--line); font-size: 14px }
+#chapters { padding: 24px 16px; background: var(--tint); border-right: 1px solid var(--line); font-size: 14px }
 #chapters ul { list-style: none; padding: 0 }
 #chapters ul ul { margin: 3px 0 12px 11px; border-left: 1px solid var(--line); padding-left: 5px }
 #chapters .caption { color: var(--muted); font-weight: 650; font-size: 13px; margin: 16px 12px 9px }
@@ -157,13 +157,16 @@ kbd { margin-left: 32px; font: 12px system-ui; padding: 2px 5px; border-radius: 
 #chapters a:hover { background: var(--paper) }
 #chapters a.current { background: var(--wash); color: var(--blue); font-weight: 650; box-shadow: inset 3px 0 var(--blue) }
 #chapters a.done::after { content: ' ✓'; color: var(--blue) }
-#outline { padding: 34px 8px 36px 0 }
+#outline { padding: 34px clamp(16px, 1.8vw, 28px) 36px 0 }
 #outline a { font-size: 14px; color: var(--muted); border-radius: 0; border-left: 1px solid var(--line); margin: 0; padding: 5px 0 5px 15px }
 #outline a.h3 { padding-left: 29px; font-size: 13px }
 #outline a.h4 { padding-left: 43px; font-size: 13px }
 #outline a[aria-current] { color: var(--blue); border-color: var(--blue); box-shadow: inset 1px 0 var(--blue); font-weight: 600 }
-main { min-width: 0; padding-top: 30px; width: 100%; max-width: 910px; justify-self: center; overflow-wrap: anywhere; container-type: inline-size }
-main:has(.interfaces) { max-width: none }
+main {
+  min-width: 0; padding: 30px clamp(28px, 3.6vw, 60px) 0; width: 100%;
+  max-width: 1120px; justify-self: center; overflow-wrap: anywhere; container-type: inline-size;
+}
+main:has(.interfaces) { max-width: 1380px }
 .crumb, footer { font-size: 13px; color: var(--muted) }
 .crumb { margin-bottom: 19px }
 .crumb a { color: inherit }
@@ -320,7 +323,7 @@ iframe { width: 100%; border: 0; height: 850px; display: block }
 
 /* Home page, built around the actual dual-arm CAD silhouette. */
 .landing .shell { grid-template-columns: var(--left) minmax(0, 1fr) }
-.landing main { max-width: 1150px }
+.landing main { max-width: 1360px; padding: 30px clamp(32px, 4vw, 64px) 0 }
 .hero {
   display: grid; grid-template-columns: 1.5fr 1fr; column-gap: 3%; align-items: center;
   position: relative; isolation: isolate; padding: 34px 4%; background: linear-gradient(110deg, var(--tint) 40%, var(--wash));
@@ -450,7 +453,7 @@ body:has(dialog[open]), body:has(.scrim:not([hidden])) { overflow: hidden }
 }
 @media(max-width: 960px) {
   .shell,.landing .shell { display: block; padding: 0 20px }
-  main { margin: auto; padding-top: 20px }
+  main, .landing main { margin: auto; padding: 20px 0 0 }
   #chapters { position: fixed; left: 0; z-index: 31; display: none; width: min(310px,90vw) }
   .menu,#chapters.open { display: block }
   .top nav, #theme small, kbd { display: none }
