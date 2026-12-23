@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="zh-CN" translate="no" class="notranslate" data-root="./" data-assets="./" data-content_root="./">
+<html lang="zh-CN" translate="no" class="notranslate" data-root="./" data-assets="./" data-content_root="./" data-release-id="v6.1-rolling-2026-12-23">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <title>搜索文档 · OpenArmX Documentation</title>
 <link rel="icon" href="./_static/mark.svg?v=2">
-<script>try { const theme = localStorage.getItem("oa-theme");
+<script>try {
+const theme = localStorage.getItem("oa-theme");
 document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
-if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1"; } catch {}</script>
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
 
 <link rel="stylesheet" href="./_static/pygments.css">
 
-<link rel="stylesheet" href="./_static/custom.css?v=6.1.6">
+<link rel="stylesheet" href="./_static/custom.css?v=6.1.9">
 
-<script defer src="./_static/doc_enhancements.js?v=6.1.6"></script>
+<script defer src="./_static/doc_enhancements.js?v=6.1.9"></script>
 
 </head>
 <body class="reader ">
@@ -44,6 +47,7 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
     <a href="https://github.com/openarmx">GitHub ↗</a>
   </nav>
   <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
   <a id="lang-switch" class="lang-switch" href="./en/search.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
   <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
   
@@ -51,7 +55,7 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
 </header>
 <div class="shell">
   <nav id="chapters" aria-label="章节导航">
-    <div class="mobile-links"><a href="./index.html">开发者文档</a><a href="./course/index.html">基础课程</a><a href="./en/search.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    <div class="mobile-links"><a href="./index.html">开发者文档</a><a href="./course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="./en/search.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
     
     
     
@@ -78,7 +82,7 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
   <main id="main">
     <div id="rolling-banner" class="rolling-banner" role="status">
       <span class="rolling-dot" aria-hidden="true"></span>
-      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="./index.html#release-status">查看版本说明 →</a></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="./index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
       <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
     </div>
     
@@ -96,7 +100,93 @@ if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentEle
   </main>
   
 </div>
-<button id="up" aria-label="返回顶部" hidden>↑</button>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">加入我们</span>
+    <button type="button" id="join-btn" class="fab-btn" aria-label="加入我们 — 扫码加入技术交流群" title="加入我们">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.1 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一统一控制栈与 250 Hz 笛卡尔</h3>
+        <p>新增四合一调度器（execution:=unified），无缝切换关节实时、关节轨迹、250 Hz 进程内笛卡尔实时（QP/DLS/FD）与双模式笛卡尔轨迹（strict / best_effort），轨迹期间自动防抢占锁定。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">底层驱动</div>
+        <h3>V2.0 驱动协议与双插件硬件解耦</h3>
+        <p>升级 Oribot V2.0 驱动（openarmx-can 2.0.0 / PyPI 2.0+），拆分 ArmHardware 与 GripperHardware 双插件及双层 CAN 总线调度，新增 TorqueGuard 过载保护与单轴故障恢复服务。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>三包解耦架构与法兰标准坐标系</h3>
+        <p>拆分手臂、夹爪与整机描述包，支持 hand:=false 零修改卸除原厂夹爪挂载自定义末端；新增 J7 法兰标准工具坐标系 openarmx_{left,right}_tool 并统一 J1 左右镜像限位。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>OpenArmX Manager 全面升级</h3>
+        <p>重构 PySide6 桌面总控台（openarmx_motor_manager），支持初/高级控制栈分级启动、CAN 通道启停核验、16 轴只读点检、出厂零点防误触保护及 VR 接收器一键联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作套件</div>
+        <h3>250 Hz Pico VR 与全套件适配</h3>
+        <p>Pico VR 升级为 250 Hz 零外部 IK 相对位移向量映射（Grip 离合锚定、软启动与遮挡跳变锁存）；主从遥操作与外骨骼套件同步完成 V2.0 驱动与 V6.1 控制栈适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">工具套件 · openarmx_tools</div>
+        <h3>9 个双语 RViz2 面板与调试工具升级</h3>
+        <p>全面升级 openarmx_tools：涵盖 9 个支持 CN/EN 实时切换的 RViz2 控制与诊断面板（点动/轨迹编排/负载与故障恢复/重复定位精度测试等）、笛卡尔轨迹校验网关及命令行示教录放工具。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">加入我们</span></div>
+      <h2 id="join-modal-title">加入 OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="./_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
 <dialog id="finder" aria-label="全站搜索">
   <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
   <div id="results" aria-live="polite"></div>

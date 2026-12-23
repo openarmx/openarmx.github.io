@@ -62,6 +62,44 @@
     });
   }
 
+  // First-visit release notes modal + unread bell dot state.
+  const releaseModal = $('#release-modal');
+  const releaseId = html.dataset.releaseId || 'v6.1-rolling-2026-12-23';
+  function markReleaseRead() {
+    html.dataset.releaseRead = '1';
+    try { localStorage.setItem('oa-release-read', releaseId); } catch { /* ignore */ }
+  }
+  function openReleaseModal() {
+    if (!releaseModal) return;
+    closeNav();
+    if (!releaseModal.open) releaseModal.showModal();
+  }
+  if (releaseModal) {
+    releaseModal.addEventListener('close', markReleaseRead);
+    all('[data-open-release]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        openReleaseModal();
+      });
+    });
+    if (html.dataset.releaseRead !== '1' && !location.pathname.endsWith('/search.html')) {
+      setTimeout(() => {
+        if (!$('dialog[open]')) openReleaseModal();
+      }, 220);
+    }
+  }
+
+  // Floating Community QR modal.
+  const joinBtn = $('#join-btn');
+  const joinModal = $('#join-modal');
+  if (joinBtn && joinModal) {
+    joinBtn.addEventListener('click', () => {
+      closeNav();
+      if (!joinModal.open) joinModal.showModal();
+    });
+    joinModal.addEventListener('close', () => joinBtn.blur());
+  }
+
   const verTrigger = $('#ver-trigger');
   const verMenu = $('#ver-menu');
   function closeVerMenu() {
