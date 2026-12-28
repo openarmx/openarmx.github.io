@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 11 章 · 相机与运动学 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.15">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.15"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.1 · Rolling</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">当前</span></span>
+        <small>滚动更新版（当前默认）</small>
+      </button>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../v6.0/index.html">
+        <span class="ver-row"><strong>V6.0</strong></span>
+        <small>历史稳定版本文档</small>
+      </a>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage3/11-camera-and-kinematics.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../../en/course/stage3/11-camera-and-kinematics.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段三：机械臂标定</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 11 章 · 相机与运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-dual-arm-and-tcp.html">第 12 章 · 双臂与 TCP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-payload-and-dynamics.html">第 13 章 · 负载与动力学</a></li>
+</ul>
+
+    
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../../index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 11 章 · 相机与运动学
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第 11 章 · 相机与运动学<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<blockquote>
+<div><p>本章对应标定工作台内置文档「视觉标定与七轴几何校正」，深入说明 <strong>标定板规格、手眼外参、七轴运动学（POE）</strong> 与 <strong>相机内参 / 双目 / 深度</strong> 的定义、设计依据、核心算法及文件保存格式。完整现场采样操作步骤请参见开发者文档中的 <a href="../../tutorials/calibration.html#calib-wrist">标定教程</a>。</p>
+</div></blockquote>
+<section id="id2">
+<h2>选板、打印和测量<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>工作台会按任务与机位自动识别已登记图案，保存首张有效样本后锁定当前会话板型。视觉检测只能识别图案与 ID，<strong>无法从单张图像反推物理毫米尺度</strong>，因此打印缩放误差会按比例直接放大为平移和运动学尺度偏差。</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>用途</p></th>
+<th class="head"><p>打印文件</p></th>
+<th class="head"><p>程序假定的物理规格</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="用途"><p>左/右腕手眼与联合标定、默认公共板</p></td>
+<td data-label="打印文件"><p><a href="../../_static/files/aruco_120mm.svg" target="_blank">ArUco</a></p></td>
+<td data-label="程序假定的物理规格"><p><code class="docutils literal notranslate"><span class="pre">DICT_5X5_50</span></code>，ID 1，黑框外沿 <code class="docutils literal notranslate"><span class="pre">120</span> <span class="pre">×</span> <span class="pre">120</span> <span class="pre">mm</span></code>（A4 纵向 100%）</p></td>
+</tr>
+<tr class="row-odd"><td data-label="用途"><p>头部手眼、RGB 内参、红外双目与 RGB-D 对齐</p></td>
+<td data-label="打印文件"><p><a href="../../_static/files/chessboard_20mm.svg" target="_blank">棋盘格</a></p></td>
+<td data-label="程序假定的物理规格"><p>8 × 11 格，单格 <code class="docutils literal notranslate"><span class="pre">20</span> <span class="pre">mm</span></code>，7 × 10 内角点，图案 <code class="docutils literal notranslate"><span class="pre">160</span> <span class="pre">×</span> <span class="pre">220</span> <span class="pre">mm</span></code>（A4 纵向 100%）</p></td>
+</tr>
+<tr class="row-even"><td data-label="用途"><p>局部可见多码备选板</p></td>
+<td data-label="打印文件"><p><a href="../../_static/files/aprilgrid_28mm.svg" target="_blank">AprilGrid</a></p></td>
+<td data-label="程序假定的物理规格"><p>5 列 6 行，36h11，ID 0–29，边长 <code class="docutils literal notranslate"><span class="pre">28</span> <span class="pre">mm</span></code>，净间隔 <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">mm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td data-label="用途"><p>旧版多点板（向后兼容）</p></td>
+<td data-label="打印文件"><p><a href="../../_static/files/charuco_wrist.svg" target="_blank">腕板</a> · <a href="../../_static/files/charuco_head.svg" target="_blank">头板</a></p></td>
+<td data-label="程序假定的物理规格"><p>ChArUco 9×7（20/15 mm）或 7×5（30/22 mm），自动探测定像素中心偏移</p></td>
+</tr>
+</tbody>
+</table></div>
+<ul class="simple">
+<li><p>相机内参、红外双目与 RGB-D 对齐必须使用多角点板（每图 ≥ 6 个角点），不能使用单个四角 ArUco。</p></li>
+<li><p><strong>ChArUco 半像素与离群角点处理</strong>：OpenCV 4.5.4 的 ChArUco 亚像素检测会额外叠加 <code class="docutils literal notranslate"><span class="pre">(+0.5,</span> <span class="pre">+0.5)</span></code> 偏移，工作台首次使用时自动生成整数边测试板探测并在需要时自动扣除；训练阶段对多角点视图执行单次保守离群点筛查（残差同时大于 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">px</span></code>、<code class="docutils literal notranslate"><span class="pre">4×中位数</span></code> 与 <code class="docutils literal notranslate"><span class="pre">中位数+6×MAD</span></code>，且异常比例 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">10%</span></code>），验证集保留原始角点。</p></li>
+<li><p>如需自定义其他物理尺寸的同款板型，须先在代码中登记对应规格并重新采集，不可只修改结果 YAML 中的长度字段。</p></li>
+</ul>
+</section>
+<section id="handeye">
+<span id="id3"></span><h2>手眼外参<a class="headerlink" href="#handeye" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>它是什么<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>手眼外参标定用于求解 <strong>相机机械基座相对机器人安装父帧的刚体变换 <code class="docutils literal notranslate"><span class="pre">parent_from_link</span></code></strong>（同时校验驱动发布的内部光学变换 <code class="docutils literal notranslate"><span class="pre">link_from_optical</span></code>）：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>机位</p></th>
+<th class="head"><p>构型</p></th>
+<th class="head"><p>机器人父帧</p></th>
+<th class="head"><p>相机基座帧</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="机位"><p>左腕 D405</p></td>
+<td data-label="构型"><p>眼在手上（固定板，移动左臂）</p></td>
+<td data-label="机器人父帧"><p><code class="docutils literal notranslate"><span class="pre">openarmx_left_tool</span></code></p></td>
+<td data-label="相机基座帧"><p><code class="docutils literal notranslate"><span class="pre">cam_left_link</span></code></p></td>
+</tr>
+<tr class="row-odd"><td data-label="机位"><p>右腕 D405</p></td>
+<td data-label="构型"><p>眼在手上（固定板，移动右臂）</p></td>
+<td data-label="机器人父帧"><p><code class="docutils literal notranslate"><span class="pre">openarmx_right_tool</span></code></p></td>
+<td data-label="相机基座帧"><p><code class="docutils literal notranslate"><span class="pre">cam_right_link</span></code></p></td>
+</tr>
+<tr class="row-even"><td data-label="机位"><p>头部 D435 / D435i</p></td>
+<td data-label="构型"><p>眼在手外（持板臂夹板移动）</p></td>
+<td data-label="机器人父帧"><p><code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code></p></td>
+<td data-label="相机基座帧"><p><code class="docutils literal notranslate"><span class="pre">cam_head_link</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="头部手眼历史样本回放，橙色箭头为放大 20 倍的单图角点重投影残差" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_head.png?v=6.1.4" width="1366"/></p>
+</section>
+<section id="id5">
+<h3>为什么这么做<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>为什么只用实测插值关节角</strong>：工作台同步 RGB 图像、CameraInfo、DeviceInfo 与相机内部光学 TF，并按图像曝光时间戳对前后两帧 <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>（间隔上限 <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">ms</span></code>，近 <code class="docutils literal notranslate"><span class="pre">0.3</span> <span class="pre">s</span></code> 内摆动 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.005</span> <span class="pre">rad</span></code>）做线性插值得到 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>，绝不将规划目标或点动指令当作实测位姿。</p></li>
+<li><p><strong>为什么腕部推荐与运动学联合求解</strong>：手眼、Tool 零位与固定板位姿存在耦合；先在「2 运动学（手眼 + 运动学）」一次性校正单臂连杆误差再重算腕部手眼，能显著降低整条运动链的闭环误差。</p></li>
+<li><p><strong>为什么求解与采集解耦</strong>：采样时只保存原图、角点、内参与 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>，求解时才注入指定机器人模型（如头部手眼关联持板臂 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code>）计算 <code class="docutils literal notranslate"><span class="pre">base_from_tool</span></code>，因此更换模型或内参时可直接复算而无需重拍。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>当前采用的算法<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>单图位姿初值（PnP + LM）</strong>：四角 ArUco 采用 <code class="docutils literal notranslate"><span class="pre">IPPE</span> <span class="pre">Square</span></code> 联合迭代初值剔除平面翻转歧义，多角点板采用 <code class="docutils literal notranslate"><span class="pre">IPPE</span></code>，再经 <code class="docutils literal notranslate"><span class="pre">solvePnPRefineLM</span></code> 精修，单图重投影 <code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>。</p></li>
+<li><p><strong>手眼方程 <code class="docutils literal notranslate"><span class="pre">AX</span> <span class="pre">=</span> <span class="pre">XB</span></code> 多算法初值</strong>：设 <code class="docutils literal notranslate"><span class="pre">Gᵢ</span> <span class="pre">=</span> <span class="pre">base_from_tool</span></code>、<code class="docutils literal notranslate"><span class="pre">Cᵢ</span> <span class="pre">=</span> <span class="pre">optical_from_board</span></code>，腕部满足 <code class="docutils literal notranslate"><span class="pre">Gᵢ</span> <span class="pre">X</span> <span class="pre">Cᵢ</span> <span class="pre">=</span> <span class="pre">Y</span></code>，头部满足 <code class="docutils literal notranslate"><span class="pre">Gᵢ⁻¹</span> <span class="pre">X</span> <span class="pre">Cᵢ</span> <span class="pre">=</span> <span class="pre">Y</span></code>。并行使用 Park、Tsai、Horaud、Andreff、Daniilidis 五种算法生成初值，在训练集内部择优，并以稳健中心估计固定端 <code class="docutils literal notranslate"><span class="pre">Y</span></code>。</p></li>
+<li><p><strong>SE(3) 像素级加权精修</strong>：对 <code class="docutils literal notranslate"><span class="pre">X</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Y</span></code> 的角点投影残差做加权 Huber-LM 优化（每图等权防止单图角点数支配结果），若精修在训练内部未优于初解则保留初解。留出验证集（默认每 5 组留 1 组）完全独立，筛查门槛为单图 <code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>、闭环 <code class="docutils literal notranslate"><span class="pre">P95</span> <span class="pre">≤</span> <span class="pre">15</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">3°</span></code>。</p></li>
+</ol>
+</section>
+<section id="tf">
+<h3>文件怎么保存与相机内部 TF 约定<a class="headerlink" href="#tf" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/&lt;left|right|head&gt;/&lt;序列号&gt;/&lt;时间戳&gt;/</span></code>，保存 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>（含 <code class="docutils literal notranslate"><span class="pre">recording_only:</span> <span class="pre">true</span></code>、设备信息与 <code class="docutils literal notranslate"><span class="pre">link_from_optical</span></code>）、<code class="docutils literal notranslate"><span class="pre">sample_*.json</span></code>（含曝光时间、前后关节帧、插值 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>、角点与 SHA-256）及原始 <code class="docutils literal notranslate"><span class="pre">*.png</span></code>。</p></li>
+<li><p><strong>求解输出</strong>：同级 <code class="docutils literal notranslate"><span class="pre">results/&lt;时间戳&gt;/result.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。<code class="docutils literal notranslate"><span class="pre">delta.mount</span></code> 以官方 RealSense 模型螺孔对齐父帧的零位为基准保存右乘刚体增量。</p></li>
+<li><p><strong>官方相机模型与内部光学 TF</strong>：机械外壳与螺孔约定来自官方 <code class="docutils literal notranslate"><span class="pre">realsense2_description</span></code>，相机基座到彩色光学系的内部外参 <code class="docutils literal notranslate"><span class="pre">link_from_optical</span></code> 由 <code class="docutils literal notranslate"><span class="pre">realsense2_camera</span></code> 驱动实测发布。部署时只发布安装关节：</p></li>
+</ul>
+<div class="highlight-text notranslate" data-language="text"><div class="highlight"><pre><span></span>parent_from_link  = parent_from_camera × inverse(link_from_optical)
+parent_from_screw = parent_from_link   × inverse(screw_from_link)
+</pre></div>
+</div>
+</section>
+</section>
+<section id="poe">
+<span id="id7"></span><h2>运动学与几何<a class="headerlink" href="#poe" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3>它是什么<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>单臂七轴运动学标定用于辨识机械臂的 <strong>真实关节轴线几何误差与末端 Tool 零位误差</strong>，输出单臂校正文件 <strong><code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code></strong>（以 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_link0</span></code> 为根坐标系，保持单臂自包含）。</p>
+</section>
+<section id="id9">
+<h3>为什么这么做<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>加工与装配公差会导致连杆长度、轴线垂直度及关节零偏偏离名义 URDF，误差会随机械臂伸展放大并直接劣化手眼外参、双臂基座与 TCP 精度。</p></li>
+<li><p>两种求解模式：<strong>手眼 + 运动学</strong> 适合从 V6.1 名义模型联合起步（先求手眼 → 校正几何 → 用新 FK 重算手眼）；<strong>仅运动学</strong> 适合已具备可靠同装夹手眼文件时固定外参单独校正连杆。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>当前采用的算法<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>34 参数 POE + Adjoint 误差模型</strong>：七个转动关节采用指数积（Product of Exponentials）表达，每根轴线取 4 个独立正交扰动，加末端 Tool 零位 6 个自由度，共 <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">×</span> <span class="pre">4</span> <span class="pre">+</span> <span class="pre">6</span> <span class="pre">=</span> <span class="pre">34</span></code> 参数。</p></li>
+<li><p><strong>协方差加权 Huber-LM 优化</strong>：从角点投影雅可比反推单图 PnP 的 6×6 位姿协方差并变换至 Tool 误差空间，以 <code class="docutils literal notranslate"><span class="pre">log(FK⁻¹</span> <span class="pre">×</span> <span class="pre">观测)</span></code> 为残差做自适应阻尼 Huber-LM 迭代（<code class="docutils literal notranslate"><span class="pre">termination</span></code> 为 <code class="docutils literal notranslate"><span class="pre">relative_loss</span></code> 或 <code class="docutils literal notranslate"><span class="pre">numerical_plateau</span></code> 时收敛）；同步记录观测矩阵秩（须 34 列满秩）、条件数（<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">10⁶</span></code>）、奇异值与参数相关性。</p></li>
+<li><p><strong>验收判据</strong>：34 列满秩、条件数 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">10⁶</span></code>、校正后留出位置与角度平均误差均改善且 <code class="docutils literal notranslate"><span class="pre">P95</span> <span class="pre">≤</span> <span class="pre">15</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">3°</span></code>。</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3>文件怎么保存<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/kinematics/&lt;left|right&gt;/&lt;序列号&gt;/&lt;时间戳&gt;/</span></code>（含原图与同步 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>）。</p></li>
+<li><p><strong>求解输出</strong>：同级 <code class="docutils literal notranslate"><span class="pre">results/&lt;时间戳&gt;/kinematics.yaml</span></code>（以 V6.1 名义各关节原点为基准保存刚体右乘增量，重建时校验运动链指纹与 FK 一致性）、配套手眼 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code>（联合模式同时产出）及联合诊断报告 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。</p></li>
+</ul>
+</section>
+</section>
+<section id="sensors">
+<span id="id12"></span><h2>相机内部参数与深度<a class="headerlink" href="#sensors" title="Link to this heading">¶</a></h2>
+<section id="id13">
+<h3>它是什么<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>不依赖机械臂，专门用于标定或评估单台 RealSense 相机的光学内部参数（<strong>RGB 内参</strong>、<strong>红外双目</strong>、<strong>RGB-D 对齐</strong>）以及 <strong>深度测距精度</strong>。</p>
+<p><img alt="红外双目采集页面示意，通过 SDK 独占读取双路原始 Y16 图像" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_stereo.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id14">
+<h3>为什么这么做与采用算法<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>模式</p></th>
+<th class="head"><p>采集通道与前提</p></th>
+<th class="head"><p>核心算法与校验判据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="模式"><p><strong>RGB 内参</strong></p></td>
+<td data-label="采集通道与前提"><p>ROS 驱动，多角点棋盘格（≥ 15 张，推荐 25–40 张）</p></td>
+<td data-label="核心算法与校验判据"><p>Zhang 平面标定法（<code class="docutils literal notranslate"><span class="pre">cv::calibrateCamera</span></code>）；强制检查 6×4 网格覆盖（跨度 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">55%</span></code>、网格占空 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">42%</span></code>）与边缘径向畸变单调不折返；训练集内对比 <code class="docutils literal notranslate"><span class="pre">factory</span></code> 与 <code class="docutils literal notranslate"><span class="pre">refit</span></code>（及固定 <code class="docutils literal notranslate"><span class="pre">k3</span></code>），仅在优于出厂参数时采用新拟合</p></td>
+</tr>
+<tr class="row-odd"><td data-label="模式"><p><strong>红外双目</strong></p></td>
+<td data-label="采集通道与前提"><p>SDK 独占（须关闭 ROS 驱动），同步原始 Y16（时差 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">3</span> <span class="pre">ms</span></code>，≥ 15 对）</p></td>
+<td data-label="核心算法与校验判据"><p>分别拟合左右红外内参并取有效视图交集，再执行固定内参 <code class="docutils literal notranslate"><span class="pre">stereoCalibrate</span></code> 与 <code class="docutils literal notranslate"><span class="pre">stereoRectify</span></code>；检查基线与 SDK 标称偏差 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">15%</span></code>、双向投影 <code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>、校正后极线偏差 <code class="docutils literal notranslate"><span class="pre">P95</span> <span class="pre">≤</span> <span class="pre">1</span> <span class="pre">px</span></code></p></td>
+</tr>
+<tr class="row-even"><td data-label="模式"><p><strong>RGB-D 对齐</strong></p></td>
+<td data-label="采集通道与前提"><p>SDK 独占，同步左红外与 RGB（时差 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">15</span> <span class="pre">ms</span></code>，≥ 15 对）</p></td>
+<td data-label="核心算法与校验判据"><p>D405 因彩色来自共享成像器直接沿用并验证 SDK 变换；D435i 在训练集内对比 <code class="docutils literal notranslate"><span class="pre">stereoCalibrate</span></code> 重估与 SDK 标称外参，合成 <code class="docutils literal notranslate"><span class="pre">color_from_depth</span></code> 用于软件对齐投影</p></td>
+</tr>
+<tr class="row-odd"><td data-label="模式"><p><strong>深度精度检查</strong></p></td>
+<td data-label="采集通道与前提"><p>SDK 独占，无反光平板正对镜头（倾角 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">5°</span></code>，≥ 3 个距离 × 30 帧）</p></td>
+<td data-label="核心算法与校验判据"><p>深度 MAD 剔除离群点 → 按真实内参反投影做三维正交平面拟合；输出距离偏差、时间波动、有效率与平面 RMS，≥ 3 距离时做逐距离留出验证估计深度比例与零偏（仅生成评估报告，不改写设备闪存）</p></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="深度精度检查距离量取示意" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_depth.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id15">
+<h3>文件怎么保存<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>目录结构</strong>：<code class="docutils literal notranslate"><span class="pre">output/&lt;left|right|head&gt;/&lt;序列号&gt;/&lt;时间戳&gt;/</span></code> 下存原始图像/深度快照与 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>（按 <code class="docutils literal notranslate"><span class="pre">stage</span></code> 区分 <code class="docutils literal notranslate"><span class="pre">intrinsics</span></code> / <code class="docutils literal notranslate"><span class="pre">stereo</span></code> / <code class="docutils literal notranslate"><span class="pre">rgbd</span></code> / <code class="docutils literal notranslate"><span class="pre">depth</span></code>）；结果输出至同级 <code class="docutils literal notranslate"><span class="pre">results/&lt;时间戳&gt;/result.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。</p></li>
+<li><p><strong>增量格式</strong>：RGB 内参以当次采集记录的设备出厂 <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">/</span> <span class="pre">D</span></code> 为基准存元素差值；红外双目与 RGB-D 对齐以设备基线及流间外参为基准保存刚体右乘增量及 <code class="docutils literal notranslate"><span class="pre">R/P/Q</span></code> 差值。软件标定文件与相机固件闪存表完全独立，相关发布与维护可按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 查阅标定工作台内置手册「设备维护」章节。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage3/11-camera-and-kinematics" aria-pressed="false">标记本章已完成</button>
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id2">选板、打印和测量</a><a class="h2" href="#handeye">手眼外参</a><a class="h3" href="#id4">它是什么</a><a class="h3" href="#id5">为什么这么做</a><a class="h3" href="#id6">当前采用的算法</a><a class="h3" href="#tf">文件怎么保存与相机内部 TF 约定</a><a class="h2" href="#poe">运动学与几何</a><a class="h3" href="#id8">它是什么</a><a class="h3" href="#id9">为什么这么做</a><a class="h3" href="#id10">当前采用的算法</a><a class="h3" href="#id11">文件怎么保存</a><a class="h2" href="#sensors">相机内部参数与深度</a><a class="h3" href="#id13">它是什么</a><a class="h3" href="#id14">为什么这么做与采用算法</a><a class="h3" href="#id15">文件怎么保存</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.1 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

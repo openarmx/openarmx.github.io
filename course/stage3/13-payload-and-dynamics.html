@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 13 章 · 负载与动力学 · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.15">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.15"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.1 · Rolling</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">当前</span></span>
+        <small>滚动更新版（当前默认）</small>
+      </button>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../v6.0/index.html">
+        <span class="ver-row"><strong>V6.0</strong></span>
+        <small>历史稳定版本文档</small>
+      </a>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage3/13-payload-and-dynamics.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../../en/course/stage3/13-payload-and-dynamics.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段三：机械臂标定</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="11-camera-and-kinematics.html">第 11 章 · 相机与运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-dual-arm-and-tcp.html">第 12 章 · 双臂与 TCP</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 13 章 · 负载与动力学</a></li>
+</ul>
+
+    
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../../index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 13 章 · 负载与动力学
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>第 13 章 · 负载与动力学<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<blockquote>
+<div><p>本章说明 <strong>末端负载</strong> 与 <strong>动力学与执行器</strong> 辨识各自的目标、前置依赖原因、底层算法原理与数据存储结构。具体自动采集操作请直接查看开发者文档中的 <a href="../../tutorials/calibration.html#calib-load">标定教程 · 第 7 节</a>。</p>
+</div></blockquote>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>核心前置关系</strong>：必须先完成 <strong>6 末端负载（辨识反馈比例）</strong> 生成本臂 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>，再求解 <strong>7 动力学与执行器</strong>；否则动力学因缺少经已知参考砝码核验的物理力矩标度，会被判为「需检查」。</p>
+</div>
+<section id="payload">
+<span id="id2"></span><h2>末端负载与力矩比例辨识<a class="headerlink" href="#payload" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>它是什么<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>末端负载辨识包含两项功能：</p>
+<ol class="arabic simple">
+<li><p><strong>反馈力矩比例核验（<code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>，动力学必做前置）</strong>：挂上已知质量与质心的标准砝码，标定驱动器反馈力矩相对真实物理重力矩的七轴比例系数 <code class="docutils literal notranslate"><span class="pre">effort_scale[1..7]</span></code>；</p></li>
+<li><p><strong>未知负载辨识</strong>：加载已核验的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code> 后，测算空载基准之上新增物体（夹具/工件）的质量 <code class="docutils literal notranslate"><span class="pre">mass_kg</span></code> 与在 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> 下的质心 <code class="docutils literal notranslate"><span class="pre">com_m</span></code>。</p></li>
+</ol>
+<p><img alt="末端负载四条配对记录示意：同一姿态空载与加载分别从正反两方向逼近" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_payload.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id4">
+<h3>为什么这么做<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>为什么要正反双向逼近并成对作差</strong>：关节存在静摩擦与库仑摩擦死区。在同一姿态下从<strong>正向、反向</strong>两次停稳取平均，可近似抵消静摩擦方向偏置；再用<strong>加载减空载</strong>做差，可彻底消去机械臂自身连杆、腕部相机与夹爪的重力，只留下新增砝码产生的纯重力矩。</p></li>
+<li><p><strong>为什么必须先用参考砝码算 <code class="docutils literal notranslate"><span class="pre">effort_scale</span></code></strong>：当前关节无独立轴端力矩传感器，驱动反馈的 <code class="docutils literal notranslate"><span class="pre">effort</span></code> 包含电机力矩常数与减速器传动效率综合误差。只有引入已知真实质量（推荐 <code class="docutils literal notranslate"><span class="pre">500–1000</span> <span class="pre">g</span></code>）与精确质心（原装夹爪 TCP 在 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> 下为 <code class="docutils literal notranslate"><span class="pre">X=0,</span> <span class="pre">Y=0,</span> <span class="pre">Z=-136.5</span> <span class="pre">mm</span></code>），才能将反馈读数标定到真实物理牛米（N·m）。</p></li>
+<li><p><strong>为什么静态实验测不出惯量张量</strong>：静态悬停下关节速度与加速度为零，重力矩只与质量 <code class="docutils literal notranslate"><span class="pre">m</span></code> 和一阶矩 <code class="docutils literal notranslate"><span class="pre">m·c</span></code> 线性相关，因此静态配对只能辨识质量与质心，无法观测转动惯量张量。</p></li>
+<li><p><strong>夹爪开度规则</strong>：平行夹爪两指镜像对称，空载闭合与加载张开夹紧砝码不改变夹爪总质心，只要每条样本 0.6 s 静止窗口内夹爪停稳即可。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>当前采用的算法<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>静止窗口稳健统计</strong>：每条记录截取最近 <code class="docutils literal notranslate"><span class="pre">0.6</span> <span class="pre">s</span></code> 静止窗口（至少 20 帧、有效跨度 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.4</span> <span class="pre">s</span></code>），取七轴角度与力矩中位数，同时要求同组 4 条记录各关节最大角差 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">0.04</span> <span class="pre">rad</span></code> 且时间窗互不重叠。</p></li>
+<li><p><strong>比例估计与配对差分回归</strong>：</p>
+<ul class="simple">
+<li><p>至少 10 组不同姿态（40 条记录，含 ≥ 2 整组留出验证），覆盖不同前伸、肘姿与腕部朝向以充分激励各轴重力力臂；</p></li>
+<li><p><strong>参考砝码模式</strong>：利用 Pinocchio 正运动学与已知质量/质心算出理论新增重力矩 <code class="docutils literal notranslate"><span class="pre">Δτ_phys</span></code>，仅在训练集上按轴估计反馈比例 <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">=</span> <span class="pre">Δτ_fb</span> <span class="pre">/</span> <span class="pre">Δτ_phys</span></code>，并在留出组检验残差与七轴可辨识度，全部通过后输出 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>；</p></li>
+<li><p><strong>未知负载模式</strong>：先用 <code class="docutils literal notranslate"><span class="pre">effort_scale</span></code> 还原真实力矩差，线性最小二乘求解新增质量 <code class="docutils literal notranslate"><span class="pre">m</span></code> 与一阶矩 <code class="docutils literal notranslate"><span class="pre">m·c</span></code>（<code class="docutils literal notranslate"><span class="pre">com</span> <span class="pre">=</span> <span class="pre">(m·c)</span> <span class="pre">/</span> <span class="pre">m</span></code>），并用<strong>整组删除 Jackknife</strong> 融合参考比例不确定度与本次姿态波动，给出近似 95% 区间。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id6">
+<h3>文件怎么保存<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/payload/&lt;left|right&gt;/&lt;时间戳&gt;/</span></code>，包含 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>（含手臂、<code class="docutils literal notranslate"><span class="pre">known_mass_kg</span></code>、<code class="docutils literal notranslate"><span class="pre">known_com_m</span></code>、<code class="docutils literal notranslate"><span class="pre">opening_source</span></code>）、<code class="docutils literal notranslate"><span class="pre">sample_*.json</span></code>（每条记录的 <code class="docutils literal notranslate"><span class="pre">load</span></code>、<code class="docutils literal notranslate"><span class="pre">approach</span></code>、<code class="docutils literal notranslate"><span class="pre">set</span></code>、中位数 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>/<code class="docutils literal notranslate"><span class="pre">tau_nm</span></code>、<code class="docutils literal notranslate"><span class="pre">opening_mm</span></code>、<code class="docutils literal notranslate"><span class="pre">window_ns</span></code>）以及对应静止窗口原始数组 <code class="docutils literal notranslate"><span class="pre">sample_*.npz</span></code>（<code class="docutils literal notranslate"><span class="pre">stamp_ns</span></code>、<code class="docutils literal notranslate"><span class="pre">q</span></code>、<code class="docutils literal notranslate"><span class="pre">dq</span></code>、<code class="docutils literal notranslate"><span class="pre">tau</span></code>）。</p></li>
+<li><p><strong>求解输出</strong>：<code class="docutils literal notranslate"><span class="pre">output/payload/&lt;left|right&gt;/results/&lt;时间戳&gt;/</span></code> 下保存 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code>、<code class="docutils literal notranslate"><span class="pre">report.html</span></code>，参考砝码模式通过核验时同步生成 <strong><code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code></strong>（增量格式，比例以 <code class="docutils literal notranslate"><span class="pre">1.0</span></code> 为基准，例如 <code class="docutils literal notranslate"><span class="pre">1.03</span></code> 存修正量 <code class="docutils literal notranslate"><span class="pre">+0.03</span></code>，加载时自动还原）。</p></li>
+</ul>
+</section>
+</section>
+<section id="dynamics">
+<span id="id7"></span><h2>动力学与执行器辨识<a class="headerlink" href="#dynamics" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3>它是什么<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>动力学与执行器辨识基于多段连续激励轨迹，同时估计：</p>
+<ol class="arabic simple">
+<li><p><strong>七轴刚体动力学与摩擦参数</strong>：7 个连杆的惯性参数、各轴库仑摩擦、黏性摩擦、折算转子惯量与力矩零偏；</p></li>
+<li><p><strong>等效闭环执行器响应</strong>：各轴位置跟随的有效增益、近似带宽（时间常数）、闭环时延 <code class="docutils literal notranslate"><span class="pre">delay_ms</span></code> 与死区。</p></li>
+</ol>
+<p><img alt="动力学多段轨迹回放界面，可切换关节角度、速度与七轴反馈力矩曲线" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_dynamics.png?v=6.1.4" width="1366"/></p>
+</section>
+<section id="id9">
+<h3>为什么这么做<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>仅靠 CAD 标称惯量无法反映线束、电机转子反射惯量、谐波减速器摩擦与温度漂移，导致力矩前馈或阻抗控制存在系统性残差。</p></li>
+<li><p><strong>为什么必须整段轨迹留出</strong>：相邻控制帧高度相关，随机抽帧会造成验证集泄漏；因此至少采集 3 段不同节奏的非周期轨迹（自动模式默认右臂 5 段、左臂 4 段），并将最后整段独立留出验证。</p></li>
+<li><p><strong>为什么不能省略电机健康与控制器状态校验</strong>：高频反馈中若混入电机故障帧、丢帧或控制模式切换，会严重污染加速度数值微分与延迟估计。</p></li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>订阅话题（以左臂为例，右臂替换 <code class="docutils literal notranslate"><span class="pre">left</span></code> → <code class="docutils literal notranslate"><span class="pre">right</span></code>）</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="订阅话题（以左臂为例，右臂替换 left → right ）"><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+<td data-label="用途"><p>按关节名提取七轴 <code class="docutils literal notranslate"><span class="pre">q</span></code>、<code class="docutils literal notranslate"><span class="pre">dq</span></code>、<code class="docutils literal notranslate"><span class="pre">effort</span></code> 及消息时间戳</p></td>
+</tr>
+<tr class="row-odd"><td data-label="订阅话题（以左臂为例，右臂替换 left → right ）"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_left_hardware_params/motor_health</span></code></p></td>
+<td data-label="用途"><p>核验七轴在线、无故障与反馈数据新鲜度</p></td>
+</tr>
+<tr class="row-even"><td data-label="订阅话题（以左臂为例，右臂替换 left → right ）"><p><code class="docutils literal notranslate"><span class="pre">/openarmx_left_hardware_params/motor_state_trace</span></code></p></td>
+<td data-label="用途"><p>可用时同步记录各轴电机温度</p></td>
+</tr>
+<tr class="row-odd"><td data-label="订阅话题（以左臂为例，右臂替换 left → right ）"><p><code class="docutils literal notranslate"><span class="pre">/left_forward_position_controller/state</span></code></p></td>
+<td data-label="用途"><p>解析 V6.1 96 项状态，提取实际生效位置参考 <code class="docutils literal notranslate"><span class="pre">[8:15]</span></code>、控制时刻 <code class="docutils literal notranslate"><span class="pre">[61]</span></code>、模式与 <code class="docutils literal notranslate"><span class="pre">Kp/Kd</span></code> 增益</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="id10">
+<h3>当前采用的算法<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>物理一致逆动力学回归（<code class="docutils literal notranslate"><span class="pre">RNEA-regressor</span> <span class="pre">+</span> <span class="pre">PSD</span> <span class="pre">+</span> <span class="pre">Huber</span></code>）</strong>：</p>
+<ul class="simple">
+<li><p>使用 Pinocchio 计算七轴逆动力学线性回归矩阵（7 连杆 × 10 项惯性参数 + 各轴库仑摩擦、黏性摩擦、折算转子惯量与力矩零偏，共 <strong>98 列</strong>）；</p></li>
+<li><p>先应用第 6 步同运动链的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code> 将反馈力矩换算至物理标度，对轨迹平滑求加速度后采用 <strong>Huber 稳健回归</strong>，并施加<strong>伪惯量矩阵半正定（PSD）</strong>、质量靠近先验、摩擦与折算惯量非负等物理一致性约束；</p></li>
+<li><p>无法独立区分的参数组合保留先验并在报告中标记 <code class="docutils literal notranslate"><span class="pre">prior_dependent_columns</span></code> 与可辨识秩（如 <code class="docutils literal notranslate"><span class="pre">71</span> <span class="pre">/</span> <span class="pre">98</span></code>）。</p></li>
+</ul>
+</li>
+<li><p><strong>高频反馈下的闭环执行器与时延判别</strong>：</p>
+<ul class="simple">
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">500–1000</span> <span class="pre">Hz</span></code> 采样下，相邻帧仅差 <code class="docutils literal notranslate"><span class="pre">1–2</span> <span class="pre">ms</span></code>，单步误差往往无法区分相近延迟候选。</p></li>
+<li><p>先筛选训练单步 MSE 在最优值 <code class="docutils literal notranslate"><span class="pre">2%</span></code> 以内的候选延迟 <code class="docutils literal notranslate"><span class="pre">delay_candidates_ms</span></code>；若存在多个候选，则在每段训练轨迹上取不少于 4 个不重叠的约 <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">ms</span></code> 窗口做连续开环前向预测（<code class="docutils literal notranslate"><span class="pre">training_rollout</span></code>），仅当胜出者在每段训练轨迹均最优且优势超过竞争者 <code class="docutils literal notranslate"><span class="pre">2×</span></code> 配对标准误时才输出确定 <code class="docutils literal notranslate"><span class="pre">delay_ms</span></code>，否则标记 <code class="docutils literal notranslate"><span class="pre">identified:</span> <span class="pre">false</span></code>。</p></li>
+<li><p>有效带宽按时间常数存储，还原公式为 <code class="docutils literal notranslate"><span class="pre">带宽</span> <span class="pre">(Hz)</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">(2π</span> <span class="pre">×</span> <span class="pre">时间常数)</span></code>；闭环延迟综合包含控制、采样与机械环节，不等同于单纯 CAN 通信延迟。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id11">
+<h3>文件怎么保存<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/dynamics/&lt;left|right&gt;/&lt;时间戳&gt;/</span></code>，保存 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>、每段元信息 <code class="docutils literal notranslate"><span class="pre">sample_*.json</span></code> 及轨迹压缩数组 <strong><code class="docutils literal notranslate"><span class="pre">sample_*.npz</span></code></strong>。</p></li>
+<li><p><strong>NPZ 数组格式规范</strong>（也支持通过「导入 NPZ 轨迹」离线导入）：</p>
+<ul>
+<li><p>必填：<code class="docutils literal notranslate"><span class="pre">stamp_ns[N]</span></code>（递增整数纳秒）、<code class="docutils literal notranslate"><span class="pre">q[N,7]</span></code>（rad）、<code class="docutils literal notranslate"><span class="pre">dq[N,7]</span></code>（rad/s）、<code class="docutils literal notranslate"><span class="pre">tau[N,7]</span></code>（N·m，依 J1–J7 顺序）；</p></li>
+<li><p>可选：<code class="docutils literal notranslate"><span class="pre">arm</span></code>、<code class="docutils literal notranslate"><span class="pre">healthy</span></code>、<code class="docutils literal notranslate"><span class="pre">effort_valid</span></code>、<code class="docutils literal notranslate"><span class="pre">temperature</span></code>、<code class="docutils literal notranslate"><span class="pre">command[M,7]</span></code>、<code class="docutils literal notranslate"><span class="pre">command_stamp_ns[M]</span></code>、<code class="docutils literal notranslate"><span class="pre">command_mode[M,2]</span></code>、<code class="docutils literal notranslate"><span class="pre">command_gains[M,14]</span></code>（7×Kp + 7×Kd）。</p></li>
+</ul>
+</li>
+<li><p><strong>求解输出</strong>：<code class="docutils literal notranslate"><span class="pre">output/dynamics/&lt;left|right&gt;/results/&lt;时间戳&gt;/result.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。采用 <code class="docutils literal notranslate"><span class="pre">openarmx.session_delta.v1</span></code> 增量格式：惯性参数以先验为基准，摩擦/偏置/折算惯量/延迟/死区/时间常数以 <code class="docutils literal notranslate"><span class="pre">0</span></code> 为基准，位置跟随增益以 <code class="docutils literal notranslate"><span class="pre">1</span></code> 为基准；诊断详情记录于 <code class="docutils literal notranslate"><span class="pre">diagnostics.actuators</span></code>，可辨识修正量存于 <code class="docutils literal notranslate"><span class="pre">delta</span></code>。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage3/13-payload-and-dynamics" aria-pressed="false">标记本章已完成</button>
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#payload">末端负载与力矩比例辨识</a><a class="h3" href="#id3">它是什么</a><a class="h3" href="#id4">为什么这么做</a><a class="h3" href="#id5">当前采用的算法</a><a class="h3" href="#id6">文件怎么保存</a><a class="h2" href="#dynamics">动力学与执行器辨识</a><a class="h3" href="#id8">它是什么</a><a class="h3" href="#id9">为什么这么做</a><a class="h3" href="#id10">当前采用的算法</a><a class="h3" href="#id11">文件怎么保存</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.1 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

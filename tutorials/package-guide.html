@@ -15,9 +15,9 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="../_static/pygments.css">
 
-<link rel="stylesheet" href="../_static/custom.css?v=6.1.12">
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.15">
 
-<script defer src="../_static/doc_enhancements.js?v=6.1.12"></script>
+<script defer src="../_static/doc_enhancements.js?v=6.1.15"></script>
 
 </head>
 <body class="reader ">
@@ -66,19 +66,88 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
     
     <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者教程</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="quick-start.html">快速开始</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../course/index.html">基本概念</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">软件包与组件导览</a></li>
-<li class="toctree-l2"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a></li>
-<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#id3">安全使用要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#id9">安全维护与检查</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id3">📦 用户自备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id4">🎯 开箱自检指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id9">系统环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#can">安装 CAN 驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id10">工作空间目录布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#clone-source">获取源码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id12">安装底层驱动包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id13">依赖安装与工作空间编译</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#id3">前置准备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#can">1. 设备连接与 CAN 总线启用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#id4">2. 电机状态点检与安全回零</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#ros-2">3. 启动 ROS 2 控制栈（初级 / 高级模式）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#vr">4. 启动 VR 遥操作并控制双臂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#stop-stack">5. 安全退出与下电顺序</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">软件包与组件导览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id3">1. 工作空间全局视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ros-2-src-openarmx-ros2">2. ROS 2 核心控制栈（<code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rviz2-src-openarmx-tools">3. RViz2 双语工具面板与辅助套件（<code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">4. 遥操作、桌面运维与底层驱动层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">5. 编译依赖分层与防过载编译建议</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#id2">前置条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#cli">1. 终端命令行直接控制（CLI 快速验证）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#ros-2-python">2. 构建 ROS 2 Python 功能包实现脚本化控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#moveit-2-rviz2">3. 结合 MoveIt 2 与双语 RViz2 面板协同调试</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#openarmx-controller-mux">1. 四合一自动切换仲裁规范（<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#topic">2. 控制指令 Topic 规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#action">3. Action 接口与返回码规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#id5">4. 状态反馈与底层硬件遥测 Topic 规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#service">5. 系统与硬件服务（Service）规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#mit">6. 电机分级与出厂默认 MIT 增益速查</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#openarmx-urdf">1. OpenArmX 模块化 URDF 架构解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#id3">2. 实战：构建黑色正方体末端包并接入控制栈移动验证</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#openarmx-ros2-control">1. OpenArmX <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 硬件层深度解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#id5">2. 自定义末端硬件接入方案选型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#c-systeminterface-a">3. 实战：开发并验证自定义末端 C++ <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 插件（路线 A）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#can-b">4. 进阶：共享手臂物理 CAN 总线时的接入要点（路线 B）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">标定教程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#id2">1　打开工作台并识别本机相机序列号</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-practice">2　不连接设备，先花两分钟熟悉回放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-wrist">3　第 2 步：左臂「运动学 + 腕部手眼」联合标定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-head">4　右臂联合标定 + 第 3 步：头部相机手眼外参</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-vision">5　第 1 步「相机内参」与子模式说明（可选）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#tcp">6　第 4 步「双臂基座」与第 5 步「TCP 标定」</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-load">7　第 6 步「末端负载」与第 7 步「动力学与执行器」（自动采集）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-export">8　最后一步：在「数据与结果」执行一键覆盖并生效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#calib-help">9　常见问题排查</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#can">1 CAN 接口无法启动或总线被占用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#id3">2 启动后机械臂位置异常或指令被持续覆盖</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#ctc">3 笛卡尔轨迹（CTC）执行被拒收或报错</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#motion-paused">4 实机触发故障锁存（<code class="docutils literal notranslate"><span class="pre">MOTION_PAUSED</span></code>）或扭矩保护</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#urdf">5 自定义末端 URDF 展开或加载异常</a></li>
+</ul>
+</li>
 </ul>
 
     
@@ -96,7 +165,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
     
     <nav class="crumb" aria-label="当前位置">
       <a href="../index.html">开发者文档</a>
-      <span>/</span><a href="index.html">开发者教程</a>
+      
       <span>/</span>软件包与组件导览
     </nav>
     

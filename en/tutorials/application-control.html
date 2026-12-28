@@ -17,11 +17,11 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="../../_static/tabs.css">
 
-<link rel="stylesheet" href="../../_static/custom.css?v=6.1.12">
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.15">
 
 <script defer src="../../_static/tabs.js"></script>
 
-<script defer src="../../_static/doc_enhancements.js?v=6.1.12"></script>
+<script defer src="../../_static/doc_enhancements.js?v=6.1.15"></script>
 
 </head>
 <body class="reader ">
@@ -70,19 +70,88 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
     
     <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Tutorials</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">ROS 2 Topic &amp; Action Control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">Safety Notice</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#safe-operating-requirements">Safe Operating Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#routine-inspection-preventive-maintenance">Routine Inspection &amp; Preventive Maintenance</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation &amp; Setup</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#user-prepared-items">📦 User-Prepared Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#unboxing-visual-inspection-guide">🎯 Unboxing &amp; Visual Inspection Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#install-can-driver">Install CAN Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#workspace-directory-layout">Workspace Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#clone-source-repositories">Clone Source Repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#install-low-level-driver-packages">Install Low-Level Driver Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#install-ros-2-dependencies-build-the-workspace">Install ROS 2 Dependencies &amp; Build the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../course/index.html">Basic Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#device-connection-can-bus-initialization">1. Device Connection &amp; CAN Bus Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#read-only-motor-inspection-safe-go-home">2. Read-Only Motor Inspection &amp; Safe Go-Home</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#start-the-ros-2-control-stack-basic-advanced-mode">3. Start the ROS 2 Control Stack (Basic / Advanced Mode)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#start-pico-vr-teleoperation">4. Start Pico VR Teleoperation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#safe-shutdown-sequence">5. Safe Shutdown Sequence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="package-guide.html">Package &amp; Component Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#global-workspace-overview">1. Global Workspace Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#core-ros-2-control-stack-src-openarmx-ros2">2. Core ROS 2 Control Stack (<code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#bilingual-rviz2-panels-tooling-suite-src-openarmx-tools">3. Bilingual RViz2 Panels &amp; Tooling Suite (<code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#teleoperation-desktop-console-low-level-drivers">4. Teleoperation, Desktop Console &amp; Low-Level Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#layered-build-dependencies-throttled-rebuild-tips">5. Layered Build Dependencies &amp; Throttled Rebuild Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ROS 2 Topic &amp; Action Control</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#direct-terminal-control-zero-code-cli-testing">1. Direct Terminal Control (Zero-Code CLI Testing)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-a-standard-ros-2-python-control-package">2. Build a Standard ROS 2 Python Control Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#co-debugging-with-moveit-2-bilingual-rviz2-panels">3. Co-Debugging with MoveIt 2 &amp; Bilingual RViz2 Panels</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ros2-interfaces.html">ROS 2 Interface Specification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#in-1-automatic-arbitration-rules-openarmx-controller-mux">1. 4-in-1 Automatic Arbitration Rules (<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#control-command-topics">2. Control Command Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#action-interfaces-return-codes">3. Action Interfaces &amp; Return Codes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#state-feedback-hardware-telemetry-topics">4. State Feedback &amp; Hardware Telemetry Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#system-hardware-services">5. System &amp; Hardware Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#actuator-tiers-default-factory-mit-gains">6. Actuator Tiers &amp; Default Factory MIT Gains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="urdf-and-end-effector.html">URDF Architecture &amp; End-Effector Mounting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#modular-openarmx-urdf-architecture">1. Modular OpenArmX URDF Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#hands-on-mount-an-8-cm-matte-black-cube-verify-motion">2. Hands-On: Mount an 8 cm Matte-Black Cube &amp; Verify Motion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware-interface.html">Hardware Interface &amp; Plugin Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#deep-dive-into-openarmx-hardware">1. Deep Dive into <code class="docutils literal notranslate"><span class="pre">openarmx_hardware</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#choosing-your-custom-end-effector-integration-route">2. Choosing Your Custom End-Effector Integration Route</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#hands-on-build-verify-a-custom-c-systeminterface-plugin-route-a">3. Hands-On: Build &amp; Verify a Custom C++ <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> Plugin (Route A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#advanced-sharing-the-arm-s-physical-can-bus-route-b">4. Advanced: Sharing the Arm’s Physical CAN Bus (Route B)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="calibration.html">Calibration Tutorial</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#open-studio">1. Open Studio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#try-it-offline">2. Try it offline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#record-the-left-wrist">3. Record the left wrist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#switch-cameras">4. Switch cameras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#refine-the-camera-and-arm">5. Refine the camera and arm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#locate-the-arms-and-tool">6. Locate the arms and tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#identify-loads">7. Identify loads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#review-and-preview">8. Review and preview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html#troubleshoot">9. Troubleshoot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting &amp; FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#can-interface-fails-to-start-or-bus-is-busy">1 CAN Interface Fails to Start or Bus Is Busy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#unexpected-arm-motion-on-startup-or-commands-being-overridden">2 Unexpected Arm Motion on Startup or Commands Being Overridden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#cartesian-trajectory-ctc-goal-rejected-or-aborted">3 Cartesian Trajectory (CTC) Goal Rejected or Aborted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#hardware-fault-latch-motion-paused-or-torque-guard-triggered">4 Hardware Fault Latch (<code class="docutils literal notranslate"><span class="pre">MOTION_PAUSED</span></code>) or Torque Guard Triggered</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#custom-end-effector-urdf-fails-to-expand-or-load">5 Custom End-Effector URDF Fails to Expand or Load</a></li>
+</ul>
+</li>
 </ul>
 
     
@@ -100,7 +169,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
     
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="../index.html">Developer Docs</a>
-      <span>/</span><a href="index.html">Developer Tutorials</a>
+      
       <span>/</span>ROS 2 Topic &amp; Action Control
     </nav>
     
@@ -712,7 +781,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>openarmx_controllers_demo
 <span class="w">  </span><span class="nt">&lt;name&gt;</span>openarmx_controllers_demo<span class="nt">&lt;/name&gt;</span>
 <span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
 <span class="w">  </span><span class="nt">&lt;description&gt;</span>OpenArmX<span class="w"> </span>application<span class="w"> </span>control<span class="w"> </span>Python<span class="w"> </span>(rclpy)<span class="w"> </span>demos.<span class="nt">&lt;/description&gt;</span>
-<span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"openarmrobot@gmail.com"</span><span class="nt">&gt;</span>OpenArmX<span class="w"> </span>Developer<span class="nt">&lt;/maintainer&gt;</span>
+<span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"wangxunyue1@163.com"</span><span class="nt">&gt;</span>OpenArmX<span class="w"> </span>Developer<span class="nt">&lt;/maintainer&gt;</span>
 <span class="w">  </span><span class="nt">&lt;license&gt;</span>Apache-2.0<span class="nt">&lt;/license&gt;</span>
 
 <span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>rclpy<span class="nt">&lt;/exec_depend&gt;</span>
@@ -750,7 +819,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span>openarmx_controllers_demo
 <span aria-hidden="true" class="line-number" data-line="16"></span>    <span class="n">install_requires</span><span class="o">=</span><span class="p">[</span><span class="s1">'setuptools'</span><span class="p">],</span>
 <span aria-hidden="true" class="line-number" data-line="17"></span>    <span class="n">zip_safe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span aria-hidden="true" class="line-number" data-line="18"></span>    <span class="n">maintainer</span><span class="o">=</span><span class="s1">'OpenArmX Developer'</span><span class="p">,</span>
-<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="n">maintainer_email</span><span class="o">=</span><span class="s1">'openarmrobot@gmail.com'</span><span class="p">,</span>
+<span aria-hidden="true" class="line-number" data-line="19"></span>    <span class="n">maintainer_email</span><span class="o">=</span><span class="s1">'wangxunyue1@163.com'</span><span class="p">,</span>
 <span aria-hidden="true" class="line-number" data-line="20"></span>    <span class="n">description</span><span class="o">=</span><span class="s1">'OpenArmX application control Python demos'</span><span class="p">,</span>
 <span aria-hidden="true" class="line-number" data-line="21"></span>    <span class="n">license</span><span class="o">=</span><span class="s1">'Apache-2.0'</span><span class="p">,</span>
 <span aria-hidden="true" class="line-number" data-line="22"></span>    <span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>

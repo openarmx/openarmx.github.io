@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../" data-assets="../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>标定教程 · OpenArmX Documentation</title>
+<link rel="icon" href="../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../_static/pygments.css">
+
+<link rel="stylesheet" href="../_static/custom.css?v=6.1.15">
+
+<script defer src="../_static/doc_enhancements.js?v=6.1.15"></script>
+
+</head>
+<body class="reader ">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><img src="../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.1 · Rolling</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">当前</span></span>
+        <small>滚动更新版（当前默认）</small>
+      </button>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../v6.0/index.html">
+        <span class="ver-row"><strong>V6.0</strong></span>
+        <small>历史稳定版本文档</small>
+      </a>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../index.html" aria-current="page">开发者文档</a>
+    <a href="../course/index.html" >基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../en/tutorials/calibration.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../index.html">开发者文档</a><a href="../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../en/tutorials/calibration.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../safety/index.html">安全声明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#id3">安全使用要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../safety/index.html#id9">安全维护与检查</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">安装部署</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id3">📦 用户自备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id4">🎯 开箱自检指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id9">系统环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#can">安装 CAN 驱动</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id10">工作空间目录布局</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#clone-source">获取源码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id12">安装底层驱动包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/index.html#id13">依赖安装与工作空间编译</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../course/index.html">基本概念</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#id3">前置准备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#can">1. 设备连接与 CAN 总线启用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#id4">2. 电机状态点检与安全回零</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#ros-2">3. 启动 ROS 2 控制栈（初级 / 高级模式）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#vr">4. 启动 VR 遥操作并控制双臂</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick-start.html#stop-stack">5. 安全退出与下电顺序</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="package-guide.html">软件包与组件导览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#id3">1. 工作空间全局视图</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#ros-2-src-openarmx-ros2">2. ROS 2 核心控制栈（<code class="docutils literal notranslate"><span class="pre">src/openarmx_ros2/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#rviz2-src-openarmx-tools">3. RViz2 双语工具面板与辅助套件（<code class="docutils literal notranslate"><span class="pre">src/openarmx_tools/</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#id5">4. 遥操作、桌面运维与底层驱动层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-guide.html#id6">5. 编译依赖分层与防过载编译建议</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="application-control.html">ROS 2 话题与动作控制</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#id2">前置条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#cli">1. 终端命令行直接控制（CLI 快速验证）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#ros-2-python">2. 构建 ROS 2 Python 功能包实现脚本化控制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-control.html#moveit-2-rviz2">3. 结合 MoveIt 2 与双语 RViz2 面板协同调试</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ros2-interfaces.html">ROS 2 通信接口规范</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#openarmx-controller-mux">1. 四合一自动切换仲裁规范（<code class="docutils literal notranslate"><span class="pre">openarmx_controller_mux</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#topic">2. 控制指令 Topic 规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#action">3. Action 接口与返回码规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#id5">4. 状态反馈与底层硬件遥测 Topic 规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#service">5. 系统与硬件服务（Service）规范</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ros2-interfaces.html#mit">6. 电机分级与出厂默认 MIT 增益速查</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="urdf-and-end-effector.html">URDF 模型解析与末端接入</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#openarmx-urdf">1. OpenArmX 模块化 URDF 架构解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="urdf-and-end-effector.html#id3">2. 实战：构建黑色正方体末端包并接入控制栈移动验证</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware-interface.html">硬件接口解析与接入</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#openarmx-ros2-control">1. OpenArmX <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> 硬件层深度解析</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#id5">2. 自定义末端硬件接入方案选型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#c-systeminterface-a">3. 实战：开发并验证自定义末端 C++ <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> 插件（路线 A）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware-interface.html#can-b">4. 进阶：共享手臂物理 CAN 总线时的接入要点（路线 B）</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">标定教程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1　打开工作台并识别本机相机序列号</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-practice">2　不连接设备，先花两分钟熟悉回放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-wrist">3　第 2 步：左臂「运动学 + 腕部手眼」联合标定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-head">4　右臂联合标定 + 第 3 步：头部相机手眼外参</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-vision">5　第 1 步「相机内参」与子模式说明（可选）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tcp">6　第 4 步「双臂基座」与第 5 步「TCP 标定」</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-load">7　第 6 步「末端负载」与第 7 步「动力学与执行器」（自动采集）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-export">8　最后一步：在「数据与结果」执行一键覆盖并生效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calib-help">9　常见问题排查</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/troubleshooting.html">常见问题与排障指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#can">1 CAN 接口无法启动或总线被占用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#id3">2 启动后机械臂位置异常或指令被持续覆盖</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#ctc">3 笛卡尔轨迹（CTC）执行被拒收或报错</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#motion-paused">4 实机触发故障锁存（<code class="docutils literal notranslate"><span class="pre">MOTION_PAUSED</span></code>）或扭矩保护</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html#urdf">5 自定义末端 URDF 展开或加载异常</a></li>
+</ul>
+</li>
+</ul>
+
+    
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../index.html">开发者文档</a>
+      
+      <span>/</span>标定教程
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>标定教程<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>本教程按界面布局从头到尾介绍 OpenArmX V6.1 整机标定的完整流程。按顶栏 <strong>从左到右</strong>、左侧项目栏 <strong>从上到下（1 → 7）</strong> 的顺序逐步操作即可完成全套标定：</p>
+<ul class="simple">
+<li><p><strong>顶栏三步流程</strong>：<strong>① 设备与检查</strong>（扫描并填入本机三台相机序列号） → <strong>② 标定工作台</strong>（按左侧 1～7 顺序采集并求解） → <strong>③ 数据与结果</strong>（勾选全部「候选」结果，执行 <strong>一键覆盖</strong> 并编译生效）。</p></li>
+<li><p><strong>左侧 1～7 标定项总览</strong>：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">相机内参</span></code>（<strong>可选</strong>：日常使用出厂内参即可跳过）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">运动学</span></code>（<strong>必做 · 第 1 项</strong>：使用默认「手眼 + 运动学」，左臂、右臂各做一次，同时产出单臂运动学与腕部手眼）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">手眼外参</span></code>（<strong>必做 · 第 2 项</strong>：标定 <strong>头部 · D435i</strong> 相机外参）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">双臂基座</span></code>（<strong>必做 · 第 3 项</strong>：通过一块固定公共板将左右臂统一对齐到躯干坐标系）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">TCP</span> <span class="pre">标定</span></code>（<strong>可选</strong>：更换自定义夹具或需要高精度针尖作业时执行）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">末端负载</span></code>（<strong>动力学前置 · 必做</strong>：撤去标定板，挂已知砝码运行自动采集，生成 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">动力学与执行器</span></code>（<strong>必做 · 最后一项</strong>：拆下砝码后运行自动激励轨迹；需在第 6 步之后执行）</p></li>
+</ul>
+</li>
+</ul>
+<p><a class="reference internal" href="#calib-practice"><span class="std std-ref">离线熟悉界面</span></a> · <a class="reference internal" href="#calib-wrist"><span class="std std-ref">第 2 步：左臂联合标定</span></a> · <a class="reference internal" href="#calib-head"><span class="std std-ref">右臂与第 3 步：头部手眼</span></a> · <a class="reference internal" href="#calib-vision"><span class="std std-ref">第 1 步：相机内参与模式说明</span></a> · <a class="reference internal" href="#calib-fixture"><span class="std std-ref">第 4 步：双臂基座与第 5 步：TCP</span></a> · <a class="reference internal" href="#calib-load"><span class="std std-ref">第 6 步：末端负载与第 7 步：动力学</span></a> · <a class="reference internal" href="#calib-export"><span class="std std-ref">第 8 步：一键覆盖生效</span></a> · <a class="reference internal" href="#calib-help"><span class="std std-ref">常见问题排查</span></a></p>
+<section id="id2">
+<h2>1　打开工作台并识别本机相机序列号<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>前置仓库说明</strong>：基础 <code class="docutils literal notranslate"><span class="pre">openarmx.repos</span></code> 不包含整机标定包。首次使用前请先从 <a class="reference external" href="https://github.com/openarmx">OpenArmX GitHub 组织主页</a> 拉取 <code class="docutils literal notranslate"><span class="pre">openarmx_calibration</span></code>（<code class="docutils literal notranslate"><span class="pre">6.1_basic</span></code> 分支）至 <code class="docutils literal notranslate"><span class="pre">~/openarmx_ws/src/</span></code>，并执行 <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span> <span class="pre">--packages-select</span> <span class="pre">openarmx_calibration</span></code> 完成编译。</p>
+</div>
+<p>在主控电脑上打开终端，按实际工作空间路径执行以下命令启动标定工作台（如缺少 <code class="docutils literal notranslate"><span class="pre">install/setup.bash</span></code>，请先检查工作空间目录与<a class="reference internal" href="../installation/index.html"><span class="std std-doc">安装部署</span></a>）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span class="w"> </span>studio
+</pre></div>
+</div>
+<p><img alt="工作台初始界面。左侧按 1～7 顺序选择任务，中间查看模型与画面，右侧配置参数，下方为样本条" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench.png?v=6.1.4" width="1440"/></p>
+<p><strong>首次启动请先确认本机相机序列号（切勿直接沿用其他设备的默认序列号）：</strong></p>
+<ol class="arabic simple">
+<li><p>点击顶栏最左侧的 <strong>设备与检查</strong>。</p></li>
+<li><p>点击「RealSense 设备」旁的 <strong>识别本地设备</strong>。</p></li>
+<li><p>弹窗会列出当前接入主机的 <code class="docutils literal notranslate"><span class="pre">D405</span></code>（腕部）与 <code class="docutils literal notranslate"><span class="pre">D435</span> <span class="pre">/</span> <span class="pre">D435i</span></code>（头部）及对应序列号。确认各机位归属后，点击 <strong>填入左腕 / 填入右腕 / 填入头部</strong>，系统会自动保存并同步至标定工作台。</p></li>
+<li><p>点击顶栏中间的 <strong>标定工作台</strong> 开始标定。右侧设置栏顶部提供 <strong>前置状态提示条</strong>：若某步骤缺少前置文件，会提示缺失项并提供一键跳转按钮；前置文件就绪后，可直接点击 <strong>自动填入</strong> 关联对应文件。</p></li>
+<li><p>常用界面操作：左上角收起或展开项目栏；右上角切换中英文、明暗主题或打开本地数据 <strong>目录</strong>（参见 <a href="../_static/files/calib_workbench_compact.png" target="_blank">小窗口布局</a>）；底部 <strong>活动记录</strong> 可查看完整日志；随时按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 或点击左下角 <strong>使用说明</strong> 打开标定工作台内置手册对照操作。</p></li>
+</ol>
+</section>
+<section id="calib-practice">
+<span id="id3"></span><h2>2　不连接设备，先花两分钟熟悉回放<a class="headerlink" href="#calib-practice" title="Link to this heading">¶</a></h2>
+<p>首次接触工作台时，可以先用历史数据熟悉界面；如需立即操作真机，可直接跳至第 3 节。</p>
+<ol class="arabic simple">
+<li><p>点击顶栏 <strong>数据与结果</strong>，双击任意历史会话（或点击 <strong>导入会话</strong> 选择会话目录下的 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>）。</p></li>
+<li><p>点击底部缩略图可逐张查看样本，尝试上方工具栏中的 <strong>角点、坐标轴、误差 ×20、覆盖</strong>（<code class="docutils literal notranslate"><span class="pre">F11</span></code> 全屏，<code class="docutils literal notranslate"><span class="pre">Esc</span></code> 退出）。注意：在实采过程中点击下方缩略图会进入历史回看状态，<strong>需点击样本条上的「实时」按钮切回实时画面后再继续采集</strong>。</p></li>
+<li><p>点击右侧 <strong>求解并验证</strong> 会用当前样本生成新版本结果，不会覆盖原始数据；在 <strong>数据与结果</strong> 选中手眼或联合结果点击 <strong>五折复检</strong>，可将样本按时间顺序分成 5 段交叉验证，帮助定位拍歪或标定板松动的样本段。</p></li>
+<li><p>回放结束后准备正式采集前，请点击右上角 <strong>新建会话</strong>（窄窗口显示 <strong>新建</strong>）清空当前回放。</p></li>
+</ol>
+<p><img alt="左腕实拍样本回放。切换下方缩略图，观察识别轮廓是否贴合标定板边缘" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_review.png?v=6.1.4" width="1366"/></p>
+<p>如需在临时目录中练习而不影响正式标定目录，可使用环境变量隔离输出路径：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nv">PRACTICE</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="nv">OPENARMX_HANDEYE_OUTPUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PRACTICE</span><span class="s2">"</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span class="w"> </span>studio
+</pre></div>
+</div>
+</section>
+<section id="calib-wrist">
+<span id="id4"></span><h2>3　第 2 步：左臂「运动学 + 腕部手眼」联合标定<a class="headerlink" href="#calib-wrist" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>推荐做法</strong>：腕部标定无需先到「3 手眼外参」单独采集。直接在 <strong>「2 运动学」</strong> 使用默认的 <strong>「手眼 + 运动学」</strong> 模式，一次采集即可<strong>同时产出左臂运动学 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code> 与左腕手眼 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code></strong>，既省时又能获得更高的闭环精度。</p>
+</div></blockquote>
+<section id="id5">
+<h3>第一步：打印并固定标定板<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>点击左侧 <strong>2 运动学</strong>（保持标题旁模式为 <strong>手眼 + 运动学</strong>），机位选择 <strong>左腕</strong>，点击 <strong>打开打印版</strong>（或直接打开 <a href="../_static/files/aruco_120mm.svg" target="_blank">120 mm ArUco 腕板</a>）。</p></li>
+<li><p>打印设置必须选择 <strong>A4 纵向、实际大小 / 缩放 100%</strong>（关闭“适应页面”）。打印完成后<strong>务必用尺子实测黑色方框最外沿边长，横纵两侧应均为 <code class="docutils literal notranslate"><span class="pre">120.0</span> <span class="pre">mm</span></code></strong>；若尺寸存在缩放偏差，请重新按 100% 比例打印。</p></li>
+<li><p>将图纸平整贴在刚性平板（亚克力板或硬木板，避免纸面起翘）上，黑框四周保留至少 <code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">cm</span></code> 白边，并将硬板稳固固定在左臂正前方的桌面上。整个采集过程中标定板不可发生移动，如不慎碰动请重新开始本组采集。</p></li>
+</ol>
+</section>
+<section id="id6">
+<h3>第二步：启动真机控制栈并检查反馈<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p><strong>安全确认</strong>：确认急停按钮触手可及，机械臂周围 1 米内无杂物与遮挡。不要在电机使能时用手强行扳动关节。</p></li>
+<li><p><strong>启动真机控制栈与 RViz</strong>（如控制栈已在运行可直接跳至第 3 步；切勿同时启动两套控制栈）：</p>
+<ul class="simple">
+<li><p><strong>推荐通过 OpenArmX Manager 图形界面启动</strong>：在另一个已加载环境的终端执行 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">~/openarmx_ws/src/openarmx_motor_manager/openarmx_manager_gui.py</span></code>：</p>
+<ol class="arabic simple">
+<li><p>进入本机机器人配置（标准双臂通常为左 <code class="docutils literal notranslate"><span class="pre">can1</span></code>、右 <code class="docutils literal notranslate"><span class="pre">can0</span></code>，按实际接线核对）；</p></li>
+<li><p>在 <strong>设备与连接</strong> 点 <strong>启动CAN接口 → 检查CAN状态</strong>，确认无通信报错；</p></li>
+<li><p>在 <strong>电机维护</strong> 点 <strong>检查电机状态</strong> 确认关节在线无故障，随后关闭持续监控（<strong>请勿点击“设置零点”</strong>，标定无需改动电机零位）；</p></li>
+<li><p>在 <strong>ROS 控制栈</strong> 选 <strong>初级模式 → 真机 (CAN) → MIT</strong>，勾选 <strong>启动 RViz2</strong>，点击 <strong>启动控制栈</strong> 并完成安全确认，等待 RViz 弹出且模型姿态与实物一致。</p></li>
+</ol>
+</li>
+<li><p><strong>或用终端命令一键启动</strong>（仅适用于已启用左 <code class="docutils literal notranslate"><span class="pre">can1</span></code> / 右 <code class="docutils literal notranslate"><span class="pre">can0</span></code> 且完成电机点检的标准双臂）：</p></li>
+</ul>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>openarmx_bringup<span class="w"> </span>openarmx.control_v2.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>use_fake_hardware:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>arm_selection:<span class="o">=</span>both<span class="w"> </span>control_mode:<span class="o">=</span>mit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>execution:<span class="o">=</span>unified<span class="w"> </span>cartesian_solver:<span class="o">=</span>qp<span class="w"> </span>cartesian_response_mode:<span class="o">=</span>fast<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>left_can_interface:<span class="o">=</span>can1<span class="w"> </span>right_can_interface:<span class="o">=</span>can0<span class="w"> </span>can_fd:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>launch_rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>检查关节起始位置，避免紧贴软限位</strong>：调整起始姿态时，第 4 轴（J4 肘部）等关节请勿顶在限位边界（如 <code class="docutils literal notranslate"><span class="pre">1.80</span> <span class="pre">rad</span></code>），建议向内留出余量（例如 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">1.72</span> <span class="pre">rad</span></code>），以免点动或轨迹控制器因起始超限而拒绝执行。</p></li>
+<li><p><strong>验证反馈在线</strong>：在加载过 ROS 环境的终端执行以下只读检查，确认 <code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster</span></code> 为 <code class="docutils literal notranslate"><span class="pre">active</span></code>、能读到 7 个关节角且末端 TF 持续刷新（确认后按 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> 停止最后一条）：</p>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states<span class="w"> </span>--once
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>openarmx_body_link0<span class="w"> </span>openarmx_left_tool
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="rviz">
+<span id="calib-jog"></span><h3>第三步：打开 RViz 点动插件（或重力拖动）移动机械臂<a class="headerlink" href="#rviz" title="Link to this heading">¶</a></h3>
+<p>将 RViz 与标定工作台并排摆放，暂停同一臂的 VR、网页点动等其他运动输入。常用两种移动方式（任选其一）：</p>
+<ul>
+<li><p><strong>方式 A：RViz 笛卡尔点动面板（推荐初次使用）</strong></p>
+<ol class="arabic">
+<li><p>在 RViz 顶部点 <strong>Panels → Add New Panel</strong>，展开 <strong><code class="docutils literal notranslate"><span class="pre">openarmx_cartesian_jog_panel</span></code></strong>，选 <strong><code class="docutils literal notranslate"><span class="pre">CartesianJogPanel</span></code></strong>，点 <strong>OK</strong>（已有「OpenArmX 笛卡尔点动」面板可直接使用；若看到轨迹点列表则打开了轨迹面板）。</p></li>
+<li><p>按下表设置面板参数，待状态显示 <strong>已就绪（四合一待命，点动自动切换）</strong> 且底部 TF/XYZ 数值刷新后再移动：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>面板字段</p></th>
+<th class="head"><p>标定左臂时选择</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="面板字段"><p>机械臂</p></td>
+<td data-label="标定左臂时选择"><p><code class="docutils literal notranslate"><span class="pre">左臂</span></code>（标右臂时切 <code class="docutils literal notranslate"><span class="pre">右臂</span></code>）</p></td>
+<td data-label="说明"><p>仅控制当前采样臂，另一臂保持不动</p></td>
+</tr>
+<tr class="row-odd"><td data-label="面板字段"><p>基座 Frame / 工具 Frame</p></td>
+<td data-label="标定左臂时选择"><p><code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code> / <code class="docutils literal notranslate"><span class="pre">openarmx_left_tool</span></code></p></td>
+<td data-label="说明"><p>以躯干为固定参考、以末端工具为旋转中心</p></td>
+</tr>
+<tr class="row-even"><td data-label="面板字段"><p>点动参考</p></td>
+<td data-label="标定左臂时选择"><p><code class="docutils literal notranslate"><span class="pre">Base</span> <span class="pre">Frame</span></code></p></td>
+<td data-label="说明"><p>方向跟随躯干（红 X、绿 Y、蓝 Z），初次操作更直观</p></td>
+</tr>
+<tr class="row-odd"><td data-label="面板字段"><p>平移速度 / 旋转速度</p></td>
+<td data-label="标定左臂时选择"><p>初次先设 <code class="docutils literal notranslate"><span class="pre">2.0</span> <span class="pre">mm/s</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2.0</span> <span class="pre">deg/s</span></code></p></td>
+<td data-label="说明"><p>确认方向无误后再按需提高；<strong>按住持续移动，松开立即停止</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li><p>操作技巧：<strong>X / Y / Z</strong> 控制平移，<strong>Rx / Ry / Rz</strong> 控制绕轴旋转；先找一个空旷方向短按 <code class="docutils literal notranslate"><span class="pre">+</span></code> 或 <code class="docutils literal notranslate"><span class="pre">-</span></code> 验证移动方向，观察相机画面中标定板的透视变化再继续调整。</p></li>
+</ol>
+</li>
+<li><p><strong>方式 B：独立重力补偿拖动面板（适合大范围快速摆姿态）</strong></p>
+<ul class="simple">
+<li><p>另开一个已加载环境的终端执行 <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">openarmx_calibration</span> <span class="pre">freedrive</span></code>（界面顶部可直接切换 <strong>左臂 / 右臂 / 双臂</strong>），点 <strong>接管位置保持 → 开始拖动</strong> 用手轻扶机械臂到位后按空格锁定并松手（详细参数与安全说明可按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 查阅工作台内置手册「重力拖动与辅助工具」章节）。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="calib-poses">
+<span id="id7"></span><h3>第四步：高质量采样的 4 个关键要点与 25 组基础姿态参考表<a class="headerlink" href="#calib-poses" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>图像来源默认保持 <strong>启动当前相机驱动</strong>（先关闭占用左腕相机的 RealSense Viewer 或其他外部节点）；若你已有自己运行的相机 ROS 发布节点，直接将图像来源切为 <strong>复用已启动的 ROS 相机</strong> 即可，无需关闭原节点。随后点击 <strong>连接相机</strong>。</p></li>
+<li><p><strong>要点 ① 保持合适物距（<code class="docutils literal notranslate"><span class="pre">25–45</span> <span class="pre">cm</span></code>）</strong>：D405 属于近距相机，建议保持镜头到标定板距离在 <strong>25–45 cm</strong> 之间（使标定板在画面中占据清晰、适中的比例；距离超过 55–60 cm 会显著降低角点分辨率与求解精度）。</p></li>
+<li><p><strong>要点 ② 避开夹爪自遮挡</strong>：腕部 D405 画面下半区域（约 <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&gt;</span> <span class="pre">250</span> <span class="pre">px</span></code>）会被机械臂自身的夹爪遮挡。移动机械臂时可略微下俯手腕，<strong>让标定板始终完整落在画面上半部分的无遮挡区域</strong>，确保四个角点及四周白边完全露出。</p></li>
+<li><p><strong>要点 ③ 覆盖丰富姿态、要点 ④ 停稳再采集</strong>：采左臂前先把右臂移至右侧避让。<strong>避免仅做平移或仅绕单一轴旋转</strong>，可先按下方 <strong>25 组基础姿态表</strong> 移动左臂（下表左右/上下均以<strong>相机画面</strong>为准，“左近”表示板的左边更靠近镜头，“偏左”表示板位于画面左侧，<strong>切勿挪动桌上的板</strong>），再在此基础上切换 2–3 种不同肩、肘高度与倾角组合，每次到位松手<strong>完全静止约 1 秒</strong>、待 <strong>采集样本</strong> 按钮亮起后再点（或按空格），建议采满 <strong>70–120 组</strong>（不少于 60 组）：</p></li>
+</ol>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>编号</p></th>
+<th class="head"><p>第 1 张</p></th>
+<th class="head"><p>第 2 张</p></th>
+<th class="head"><p>第 3 张</p></th>
+<th class="head"><p>第 4 张</p></th>
+<th class="head"><p>第 5 张 · 验证</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="编号"><p>1–5 · 中央</p></td>
+<td data-label="第 1 张"><p>正面居中</p></td>
+<td data-label="第 2 张"><p>左近</p></td>
+<td data-label="第 3 张"><p>上近</p></td>
+<td data-label="第 4 张"><p>右近</p></td>
+<td data-label="第 5 张 · 验证"><p>下近</p></td>
+</tr>
+<tr class="row-odd"><td data-label="编号"><p>6–10 · 画面位置</p></td>
+<td data-label="第 1 张"><p>偏左、下近</p></td>
+<td data-label="第 2 张"><p>偏右、上近</p></td>
+<td data-label="第 3 张"><p>偏上、左近</p></td>
+<td data-label="第 4 张"><p>偏下、右近</p></td>
+<td data-label="第 5 张 · 验证"><p>偏左上、右近</p></td>
+</tr>
+<tr class="row-even"><td data-label="编号"><p>11–15 · 增大倾角</p></td>
+<td data-label="第 1 张"><p>居中、左近明显</p></td>
+<td data-label="第 2 张"><p>居中、右近明显</p></td>
+<td data-label="第 3 张"><p>居中、上近明显</p></td>
+<td data-label="第 4 张"><p>居中、下近明显</p></td>
+<td data-label="第 5 张 · 验证"><p>偏右下、上近</p></td>
+</tr>
+<tr class="row-odd"><td data-label="编号"><p>16–20 · 远近变化</p></td>
+<td data-label="第 1 张"><p>稍近（约 25 cm）、左近</p></td>
+<td data-label="第 2 张"><p>稍近、上近</p></td>
+<td data-label="第 3 张"><p>稍远（约 45 cm）、右近</p></td>
+<td data-label="第 4 张"><p>稍远、下近</p></td>
+<td data-label="第 5 张 · 验证"><p>稍远、左近</p></td>
+</tr>
+<tr class="row-even"><td data-label="编号"><p>21–25 · 组合倾斜</p></td>
+<td data-label="第 1 张"><p>左上角近</p></td>
+<td data-label="第 2 张"><p>右上角近</p></td>
+<td data-label="第 3 张"><p>左下角近</p></td>
+<td data-label="第 4 张"><p>右下角近</p></td>
+<td data-label="第 5 张 · 验证"><p>常用作业区换一新斜角</p></td>
+</tr>
+</tbody>
+</table></div>
+<ul class="simple">
+<li><p>倾角可从 <code class="docutils literal notranslate"><span class="pre">10°</span></code> 逐步增至 <code class="docutils literal notranslate"><span class="pre">20°–30°</span></code>；若某个姿态接近限位或夹爪遮挡，就近换一个可达角度即可。</p></li>
+</ul>
+<p><img alt="左腕采集界面示例。选择“手眼 + 运动学”，让标定板保持在夹爪上方的清晰视野区" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_live.png?v=6.1.4" width="1366"/></p>
+</section>
+<section id="id8">
+<h3>第五步：求解并核对「候选」状态<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>采满后点击 <strong>结束采集</strong>。浏览下方缩略图，若个别样本存在模糊或边缘遮挡，选中该缩略图点击 <strong>排除</strong>。</p></li>
+<li><p>直接点击右下角 <strong>求解并验证 → 看报告</strong>（初次联合求解时，模型与内参栏留空即可）。</p></li>
+<li><p>切至顶栏 <strong>数据与结果</strong> 查看新生成的两行记录（<code class="docutils literal notranslate"><span class="pre">运动学模型</span></code> 与 <code class="docutils literal notranslate"><span class="pre">手眼外参</span></code>）：若状态均显示 <strong>候选</strong>（典型留出误差约 <code class="docutils literal notranslate"><span class="pre">1–3</span> <span class="pre">mm</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.6°</span></code>）即表示通过。若状态为「需检查」，通常由拍摄距离过远、旋转维度不足或板面偏移引起，按上述要点补充或重采即可。</p></li>
+</ol>
+</section>
+</section>
+<section id="calib-head">
+<span id="id9"></span><h2>4　右臂联合标定 + 第 3 步：头部相机手眼外参<a class="headerlink" href="#calib-head" title="Link to this heading">¶</a></h2>
+<section id="id10">
+<h3>第一部分：以相同流程完成右臂联合标定<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>返回 <strong>标定工作台 → 2 运动学（手眼 + 运动学）</strong>，点击右上角 <strong>新建会话</strong>。</p></li>
+<li><p>相机机位切换为 <strong>右腕 · D405</strong>（先将左臂移至左侧安全位置避让，同时留意右腕相机 Type-C 线缆留足松弛余量）。</p></li>
+<li><p>保持物距 <code class="docutils literal notranslate"><span class="pre">25–45</span> <span class="pre">cm</span></code>、<strong>标定板位于画面上半区避开右夹爪</strong>，多姿态采集 <strong>70–120 组</strong> → <strong>结束采集 → 求解并验证</strong>，确认右臂的 <code class="docutils literal notranslate"><span class="pre">运动学模型</span></code> 与 <code class="docutils literal notranslate"><span class="pre">手眼外参</span></code> 均显示 <strong>候选</strong>。</p></li>
+</ol>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>标定机位</p></th>
+<th class="head"><p>固定对象与移动对象</p></th>
+<th class="head"><p>输出文件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="标定机位"><p>左腕 / 右腕 D405（在 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">运动学</span></code> 完成）</p></td>
+<td data-label="固定对象与移动对象"><p>桌面 120 mm ArUco 板固定不动，分别移动左臂 / 右臂</p></td>
+<td data-label="输出文件"><p>左右臂 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code> + 左右腕手眼 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td data-label="标定机位"><p>头部 D435i（在 <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">手眼外参</span></code> 完成）</p></td>
+<td data-label="固定对象与移动对象"><p>头部相机固定不动；一只手夹紧棋盘格并移动该持板臂</p></td>
+<td data-label="输出文件"><p><code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span> <span class="pre">→</span> <span class="pre">cam_head_link</span></code> 头部外参</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="d435i">
+<h3>第二部分：第 3 步「头部 · D435i」手眼外参（眼在手外）<a class="headerlink" href="#d435i" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>打印 <a href="../_static/files/chessboard_20mm.svg" target="_blank">A4 棋盘格</a>（<strong>A4 纵向、100% 实际大小打印；8×11 格，用尺子核对单格 <code class="docutils literal notranslate"><span class="pre">20.0</span> <span class="pre">mm</span></code>、10 格总长 <code class="docutils literal notranslate"><span class="pre">200.0</span> <span class="pre">mm</span></code></strong>，含 7×10 = 70 个内角点），平整贴于轻质硬板上。</p></li>
+<li><p>用<strong>右臂（或左臂）夹爪稳固夹紧棋盘格硬板</strong>，正面朝向头部相机。</p>
+<ul class="simple">
+<li><p><strong>装夹稳固建议</strong>：轻质泡沫板或硬板初次夹紧后，首次大角度转腕可能在硅胶指垫内出现轻微滑移。建议<strong>在正式采集前先大角度转动手腕数次，确认板面完全坐实无松动</strong>后再开始记录。</p></li>
+</ul>
+</li>
+<li><p>点击左侧 <strong>3 手眼外参 → 新建会话</strong>，相机机位选 <strong>头部 · D435i</strong>，<strong>持板手臂</strong> 选择实际夹持标定板的一侧（须与实物一致）。</p></li>
+<li><p>点击右侧提示条中的 <strong>填入持板臂模型</strong>（自动关联第 2 步生成的持板臂 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code>）。</p></li>
+<li><p>点击 <strong>连接相机</strong>，控制持板臂使棋盘格位于头部相机前方 <strong><code class="docutils literal notranslate"><span class="pre">40–65</span> <span class="pre">cm</span></code></strong>：</p>
+<ul class="simple">
+<li><p>确保画面完整露出全部 <strong>70 个内角点</strong>（存在局部遮挡时系统会自动跳过采集，微调姿态即可）；</p></li>
+<li><p>使标定板覆盖画面中央、四角及远近（40–65 cm）位置，并<strong>绕水平、竖直及光轴三个方向做 <code class="docutils literal notranslate"><span class="pre">15°–40°</span></code> 倾角变化</strong>，每次停稳采集，共采集 <strong>35–50 组</strong>。</p></li>
+</ul>
+</li>
+<li><p>点击 <strong>结束采集 → 求解并验证</strong>。完成后可在 <strong>数据与结果</strong> 选中该条头部结果点击 <strong>五折复检</strong>：若 5 折全部通过说明数据一致性良好；若仅第 1 折（最先拍摄的几张）误差偏大，通常是开拍初期标定板存在微小跑合，双击回放排除最前面的 <code class="docutils literal notranslate"><span class="pre">3–5</span></code> 张后重新点击 <strong>求解并验证</strong> 即可。</p></li>
+<li><p><strong>安全提示</strong>：头部采集完成后，<strong>请先在胸前安全悬空位置取下夹爪中的大标定板，再执行回零操作</strong>，避免持板直接回零导致碰撞。</p></li>
+</ol>
+<p><img alt="头部固定相机拍摄持板臂的画面，70 个棋盘内角点应完整清晰入镜" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_head.png?v=6.1.4" width="1366"/></p>
+</section>
+</section>
+<section id="calib-vision">
+<span id="id11"></span><h2>5　第 1 步「相机内参」与子模式说明（可选）<a class="headerlink" href="#calib-vision" title="Link to this heading">¶</a></h2>
+<p><strong>日常整机标定可直接跳过 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">相机内参</span></code></strong>，RealSense 出厂内参已满足常规精度需求。仅当相机受过撞击、更换过镜片，或需要专项核查双目/深度精度时，才需要进入左侧 <strong>1 相机内参</strong>（详见基础课程 <a href="../course/stage3/11-camera-and-kinematics.html#sensors">第 11 章 · 相机内部参数与深度</a>）：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>子模式</p></th>
+<th class="head"><p>操作方式（无需启动机械臂）</p></th>
+<th class="head"><p>适用场景</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="子模式"><p>RGB 内参</p></td>
+<td data-label="操作方式（无需启动机械臂）"><p>相机固定，手持 20 mm 棋盘格覆盖画面中央及四角拍摄 25–40 张</p></td>
+<td data-label="适用场景"><p>对比重标值与出厂值；若无明显提升建议保留出厂内参</p></td>
+</tr>
+<tr class="row-odd"><td data-label="子模式"><p>红外双目 / RGB-D 对齐</p></td>
+<td data-label="操作方式（无需启动机械臂）"><p>先关闭所有占用该相机的 ROS 节点（SDK 独占 USB），手持棋盘格拍摄 25–40 对</p></td>
+<td data-label="适用场景"><p>核验双目极线误差或彩色与深度图像对齐精度</p></td>
+</tr>
+<tr class="row-even"><td data-label="子模式"><p>深度精度检查</p></td>
+<td data-label="操作方式（无需启动机械臂）"><p>平整无反光平板正对镜头，实测真实距离填入（mm），点击 <strong>采集 30 帧</strong>，至少测 3 组距离</p></td>
+<td data-label="适用场景"><p>生成深度测距评估报告，不改写设备闪存</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>对于 <strong>2 运动学</strong> 顶部的两个子模式：首次整机标定默认选择 <strong>手眼 + 运动学</strong>；仅当已有经过验证的同装夹腕部手眼文件、只想单独重算连杆几何时，才选用 <strong>仅运动学</strong>（详见基础课程 <a href="../course/stage3/11-camera-and-kinematics.html#poe">第 11 章 · 运动学与几何</a>）。</p>
+</section>
+<section id="tcp">
+<span id="calib-fixture"></span><h2>6　第 4 步「双臂基座」与第 5 步「TCP 标定」<a class="headerlink" href="#tcp" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h3>第 4 步（必做）：双臂基座标定——三台相机观测同一块固定板<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>完成第 2、3 步并获得左腕、右腕、头部三份「候选」手眼结果后，通过本步骤将左右臂统一对齐到躯干坐标系 <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code>：</p>
+<ol class="arabic simple">
+<li><p><strong>固定公共标定板</strong>：将 <strong>120 mm ArUco 板</strong>稳固架设在机器人正前方支架或平台上（推荐位于躯干前方约 <strong><code class="docutils literal notranslate"><span class="pre">70–85</span> <span class="pre">cm</span></code></strong>、高度与胸肩相近并略向上仰约 <code class="docutils literal notranslate"><span class="pre">30°</span></code>，使<strong>头部、左腕、右腕三台相机均可清晰观测</strong>）。<strong>以下四步全部结束前，请勿触碰或移动该标定板。</strong></p></li>
+<li><p>点击左侧 <strong>4 双臂基座 → 新建会话</strong>，<strong>安装基准</strong> 推荐选择 <strong>「头部相机」</strong>（可同步解算双臂相对躯干的安装位姿；点击提示条中的 <strong>自动填入三机位手眼</strong> 可一键填充三路外参文件）。</p></li>
+<li><p><strong>在同一会话内依次完成「头部 → 左腕 → 右腕 → 头部复测」（中途请勿点击「新建」）</strong>：</p>
+<ul class="simple">
+<li><p><strong>① 采集头部（原位连拍 5–8 张，无需移动头部或标定板）</strong>：</p>
+<ul>
+<li><p>将左右臂停放在机身两侧，确保不遮挡头部相机视线；机位选 <strong>头部</strong> → 点击 <strong>连接相机</strong> → 原位间隔 0.5–1 秒连续点击 <strong>采集样本</strong> 拍 <strong>5–8 张</strong> → 点击 <strong>结束采集</strong>。</p></li>
+<li><p><strong>说明</strong>：此步头部相机与公共板均保持完全静止，因此 5–8 张画面本身是相同的。多拍几张的目的有两点：一是用多帧独立曝光平滑单帧角点检测噪声，让头部观测到的板位姿更稳；二是满足求解器的验证门槛（头部基准至少需 <strong>4 帧训练 + 1 帧独立验证</strong>，用于核验单帧一致性与重投影误差）。</p></li>
+</ul>
+</li>
+<li><p><strong>② 采集左腕（多位置、多角度采 15–22 张）</strong>：</p>
+<ul>
+<li><p><strong>保持当前会话，不要点击新建。</strong> 先将<strong>右臂移至最右侧外展安全位置</strong>为左臂让出空间，避免双臂在躯干前方干涉；机位切换为 <strong>左腕</strong> → 点击 <strong>连接相机</strong>。</p></li>
+<li><p><strong>距离与视野</strong>：保持左腕 D405 镜头到公共板约 <strong><code class="docutils literal notranslate"><span class="pre">30–46</span> <span class="pre">cm</span></code></strong>（包含偏近约 30 cm 与偏远约 45 cm 的变化），并略微下俯手腕使标定板始终完整落在<strong>画面上半区（<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">≤</span> <span class="pre">245</span> <span class="pre">px</span></code>）</strong>，避开画面下半截的左夹爪遮挡。</p></li>
+<li><p><strong>位置与角度移动要求</strong>：求解器要求训练样本必须绕<strong>至少两个不平行的轴</strong>发生充分旋转（第二主轴旋转跨度硬门槛 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.20</span> <span class="pre">rad</span> <span class="pre">≈</span> <span class="pre">11.5°</span></code>，推荐达到 <code class="docutils literal notranslate"><span class="pre">±20°～±35°</span></code>）。依次将左腕移到公共板的<strong>正前方、偏左、偏右、偏上、偏下</strong>不同观测点，在各点位组合<strong>左右偏航（<code class="docutils literal notranslate"><span class="pre">±20°～30°</span></code>）、上下俯仰（<code class="docutils literal notranslate"><span class="pre">±15°～25°</span></code>）及绕光轴滚转（<code class="docutils literal notranslate"><span class="pre">±20°～35°</span></code>）</strong>，同时切换 2–3 种不同肘部高度；避免只做纯平移或只绕单一轴微调。每次到位停稳约 1 秒后点击 <strong>采集样本</strong>，采满 <strong>15–22 张</strong>（至少 10 张）→ 点击 <strong>结束采集</strong>，随后将<strong>左臂移至最左侧外展安全位置</strong>。</p></li>
+</ul>
+</li>
+<li><p><strong>③ 采集右腕（多位置、多角度采 15–22 张）</strong>：</p>
+<ul>
+<li><p><strong>继续保持当前会话，不要点击新建。</strong> 移动右臂前确认右腕 D405 的 Type-C 线缆留有足够松弛余量；机位切换为 <strong>右腕</strong> → 点击 <strong>连接相机</strong>。</p></li>
+<li><p><strong>移动要求与左腕完全一致</strong>：保持物距 <strong><code class="docutils literal notranslate"><span class="pre">30–46</span> <span class="pre">cm</span></code></strong>、标定板完整位于<strong>画面上半区避开右夹爪</strong>，从正前、偏左、偏右、偏上、偏下多个观测点组合**偏航（<code class="docutils literal notranslate"><span class="pre">±20°～30°</span></code>）、俯仰（<code class="docutils literal notranslate"><span class="pre">±15°～25°</span></code>）与绕光轴滚转（<code class="docutils literal notranslate"><span class="pre">±20°～35°</span></code>）**并切换肘部高度，每次停稳 1 秒采 1 张，采满 <strong>15–22 张</strong> → 点击 <strong>结束采集</strong>，然后将双臂移回机身两侧不遮挡头部视野的安全位。</p></li>
+</ul>
+</li>
+<li><p><strong>④ 切回头部原位复测（1 张，必做）</strong>：</p>
+<ul>
+<li><p>仍保持同一会话，机位切回 <strong>头部</strong> → 点击 <strong>连接相机</strong> → 采集 <strong>1 张</strong>原位复测样本 → 点击 <strong>结束采集</strong>。系统会自动将这张图与第 ① 步的头部图像对比同名角点位移（要求 <code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>），用于验证采完双臂期间公共标定板与支架未发生碰动或偏移。</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>点击 <strong>求解并验证 → 看报告</strong>：双臂配对闭合误差 P95 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">15</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">3°</span></code> 且原位复测通过后，结果即自动标记为 <strong>候选</strong>（详见基础课程 <a href="../course/stage3/12-dual-arm-and-tcp.html#bases">第 12 章 · 双臂基座</a>）。</p></li>
+</ol>
+</section>
+<section id="id13">
+<h3>第 5 步（可选）：TCP 标定<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>仅使用原装夹爪进行常规抓取时可跳过本步骤；更换定制夹具或需要高精度针尖作业时按以下步骤执行（详见基础课程 <a href="../course/stage3/12-dual-arm-and-tcp.html#tcp">第 12 章 · TCP 标定</a>）：</p>
+<ol class="arabic simple">
+<li><p>在桌面固定一根参考针，夹爪夹紧另一根沿夹爪正前方伸出的移动直针。用卡尺测量 <strong>夹爪最前端平面 → 移动针尖</strong> 的外露毫米数（正数，例如 <code class="docutils literal notranslate"><span class="pre">50.0</span> <span class="pre">mm</span></code>），填入 <strong>标定针伸出长度</strong>（原装夹爪求解时会自动补齐夹爪前端面到 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 的 <code class="docutils literal notranslate"><span class="pre">+15.46</span> <span class="pre">mm</span></code>；可点击旁边的 <strong>可视化</strong> 在 3D 模型中直观核对量取区间）。</p></li>
+<li><p><strong>注意 Z 轴坐标方向约定</strong>：</p>
+<ul class="simple">
+<li><p>在夹爪局部坐标系 <code class="docutils literal notranslate"><span class="pre">hand</span></code> / <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 中，朝向指尖外侧为 <strong><code class="docutils literal notranslate"><span class="pre">+Z</span></code>（正值）</strong>；</p></li>
+<li><p><strong>在工作台标注「Tool 下」的输入框中（<code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> 坐标系），<code class="docutils literal notranslate"><span class="pre">+Z</span></code> 指向手腕内部，朝向夹爪指尖外侧为 <code class="docutils literal notranslate"><span class="pre">-Z</span></code>（负值）</strong>。V6.1 原装 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 在 Tool 下的名义值为 <strong><code class="docutils literal notranslate"><span class="pre">-136.5</span> <span class="pre">mm</span></code></strong>——例如在 <code class="docutils literal notranslate"><span class="pre">XY</span></code> 模式下若希望 TCP 沿指尖外侧再延伸 <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">mm</span></code>，在 <code class="docutils literal notranslate"><span class="pre">TCP</span> <span class="pre">的</span> <span class="pre">Z</span> <span class="pre">·</span> <span class="pre">Tool</span> <span class="pre">下</span></code> 应填写 <strong><code class="docutils literal notranslate"><span class="pre">-146.5</span> <span class="pre">mm</span></code></strong>，请勿误填正值。</p></li>
+</ul>
+</li>
+<li><p>点击 <strong>连接反馈</strong>，以不同旋转姿态让两针尖轻触 12–16 次（每次停稳后采集，并保持夹爪开度在首帧基准 <code class="docutils literal notranslate"><span class="pre">±5</span> <span class="pre">mm</span></code> 内），完成后点击 <strong>结束采集 → 求解并验证</strong>。</p></li>
+</ol>
+</section>
+</section>
+<section id="calib-load">
+<span id="id14"></span><h2>7　第 6 步「末端负载」与第 7 步「动力学与执行器」（自动采集）<a class="headerlink" href="#calib-load" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>执行顺序说明</strong>：<strong>请务必先完成 <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">末端负载</span></code> 生成本臂的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>，再执行 <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">动力学与执行器</span></code></strong>。若先运行动力学，系统会因缺少参考砝码力矩比例而将结果标记为「需检查」。
+<strong>环境准备</strong>：这两步均不使用相机与标定板，开始前请先撤去桌面标定板与支架，确保机械臂周围 1 米内彻底净空。左臂与右臂需分别完成第 6 步与第 7 步。</p>
+</div></blockquote>
+<section id="id15">
+<h3>第 6 步（必做）：末端负载——自动空载与加载，辨识力矩比例<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>准备参考砝码</strong>：准备一个质量已知、便于夹爪居中稳固夹持的对称砝码（建议 <code class="docutils literal notranslate"><span class="pre">500–1000</span> <span class="pre">g</span></code>，如 <code class="docutils literal notranslate"><span class="pre">880</span> <span class="pre">g</span></code>），使用电子秤准确称量克数。</p></li>
+<li><p>点击左侧 <strong>6 末端负载 → 新建会话</strong>：</p>
+<ul class="simple">
+<li><p><strong>手臂</strong>：先选 <strong>右臂</strong>（完成后新建会话再做左臂），并将另一侧手臂停放在侧面安全位置；</p></li>
+<li><p><strong>采集方式</strong>：保持 <strong>「自动」</strong>（工作台自动执行正反双向逼近与停稳采样）；</p></li>
+<li><p><strong>已知砝码质量</strong>：填写实测克数（例如 <code class="docutils literal notranslate"><span class="pre">880</span></code> g）；</p></li>
+<li><p><strong>砝码用途</strong>：选择 <strong>「已测量质心 · 辨识反馈比例」</strong>；</p></li>
+<li><p><strong>砝码质心 X / Y / Z · Tool 下（重点核对正负号）</strong>：若对称砝码居中夹持在原装夹爪 TCP 处，直接填写 <strong><code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">0.000</span></code>、<code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">0.000</span></code>、<code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">-136.500</span></code> mm</strong>（注意为<strong>负值 <code class="docutils literal notranslate"><span class="pre">-136.5</span> <span class="pre">mm</span></code></strong>；若砝码质心较 TCP 沿指尖外侧再偏出 <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">mm</span></code>，则填写 <code class="docutils literal notranslate"><span class="pre">-151.5</span> <span class="pre">mm</span></code>）。</p></li>
+</ul>
+</li>
+<li><p><strong>第一轮：自动空载采集</strong>：确认夹爪当前为空载（闭合或保持固定开度均可），点击 <strong>连接反馈</strong> → 点击 <strong>开始自动空载</strong>。机械臂会自动完成整轮空载正反逼近采样，并在结束后自动停至装拆位。</p></li>
+<li><p><strong>第二轮：安装砝码并自动加载采集</strong>：将砝码稳固夹持于夹爪 TCP 中心（确认人员离开工作区且未接触机械臂），点击 <strong>开始自动加载</strong>。</p></li>
+<li><p>采集完成后点击 <strong>结束采集</strong> → 点击提示条中的 <strong>填入本臂模型</strong>（关联第 2 步生成的 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code>）→ 点击 <strong>求解并验证</strong>。结果转为 <strong>候选</strong> 并生成同目录下的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code> 后，即可进入第 7 步（详见基础课程 <a href="../course/stage3/13-payload-and-dynamics.html#payload">第 13 章 · 末端负载与力矩比例辨识</a>）。</p></li>
+</ol>
+</section>
+<section id="id16">
+<h3>第 7 步（必做）：动力学与执行器——卸下砝码，自动激励采集<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>先取下夹爪中的砝码</strong>，确认夹爪恢复空载且机械臂周围 1 米内无人员与障碍物。</p></li>
+<li><p>点击左侧 <strong>7 动力学与执行器 → 新建会话</strong>，选择刚完成第 6 步的手臂，<strong>采集方式</strong> 保持 <strong>「自动」</strong>。</p></li>
+<li><p>点击提示条中的 <strong>自动填入模型与比例</strong>（自动填充该臂的 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code> 与第 6 步产出的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>）。</p></li>
+<li><p>点击 <strong>连接反馈</strong> → 点击 <strong>开始自动采集</strong>：</p>
+<ul class="simple">
+<li><p>机械臂会自动依次执行多段平滑往复激励轨迹（右臂 5 段、左臂 4 段，最后一段自动留作独立验证）；</p></li>
+<li><p><strong>运行期间请勿触碰机械臂</strong>，在急停旁保持观察直至轨迹全部停稳。</p></li>
+</ul>
+</li>
+<li><p>完成后点击 <strong>结束采集 → 求解并验证</strong>，确认力矩残差显著下降且状态为 <strong>候选</strong>（详见基础课程 <a href="../course/stage3/13-payload-and-dynamics.html#dynamics">第 13 章 · 动力学与执行器辨识</a>）。随后切换另一侧手臂重复第 6、7 步。</p></li>
+</ol>
+</section>
+</section>
+<section id="calib-export">
+<span id="id17"></span><h2>8　最后一步：在「数据与结果」执行一键覆盖并生效<a class="headerlink" href="#calib-export" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>区分以下两个导出按钮的作用：</strong></p>
+<ul class="simple">
+<li><p><strong>「合并导出」</strong>：仅在 <code class="docutils literal notranslate"><span class="pre">output/bundles/</span></code> 下生成一份归档备份包，供离线保存或独立预览，<strong>不会修改真机启动配置</strong>。</p></li>
+<li><p><strong>「一键覆盖」</strong>（右侧蓝色按钮）：将勾选的标定结果正式写入机器人描述包的整机增量总表 <code class="docutils literal notranslate"><span class="pre">calibration_delta.yaml</span></code>，<strong>执行编译并重启控制栈后即在真机生效</strong>。</p></li>
+</ul>
+</div></blockquote>
+<section id="id18">
+<h3>整机应用 4 步流程<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>点击顶栏最右侧的 <strong>数据与结果</strong>（点击右上角 <strong>刷新</strong> 确保列表最新）。</p></li>
+<li><p>在表格最左列勾选全部已通过的 <strong>「候选」</strong> 记录（完整双臂标定通常共 <strong>10 项</strong>：双臂基座 1 项 + 左/右/头部手眼外参 3 项 + 左/右运动学模型 2 项 + 左/右末端负载 2 项 + 左/右动力学与执行器 2 项；如执行了相机内参或 TCP 也可一并勾选。<strong>注意向下滚动表格，确认所有候选行均已勾选</strong>）。</p></li>
+<li><p>（可选）先点击 <strong>合并导出</strong> 留存归档，并可点击 <strong>预览模型</strong> 在独立 RViz 中核对相机与双臂装配关系。</p></li>
+<li><p>点击右下角蓝色 <strong>一键覆盖</strong>：</p>
+<ul class="simple">
+<li><p>在弹出的整机总表核对窗口中确认各项变更无冲突后，点击 <strong>确认覆盖写入</strong>（系统会自动将原文件备份为 <code class="docutils literal notranslate"><span class="pre">.bak</span></code>，支持随时回滚）；</p></li>
+<li><p>在终端执行以下命令重新编译描述包，随后<strong>重启真机控制栈</strong>，全套新标定参数即可正式生效：</p></li>
+</ul>
+<div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/openarmx_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>openarmx_integrated_description
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+</li>
+</ol>
+<p><img alt="独立 RViz 相机预览示例。覆盖写入前可先核对三台相机朝向与双臂装配关系" decoding="async" height="800" loading="lazy" src="../_images/calib_workbench_rviz.png?v=6.1.4" width="1180"/></p>
+<p>有关增量矩阵定义、目录结构与历史数据迁移，可按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 查阅标定工作台内置手册「结果文件与整机增量说明」章节。</p>
+</section>
+</section>
+<section id="calib-help">
+<span id="id19"></span><h2>9　常见问题排查<a class="headerlink" href="#calib-help" title="Link to this heading">¶</a></h2>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>现象</p></th>
+<th class="head"><p>常见原因与处理方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="现象"><p><strong>腕部相机对准标定板却无法识别</strong></p></td>
+<td data-label="常见原因与处理方式"><p>常见原因为<strong>夹爪遮挡了画面下半区域</strong>（<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&gt;</span> <span class="pre">250</span> <span class="pre">px</span></code>）。略微下俯手腕使标定板完整位于<strong>画面上半区</strong>，露出完整四边白边即可正常识别</p></td>
+</tr>
+<tr class="row-odd"><td data-label="现象"><p><strong>启动自动采集或点动时机械臂无响应 / 报错拒绝</strong></p></td>
+<td data-label="常见原因与处理方式"><p>① 检查关节（尤其是 J4 肘部）是否紧贴 <code class="docutils literal notranslate"><span class="pre">1.80</span> <span class="pre">rad</span></code> 软限位边界，先低速点动退回 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.05</span> <span class="pre">rad</span></code>；② 检查是否有 VR 遥操作或其他控制面板正在占用控制权</p></td>
+</tr>
+<tr class="row-even"><td data-label="现象"><p><strong>连接相机提示找不到设备或中途断流</strong></p></td>
+<td data-label="常见原因与处理方式"><p>① 前往 <strong>设备与检查 → 识别本地设备</strong> 重新核对各机位序列号；② 大角度转腕可能导致腕部相机 Type-C 接口松动，重新插紧两端接口并关闭占用相机的外部程序（如 RealSense Viewer）</p></td>
+</tr>
+<tr class="row-odd"><td data-label="现象"><p><strong>实时画面正常，但「采集样本」按钮为灰色</strong></p></td>
+<td data-label="常见原因与处理方式"><p>① 当前处于缩略图回看模式，点击样本条上的 <strong>实时</strong> 按钮切回直播；② 机械臂尚未完全静止（需在 <code class="docutils literal notranslate"><span class="pre">0.3</span> <span class="pre">s</span></code> 内抖动 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.005</span> <span class="pre">rad</span></code>）；③ 标定板靠近画面边缘或存在反光遮挡</p></td>
+</tr>
+<tr class="row-even"><td data-label="现象"><p><strong>运动学求解误差偏大（<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">5</span> <span class="pre">mm</span></code>）或提示需检查</strong></p></td>
+<td data-label="常见原因与处理方式"><p>① 核对打印比例是否严格为 100%（用尺子实测 ArUco 黑框边长是否为 <code class="docutils literal notranslate"><span class="pre">120.0</span> <span class="pre">mm</span></code>）；② D405 离板过远（<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">55</span> <span class="pre">cm</span></code>），拉近至 <strong><code class="docutils literal notranslate"><span class="pre">25–45</span> <span class="pre">cm</span></code></strong>；③ 姿态覆盖单一，需增加多方向转腕与不同肩肘构型</p></td>
+</tr>
+<tr class="row-odd"><td data-label="现象"><p><strong>头部手眼五折复检仅第 1 折未通过</strong></p></td>
+<td data-label="常见原因与处理方式"><p>通常由于开拍初期大角度转腕时标定板在指垫中轻微跑合。双击回放排除最前面的 <code class="docutils literal notranslate"><span class="pre">3–5</span></code> 张样本后重新点击 <strong>求解并验证</strong></p></td>
+</tr>
+<tr class="row-even"><td data-label="现象"><p><strong>动力学求解状态显示「需检查」</strong></p></td>
+<td data-label="常见原因与处理方式"><p>缺少同臂的力矩比例文件 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>。先完成 <strong>6 末端负载（已测量质心 · 辨识反馈比例）</strong> 生成比例文件，再回到动力学原会话关联该文件直接重算即可（无需重录轨迹）</p></td>
+</tr>
+<tr class="row-odd"><td data-label="现象"><p><strong>末端负载求解提示质心异常或比例辨识失败</strong></p></td>
+<td data-label="常见原因与处理方式"><p>核对 <code class="docutils literal notranslate"><span class="pre">砝码质心</span> <span class="pre">Z</span> <span class="pre">·</span> <span class="pre">Tool</span> <span class="pre">下</span></code> 的正负号：原装夹爪 TCP 在 Tool 下为 <strong><code class="docutils literal notranslate"><span class="pre">-136.5</span> <span class="pre">mm</span></code>（负值）</strong>，同时确保砝码质量充足（建议 <code class="docutils literal notranslate"><span class="pre">500–1000</span> <span class="pre">g</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td data-label="现象"><p><strong>点击「合并导出」后重启真机发现参数未更新</strong></p></td>
+<td data-label="常见原因与处理方式"><p>「合并导出」仅用于生成离线归档包。需点击蓝色 <strong>「一键覆盖」</strong> 写入总表，并执行 <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span> <span class="pre">--packages-select</span> <span class="pre">openarmx_integrated_description</span></code> 后重启控制栈</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>更多数据分级示例、验收标准与不合格处理方法，可按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 查阅标定工作台内置手册「验证与验收」章节。</p>
+</section>
+</section>
+
+
+    </article>
+    
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#id2">1　打开工作台并识别本机相机序列号</a><a class="h2" href="#calib-practice">2　不连接设备，先花两分钟熟悉回放</a><a class="h2" href="#calib-wrist">3　第 2 步：左臂「运动学 + 腕部手眼」联合标定</a><a class="h3" href="#id5">第一步：打印并固定标定板</a><a class="h3" href="#id6">第二步：启动真机控制栈并检查反馈</a><a class="h3" href="#rviz">第三步：打开 RViz 点动插件（或重力拖动）移动机械臂</a><a class="h3" href="#calib-poses">第四步：高质量采样的 4 个关键要点与 25 组基础姿态参考表</a><a class="h3" href="#id8">第五步：求解并核对「候选」状态</a><a class="h2" href="#calib-head">4　右臂联合标定 + 第 3 步：头部相机手眼外参</a><a class="h3" href="#id10">第一部分：以相同流程完成右臂联合标定</a><a class="h3" href="#d435i">第二部分：第 3 步「头部 · D435i」手眼外参（眼在手外）</a><a class="h2" href="#calib-vision">5　第 1 步「相机内参」与子模式说明（可选）</a><a class="h2" href="#tcp">6　第 4 步「双臂基座」与第 5 步「TCP 标定」</a><a class="h3" href="#id12">第 4 步（必做）：双臂基座标定——三台相机观测同一块固定板</a><a class="h3" href="#id13">第 5 步（可选）：TCP 标定</a><a class="h2" href="#calib-load">7　第 6 步「末端负载」与第 7 步「动力学与执行器」（自动采集）</a><a class="h3" href="#id15">第 6 步（必做）：末端负载——自动空载与加载，辨识力矩比例</a><a class="h3" href="#id16">第 7 步（必做）：动力学与执行器——卸下砝码，自动激励采集</a><a class="h2" href="#calib-export">8　最后一步：在「数据与结果」执行一键覆盖并生效</a><a class="h3" href="#id18">整机应用 4 步流程</a><a class="h2" href="#calib-help">9　常见问题排查</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.1 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

@@ -15,9 +15,9 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 
 <link rel="stylesheet" href="./../_static/pygments.css">
 
-<link rel="stylesheet" href="./../_static/custom.css?v=6.1.12">
+<link rel="stylesheet" href="./../_static/custom.css?v=6.1.15">
 
-<script defer src="./../_static/doc_enhancements.js?v=6.1.12"></script>
+<script defer src="./../_static/doc_enhancements.js?v=6.1.15"></script>
 
 </head>
 <body class="reader course">
@@ -81,6 +81,12 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 <li class="toctree-l1"><a class="reference internal" href="stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
 <li class="toctree-l1"><a class="reference internal" href="stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">阶段三：机械臂标定</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage3/11-camera-and-kinematics.html">第 11 章 · 相机与运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage3/12-dual-arm-and-tcp.html">第 12 章 · 双臂与 TCP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage3/13-payload-and-dynamics.html">第 13 章 · 负载与动力学</a></li>
+</ul>
 
     
     
@@ -113,7 +119,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 <hr class="docutils"/>
 <section id="id1">
 <h2>课程阶段规划<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>本课程目前开放 <strong>两大核心阶段（共 10 章）</strong>，建议零基础读者按章节顺序循序渐进学习：</p>
+<p>本课程目前开放 <strong>三大核心阶段（共 13 章）</strong>，建议零基础读者按章节顺序循序渐进学习：</p>
 <section id="id2">
 <h3>阶段一：机械臂结构与控制（第 1 ~ 6 章）<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>从物理硬件、总线通信与纯 Python 控制出发，打牢关节执行器控制原理与机械臂运动学数学根基：</p>
@@ -181,6 +187,32 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 </tr>
 </tbody>
 </table></div>
+</section>
+<section id="id3">
+<h3>阶段三：机械臂标定（第 11 ~ 13 章）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>深入理解 OpenArmX V6.1 整机标定背后的视觉几何、运动学误差建模、双臂基座与 TCP 求解，以及末端负载与动力学辨识原理：</p>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>章节</p></th>
+<th class="head text-left"><p>主题</p></th>
+<th class="head text-left"><p>你将学到的核心知识</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage3/11-camera-and-kinematics.html"><span class="std std-doc">第 11 章 · 相机与运动学</span></a></p></td>
+<td class="text-left" data-label="主题"><p>标定板、手眼外参、七轴 POE 运动学与相机内参</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>标定板物理尺度、眼在手上/眼在手外 <code class="docutils literal notranslate"><span class="pre">AX=XB</span></code> 与 SE(3) 精修、34 参数 POE + Huber-LM 运动学标定、RGB 内参 / 红外双目 / RGB-D 对齐与深度检查</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage3/12-dual-arm-and-tcp.html"><span class="std std-doc">第 12 章 · 双臂与 TCP</span></a></p></td>
+<td class="text-left" data-label="主题"><p>公共板双臂基座对齐与双针对点 TCP 标定</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>公共固定板跨臂消元、关节雅可比白化 Huber-LM、原位复测机制、夹爪前端面基准（<code class="docutils literal notranslate"><span class="pre">+15.46</span> <span class="pre">mm</span></code>）与 <code class="docutils literal notranslate"><span class="pre">XY</span> <span class="pre">/</span> <span class="pre">XYZ</span> <span class="pre">/</span> <span class="pre">XYZRPY</span></code> TCP 求解</p></td>
+</tr>
+<tr class="row-even"><td class="text-left" data-label="章节"><p><a class="reference internal" href="stage3/13-payload-and-dynamics.html"><span class="std std-doc">第 13 章 · 负载与动力学</span></a></p></td>
+<td class="text-left" data-label="主题"><p>静态负载与力矩比例核验、多段激励动力学与执行器辨识</p></td>
+<td class="text-left" data-label="你将学到的核心知识"><p>正反双向逼近消静摩擦、<code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code> 力矩标度、Pinocchio RNEA-PSD-Huber 98 参数物理一致逆动力学回归与闭环执行器时延判别</p></td>
+</tr>
+</tbody>
+</table></div>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
 <ul>
@@ -201,11 +233,19 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 <li class="toctree-l1"><a class="reference internal" href="stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
 </ul>
 </div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">阶段三：机械臂标定</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="stage3/11-camera-and-kinematics.html">第 11 章 · 相机与运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage3/12-dual-arm-and-tcp.html">第 12 章 · 双臂与 TCP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stage3/13-payload-and-dynamics.html">第 13 章 · 负载与动力学</a></li>
+</ul>
+</div>
 </section>
 </section>
 <hr class="docutils"/>
-<section id="id3">
-<h2>联系我们<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>联系我们<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p><strong>成都长数机器人有限公司（Chengdu Changshu Robotics Co., Ltd.）</strong></p>
 <div class="table-scroll" tabindex="0"><table class="docutils align-default">
 <thead>
@@ -215,7 +255,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 </thead>
 <tbody>
 <tr class="row-even"><td class="text-left" data-label="联系方式"><p>邮箱</p></td>
-<td class="text-left" data-label="信息"><p>openarmrobot@gmail.com</p></td>
+<td class="text-left" data-label="信息"><p>wangxunyue1@163.com</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left" data-label="联系方式"><p>电话 / 微信</p></td>
 <td class="text-left" data-label="信息"><p>+86-17746530375</p></td>
@@ -252,7 +292,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
   </main>
   
   <aside id="outline" aria-label="本页目录">
-    <a class="h2" href="#id1">课程阶段规划</a><a class="h3" href="#id2">阶段一：机械臂结构与控制（第 1 ~ 6 章）</a><a class="h3" href="#ros-2-7-10">阶段二：ROS 2 与机械臂集成（第 7 ~ 10 章）</a><a class="h2" href="#id3">联系我们</a>
+    <a class="h2" href="#id1">课程阶段规划</a><a class="h3" href="#id2">阶段一：机械臂结构与控制（第 1 ~ 6 章）</a><a class="h3" href="#ros-2-7-10">阶段二：ROS 2 与机械臂集成（第 7 ~ 10 章）</a><a class="h3" href="#id3">阶段三：机械臂标定（第 11 ~ 13 章）</a><a class="h2" href="#id4">联系我们</a>
   </aside>
   
 </div>

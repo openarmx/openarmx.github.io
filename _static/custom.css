@@ -177,6 +177,52 @@ kbd { margin-left: 32px; font: 12px system-ui; padding: 2px 5px; border-radius: 
 #chapters a:hover { background: var(--paper) }
 #chapters a.current { background: var(--wash); color: var(--blue); font-weight: 650; box-shadow: inset 3px 0 var(--blue) }
 #chapters a.done::after { content: ' ✓'; color: var(--blue) }
+body:not(.course) #chapters li.toctree-l1 > a,
+body:not(.course) #chapters li.toctree-l1 > .nav-row > a { font-weight: 600; color: var(--ink) }
+.course #chapters .caption {
+  color: var(--ink); font-weight: 700; font-size: 14px; margin: 18px 12px 6px;
+}
+.course #chapters li.toctree-l1 > a {
+  font-weight: 400; font-size: 13.5px; color: var(--muted); padding: 6px 12px 6px 18px;
+}
+.course #chapters li.toctree-l1 > a:hover { color: var(--blue) }
+.course #chapters li.toctree-l1 > a.current { color: var(--blue); font-weight: 600 }
+#chapters li.toctree-l1:has(> ul) > ul { display: none }
+#chapters li.toctree-l1.nav-open > ul,
+#chapters li.toctree-l1.current:not(.nav-init) > ul,
+#chapters li.toctree-l1:has(> a.current):not(.nav-init) > ul { display: block }
+#chapters .nav-row {
+  display: flex; align-items: center; gap: 2px; margin: 2px 0; border-radius: 6px;
+}
+#chapters .nav-row:hover { background: var(--paper) }
+#chapters .nav-row > a { flex: 1; min-width: 0; margin: 0; padding: 8px 6px 8px 12px }
+#chapters .nav-row > a:hover { background: transparent }
+#chapters .nav-row:has(> a.current) {
+  background: var(--wash); box-shadow: inset 3px 0 var(--blue);
+}
+#chapters .nav-row > a.current { background: transparent; box-shadow: none }
+#chapters .nav-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; margin-right: 4px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+}
+#chapters .nav-toggle:hover { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue) }
+#chapters .nav-toggle svg {
+  width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .16s ease;
+}
+#chapters li.toctree-l1.nav-open > .nav-row > .nav-toggle svg { transform: rotate(90deg) }
+#chapters .nav-row:has(> a.current) > .nav-toggle { color: var(--blue) }
+#chapters li.toctree-l2 > a {
+  padding: 5px 10px; margin: 1px 0; font-size: 13px; line-height: 1.5; color: var(--muted);
+}
+#chapters li.toctree-l2 > a:hover { color: var(--blue) }
+#chapters li.toctree-l2 > a[aria-current] {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--wash) 75%, transparent);
+  font-weight: 600;
+  box-shadow: inset 2px 0 var(--blue);
+}
 #chapters details { margin: 2px 0 }
 #chapters summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;

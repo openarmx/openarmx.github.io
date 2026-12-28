@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate" data-root="../../" data-assets="../../" data-content_root="../" data-release-id="v6.1-rolling-2026-12-23">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>第 12 章 · 双臂与 TCP · OpenArmX 基础课程</title>
+<link rel="icon" href="../../_static/mark.svg?v=2">
+<script>try {
+const theme = localStorage.getItem("oa-theme");
+document.documentElement.dataset.theme = (!theme || theme === "system") ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+if (sessionStorage.getItem("oa-rolling-dismissed") === "1") document.documentElement.dataset.rollingDismissed = "1";
+if (localStorage.getItem("oa-release-read") === document.documentElement.dataset.releaseId) document.documentElement.dataset.releaseRead = "1";
+} catch {}</script>
+
+<link rel="stylesheet" href="../../_static/pygments.css">
+
+<link rel="stylesheet" href="../../_static/custom.css?v=6.1.15">
+
+<script defer src="../../_static/doc_enhancements.js?v=6.1.15"></script>
+
+</head>
+<body class="reader course">
+<a href="#main" class="skip">跳至正文</a>
+<header class="top">
+  <button class="menu" aria-label="打开章节导航" aria-controls="chapters" aria-expanded="false">☰</button>
+  <a class="brand" href="../../index.html"><img src="../../_static/mark.svg?v=2" width="32" height="32" alt="">OpenArmX</a>
+  <div class="ver-switcher">
+    <button type="button" class="doc-version" id="ver-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="ver-menu" title="切换文档版本">
+      <span>V6.1 · Rolling</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8"/></svg>
+    </button>
+    <div class="ver-menu" id="ver-menu" role="menu" hidden>
+      
+      <button type="button" role="menuitemradio" aria-checked="true" class="ver-item active" data-ver-current>
+        <span class="ver-row"><strong>V6.1 · Rolling</strong><span class="ver-tag">当前</span></span>
+        <small>滚动更新版（当前默认）</small>
+      </button>
+      <a role="menuitemradio" aria-checked="false" class="ver-item" href="../../v6.0/index.html">
+        <span class="ver-row"><strong>V6.0</strong></span>
+        <small>历史稳定版本文档</small>
+      </a>
+      
+    </div>
+  </div>
+  <nav aria-label="站点">
+    
+    <a href="../../index.html" >开发者文档</a>
+    <a href="../../course/index.html" aria-current="page">基础课程</a>
+    <a href="https://github.com/openarmx">GitHub ↗</a>
+    
+  </nav>
+  <button class="search-open" aria-label="搜索文档和课程"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索文档与课程</span><kbd>Ctrl K</kbd></button>
+  <button type="button" id="bell-btn" class="changelog-bell" data-open-release aria-label="更新日志与版本公告" title="更新日志与版本公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-dot" aria-hidden="true"></span></button>
+  <a id="lang-switch" class="lang-switch" href="../../en/course/stage3/12-dual-arm-and-tcp.html" aria-label="Switch to English documentation" title="Switch to English (切换为英文)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg><span>EN</span></a>
+  <button id="theme" aria-label="切换主题" title="切换主题"><span>◐</span><small>系统</small></button>
+  <button class="toc-open" aria-controls="outline" aria-expanded="false">本页目录</button>
+  <div id="progress"></div>
+</header>
+<div class="shell">
+  <nav id="chapters" aria-label="章节导航">
+    <div class="mobile-links"><a href="../../index.html">开发者文档</a><a href="../../course/index.html">基础课程</a><button type="button" class="mobile-link-btn" data-open-release>更新公告</button><a href="../../en/course/stage3/12-dual-arm-and-tcp.html" class="lang-switch-mobile">🌐 English</a><a href="https://github.com/openarmx">GitHub ↗</a></div>
+    
+    <a class="back" href="../../index.html">← 返回 OpenArmX 开发者文档</a>
+    <a class="back" href="../../course/index.html">课程总览</a>
+    
+    
+    <p class="caption" role="heading"><span class="caption-text">阶段一：机械臂结构与控制</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/01-assembly-power-on.html">第 1 章 · 组装上线</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/02-can-bus-communication.html">第 2 章 · CAN 总线与通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/03-python-sdk-control.html">第 3 章 · Python SDK 控制</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/04-fundamentals-coordinates-dh.html">第 4 章 · 机械臂基础与坐标系</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/05-forward-inverse-kinematics.html">第 5 章 · 正向、逆向运动学</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage1/06-trajectory-realtime-control.html">第 6 章 · 轨迹与实时控制</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段二：ROS 2 与机械臂集成</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/07-ros2-communication.html">第 7 章 · ROS 2 通信</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/08-urdf-tf-robot-model.html">第 8 章 · URDF、TF 与机器人模型</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/09-ros2-openarmx-integration.html">第 9 章 · ROS 2 与 OpenArmX 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stage2/10-moveit2-motion-planning.html">第 10 章 · MoveIt 2 运动规划相关的配置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">阶段三：机械臂标定</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="11-camera-and-kinematics.html">第 11 章 · 相机与运动学</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">第 12 章 · 双臂与 TCP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-payload-and-dynamics.html">第 13 章 · 负载与动力学</a></li>
+</ul>
+
+    
+    
+  </nav>
+  <button class="scrim" aria-label="关闭目录" hidden></button>
+  <main id="main">
+    
+    <div id="rolling-banner" class="rolling-banner" role="status">
+      <span class="rolling-dot" aria-hidden="true"></span>
+      <span class="rolling-text"><strong>Rolling 滚动版本</strong>：OpenArmX V6.1 全部代码包与文档目前处于持续滚动迭代阶段，部分功能与接口可能存在阶段性调整或不稳定性，请关注仓库更新并按需同步。 <a href="../../index.html#release-status">版本说明</a> · <button type="button" class="rolling-link" data-open-release>更新公告 →</button></span>
+      <button type="button" class="rolling-close" aria-label="关闭提示" title="本次会话不再提示">×</button>
+    </div>
+    
+    
+    <nav class="crumb" aria-label="当前位置">
+      <a href="../../course/index.html">基础课程</a>
+      
+      <span>/</span>第 12 章 · 双臂与 TCP
+    </nav>
+    
+    <article class="rst-content">
+      
+  <section class="tex2jax_ignore mathjax_ignore" id="tcp">
+<h1>第 12 章 · 双臂与 TCP<a class="headerlink" href="#tcp" title="Link to this heading">¶</a></h1>
+<blockquote>
+<div><p>本章说明 <strong>双臂基座</strong> 与 <strong>TCP 标定</strong> 分别解决什么问题、为什么这样设计、底层采用的算法，以及结果文件的保存格式。完整现场采集步骤请直接查看开发者文档中的 <a href="../../tutorials/calibration.html#tcp">标定教程 · 第 6 节</a>。</p>
+</div></blockquote>
+<section id="bases">
+<span id="id1"></span><h2>双臂基座 · 一块公共视觉标定板<a class="headerlink" href="#bases" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h3>它是什么<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>双臂基座标定用于求解 <strong>右臂基座相对左臂基座的刚体位姿 <code class="docutils literal notranslate"><span class="pre">left_from_right</span></code></strong>，并在具备躯干参考时同步求解 <strong>左右臂基座各自相对躯干 <code class="docutils literal notranslate"><span class="pre">openarmx_body_link0</span></code> 的安装位姿 <code class="docutils literal notranslate"><span class="pre">base_from_arm</span></code></strong>。</p>
+<p><img alt="双臂基座工作台界面，支持选择基准模式与三机位外参关联" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_bases.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id3">
+<h3>为什么这么做<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>实机装配时，左右肩底座与躯干之间存在毫米级至厘米级机械安装偏差，单臂各自的运动学标定只校正单臂内部连杆，无法消除双臂之间的相对安装误差。</p></li>
+<li><p><strong>公共固定板消元</strong>：让左腕、右腕（及可选头部相机）观测同一块全程静止不动的公共板，即可通过矩阵相乘消去未知的标定板位姿，且不要求多台相机在同一时刻曝光。</p></li>
+<li><p><strong>为什么需要原位复测</strong>：若公共板在左、右臂分批采样期间发生碰动，普通拟合残差可能难以察觉；回到首个机位补拍 1 张原位复测帧（<code class="docutils literal notranslate"><span class="pre">recheck_of</span></code>），直接核验同名角点像素漂移是否 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>，是证明“全程板未动”的必要依据。</p></li>
+</ul>
+<div class="table-scroll" tabindex="0"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>安装基准模式</p></th>
+<th class="head"><p>所需前置文件</p></th>
+<th class="head"><p>解算出的变换</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td data-label="安装基准模式"><p>仅估计左右臂相对位姿（<code class="docutils literal notranslate"><span class="pre">relative</span></code>）</p></td>
+<td data-label="所需前置文件"><p>左腕 + 右腕手眼 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code></p></td>
+<td data-label="解算出的变换"><p><code class="docutils literal notranslate"><span class="pre">left_from_right</span></code></p></td>
+</tr>
+<tr class="row-odd"><td data-label="安装基准模式"><p>头部相机 · 躯干基准（<code class="docutils literal notranslate"><span class="pre">head</span></code>，推荐）</p></td>
+<td data-label="所需前置文件"><p>左腕 + 右腕 + 头部手眼 <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code></p></td>
+<td data-label="解算出的变换"><p><code class="docutils literal notranslate"><span class="pre">left_from_right</span></code> 与两侧 <code class="docutils literal notranslate"><span class="pre">base_from_arm</span></code>（同时依赖头部外参精度）</p></td>
+</tr>
+<tr class="row-even"><td data-label="安装基准模式"><p>导入实测板位姿（<code class="docutils literal notranslate"><span class="pre">surveyed</span></code>）</p></td>
+<td data-label="所需前置文件"><p>两腕手眼 + 独立实测 <code class="docutils literal notranslate"><span class="pre">base_from_board</span></code></p></td>
+<td data-label="解算出的变换"><p><code class="docutils literal notranslate"><span class="pre">left_from_right</span></code> 与两侧 <code class="docutils literal notranslate"><span class="pre">base_from_arm</span></code>（无头部相关误差）</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="id4">
+<h3>当前采用的算法<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>单机位稳健初值</strong>：固定各机位手眼 <code class="docutils literal notranslate"><span class="pre">parent_from_camera</span></code> 与单臂 FK（自动校验 <code class="docutils literal notranslate"><span class="pre">chain_sha256</span></code> 一致性），将每帧 PnP 观测变换到各自基座下得到多组 <code class="docutils literal notranslate"><span class="pre">arm_from_board</span></code>，在 SE(3) 上求稳健中心作为初值。</p></li>
+<li><p><strong>相关误差白化的 Huber-LM 像素精修（<code class="docutils literal notranslate"><span class="pre">fixed_camera_huber_lm</span></code>）</strong>：</p>
+<ul class="simple">
+<li><p>同一帧中机械臂的微小关节误差会让整块板的所有角点一起偏移；算法利用七轴关节雅可比 <code class="docutils literal notranslate"><span class="pre">J_q</span></code> 构造 <code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">+</span> <span class="pre">r²</span> <span class="pre">J_q</span> <span class="pre">J_qᵀ</span></code> 协方差模型并对角点残差做白化加权，避免将多角点误当成多次独立关节观测；</p></li>
+<li><p>验证帧完全不参与初值与精修；腕部训练样本强制要求绕至少两不平行轴的旋转跨度 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.20</span> <span class="pre">rad</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>跨臂消元与验收门槛</strong>：</p>
+<ul class="simple">
+<li><p>设左右腕基座求得的板中心为 <code class="docutils literal notranslate"><span class="pre">L_from_board</span></code> 与 <code class="docutils literal notranslate"><span class="pre">R_from_board</span></code>，则 <code class="docutils literal notranslate"><span class="pre">left_from_right</span> <span class="pre">=</span> <span class="pre">L_from_board</span> <span class="pre">×</span> <span class="pre">inverse(R_from_board)</span></code>；有躯干基准时 <code class="docutils literal notranslate"><span class="pre">base_from_arm</span> <span class="pre">=</span> <span class="pre">base_from_board</span> <span class="pre">×</span> <span class="pre">inverse(arm_from_board)</span></code>。</p></li>
+<li><p>验收条件：各机位训练与留出误差均 <code class="docutils literal notranslate"><span class="pre">P95</span> <span class="pre">≤</span> <span class="pre">12</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">2.5°</span></code>，双臂配对留出闭合误差 <code class="docutils literal notranslate"><span class="pre">P95</span> <span class="pre">≤</span> <span class="pre">15</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">3°</span></code>，且原位复测像素漂移 <code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">≤</span> <span class="pre">2</span> <span class="pre">px</span></code>（左右腕至少 8 训 2 验，头部至少 4 训 1 验）。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id5">
+<h3>文件怎么保存<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/bases/&lt;时间戳&gt;/</span></code>，保存 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>（含 <code class="docutils literal notranslate"><span class="pre">anchor</span></code>、板规格、<code class="docutils literal notranslate"><span class="pre">cameras</span></code> 摘要）、<code class="docutils literal notranslate"><span class="pre">sample_*.json</span></code>（含机位、同步七轴 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>、角点与 <code class="docutils literal notranslate"><span class="pre">recheck_of</span></code> 标记）及对应 <code class="docutils literal notranslate"><span class="pre">*.png</span></code>。</p></li>
+<li><p><strong>求解输出</strong>：<code class="docutils literal notranslate"><span class="pre">output/bases/results/&lt;时间戳&gt;/result.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。结果采用 <code class="docutils literal notranslate"><span class="pre">openarmx.session_delta.v1</span></code> 增量格式，记录相对名义双臂安装位的刚体右乘增量 <code class="docutils literal notranslate"><span class="pre">delta</span></code>、验证指标 <code class="docutils literal notranslate"><span class="pre">validation</span></code> 与 <code class="docutils literal notranslate"><span class="pre">chain_sha256</span></code> 校验值。</p></li>
+</ul>
+</section>
+</section>
+<section id="id6">
+<span id="id7"></span><h2>TCP 标定<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3>它是什么<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>TCP（Tool Center Point）标定用于求解 <strong>取下标定针后，夹爪（或自定义工具）相对末端 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> 的真实工作点位置与朝向</strong>，对应 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span> <span class="pre">→</span> <span class="pre">openarmx_&lt;arm&gt;_hand_tcp</span></code>。</p>
+<p><img alt="TCP 标定界面与 3D 标定针量取区间可视化示意" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_tool.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id9">
+<h3>为什么这么做<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>为什么要输入针长且采用“夹爪前端面基准”</strong>：单靠双针对点只能找到移动针尖的位置，无法分离针长与空夹爪工作点。本包采用 <strong>方案 B（<code class="docutils literal notranslate"><span class="pre">finger_tip</span></code> 基准）</strong>——直接用卡尺测量 <strong>原装夹爪物理最前端面 → 移动针尖</strong> 的外露轴向长度，求解器自动补齐 V6.1 原装 <code class="docutils literal notranslate"><span class="pre">finger.dae</span></code> 前端面（<code class="docutils literal notranslate"><span class="pre">hand</span> <span class="pre">+Z</span> <span class="pre">=</span> <span class="pre">95.46</span> <span class="pre">mm</span></code>）到名义 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code>（<code class="docutils literal notranslate"><span class="pre">hand</span> <span class="pre">+Z</span> <span class="pre">=</span> <span class="pre">80.00</span> <span class="pre">mm</span></code>）的固定几何偏置 <strong><code class="docutils literal notranslate"><span class="pre">+15.46</span> <span class="pre">mm</span></code></strong>，避免肉眼估测悬空的 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 位置（更换非原装手指或厚软胶垫时需自行修正该差值；历史无 <code class="docutils literal notranslate"><span class="pre">probe_reference</span></code> 字段的旧会话自动按旧 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 基准兼容复算）。</p></li>
+<li><p><strong>为什么要注意 Tool 坐标系 Z 轴符号</strong>：<code class="docutils literal notranslate"><span class="pre">hand</span></code> / <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 自身的 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 朝向夹爪外侧，而 <strong><code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code>（「Tool 下」）的 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">link7</span></code> 内部，朝向夹爪外侧为 <code class="docutils literal notranslate"><span class="pre">-Z</span></code>（名义 <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> 为 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">-136.5</span> <span class="pre">mm</span></code>）</strong>。在 <code class="docutils literal notranslate"><span class="pre">XY</span></code> 模式手填 <code class="docutils literal notranslate"><span class="pre">TCP</span> <span class="pre">的</span> <span class="pre">Z</span> <span class="pre">·</span> <span class="pre">Tool</span> <span class="pre">下</span></code> 时必须遵守该符号约定。</p></li>
+<li><p><strong>为什么三种模式适用场景不同</strong>：<code class="docutils literal notranslate"><span class="pre">XY</span></code> 沿用模型 Z 与朝向；<code class="docutils literal notranslate"><span class="pre">XYZ</span></code> 求解三维位置并沿用模型朝向；<code class="docutils literal notranslate"><span class="pre">XYZRPY</span></code> 额外通过方向夹具示教 O / +X / +Y（或 +Z）求解完整姿态。</p></li>
+</ul>
+<p><img alt="XYZRPY 方向示教界面示意" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_tae.png?v=6.1.4" width="1440"/></p>
+</section>
+<section id="id10">
+<h3>当前采用的算法<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>双针对点位置求解（<code class="docutils literal notranslate"><span class="pre">block_leverage_hampel</span></code>）</strong>：</p>
+<ul class="simple">
+<li><p>建立固定接触点方程 <code class="docutils literal notranslate"><span class="pre">Rᵢ</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">tᵢ</span> <span class="pre">=</span> <span class="pre">c</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span></code> 为针尖在 Tool 下位置，<code class="docutils literal notranslate"><span class="pre">c</span></code> 为固定针尖在基座下位置；<code class="docutils literal notranslate"><span class="pre">XY</span></code> 模式固定针尖 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">TCP_Z</span> <span class="pre">+</span> <span class="pre">R₃₃</span> <span class="pre">L</span></code> 后仅解 X、Y 与 c）。</p></li>
+<li><p>要求姿态绕至少两不平行轴旋转跨度 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">0.25</span> <span class="pre">rad</span></code>；先做整姿态截尾初值（<code class="docutils literal notranslate"><span class="pre">pivot_seed</span></code>），再以 3×3 块杠杆修正（<code class="docutils literal notranslate"><span class="pre">block_leverage</span></code>）+ Huber/Hampel 迭代重加权抑制偶发滑针，同时计算留一姿态敏感度 <code class="docutils literal notranslate"><span class="pre">deletion_shift_mm</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>针长扣除</strong>：沿工具 <code class="docutils literal notranslate"><span class="pre">+Z</span></code> 扣除有效总针长 <code class="docutils literal notranslate"><span class="pre">L_eff</span> <span class="pre">=</span> <span class="pre">probe_length_m</span> <span class="pre">+</span> <span class="pre">0.01546</span> <span class="pre">m</span></code>，得到空夹爪工作点 <code class="docutils literal notranslate"><span class="pre">p_tcp</span> <span class="pre">=</span> <span class="pre">p</span> <span class="pre">−</span> <span class="pre">R</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">L_eff]ᵀ</span></code>。</p></li>
+<li><p><strong>方向示教姿态求解（<code class="docutils literal notranslate"><span class="pre">shared_origin_gls</span></code>，仅 <code class="docutils literal notranslate"><span class="pre">XYZRPY</span></code>）</strong>：</p>
+<ul class="simple">
+<li><p>每组 O / +X / +Y（或 +Z）要求同组姿态漂移 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">3°</span></code>、单向平移 <code class="docutils literal notranslate"><span class="pre">≥</span> <span class="pre">30</span> <span class="pre">mm</span></code>（推荐 <code class="docutils literal notranslate"><span class="pre">80–150</span> <span class="pre">mm</span></code>）、两轴非正交偏差 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">6°</span></code>；</p></li>
+<li><p>针对共享原点噪声相关性构造 2×2 精度矩阵 <code class="docutils literal notranslate"><span class="pre">[[2,</span> <span class="pre">-1],</span> <span class="pre">[-1,</span> <span class="pre">2]]</span> <span class="pre">/</span> <span class="pre">3</span></code>，以加权正交 Procrustes 迭代求解满足右手系的旋转矩阵（<code class="docutils literal notranslate"><span class="pre">Rz(yaw)</span> <span class="pre">Ry(pitch)</span> <span class="pre">Rx(roll)</span></code>）。</p></li>
+</ul>
+</li>
+<li><p><strong>验收门槛</strong>：至少 10 个定点姿态（含 ≥ 2 个独立验证）；严格参考目标 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">mm</span></code>，软件筛查上限 <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">mm</span></code>；<code class="docutils literal notranslate"><span class="pre">XYZRPY</span></code> 另需至少 3 组方向示教（2 训 1 验）并通过朝向验证。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h3>文件怎么保存<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>原始采集目录</strong>：<code class="docutils literal notranslate"><span class="pre">output/tool/&lt;left|right&gt;/&lt;时间戳&gt;/</span></code>，保存 <code class="docutils literal notranslate"><span class="pre">session.json</span></code>（含 <code class="docutils literal notranslate"><span class="pre">tcp_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">probe_length_m</span></code>、<code class="docutils literal notranslate"><span class="pre">probe_reference</span></code>、<code class="docutils literal notranslate"><span class="pre">probe_reference_offset_m</span></code>、夹爪基准开度 <code class="docutils literal notranslate"><span class="pre">opening_mm</span></code> 与 <code class="docutils literal notranslate"><span class="pre">opening_source:</span> <span class="pre">joint_states</span></code>）及 <code class="docutils literal notranslate"><span class="pre">sample_*.json</span></code>（每条记录含同步 <code class="docutils literal notranslate"><span class="pre">q_rad</span></code>、实测 <code class="docutils literal notranslate"><span class="pre">opening_mm</span></code>、<code class="docutils literal notranslate"><span class="pre">kind</span></code> 与组号 <code class="docutils literal notranslate"><span class="pre">set</span></code>）。</p></li>
+<li><p><strong>求解输出</strong>：<code class="docutils literal notranslate"><span class="pre">output/tool/&lt;left|right&gt;/results/&lt;时间戳&gt;/result.yaml</span></code> 与 <code class="docutils literal notranslate"><span class="pre">report.html</span></code>。结果以 V6.1 名义 <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span> <span class="pre">→</span> <span class="pre">openarmx_&lt;arm&gt;_hand_tcp</span></code> 为基准保存 4×4 刚体右乘增量 <code class="docutils literal notranslate"><span class="pre">delta</span></code>（不会改写 Tool 帧或影响已标定的腕部相机）。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+    </article>
+    <button id="complete" data-chapter="stage3/12-dual-arm-and-tcp" aria-pressed="false">标记本章已完成</button>
+    <footer>
+      <div class="footer-info">
+        <p class="footer-copy">© 2026, 成都长数机器人有限公司 (Chengdu Changshu Robotics Co., Ltd.)</p>
+        <p class="footer-join"><strong>OpenArmX 技术交流群</strong> · OpenArmX 前沿技术交流群 1 · 若失效，可加 WeChat ID：<code>roboter998</code></p>
+      </div>
+      <button type="button" class="footer-qr" data-open-join aria-label="点击放大交流群微信二维码" title="点击放大二维码">
+        <img src="../../_static/community_qr.png?v=6.1.8" width="96" height="96" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+      </button>
+    </footer>
+  </main>
+  
+  <aside id="outline" aria-label="本页目录">
+    <a class="h2" href="#bases">双臂基座 · 一块公共视觉标定板</a><a class="h3" href="#id2">它是什么</a><a class="h3" href="#id3">为什么这么做</a><a class="h3" href="#id4">当前采用的算法</a><a class="h3" href="#id5">文件怎么保存</a><a class="h2" href="#id6">TCP 标定</a><a class="h3" href="#id8">它是什么</a><a class="h3" href="#id9">为什么这么做</a><a class="h3" href="#id10">当前采用的算法</a><a class="h3" href="#id11">文件怎么保存</a>
+  </aside>
+  
+</div>
+<div class="fab-stack" aria-label="快捷操作">
+  <div class="fab-wrap">
+    <span class="fab-tip" aria-hidden="true">技术交流</span>
+    <button type="button" id="join-btn" class="fab-btn" data-open-join aria-label="技术交流 — 扫码加入技术交流群" title="技术交流">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2M19 17h2"/>
+      </svg>
+    </button>
+  </div>
+  <button type="button" id="up" class="fab-btn" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</div>
+<dialog id="release-modal" class="oa-modal" aria-labelledby="release-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges">
+        <span class="oa-pill-amber">V6.1 · Rolling</span>
+        <span class="oa-pill-blue">版本更新公告</span>
+      </div>
+      <h2 id="release-modal-title">OpenArmX V6.1 更新说明</h2>
+      <p class="oa-modal-sub">V6.1（Rolling 滚动版）相对 V6.0 核心变更概览，后续增量更新将同步记录于此。</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body">
+    <div class="rn-grid">
+      <div class="rn-card">
+        <div class="rn-tag">控制架构</div>
+        <h3>四合一控制器</h3>
+        <p>一次启动即可同时支持关节实时、关节轨迹、笛卡尔实时与笛卡尔轨迹四种控制器，按需自动切换。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">V2.0 驱动</div>
+        <h3>支持不同末端负载</h3>
+        <p>升级 V2.0 底层驱动并拆分硬件接口，支持接入不同末端负载与硬件级过载保护。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">URDF 模型</div>
+        <h3>支持衔接自定义末端</h3>
+        <p>模型层实现手臂与夹爪独立拆分，无需修改官方文件即可灵活衔接自己的末端执行器。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">桌面总控台</div>
+        <h3>界面美化与功能更全</h3>
+        <p>OpenArmX Manager 全面美化与功能完善，集成控制栈启停、电机点检、零点防误触与 VR 联调。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">遥操作</div>
+        <h3>250 Hz 遥操更顺滑</h3>
+        <p>升级 250 Hz 实时映射，让 Pico VR 遥操作更加顺滑跟手，主从与外骨骼套件同步适配。</p>
+      </div>
+      <div class="rn-card">
+        <div class="rn-tag">openarmx_tools</div>
+        <h3>9 个双语调试面板更新</h3>
+        <p>新增并完善 9 个中英双语 RViz2 面板，涵盖点动控制、轨迹编排、负载监控与重复定位测试等常用功能。</p>
+      </div>
+    </div>
+    <div class="rn-note">
+      
+      <strong>滚动更新提示：</strong>V6.1 全部代码包与文档均处于持续迭代阶段。关闭本弹窗后，您可随时点击顶栏右上角铃铛图标再次查阅更新公告，或通过左上角版本下拉框切换回 <strong>V6.0</strong>。
+      
+    </div>
+  </div>
+  <div class="oa-modal-foot">
+    <a class="oa-modal-link" href="https://github.com/openarmx">前往 OpenArmX GitHub 仓库 ↗</a>
+    <button type="button" class="oa-btn-primary" data-close>我知道了</button>
+  </div>
+</dialog>
+<dialog id="join-modal" class="oa-modal oa-modal-sm" aria-labelledby="join-modal-title">
+  <div class="oa-modal-head">
+    <div class="oa-modal-title-group">
+      <div class="oa-modal-badges"><span class="oa-pill-blue">技术交流</span></div>
+      <h2 id="join-modal-title">OpenArmX 技术交流群</h2>
+      <p class="oa-modal-sub">OpenArmX 前沿技术交流群 1</p>
+    </div>
+    <button type="button" class="oa-modal-x" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="oa-modal-body join-body">
+    <div class="qr-frame">
+      <img src="../../_static/community_qr.png?v=6.1.8" width="212" height="212" alt="OpenArmX 前沿技术交流群 1 微信二维码" loading="lazy">
+    </div>
+    <p class="join-desc">使用微信扫一扫加入技术交流群，获取 OpenArmX V6.1 滚动更新动态与开发答疑。</p>
+    <p class="join-meta">若失效，可加 WeChat ID：<code>roboter998</code></p>
+  </div>
+</dialog>
+<dialog id="finder" aria-label="全站搜索">
+  <div class="finder-head"><input type="search" aria-label="搜索关键词" placeholder="搜索标题、话题或代码…" autocomplete="off"><button data-close>关闭</button></div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="viewer" aria-label="图片预览">
+  <div class="image-tools"><button data-scale="0.8" aria-label="缩小">−</button><button data-scale="1">适应窗口</button><button data-scale="1.25" aria-label="放大">＋</button><button data-close>关闭</button></div>
+  <div class="image-stage"><img alt="" draggable="false"></div>
+</dialog>
+
+</body>
+</html>

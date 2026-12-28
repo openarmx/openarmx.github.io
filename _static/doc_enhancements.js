@@ -29,6 +29,7 @@
     zoomImg: 'Click to zoom',
     doneChapter: '✓ Completed · Undo',
     markChapter: 'Mark chapter as completed',
+    toggleSection: 'Toggle subheadings',
   } : {
     themes: ['系统', '浅色', '深色'],
     themeTitles: ['跟随系统，切换浅色', '浅色，切换深色', '深色，跟随系统'],
@@ -52,6 +53,7 @@
     zoomImg: '放大查看',
     doneChapter: '✓ 已完成本章 · 撤销',
     markChapter: '标记本章已完成',
+    toggleSection: '展开或收起子标题',
   };
 
   const rollingClose = $('.rolling-close');
@@ -243,37 +245,131 @@
     }
   };
   scrim.onclick = closeNav;
-  all('#outline a, #chapters a').forEach(a => a.addEventListener('click',closeNav));
+
+  // Collapsible top-level sidebar chapters with H2 subheadings.
+  for (const li of all('#chapters li.toctree-l1')) {
+    const sub = li.querySelector(':scope > ul');
+    const link = li.querySelector(':scope > a');
+    if (!sub || !link) continue;
+    const row = document.createElement('div');
+    row.className = 'nav-row';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-label', L.toggleSection);
+    toggle.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
+    link.before(row);
+    row.append(link, toggle);
+
+    const isCurrent = li.classList.contains('current') || link.classList.contains('current');
+    const setOpen = open => {
+      li.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    setOpen(isCurrent);
+    li.classList.add('nav-init');
+
+    toggle.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!li.classList.contains('nav-open'));
+    });
+
+    link.addEventListener('click', e => {
+      if (link.getAttribute('href') === '#') {
+        e.preventDefault();
+        setOpen(!li.classList.contains('nav-open'));
+      }
+    });
+  }
+
+  // Preserve left sidebar scroll position across page navigations and keep active item visible.
+  const chaptersNav = $('#chapters');
+  if (chaptersNav) {
+    const navKey = 'oa-nav-scroll:' + (document.body.classList.contains('course') ? 'course' : 'docs');
+    try {
+      const saved = sessionStorage.getItem(navKey);
+      if (saved !== null) {
+        const y = parseFloat(saved);
+        if (!Number.isNaN(y)) chaptersNav.scrollTop = y;
+      }
+    } catch { /* ignore */ }
+    const curItem = $('#chapters li.toctree-l1.current > .nav-row, #chapters a.current');
+    if (curItem) {
+      const top = curItem.offsetTop;
+      const bottom = top + curItem.offsetHeight;
+      if (top < chaptersNav.scrollTop || bottom > chaptersNav.scrollTop + chaptersNav.clientHeight) {
+        chaptersNav.scrollTop = Math.max(0, top - chaptersNav.clientHeight / 2 + curItem.offsetHeight / 2);
+      }
+    }
+    const saveNavScroll = () => {
+      try { sessionStorage.setItem(navKey, String(chaptersNav.scrollTop)); } catch { /* ignore */ }
+    };
+    chaptersNav.addEventListener('scroll', saveNavScroll, { passive: true });
+    addEventListener('pagehide', saveNavScroll);
+  }
+
+  all('#outline a, #chapters a').forEach(a => a.addEventListener('click', () => {
+    if (a.closest('#chapters li.toctree-l1 > .nav-row') && a.getAttribute('href') === '#') return;
+    closeNav();
+  }));
   for (const width of [960,1220]) matchMedia('(max-width:'+width+'px)').addEventListener('change',closeNav);
   $('#up').onclick = () => scrollTo(0,0);
   const sections = all('#outline a').map(a => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))])
     .filter(pair => pair[1]);
-  let active, pending = false;
+  const chapterSubs = all('#chapters li.toctree-l1.current > ul > li.toctree-l2 > a[href^="#"]')
+    .map(a => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))])
+    .filter(pair => pair[1]);
+  let active, activeSub, pending = false;
+  function setActiveSub(target) {
+    if (activeSub === target) return;
+    activeSub?.removeAttribute('aria-current');
+    activeSub = target;
+    activeSub?.setAttribute('aria-current','location');
+    if (activeSub) {
+      const nav = $('#chapters');
+      if (nav && (activeSub.offsetTop < nav.scrollTop || activeSub.offsetTop + activeSub.offsetHeight > nav.scrollTop + nav.clientHeight)) {
+        nav.scrollTop = activeSub.offsetTop - nav.clientHeight / 2;
+      }
+    }
+  }
+  for (const [a] of chapterSubs) a.addEventListener('click', () => setActiveSub(a));
   function position() {
     pending = false;
     const distance = html.scrollHeight - innerHeight;
     const ratio = distance > 0 ? Math.min(1,scrollY / distance) : 0;
     $('#progress').style.transform = 'scaleX('+ratio+')';
     $('#up').hidden = scrollY < 520;
-    if (!sections.length) return;
-    let current = sections[0][0];
-    for (const [a, section] of sections) {
-      if (section.getBoundingClientRect().top > 115 && ratio < .999) break;
-      current = a;
+    if (sections.length) {
+      let current = sections[0][0];
+      for (const [a, section] of sections) {
+        if (section.getBoundingClientRect().top > 115 && ratio < .999) break;
+        current = a;
+      }
+      if (active !== current) {
+        active?.removeAttribute('aria-current');
+        active = current;
+        active.setAttribute('aria-current','location');
+        const panel = $('#outline');
+        if (active.offsetTop < panel.scrollTop || active.offsetTop + active.offsetHeight > panel.scrollTop + panel.clientHeight) {
+          panel.scrollTop = active.offsetTop - panel.clientHeight / 2;
+        }
+      }
     }
-    if (active === current) return;
-    active?.removeAttribute('aria-current');
-    active = current;
-    active.setAttribute('aria-current','location');
-    const panel = $('#outline');
-    if (active.offsetTop < panel.scrollTop || active.offsetTop + active.offsetHeight > panel.scrollTop + panel.clientHeight) {
-      panel.scrollTop = active.offsetTop - panel.clientHeight / 2;
+    if (chapterSubs.length) {
+      let currentSub = chapterSubs[0][0];
+      for (const [a, section] of chapterSubs) {
+        if (section.getBoundingClientRect().top > 135 && ratio < .999) break;
+        currentSub = a;
+      }
+      setActiveSub(currentSub);
     }
   }
   function update() {
     if (!pending) { pending = true; requestAnimationFrame(position); }
   }
   addEventListener('scroll',update,{passive:true});
+  addEventListener('hashchange',update);
   new ResizeObserver(update).observe($('main'));
   update();
 
