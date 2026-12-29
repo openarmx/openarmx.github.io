@@ -173,7 +173,7 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
       
   <section class="tex2jax_ignore mathjax_ignore" id="calibration-tutorial">
 <h1>Calibration Tutorial<a class="headerlink" href="#calibration-tutorial" title="Link to this heading">¶</a></h1>
-<p>This tutorial walks through the complete OpenArmX V6.1 whole-robot calibration workflow from start to finish. Follow the top bar <strong>from left to right</strong> (<strong>Devices</strong> → <strong>Workbench</strong> → <strong>Results</strong>) and the left rail <strong>from top to bottom (Steps 1 → 7)</strong>.</p>
+<p>This tutorial walks through the complete OpenArmX V6.1 whole-robot calibration workflow from start to finish. Follow the top bar <strong>from left to right</strong> (<strong>Devices</strong> → <strong>Studio</strong> → <strong>Results</strong>) and the left rail <strong>from top to bottom (Steps 1 → 7)</strong>.</p>
 <section id="open-studio">
 <h2>1. Open Studio<a class="headerlink" href="#open-studio" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
@@ -186,26 +186,29 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span class="w"> </span>studio
 </pre></div>
 </div>
-<p>Follow the top bar <strong>from left to right</strong> (<strong>Devices</strong> → <strong>Workbench</strong> → <strong>Results</strong>) and the left rail <strong>from top to bottom (Steps 1 → 7)</strong>:</p>
+<p><img alt="Studio initial workspace showing left-rail steps 1–7, 3D mounting preview, and right-side capture settings" decoding="async" height="900" loading="lazy" src="../_images/calib_en_studio.png?v=6.1.4" width="1440"/></p>
+<p>Follow the top bar <strong>from left to right</strong> (<strong>Devices</strong> → <strong>Studio</strong> → <strong>Results</strong>) and the left rail <strong>from top to bottom (Steps 1 → 7)</strong>:</p>
 <ol class="arabic simple">
 <li><p>First open <strong>Devices</strong> and click <strong>Scan local devices</strong> to fill the exact serial numbers of your Left D405, Right D405, and Head D435/D435i.</p></li>
-<li><p>Switch to <strong>Workbench</strong>. Step <strong>1 (Camera)</strong> and Step <strong>5 (TCP)</strong> are optional; follow <strong>2 → 3 → 4 → 6 → 7</strong> in order.</p></li>
 </ol>
-<p><img alt="Left wrist selected in Studio" decoding="async" height="900" loading="lazy" src="../_images/calib_en_studio.png?v=6.1.4" width="1440"/></p>
+<p><img alt="Devices page: click Scan local devices to detect RealSense serial numbers and assign Left wrist, Right wrist, and Head cameras" decoding="async" height="970" loading="lazy" src="../_images/calib_en_devices.png?v=6.1.4" width="1440"/></p>
+<ol class="arabic simple" start="2">
+<li><p>Switch to <strong>Studio</strong>. Step <strong>1 (Intrinsics)</strong> and Step <strong>5 (TCP)</strong> are optional; follow <strong>2 → 3 → 4 → 6 → 7</strong> in order.</p></li>
+</ol>
 </section>
 <section id="try-it-offline">
 <h2>2. Try it offline<a class="headerlink" href="#try-it-offline" title="Link to this heading">¶</a></h2>
-<p>Use <strong>Import</strong> (<code class="docutils literal notranslate"><span class="pre">Ctrl+O</span></code>) to open an existing <code class="docutils literal notranslate"><span class="pre">session.json</span></code>, inspect thumbnails, and test <strong>corners</strong>, <strong>axes</strong>, <strong>error ×20</strong>, and <strong>coverage</strong> overlays. Remember to click <strong>Live</strong> after viewing a thumbnail during live capture, and click <strong>New session</strong> before starting real hardware capture.</p>
+<p>Use <strong>Import</strong> (<code class="docutils literal notranslate"><span class="pre">Ctrl+O</span></code>) to open an existing <code class="docutils literal notranslate"><span class="pre">session.json</span></code>, inspect thumbnails along the bottom strip, and test <strong>Corners</strong>, <strong>Axes</strong>, <strong>Error ×20</strong>, and <strong>Coverage</strong> overlays in the top toolbar. Remember to click <strong>Live</strong> after viewing a thumbnail during live capture, and click <strong>New session</strong> before starting real hardware capture.</p>
+<p><img alt="Reviewing a sample session (Step 3 Review). Toggle Corners, Axes, Error ×20, and Coverage overlays in the top toolbar and browse samples along the bottom thumbnail strip" decoding="async" height="866" loading="lazy" src="../_images/calib_en_left.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="record-the-left-wrist">
 <h2>3. Record the left wrist<a class="headerlink" href="#record-the-left-wrist" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>In <strong>2. Kinematics</strong> (keep default <strong>Hand–eye + kinematics</strong>), print the <a href="../../_static/files/aruco_120mm.svg" target="_blank">ArUco target</a> at <strong>100% scale</strong> on A4 portrait and verify the outer black square measures <strong>exactly 120.0 mm</strong> with a ruler. Tape it flat onto a rigid board fixed firmly on the table.</p></li>
 <li><p>Follow <a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start</span></a> so the MIT control stack is running and joints are not pressed against soft limits (keep J4 <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">1.72</span> <span class="pre">rad</span></code>). Park the right arm aside for clearance.</p></li>
-<li><p>Click <strong>Connect camera</strong>. Keep the D405 at <strong>25–45 cm</strong> from the board. <strong>Avoid gripper occlusion</strong>: the closed gripper occupies the lower half of the wrist camera image (<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&gt;</span> <span class="pre">250</span> <span class="pre">px</span></code>), so pitch the wrist slightly down so the ArUco board stays cleanly in the <strong>upper half of the frame</strong>.</p></li>
+<li><p>Click <strong>Connect camera</strong>. Keep the D405 at <strong>25–45 cm</strong> from the board. <strong>Avoid gripper occlusion</strong>: the closed gripper occupies the lower half of the wrist camera image (<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&gt;</span> <span class="pre">250</span> <span class="pre">px</span></code>), so pitch the wrist slightly down so the ArUco board stays cleanly in the <strong>upper half of the frame</strong> (as illustrated in the left-wrist sample view above).</p></li>
 <li><p>Capture <strong>70–120 stationary poses</strong> varying reach, shoulder/elbow configuration, and two-axis wrist tilt (<code class="docutils literal notranslate"><span class="pre">±25°</span></code> pitch/yaw/roll). Wait 1 second after stopping before clicking <strong>Capture</strong> (or pressing <code class="docutils literal notranslate"><span class="pre">Space</span></code>). Click <strong>Finish capture → Solve</strong>, producing both <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code> and wrist <code class="docutils literal notranslate"><span class="pre">result.yaml</span></code> in one shot.</p></li>
 </ol>
-<p><img alt="Reviewing a sample session" decoding="async" height="866" loading="lazy" src="../_images/calib_en_left.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="switch-cameras">
 <h2>4. Switch cameras<a class="headerlink" href="#switch-cameras" title="Link to this heading">¶</a></h2>
@@ -213,16 +216,18 @@ ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span
 <li><p><strong>Right arm</strong>: Click <strong>New session</strong> in <strong>2. Kinematics</strong>, select <strong>Right wrist</strong>, park the left arm aside (leave slack on the right D405 USB-C cable), and repeat the 70–120 pose joint calibration.</p></li>
 <li><p><strong>Head D435i (Step 3. Hand–eye)</strong>: Clamp a rigid 20 mm <a href="../../_static/files/chessboard_20mm.svg" target="_blank">7×10 chessboard</a> firmly in the right (or left) gripper. Rotate the wrist a few times first so the board seats firmly in the jaw pads before starting. Select <strong>Head</strong> and the actual <strong>Board-holding arm</strong>, click <strong>Fill arm kinematics</strong>, capture 35–50 clear 70-corner views at 40–65 cm, and solve. <strong>Remove the board before homing the arm to zero.</strong></p></li>
 </ol>
-<p><img alt="Head camera session" decoding="async" height="866" loading="lazy" src="../_images/calib_en_head.png?v=6.1.4" width="1366"/></p>
+<p><img alt="Step 3 Hand–eye (Head D435i, board held by right arm) showing all 70 inner chessboard corners and axes detected" decoding="async" height="866" loading="lazy" src="../_images/calib_en_head.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="refine-the-camera-and-arm">
 <h2>5. Refine the camera and arm<a class="headerlink" href="#refine-the-camera-and-arm" title="Link to this heading">¶</a></h2>
-<p>Step <strong>1. Camera</strong> (Intrinsics) is optional—factory intrinsics are used automatically unless refitted. Step <strong>2. Kinematics</strong> defaults to <strong>Hand–eye + kinematics</strong>; use <strong>Kinematics only</strong> only when re-solving with an already verified wrist hand-eye file.</p>
+<p>Step <strong>1. Intrinsics</strong> (<a href="../course/stage3/11-camera-and-kinematics.html#sensors">Chapter 11 · RGB, Infrared &amp; Depth</a>) is optional—factory intrinsics are used automatically unless refitted. Step <strong>2. Kinematics</strong> defaults to <strong>Hand–eye + kinematics</strong>; use <strong>Kinematics only</strong> only when re-solving with an already verified wrist hand-eye file.</p>
+<p><img alt="Step 1 Intrinsics (IR stereo) setup using synchronized raw Y16 streams and the 7×10 20 mm chessboard" decoding="async" height="866" loading="lazy" src="../_images/calib_en_stereo.png?v=6.1.4" width="1366"/></p>
+<p><img alt="Step 1 Intrinsics (Depth check) showing measured optical range from the camera depth origin to a flat target" decoding="async" height="866" loading="lazy" src="../_images/calib_en_depth.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="locate-the-arms-and-tool">
 <h2>6. Locate the arms and tool<a class="headerlink" href="#locate-the-arms-and-tool" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Step 4. Dual-arm bases</strong>: Fix one 120 mm ArUco board ~75–85 cm in front of the torso (tilted up ~30°) where Head, Left wrist, and Right wrist can all see it without moving the board. Choose <strong>Head camera</strong> anchor. In <strong>one session</strong> (do not click New between cameras):</p>
+<li><p><strong>Step 4. Dual-arm bases</strong> (<a href="../course/stage3/12-dual-arm-and-tcp.html#bases">Chapter 12 · Arm Bases</a>): Fix one 120 mm ArUco board ~75–85 cm in front of the torso (tilted up ~30°) where Head, Left wrist, and Right wrist can all see it without moving the board. Choose <strong>Head camera</strong> anchor. In <strong>one session</strong> (do not click New between cameras):</p>
 <ol class="arabic simple">
 <li><p><strong>Head (5–8 static frames)</strong>: Park both arms aside and capture 5–8 consecutive frames in place without moving the head or board (averages per-frame corner noise and satisfies the ≥4 train + 1 validation split).</p></li>
 <li><p><strong>Left wrist (15–22 varied poses)</strong>: Park the right arm far right for clearance. At 30–46 cm distance with the board in the <strong>upper half of the frame (<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">&lt;=</span> <span class="pre">245</span> <span class="pre">px</span></code>)</strong> clear of the gripper, move across front/left/right/high/low vantage points combining <code class="docutils literal notranslate"><span class="pre">±20°–30°</span></code> yaw, <code class="docutils literal notranslate"><span class="pre">±15°–25°</span></code> pitch, <code class="docutils literal notranslate"><span class="pre">±20°–35°</span></code> roll (at least two non-parallel rotation axes <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0.20</span> <span class="pre">rad</span></code>), and 2–3 elbow heights. Pause 1 s before each capture, then park the left arm far left.</p></li>
@@ -230,20 +235,27 @@ ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span
 <li><p><strong>Head recheck (1 frame)</strong>: Switch back to <strong>Head</strong> for <strong>1 recheck frame</strong> (<code class="docutils literal notranslate"><span class="pre">RMS</span> <span class="pre">&lt;=</span> <span class="pre">2</span> <span class="pre">px</span></code> confirms zero board movement), then click <strong>Auto-fill hand-eye files → Solve</strong>.</p></li>
 </ol>
 </li>
-<li><p><strong>Step 5. TCP</strong> (optional): Measure finger front face to probe tip (mm). Note that in <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> (<strong>in Tool</strong> fields), <strong><code class="docutils literal notranslate"><span class="pre">-Z</span></code> points outward toward the fingertips</strong> (nominal <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> is <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">-136.5</span> <span class="pre">mm</span></code>). See the built-in Studio manual (<code class="docutils literal notranslate"><span class="pre">F1</span></code>) for full fixture details.</p></li>
 </ul>
+<p><img alt="Step 4 Arm bases setup using a shared 120 mm ArUco board with all three hand–eye prerequisites ready" decoding="async" height="970" loading="lazy" src="../_images/calib_en_bases.png?v=6.1.4" width="1440"/></p>
+<ul class="simple">
+<li><p><strong>Step 5. TCP</strong> (optional, <a href="../course/stage3/12-dual-arm-and-tcp.html#tcp">Chapter 12 · TCP</a>): Measure finger front face to probe tip (mm). Note that in <code class="docutils literal notranslate"><span class="pre">openarmx_&lt;arm&gt;_tool</span></code> (<strong>in Tool</strong> fields), <strong><code class="docutils literal notranslate"><span class="pre">-Z</span></code> points outward toward the fingertips</strong> (nominal <code class="docutils literal notranslate"><span class="pre">hand_tcp</span></code> is <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">-136.5</span> <span class="pre">mm</span></code>).</p></li>
+</ul>
+<p><img alt="Step 5 TCP pivot setup showing the +15.46 mm finger-front-face to Gripper TCP offset and probe extension" decoding="async" height="970" loading="lazy" src="../_images/calib_en_tool.png?v=6.1.4" width="1440"/></p>
+<p><img alt="Step 5 TCP (XYZRPY) orientation teaching diagram along fixture +X and +Y axes from origin O" decoding="async" height="970" loading="lazy" src="../_images/calib_en_orientation.png?v=6.1.4" width="1440"/></p>
 </section>
 <section id="identify-loads">
 <h2>7. Identify loads<a class="headerlink" href="#identify-loads" title="Link to this heading">¶</a></h2>
-<p>Remove all boards and clear 1 m around the arms. <strong>Always finish Step 6 before Step 7</strong> for each arm (see the built-in Studio manual via <code class="docutils literal notranslate"><span class="pre">F1</span></code> for full identification details):</p>
+<p>Remove all boards and clear 1 m around the arms. <strong>Always finish Step 6 before Step 7</strong> for each arm (<a href="../course/stage3/13-payload-and-dynamics.html">Chapter 13 · Payload &amp; Dynamics</a>):</p>
 <ol class="arabic simple">
 <li><p><strong>Step 6. Payload (torque scale)</strong>: Choose <strong>Auto</strong> motion mode, enter your weighed reference mass (e.g. <code class="docutils literal notranslate"><span class="pre">880</span> <span class="pre">g</span></code>), choose <strong>Identify torque scale</strong>, and enter CoM in Tool frame (<strong><code class="docutils literal notranslate"><span class="pre">X=0,</span> <span class="pre">Y=0,</span> <span class="pre">Z=-136.5</span> <span class="pre">mm</span></code></strong> at nominal TCP). Run <strong>Start auto empty</strong>, attach the weight at TCP, run <strong>Start auto loaded</strong>, then <strong>Finish → Fill arm model → Solve</strong> to produce <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>.</p></li>
 <li><p><strong>Step 7. Dynamics &amp; actuators</strong>: <strong>Remove the weight (empty gripper)</strong>, keep <strong>Auto</strong> mode, click <strong>Auto-fill model &amp; scale</strong>, run <strong>Start auto capture</strong>, and click <strong>Solve</strong>.</p></li>
 </ol>
+<p><img alt="Step 7 Dynamics multi-segment excitation replay showing J1–J7 joint curves and held-out validation segment" decoding="async" height="866" loading="lazy" src="../_images/calib_en_dynamics.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="review-and-preview">
 <h2>8. Review and preview<a class="headerlink" href="#review-and-preview" title="Link to this heading">¶</a></h2>
-<p>In <strong>Results</strong>, check all <strong>Candidate</strong> rows (scroll down to check all 10 items). <strong>Export bundle</strong> saves an offline archive under <code class="docutils literal notranslate"><span class="pre">output/bundles/</span></code>, whereas <strong>One-click overwrite</strong> writes directly to <code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description/config/calibration/calibration_delta.yaml</span></code>. After overwriting, rebuild <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span> <span class="pre">--packages-select</span> <span class="pre">openarmx_integrated_description</span></code> and restart the control stack to activate on the robot. Press <code class="docutils literal notranslate"><span class="pre">F1</span></code> inside Studio for detailed validation rules and delta schemas.</p>
+<p>In <strong>Results</strong>, check all <strong>Candidate</strong> rows (scroll down to check all 10 items). <strong>Export bundle</strong> saves an offline archive under <code class="docutils literal notranslate"><span class="pre">output/bundles/</span></code>, whereas <strong>Apply to robot</strong> writes directly to <code class="docutils literal notranslate"><span class="pre">openarmx_integrated_description/config/calibration/calibration_delta.yaml</span></code>. Click <strong>Preview</strong> to inspect the calibrated cameras and arms in standalone RViz, then rebuild <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span> <span class="pre">--packages-select</span> <span class="pre">openarmx_integrated_description</span></code> and restart the control stack to activate on the robot. Press <code class="docutils literal notranslate"><span class="pre">F1</span></code> inside Studio for detailed validation rules and delta schemas.</p>
+<p><img alt="Standalone RViz preview showing both arms and all three RealSense cameras with cyan optical-axis arrows before applying to the robot" decoding="async" height="800" loading="lazy" src="../_images/calib_en_rviz.png?v=6.1.4" width="1180"/></p>
 </section>
 <section id="troubleshoot">
 <h2>9. Troubleshoot<a class="headerlink" href="#troubleshoot" title="Link to this heading">¶</a></h2>
@@ -253,7 +265,6 @@ ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span
 <li><p><strong>Dynamics marked Needs Review</strong>: Finish <strong>6. Payload (Identify torque scale)</strong> first, select its <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code>, and re-solve without re-recording.</p></li>
 <li><p><strong>Camera missing</strong>: Reseat the wrist USB-C connector and click <strong>Devices → Scan local devices</strong>.</p></li>
 </ul>
-<p><img alt="Compact layout" decoding="async" height="500" loading="lazy" src="../_images/calib_en_compact.png?v=6.1.4" width="880"/></p>
 </section>
 </section>
 

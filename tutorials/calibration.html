@@ -202,12 +202,15 @@ if (localStorage.getItem("oa-release-read") === document.documentElement.dataset
 ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span class="w"> </span>studio
 </pre></div>
 </div>
-<p><img alt="工作台初始界面。左侧按 1～7 顺序选择任务，中间查看模型与画面，右侧配置参数，下方为样本条" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench.png?v=6.1.4" width="1440"/></p>
+<p><img alt="标定工作台初始界面。左侧按 1～7 顺序选择任务，中间为 3D 安装模型视图，右侧配置采集参数" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench.png?v=6.1.4" width="1440"/></p>
 <p><strong>首次启动请先确认本机相机序列号（切勿直接沿用其他设备的默认序列号）：</strong></p>
 <ol class="arabic simple">
 <li><p>点击顶栏最左侧的 <strong>设备与检查</strong>。</p></li>
 <li><p>点击「RealSense 设备」旁的 <strong>识别本地设备</strong>。</p></li>
 <li><p>弹窗会列出当前接入主机的 <code class="docutils literal notranslate"><span class="pre">D405</span></code>（腕部）与 <code class="docutils literal notranslate"><span class="pre">D435</span> <span class="pre">/</span> <span class="pre">D435i</span></code>（头部）及对应序列号。确认各机位归属后，点击 <strong>填入左腕 / 填入右腕 / 填入头部</strong>，系统会自动保存并同步至标定工作台。</p></li>
+</ol>
+<p><img alt="「设备与检查」页面。点击「识别本地设备」扫描本机 RealSense 相机序列号并填入左腕、右腕与头部机位" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_devices.png?v=6.1.4" width="1440"/></p>
+<ol class="arabic simple" start="4">
 <li><p>点击顶栏中间的 <strong>标定工作台</strong> 开始标定。右侧设置栏顶部提供 <strong>前置状态提示条</strong>：若某步骤缺少前置文件，会提示缺失项并提供一键跳转按钮；前置文件就绪后，可直接点击 <strong>自动填入</strong> 关联对应文件。</p></li>
 <li><p>常用界面操作：左上角收起或展开项目栏；右上角切换中英文、明暗主题或打开本地数据 <strong>目录</strong>（参见 <a href="../_static/files/calib_workbench_compact.png" target="_blank">小窗口布局</a>）；底部 <strong>活动记录</strong> 可查看完整日志；随时按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 或点击左下角 <strong>使用说明</strong> 打开标定工作台内置手册对照操作。</p></li>
 </ol>
@@ -221,7 +224,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span
 <li><p>点击右侧 <strong>求解并验证</strong> 会用当前样本生成新版本结果，不会覆盖原始数据；在 <strong>数据与结果</strong> 选中手眼或联合结果点击 <strong>五折复检</strong>，可将样本按时间顺序分成 5 段交叉验证，帮助定位拍歪或标定板松动的样本段。</p></li>
 <li><p>回放结束后准备正式采集前，请点击右上角 <strong>新建会话</strong>（窄窗口显示 <strong>新建</strong>）清空当前回放。</p></li>
 </ol>
-<p><img alt="左腕实拍样本回放。切换下方缩略图，观察识别轮廓是否贴合标定板边缘" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_review.png?v=6.1.4" width="1366"/></p>
+<p><img alt="左腕实拍样本回放界面（③ 复核样本）。上方工具栏可切换角点、坐标轴、误差 ×20 与覆盖叠加，下方缩略图条可逐张查看样本" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_review.png?v=6.1.4" width="1366"/></p>
 <p>如需在临时目录中练习而不影响正式标定目录，可使用环境变量隔离输出路径：</p>
 <div class="highlight-bash notranslate" data-language="bash"><div class="highlight"><pre><span></span><span class="nv">PRACTICE</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
 <span class="nv">OPENARMX_HANDEYE_OUTPUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PRACTICE</span><span class="s2">"</span><span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>openarmx_calibration<span class="w"> </span>studio
@@ -378,7 +381,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 <ul class="simple">
 <li><p>倾角可从 <code class="docutils literal notranslate"><span class="pre">10°</span></code> 逐步增至 <code class="docutils literal notranslate"><span class="pre">20°–30°</span></code>；若某个姿态接近限位或夹爪遮挡，就近换一个可达角度即可。</p></li>
 </ul>
-<p><img alt="左腕采集界面示例。选择“手眼 + 运动学”，让标定板保持在夹爪上方的清晰视野区" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_live.png?v=6.1.4" width="1366"/></p>
+<p><img alt="左腕「手眼 + 运动学」已采样本构图示例。右侧「标定板中心分布」可核对姿态覆盖范围；实采时请使标定板位于夹爪上方无遮挡视野区，停稳待「采集样本」按钮亮起后再拍摄" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_live.png?v=6.1.4" width="1366"/></p>
 </section>
 <section id="id8">
 <h3>第五步：求解并核对「候选」状态<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
@@ -437,7 +440,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 <li><p>点击 <strong>结束采集 → 求解并验证</strong>。完成后可在 <strong>数据与结果</strong> 选中该条头部结果点击 <strong>五折复检</strong>：若 5 折全部通过说明数据一致性良好；若仅第 1 折（最先拍摄的几张）误差偏大，通常是开拍初期标定板存在微小跑合，双击回放排除最前面的 <code class="docutils literal notranslate"><span class="pre">3–5</span></code> 张后重新点击 <strong>求解并验证</strong> 即可。</p></li>
 <li><p><strong>安全提示</strong>：头部采集完成后，<strong>请先在胸前安全悬空位置取下夹爪中的大标定板，再执行回零操作</strong>，避免持板直接回零导致碰撞。</p></li>
 </ol>
-<p><img alt="头部固定相机拍摄持板臂的画面，70 个棋盘内角点应完整清晰入镜" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_head.png?v=6.1.4" width="1366"/></p>
+<p><img alt="「3 手眼外参 · 头部 D435i」样本画面。持板手臂（右臂）夹持 7×10 棋盘格，70 个内角点与坐标轴完整清晰识别" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_head.png?v=6.1.4" width="1366"/></p>
 </section>
 </section>
 <section id="calib-vision">
@@ -465,6 +468,8 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 </tr>
 </tbody>
 </table></div>
+<p><img alt="「1 相机内参 · 红外双目」页面示意。需通过 SDK 独占相机同步采集双路原始 Y16 棋盘格图像" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_stereo.png?v=6.1.4" width="1440"/></p>
+<p><img alt="「1 相机内参 · 深度精度检查」页面示意。量取深度零平面至无反光平面板的实测光轴距离，记录至少 3 个距离" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_depth.png?v=6.1.4" width="1440"/></p>
 <p>对于 <strong>2 运动学</strong> 顶部的两个子模式：首次整机标定默认选择 <strong>手眼 + 运动学</strong>；仅当已有经过验证的同装夹腕部手眼文件、只想单独重算连杆几何时，才选用 <strong>仅运动学</strong>（详见基础课程 <a href="../course/stage3/11-camera-and-kinematics.html#poe">第 11 章 · 运动学与几何</a>）。</p>
 </section>
 <section id="tcp">
@@ -505,6 +510,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 </li>
 <li><p>点击 <strong>求解并验证 → 看报告</strong>：双臂配对闭合误差 P95 <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">15</span> <span class="pre">mm</span> <span class="pre">/</span> <span class="pre">3°</span></code> 且原位复测通过后，结果即自动标记为 <strong>候选</strong>（详见基础课程 <a href="../course/stage3/12-dual-arm-and-tcp.html#bases">第 12 章 · 双臂基座</a>）。</p></li>
 </ol>
+<p><img alt="「4 双臂基座」工作台界面。固定 120 mm ArUco 公共板，右侧绿色提示条显示左腕、右腕与头部手眼候选就绪状态" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_bases.png?v=6.1.4" width="1440"/></p>
 </section>
 <section id="id13">
 <h3>第 5 步（可选）：TCP 标定<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
@@ -519,6 +525,8 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 </li>
 <li><p>点击 <strong>连接反馈</strong>，以不同旋转姿态让两针尖轻触 12–16 次（每次停稳后采集，并保持夹爪开度在首帧基准 <code class="docutils literal notranslate"><span class="pre">±5</span> <span class="pre">mm</span></code> 内），完成后点击 <strong>结束采集 → 求解并验证</strong>。</p></li>
 </ol>
+<p><img alt="「5 TCP 标定」定点旋转示意。卡尺量取手指前端面至针尖的伸出长度，原装夹爪自动补齐 +15.46 mm 至夹爪 TCP" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_tool.png?v=6.1.4" width="1440"/></p>
+<p><img alt="「5 TCP 标定 · XYZRPY」方向示教示意。保持末端姿态不变，从原点 O 分别沿夹具 +X、+Y 轴平移示教" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_tae.png?v=6.1.4" width="1440"/></p>
 </section>
 </section>
 <section id="calib-load">
@@ -544,6 +552,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 <li><p><strong>第二轮：安装砝码并自动加载采集</strong>：将砝码稳固夹持于夹爪 TCP 中心（确认人员离开工作区且未接触机械臂），点击 <strong>开始自动加载</strong>。</p></li>
 <li><p>采集完成后点击 <strong>结束采集</strong> → 点击提示条中的 <strong>填入本臂模型</strong>（关联第 2 步生成的 <code class="docutils literal notranslate"><span class="pre">kinematics.yaml</span></code>）→ 点击 <strong>求解并验证</strong>。结果转为 <strong>候选</strong> 并生成同目录下的 <code class="docutils literal notranslate"><span class="pre">effort_scale.yaml</span></code> 后，即可进入第 7 步（详见基础课程 <a href="../course/stage3/13-payload-and-dynamics.html#payload">第 13 章 · 末端负载与力矩比例辨识</a>）。</p></li>
 </ol>
+<p><img alt="「6 末端负载」自动采集界面。同一姿态下按空载 + / 空载 − / 加载 + / 加载 − 四条记录双向逼近，抵消关节静摩擦" decoding="async" height="900" loading="lazy" src="../_images/calib_workbench_payload.png?v=6.1.4" width="1440"/></p>
 </section>
 <section id="id16">
 <h3>第 7 步（必做）：动力学与执行器——卸下砝码，自动激励采集<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
@@ -559,6 +568,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> <
 </li>
 <li><p>完成后点击 <strong>结束采集 → 求解并验证</strong>，确认力矩残差显著下降且状态为 <strong>候选</strong>（详见基础课程 <a href="../course/stage3/13-payload-and-dynamics.html#dynamics">第 13 章 · 动力学与执行器辨识</a>）。随后切换另一侧手臂重复第 6、7 步。</p></li>
 </ol>
+<p><img alt="「7 动力学与执行器」多段激励轨迹回放界面。中间显示 J1～J7 实测关节曲线，下方样本条自动保留最后一段作为独立验证" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_dynamics.png?v=6.1.4" width="1366"/></p>
 </section>
 </section>
 <section id="calib-export">
@@ -589,7 +599,8 @@ colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<spa
 </div>
 </li>
 </ol>
-<p><img alt="独立 RViz 相机预览示例。覆盖写入前可先核对三台相机朝向与双臂装配关系" decoding="async" height="800" loading="lazy" src="../_images/calib_workbench_rviz.png?v=6.1.4" width="1180"/></p>
+<p><img alt="「数据与结果」页面。首列勾选全部通过的标定记录，区分底部「合并导出」（离线归档）与蓝色「一键覆盖」（写入真机总表）按钮" decoding="async" height="826" loading="lazy" src="../_images/calib_workbench_history.png?v=6.1.4" width="1366"/></p>
+<p><img alt="独立 RViz 相机预览示例。覆盖写入前可点击「预览模型」核对三台相机朝向与双臂装配关系" decoding="async" height="800" loading="lazy" src="../_images/calib_workbench_rviz.png?v=6.1.4" width="1180"/></p>
 <p>有关增量矩阵定义、目录结构与历史数据迁移，可按 <code class="docutils literal notranslate"><span class="pre">F1</span></code> 查阅标定工作台内置手册「结果文件与整机增量说明」章节。</p>
 </section>
 </section>
